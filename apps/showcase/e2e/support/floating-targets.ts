@@ -3,6 +3,7 @@ import { CONTROL_HEIGHT_BAR_PX, CONTROL_HEIGHT_COMPACT_PX, CONTROL_HEIGHT_ROW_PX
 import { openOverlay, type OverlayActivation, type OverlayFocusTarget } from './overlay'
 
 export const FLOATING_SIDE_OFFSET_PX = 4
+export const FLOATING_COLLISION_PADDING_PX = 8
 export const STRUCTURE_RADIUS = '0px'
 export const CONTROL_RADIUS = '2px'
 export const MENU_ROW_HEIGHT_PX = CONTROL_HEIGHT_COMPACT_PX
@@ -11,6 +12,7 @@ const TOOLTIP_DELAYED_OPEN_STATE = 'delayed-open'
 const MENU_ROW_SELECTOR = '[role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]'
 const OPTION_ROW_SELECTOR = '[role="option"]'
 const EDITOR_TAB_NAME = '실시간 Markdown Editor'
+export const EXAMPLES_MENU_TRIGGER_NAME = /^페이지 예시/
 
 type FocusLocator = (page: Page, trigger: Locator) => Locator
 
@@ -115,6 +117,27 @@ export const FLOATING_TARGET = {
         locateRows: null,
         locateFocusAfterEscape: FOCUS_DOCUMENT,
         locateFocusAfterOutsideClick: FOCUS_DOCUMENT,
+    },
+    EXAMPLES_MENU: {
+        id: 'examples-menu',
+        title: '헤더 페이지 예시 DropdownMenu',
+        path: ROUTE_PATH.PAAS_CONSOLE,
+        viewports: VIEWPORTS,
+        surfaceSlot: 'dropdown-menu-content',
+        radius: STRUCTURE_RADIUS,
+        activation: 'keyboard',
+        focusTarget: 'overlay',
+        openState: 'open',
+        closesOnPointerLeave: false,
+        rowHeightPx: MENU_ROW_HEIGHT_PX,
+        hasControls: true,
+        listAlignment: null,
+        prepare: null,
+        locateTrigger: (page) => page.locator(SLOT.THEME_BAR).getByRole('button', { name: EXAMPLES_MENU_TRIGGER_NAME, includeHidden: true }),
+        locateOverlay: (page) => page.locator(SLOT.DROPDOWN_MENU_CONTENT),
+        locateRows: (overlay) => overlay.locator(MENU_ROW_SELECTOR),
+        locateFocusAfterEscape: FOCUS_TRIGGER,
+        locateFocusAfterOutsideClick: FOCUS_TRIGGER,
     },
     STATUS_DROPDOWN_MENU: {
         id: 'status-dropdown-menu',

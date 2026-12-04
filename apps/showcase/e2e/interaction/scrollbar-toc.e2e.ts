@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { BELOW_LG_VIEWPORTS, LG_UP_VIEWPORTS, ROUTE_PATH, SLOT, TOC_RAIL_WIDTH_PX, VIEWPORT } from '../support/constants'
+import { BELOW_LG_VIEWPORTS, HEADER_HEIGHT_DESKTOP_PX, LG_UP_VIEWPORTS, ROUTE_PATH, SLOT, TOC_RAIL_WIDTH_PX, VIEWPORT } from '../support/constants'
 import { readDocumentOverflow, readRect } from '../support/geometry'
 import { installReactRenderCounter, readReactRenderStats, readWindowScroll, SERIES_STRIP_ALWAYS_VISIBLE_SWITCH_NAME } from '../support/interaction'
 import { gotoStable, waitForLayoutFrames } from '../support/navigation'
@@ -9,7 +9,7 @@ const TOC_ITEM_SELECTOR = '[data-bscroll-toc="true"]'
 const TOC_GROUP_SLOT = 'scrollbar-toc-group'
 const TOC_RAIL_SLOT = 'scrollbar-toc-rail'
 const ARTICLE_HEADING_SELECTOR = '#markdown-article article :is(h1, h2, h3, h4, h5, h6)'
-const TOC_SCROLL_OFFSET_PX = 88
+const TOC_SCROLL_OFFSET_PX = HEADER_HEIGHT_DESKTOP_PX
 const TOC_COLLAPSED_HEIGHT_PX = '2px'
 const TOC_EXPANDED_HEIGHT_PX = '22px'
 const TOC_EXPANDED_WIDTH_PX = '168px'
@@ -50,25 +50,19 @@ const appendTrailingScrollRoom = async (page: Page) => {
         scrollRoom.style.flexShrink = '0'
         document.body.append(scrollRoom)
     })
+    await expect(page.locator(SLOT.GO_TO_TOP_RAIL)).toHaveCount(1)
+    await waitForLayoutFrames(page)
     await waitForLayoutFrames(page)
 }
 
 const readHeadingScrollTargets = (page: Page) =>
     page.locator(ARTICLE_HEADING_SELECTOR).evaluateAll((headings, scrollOffset) => {
-        const readDocumentOffsetTop = (element: Element | null, total: number): number => {
-            if (!(element instanceof HTMLElement)) {
-                return total
-            }
-
-            return readDocumentOffsetTop(element.offsetParent, total + element.offsetTop)
-        }
-
         const maxScrollY = document.documentElement.scrollHeight - window.innerHeight
 
         return headings.map((heading) => {
-            const offsetTop = readDocumentOffsetTop(heading, 0)
+            const offsetTop = heading.getBoundingClientRect().top + window.scrollY
 
-            return { text: heading.textContent ?? '', offsetTop, scrollY: offsetTop - scrollOffset, maxScrollY }
+            return { text: heading.textContent ?? '', offsetTop, scrollY: Math.floor(offsetTop - scrollOffset), maxScrollY }
         })
     }, TOC_SCROLL_OFFSET_PX)
 
@@ -228,11 +222,12 @@ test.describe('ScrollbarToc 클릭 이동', () => {
                 }
             })
 
-            test('항목을 클릭하면 sticky 헤더 오프셋만큼 띄운 헤딩 위치로 이동한다', async ({ page }) => {
+            test('항목을 클릭하면 문서 스크롤 패딩인 sticky 헤더 높이만큼 띄운 헤딩 위치로 이동한다', async ({ page }) => {
                 await gotoStable(page, ROUTE_PATH.TECH_BLOG)
                 await appendTrailingScrollRoom(page)
                 const themeBarRect = await readRect(page.locator(SLOT.THEME_BAR))
-                expect(TOC_SCROLL_OFFSET_PX).toBeGreaterThan(themeBarRect.height)
+                expect(themeBarRect.height).toBe(TOC_SCROLL_OFFSET_PX)
+                await expect(page.locator('html')).toHaveCSS('scroll-padding-top', `${TOC_SCROLL_OFFSET_PX}px`)
 
                 const targets = await readHeadingScrollTargets(page)
                 expectDistinctReachableTargets(targets)
@@ -424,6 +419,7 @@ test.describe('ScrollbarToc 현재 위치 표시', () => {
                 await appendTrailingScrollRoom(page)
                 await page.evaluate(() => {
                     document.documentElement.style.overflowAnchor = 'none'
+                    document.body.style.overflowAnchor = 'none'
                 })
                 const targets = await readHeadingScrollTargets(page)
                 expectDistinctReachableTargets(targets)

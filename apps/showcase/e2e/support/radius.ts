@@ -36,6 +36,10 @@ export const RADIUS_TOKEN_BY_SLOT: Record<string, RadiusToken> = {
     'virtual-scroll-thumb-y': 'thumb',
 }
 
+export const RADIUS_TOKEN_BY_SLOT_VARIANT: Record<string, RadiusToken> = {
+    'typography:code': 'control',
+}
+
 const BAR_CELL_SIZES = ['bar', 'bar-sm', 'bar-icon']
 const BAR_CELL_VARIANT = 'flush'
 
@@ -95,9 +99,17 @@ export const expectRadiusTokensResolved = async (page: Page, radius: RadiusMode)
 
 export const isNonZeroRadius = ({ corners }: RadiusElement) => corners.some((corner) => corner !== '0px')
 
-export const isControlSlot = ({ slot }: RadiusElement) => Object.hasOwn(RADIUS_TOKEN_BY_SLOT, slot)
+const toSlotVariantKey = ({ slot, variant }: RadiusElement) => `${slot}:${variant}`
+
+export const isControlSlot = (element: RadiusElement) =>
+    Object.hasOwn(RADIUS_TOKEN_BY_SLOT, element.slot) || Object.hasOwn(RADIUS_TOKEN_BY_SLOT_VARIANT, toSlotVariantKey(element))
 
 const isBarCell = ({ size, variant }: RadiusElement) => BAR_CELL_SIZES.includes(size) || variant === BAR_CELL_VARIANT
 
+const readSlotToken = (element: RadiusElement) =>
+    Object.hasOwn(RADIUS_TOKEN_BY_SLOT_VARIANT, toSlotVariantKey(element))
+        ? RADIUS_TOKEN_BY_SLOT_VARIANT[toSlotVariantKey(element)]
+        : RADIUS_TOKEN_BY_SLOT[element.slot]
+
 export const toExpectedCorners = (radius: RadiusMode, element: RadiusElement) =>
-    toRadiusCorners(RADIUS_TOKEN_PX[radius][isBarCell(element) ? 'structure' : RADIUS_TOKEN_BY_SLOT[element.slot]])
+    toRadiusCorners(RADIUS_TOKEN_PX[radius][isBarCell(element) ? 'structure' : readSlotToken(element)])

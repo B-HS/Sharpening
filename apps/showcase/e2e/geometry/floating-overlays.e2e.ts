@@ -1,6 +1,7 @@
 import { expect, test, type Locator } from '@playwright/test'
 import { HAIRLINE_WIDTH_PX, SLOT, VIEWPORTS } from '../support/constants'
 import {
+    FLOATING_COLLISION_PADDING_PX,
     FLOATING_SIDE_OFFSET_PX,
     FLOATING_TARGET,
     FLOATING_TARGETS,
@@ -55,7 +56,7 @@ const defineRowTest = (target: FloatingTarget, rowHeightPx: number, locateRows: 
 const defineListAlignmentTest = (target: FloatingTarget, listAlignment: NonNullable<FloatingTarget['listAlignment']>, viewportWidth: number) => {
     const widthRule = listAlignment.isTriggerWidth ? '트리거와 같은 폭으로' : '트리거보다 좁지 않게'
 
-    test(`${target.path} ${target.title} 트리거가 행 높이를 유지하고 열린 목록이 트리거 ${listAlignment.align === 'start' ? '왼쪽' : '오른쪽'} 끝에 맞춰 ${widthRule} 펼쳐진다`, async ({
+    test(`${target.path} ${target.title} 트리거가 행 높이를 유지하고 열린 목록이 트리거 ${listAlignment.align === 'start' ? '왼쪽' : '오른쪽'} 끝에 맞춰 뷰포트 끝 ${FLOATING_COLLISION_PADDING_PX}px 안쪽에서 ${widthRule} 펼쳐진다`, async ({
         page,
     }) => {
         await gotoStable(page, target.path)
@@ -66,7 +67,11 @@ const defineListAlignmentTest = (target: FloatingTarget, listAlignment: NonNulla
 
         expect(triggerRect.height).toBe(listAlignment.triggerHeightPx)
         expect(overlayRect.top).toBe(Math.round(triggerRect.bottom + FLOATING_SIDE_OFFSET_PX))
-        expect(overlayRect.left).toBe(Math.round(Math.min(Math.max(alignedLeft, 0), viewportWidth - overlayRect.width)))
+        expect(overlayRect.left).toBe(
+            Math.round(
+                Math.min(Math.max(alignedLeft, FLOATING_COLLISION_PADDING_PX), viewportWidth - FLOATING_COLLISION_PADDING_PX - overlayRect.width),
+            ),
+        )
 
         if (listAlignment.isTriggerWidth) {
             expect(overlayRect.width).toBe(triggerRect.width)
@@ -82,11 +87,16 @@ for (const viewport of VIEWPORTS) {
         applyViewport(viewport)
 
         for (const target of listFloatingTargets(viewport)) {
-            test(`${target.path} ${target.title} 는 뷰포트 안에 있고 내용이 표면 밖으로 나가지 않는다`, async ({ page }) => {
+            test(`${target.path} ${target.title} 는 뷰포트 좌우 끝에서 ${FLOATING_COLLISION_PADDING_PX}px 이상 떨어져 있고 내용이 표면 밖으로 나가지 않는다`, async ({
+                page,
+            }) => {
                 await gotoStable(page, target.path)
                 const { overlay } = await openFloatingTarget(page, target)
 
                 const fit = await expectInsideViewport(overlay)
+                const overlayRect = await readRect(overlay)
+                expect(overlayRect.left).toBeGreaterThanOrEqual(FLOATING_COLLISION_PADDING_PX)
+                expect(viewport.width - Math.round(overlayRect.right)).toBeGreaterThanOrEqual(FLOATING_COLLISION_PADDING_PX)
                 expect(fit.contentOverflow).toEqual({ horizontal: 0, vertical: 0 })
                 expect(await readOverflowingDescendants(overlay)).toEqual([])
 

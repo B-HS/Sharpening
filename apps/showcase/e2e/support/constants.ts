@@ -17,6 +17,17 @@ export const BREAKPOINT_MD_PX = 768
 export const BREAKPOINT_LG_PX = 1024
 
 export const BREAKPOINT_SM_PX = 640
+export const BREAKPOINT_XL_PX = 1280
+export const BREAKPOINT_2XL_PX = 1536
+export const BREAKPOINT_3XL_PX = 1920
+
+const BREAKPOINT_SWEEP_HEIGHT_PX = 900
+const BREAKPOINT_SWEEP_WIDTHS_PX = [640, 1024, 1280, 1536, 1920] as const
+
+export const BREAKPOINT_SWEEP_VIEWPORTS = [
+    ...VIEWPORTS,
+    ...BREAKPOINT_SWEEP_WIDTHS_PX.map((width) => ({ id: `sweep-${width}x${BREAKPOINT_SWEEP_HEIGHT_PX}`, width, height: BREAKPOINT_SWEEP_HEIGHT_PX })),
+].toSorted((first, second) => first.width - second.width)
 
 export const MD_UP_VIEWPORTS = VIEWPORTS.filter((viewport) => viewport.width >= BREAKPOINT_MD_PX)
 export const BELOW_MD_VIEWPORTS = VIEWPORTS.filter((viewport) => viewport.width < BREAKPOINT_MD_PX)
@@ -25,17 +36,35 @@ export const BELOW_LG_VIEWPORTS = VIEWPORTS.filter((viewport) => viewport.width 
 
 export const ROUTE_PATH = {
     HOME: '/',
-    PAAS_CONSOLE: '/paas-console',
-    AI_WORKBENCH: '/ai-workbench',
-    WORKSPACE_SETTINGS: '/workspace-settings',
-    MEDIA_STUDIO: '/media-studio',
-    DEVELOPER_PORTAL: '/developer-portal',
-    TECH_BLOG: '/tech-blog',
+    EXAMPLES: '/examples',
+    PAAS_CONSOLE: '/examples/paas-console',
+    AI_WORKBENCH: '/examples/ai-workbench',
+    WORKSPACE_SETTINGS: '/examples/workspace-settings',
+    MEDIA_STUDIO: '/examples/media-studio',
+    DEVELOPER_PORTAL: '/examples/developer-portal',
+    TECH_BLOG: '/examples/tech-blog',
 } as const
+
+export const COMPONENTS_PATH = '/components'
+
+export const EXAMPLE_ROUTE_PATHS = [
+    ROUTE_PATH.PAAS_CONSOLE,
+    ROUTE_PATH.AI_WORKBENCH,
+    ROUTE_PATH.WORKSPACE_SETTINGS,
+    ROUTE_PATH.MEDIA_STUDIO,
+    ROUTE_PATH.DEVELOPER_PORTAL,
+    ROUTE_PATH.TECH_BLOG,
+] as const
+
+export const LEGACY_ROUTE_REDIRECTS = EXAMPLE_ROUTE_PATHS.map((path) => ({ source: path.slice(ROUTE_PATH.EXAMPLES.length), destination: path }))
+
+export const PERMANENT_REDIRECT_STATUS = 308
 
 const HOME_ROUTE_ID = 'home'
 
-export const ROUTES = Object.values(ROUTE_PATH).map((path) => ({ id: path === ROUTE_PATH.HOME ? HOME_ROUTE_ID : path.slice(1), path }))
+export const toRouteId = (path: string) => (path === ROUTE_PATH.HOME ? HOME_ROUTE_ID : path.slice(1))
+
+export const ROUTES = Object.values(ROUTE_PATH).map((path) => ({ id: toRouteId(path), path }))
 
 export const ROUTE_ID_BY_PATH = Object.fromEntries(ROUTES.map((route) => [route.path, route.id]))
 
@@ -57,9 +86,11 @@ export const HEADER_HEIGHT_MOBILE_PX = 40
 export const HEADER_HEIGHT_DESKTOP_PX = 44
 export const SUB_BAR_HEIGHT_PX = 40
 export const RAIL_WIDTH_PX = 256
+export const BRAND_CELL_WIDTH_MOBILE_PX = 144
+export const BAR_CELL_WIDTH_PX = 232
 export const RAIL_COLLAPSED_WIDTH_PX = 48
 export const BAR_ICON_CELL_WIDTH_PX = 40
-export const TOC_RAIL_WIDTH_PX = 32
+export const TOC_RAIL_WIDTH_PX = 40
 export const CONTROL_HEIGHT_ROW_PX = 32
 export const CONTROL_HEIGHT_BAR_PX = 36
 export const CONTROL_HEIGHT_COMPACT_PX = 28
@@ -73,11 +104,13 @@ export const SLOT = {
     THEME_BAR: '[data-slot="theme-bar"]',
     THEME_BAR_SCROLL: '[data-slot="theme-bar-scroll"]',
     THEME_BAR_BRAND: '[data-slot="theme-bar-brand"]',
+    SITE_NAV: 'nav[aria-label="사이트 메뉴"]',
     SIDEBAR: '[data-slot="sidebar"]',
     SIDEBAR_HEADER: '[data-slot="sidebar-header"]',
     SIDEBAR_NAV_ITEM: '[data-slot="sidebar-nav-item"]',
     SUB_BAR: '[data-slot="sub-bar"]',
     SCROLLBAR_TOC_RAIL: '[data-slot="scrollbar-toc-rail"]',
+    GO_TO_TOP_RAIL: '[data-slot="go-to-top-rail"]',
     BUTTON_GROUP: '[data-slot="button-group"]',
     TABS_LIST: '[data-slot="tabs-list"]',
     TABS_TRIGGER: '[data-slot="tabs-trigger"]',

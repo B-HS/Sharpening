@@ -1,28 +1,105 @@
-import { expect, test } from '@playwright/test'
-import { BREAKPOINT_MD_PX, HEADER_HEIGHT_DESKTOP_PX, HEADER_HEIGHT_MOBILE_PX, ROUTE_PATH, ROUTES, SLOT, VIEWPORTS } from '../support/constants'
-import { readDocumentOverflow, readRect, scrollDocumentToEnd } from '../support/geometry'
+import { expect, test, type Locator, type Page } from '@playwright/test'
+import {
+    BAR_CELL_WIDTH_PX,
+    BRAND_CELL_WIDTH_MOBILE_PX,
+    BREAKPOINT_MD_PX,
+    BREAKPOINT_XL_PX,
+    COMPONENTS_PATH,
+    HAIRLINE_WIDTH_PX,
+    HEADER_HEIGHT_DESKTOP_PX,
+    HEADER_HEIGHT_MOBILE_PX,
+    RAIL_WIDTH_PX,
+    ROUTE_PATH,
+    ROUTES,
+    SLOT,
+    VIEWPORTS,
+} from '../support/constants'
+import { readFocusIndicators } from '../support/focus'
+import { readDocumentOverflow, readRect, readTextLineCount, scrollDocumentToEnd } from '../support/geometry'
 import { gotoStable } from '../support/navigation'
 import { applyViewport } from '../support/viewport'
 
+const SINGLE_LINE = 1
+const SINGLE_FOCUS_LINE = 1
+const TRANSPARENT_BACKGROUND = 'rgba(0, 0, 0, 0)'
+const NAV_CELL_SELECTOR = ':scope > a, :scope > button'
+const SWITCHER_BUTTON_SELECTOR = ':scope > :not([data-slot="theme-bar-scroll"]) button'
+const NAV_CELL_LABEL = { COMPONENTS: '컴포넌트', EXAMPLES: '페이지 예시' } as const
+const NAV_CELL_LABELS = Object.values(NAV_CELL_LABEL)
+const SWITCHER_BUTTON_COUNT = 2
+const HEADER_FOCUSABLE_COUNT = 1 + NAV_CELL_LABELS.length + SWITCHER_BUTTON_COUNT
+const FOCUS_LEFT_SCOPE_STATUS = 'outside'
+
+const ACTIVE_CELL_CASES = [
+    { path: ROUTE_PATH.HOME, active: [] },
+    { path: ROUTE_PATH.EXAMPLES, active: [{ label: NAV_CELL_LABEL.EXAMPLES, ariaCurrent: 'page' }] },
+    { path: ROUTE_PATH.PAAS_CONSOLE, active: [{ label: NAV_CELL_LABEL.EXAMPLES, ariaCurrent: 'true' }] },
+    { path: COMPONENTS_PATH, active: [{ label: NAV_CELL_LABEL.COMPONENTS, ariaCurrent: 'page' }] },
+] as const
+
+const readBorderWidths = (locator: Locator) =>
+    locator.evaluate((element) => {
+        const style = getComputedStyle(element)
+
+        return {
+            top: Number.parseFloat(style.borderTopWidth),
+            right: Number.parseFloat(style.borderRightWidth),
+            bottom: Number.parseFloat(style.borderBottomWidth),
+            left: Number.parseFloat(style.borderLeftWidth),
+        }
+    })
+
+const readForegroundColor = (page: Page) =>
+    page.evaluate(() => {
+        const probe = document.createElement('span')
+        probe.style.backgroundColor = 'var(--sp-foreground)'
+        document.body.append(probe)
+        const color = getComputedStyle(probe).backgroundColor
+        probe.remove()
+
+        return color
+    })
+
+const locateStripCells = async (page: Page) => {
+    const header = page.locator(SLOT.THEME_BAR)
+    const brand = header.locator(SLOT.THEME_BAR_BRAND)
+    const navCells = header.locator(SLOT.SITE_NAV).locator(NAV_CELL_SELECTOR)
+    const switcherButtons = header.locator(SWITCHER_BUTTON_SELECTOR)
+
+    await expect(brand).toHaveCount(1)
+    await expect(navCells).toHaveCount(NAV_CELL_LABELS.length)
+    await expect(switcherButtons).toHaveCount(SWITCHER_BUTTON_COUNT)
+
+    return { header, brand, navCells: await navCells.all(), switcherButtons: await switcherButtons.all() }
+}
+
 for (const viewport of VIEWPORTS) {
     const expectedHeaderHeight = viewport.width < BREAKPOINT_MD_PX ? HEADER_HEIGHT_MOBILE_PX : HEADER_HEIGHT_DESKTOP_PX
+    const expectedCellHeight = expectedHeaderHeight - HAIRLINE_WIDTH_PX
+    const expectedBrandWidth = viewport.width < BREAKPOINT_MD_PX ? BRAND_CELL_WIDTH_MOBILE_PX : RAIL_WIDTH_PX
 
     test.describe(`ThemeBar 기하 불변식 ${viewport.id}`, () => {
         applyViewport(viewport)
 
         for (const route of ROUTES) {
-            test(`${route.path} 가로 스크롤 래퍼에 세로 스크롤 트랩이 없다`, async ({ page }) => {
+            test(`${route.path} 가로 스크롤 래퍼가 넘치지 않고 세로 스크롤 트랩이 없다`, async ({ page }) => {
                 await gotoStable(page, route.path)
 
-                const scrollMetrics = await page.locator(SLOT.THEME_BAR_SCROLL).evaluate((element) => ({
+                const scrollWrapper = page.locator(SLOT.THEME_BAR_SCROLL)
+                const scrollMetrics = await scrollWrapper.evaluate((element) => ({
+                    scrollWidth: element.scrollWidth,
+                    clientWidth: element.clientWidth,
                     scrollHeight: element.scrollHeight,
                     clientHeight: element.clientHeight,
                 }))
 
+                await expect(scrollWrapper).toHaveCSS('overflow-x', 'auto')
+                await expect(scrollWrapper).toHaveCSS('overflow-y', 'hidden')
                 expect(scrollMetrics.scrollHeight).toBe(scrollMetrics.clientHeight)
+                expect(scrollMetrics.scrollWidth).toBe(scrollMetrics.clientWidth)
             })
 
-            test(`${route.path} 최상단 헤더가 ${expectedHeaderHeight}px 높이의 sticky top 0 이다`, async ({ page }) => {
+            test(`${route.path} 최상단 헤더가 ${expectedHeaderHeight}px 높이의 sticky top 0 이고 아래 1px 선만 가진다`, async ({ page }) => {
                 await gotoStable(page, route.path)
 
                 const header = page.locator(SLOT.THEME_BAR)
@@ -32,8 +109,89 @@ for (const viewport of VIEWPORTS) {
                 expect(headerRect.height).toBe(expectedHeaderHeight)
                 await expect(header).toHaveCSS('position', 'sticky')
                 await expect(header).toHaveCSS('top', '0px')
+                expect(await readBorderWidths(header)).toEqual({ top: 0, right: 0, bottom: HAIRLINE_WIDTH_PX, left: 0 })
             })
         }
+
+        for (const { path, active } of ACTIVE_CELL_CASES) {
+            test(`${path} 헤더 셀이 간격 없는 한 줄 스트립으로 바 높이를 채우고 오른쪽 1px 선으로만 나뉜다`, async ({ page }) => {
+                await gotoStable(page, path)
+                const { header, brand, navCells, switcherButtons } = await locateStripCells(page)
+                const headerRect = await readRect(header)
+                const stripCells = [brand, ...navCells]
+                const stripRects = await Promise.all(stripCells.map((cell) => readRect(cell)))
+                const switcherRects = await Promise.all(switcherButtons.map((button) => readRect(button)))
+
+                expect(stripRects[0].left).toBe(0)
+                expect(stripRects[0].width).toBe(expectedBrandWidth)
+
+                for (const [index, cell] of stripCells.entries()) {
+                    const rect = stripRects[index]
+                    expect(rect.top).toBe(headerRect.top)
+                    expect(rect.height).toBe(expectedCellHeight)
+                    expect(rect.left).toBe(stripRects[index - 1]?.right ?? 0)
+                    expect(await readBorderWidths(cell)).toEqual({ top: 0, right: HAIRLINE_WIDTH_PX, bottom: 0, left: 0 })
+                    expect(await readTextLineCount(cell)).toBe(SINGLE_LINE)
+                }
+
+                for (const [index, navCell] of navCells.entries()) {
+                    await expect(navCell).toHaveText(new RegExp(`^${NAV_CELL_LABELS[index]}`))
+
+                    if (viewport.width >= BREAKPOINT_XL_PX) {
+                        expect(stripRects[index + 1].width).toBe(BAR_CELL_WIDTH_PX)
+                    }
+                }
+
+                expect(switcherRects[0].left).toBe((await readRect(page.locator(SLOT.THEME_BAR_SCROLL))).right)
+                expect(switcherRects.at(-1)?.right).toBe(viewport.width)
+
+                for (const [index, button] of switcherButtons.entries()) {
+                    const rect = switcherRects[index]
+                    expect(rect.top).toBe(headerRect.top)
+                    expect(rect.height).toBe(expectedCellHeight)
+                    expect(rect.left).toBe(switcherRects[index - 1]?.right ?? switcherRects[0].left)
+                    expect(await readBorderWidths(button)).toEqual({ top: 0, right: 0, bottom: 0, left: HAIRLINE_WIDTH_PX })
+                }
+            })
+
+            test(`${path} 현재 위치의 메뉴 셀만 aria-current 를 갖고 헤더 아래 선 안쪽을 채운 활성 배경을 가진다`, async ({ page }) => {
+                await gotoStable(page, path)
+                const { header, navCells } = await locateStripCells(page)
+                const headerRect = await readRect(header)
+                const foregroundColor = await readForegroundColor(page)
+
+                const currentCells = await Promise.all(
+                    navCells.map(async (cell, index) => ({ label: NAV_CELL_LABELS[index], ariaCurrent: await cell.getAttribute('aria-current') })),
+                )
+                expect(currentCells.filter((cell) => cell.ariaCurrent !== null)).toEqual(active)
+
+                for (const [index, cell] of navCells.entries()) {
+                    const isActive = active.some((entry) => entry.label === NAV_CELL_LABELS[index])
+                    await expect(cell).toHaveCSS('background-color', isActive ? foregroundColor : TRANSPARENT_BACKGROUND)
+
+                    if (isActive) {
+                        const rect = await readRect(cell)
+                        expect(rect.top).toBe(headerRect.top)
+                        expect(rect.bottom).toBe(headerRect.bottom - HAIRLINE_WIDTH_PX)
+                    }
+                }
+            })
+        }
+
+        test(`${ROUTE_PATH.PAAS_CONSOLE} Tab 으로 닿는 헤더 셀 ${HEADER_FOCUSABLE_COUNT}개의 포커스 표시가 정확히 한 줄이고 테두리 셀은 바깥 outline 이나 링을 겹치지 않는다`, async ({
+            page,
+        }) => {
+            await gotoStable(page, ROUTE_PATH.PAAS_CONSOLE)
+            const { endStatus, verdicts } = await readFocusIndicators(page, page.locator(SLOT.THEME_BAR), false)
+
+            expect(endStatus).toBe(FOCUS_LEFT_SCOPE_STATUS)
+            expect(verdicts).toHaveLength(HEADER_FOCUSABLE_COUNT)
+            for (const verdict of verdicts) {
+                expect(verdict, verdict.name).toMatchObject({ hasRest: true, hasIndicator: true })
+                expect(verdict.hasFrame && verdict.hasOuterLine, verdict.name).toBe(false)
+                expect(verdict.lines, verdict.name).toHaveLength(SINGLE_FOCUS_LINE)
+            }
+        })
 
         test(`${ROUTE_PATH.TECH_BLOG} 문서를 끝까지 스크롤해도 헤더가 뷰포트 최상단에 남는다`, async ({ page }) => {
             await gotoStable(page, ROUTE_PATH.TECH_BLOG)

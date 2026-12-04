@@ -251,3 +251,221 @@ export const expectFixedHeightRows = async (surface: Locator, rows: Locator, row
         expect(row.right).toBeLessThanOrEqual(surfaceRect.right)
     }
 }
+
+/**
+ * Asserts that a hairline card grid draws every line exactly once: items carry no borders of their own and their surfaces fill them,
+ * neighbours sit exactly one gap apart so the grid background shows as single lines, the outer items touch the grid edges, and the
+ * item count fills every column so no empty slot shows the line color as a block. Edges are compared after rounding to whole device pixels
+ * (`deviceScaleFactor` 1), the position Chromium paints a box edge at, because fractional grid tracks leave layout remainders of 1/64px
+ * that never reach the screen.
+ * @param grid - grid container whose direct children are the cards
+ * @param hairlinePx - expected width of the gap lines between cards
+ */
+export const expectHairlineGridTiling = async (grid: Locator, hairlinePx: number) => {
+    const tiling = await grid.evaluate((element) => {
+        const style = getComputedStyle(element)
+        const rect = element.getBoundingClientRect()
+        const isTransparent = (color: string) => color === 'rgba(0, 0, 0, 0)' || color === 'transparent'
+        const readBorders = (target: Element) => {
+            const targetStyle = getComputedStyle(target)
+
+            return [targetStyle.borderTopWidth, targetStyle.borderRightWidth, targetStyle.borderBottomWidth, targetStyle.borderLeftWidth].map(
+                (width) => Number.parseFloat(width),
+            )
+        }
+        const items = Array.from(element.children).map((item) => {
+            const itemRect = item.getBoundingClientRect()
+            const surface = isTransparent(getComputedStyle(item).backgroundColor) ? item.firstElementChild : item
+            const surfaceRect = surface?.getBoundingClientRect()
+
+            return {
+                top: Math.round(itemRect.top),
+                right: Math.round(itemRect.right),
+                bottom: Math.round(itemRect.bottom),
+                left: Math.round(itemRect.left),
+                borders: [...readBorders(item), ...(surface && surface !== item ? readBorders(surface) : [])],
+                surfaceGap:
+                    surfaceRect === undefined || isTransparent(getComputedStyle(surface ?? item).backgroundColor)
+                        ? null
+                        : [
+                              Math.round(surfaceRect.top) - Math.round(itemRect.top),
+                              Math.round(itemRect.right) - Math.round(surfaceRect.right),
+                              Math.round(itemRect.bottom) - Math.round(surfaceRect.bottom),
+                              Math.round(surfaceRect.left) - Math.round(itemRect.left),
+                          ],
+            }
+        })
+
+        return {
+            columnCount: style.gridTemplateColumns.split(' ').length,
+            columnGap: Number.parseFloat(style.columnGap),
+            rowGap: Number.parseFloat(style.rowGap),
+            gridBorders: readBorders(element),
+            bounds: { top: Math.round(rect.top), right: Math.round(rect.right), bottom: Math.round(rect.bottom), left: Math.round(rect.left) },
+            items,
+        }
+    })
+    const rows = Object.values(Object.groupBy(tiling.items, (item) => String(item.top))).flatMap((row) => (row ? [row] : []))
+
+    expect(tiling.items.length).toBeGreaterThan(0)
+    expect(tiling.items.length % tiling.columnCount).toBe(0)
+    expect(rows).toHaveLength(tiling.items.length / tiling.columnCount)
+    expect(tiling.gridBorders).toEqual([0, 0, 0, 0])
+    expect(tiling.columnGap).toBe(hairlinePx)
+    expect(tiling.rowGap).toBe(hairlinePx)
+
+    for (const item of tiling.items) {
+        expect(item.borders.filter((width) => width !== 0)).toEqual([])
+        expect(item.surfaceGap).toEqual([0, 0, 0, 0])
+    }
+
+    for (const [rowIndex, row] of rows.entries()) {
+        expect(row).toHaveLength(tiling.columnCount)
+        expect(row[0].left).toBe(tiling.bounds.left)
+        expect(row.at(-1)?.right).toBe(tiling.bounds.right)
+
+        for (const [index, item] of row.entries()) {
+            expect(item.left - (row[index - 1]?.right ?? item.left - hairlinePx)).toBe(hairlinePx)
+            expect(item.top - (rows[rowIndex - 1]?.[0].bottom ?? item.top - hairlinePx)).toBe(hairlinePx)
+            expect(item.bottom).toBe(row[0].bottom)
+        }
+    }
+
+    expect(rows[0][0].top).toBe(tiling.bounds.top)
+    expect(rows.at(-1)?.[0].bottom).toBe(tiling.bounds.bottom)
+}
+
+/**
+ * Lists the places where a line wraps between two Hangul syllables of the same word, which reads as a word cut in half.
+ * Only breaks right after a Hangul syllable and before a Hangul syllable or closing punctuation are reported, with no whitespace between.
+ * @param locator - container whose rendered text nodes are scanned
+ */
+export const readHangulMidWordBreaks = (locator: Locator) =>
+    locator.evaluate((root) => {
+        const hangulPattern = /[가-힣]/
+        const continuationPattern = /[가-힣.,)?!]/
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+        const range = document.createRange()
+        const breaks: string[] = []
+
+        while (walker.nextNode()) {
+            const node = walker.currentNode
+            const text = node.textContent ?? ''
+            const characterTops = Array.from(text, (_, index) => {
+                range.setStart(node, index)
+                range.setEnd(node, index + 1)
+                const rect = range.getClientRects()[0]
+
+                return rect && rect.width > 0 ? { top: rect.top, height: rect.height } : null
+            })
+
+            for (let index = 1; index < text.length; index += 1) {
+                const previous = characterTops[index - 1]
+                const current = characterTops[index]
+                const isWordInterior = hangulPattern.test(text[index - 1]) && continuationPattern.test(text[index])
+
+                if (previous && current && isWordInterior && current.top - previous.top > previous.height / 2) {
+                    breaks.push(`${text.slice(Math.max(0, index - 6), index)} | ${text.slice(index, index + 6)}`)
+                }
+            }
+        }
+
+        return breaks
+    })
+
+/**
+ * Checks a card matrix drawn with cell borders: every cell owns only its right and bottom hairline, and the grid hangs one hairline
+ * past the right and bottom inner edges of an `overflow: hidden` parent so the outermost cell lines are clipped instead of doubling
+ * the frame line.
+ * @param grid - locator resolving to a single grid whose parent is the clipping frame
+ * @param columnCount - expected number of grid columns
+ * @param hairlinePx - expected line width and overhang in CSS pixels
+ */
+export const expectClippedCellGrid = async (grid: Locator, columnCount: number, hairlinePx: number) => {
+    const tiling = await grid.evaluate((element) => {
+        const clip = element.parentElement
+        const gridRect = element.getBoundingClientRect()
+        const clipRect = clip?.getBoundingClientRect()
+
+        return {
+            columnCount: getComputedStyle(element).gridTemplateColumns.split(' ').length,
+            clipOverflow: clip ? getComputedStyle(clip).overflow : '',
+            rightOverhang: clip && clipRect ? gridRect.right - (clipRect.right - Number.parseFloat(getComputedStyle(clip).borderRightWidth)) : null,
+            bottomOverhang:
+                clip && clipRect ? gridRect.bottom - (clipRect.bottom - Number.parseFloat(getComputedStyle(clip).borderBottomWidth)) : null,
+            cellBorders: Array.from(element.children, (cell) => {
+                const style = getComputedStyle(cell)
+
+                return [style.borderTopWidth, style.borderRightWidth, style.borderBottomWidth, style.borderLeftWidth].join(' ')
+            }),
+        }
+    })
+
+    expect(tiling.columnCount).toBe(columnCount)
+    expect(tiling.clipOverflow).toBe('hidden')
+    expect(tiling.rightOverhang).toBe(hairlinePx)
+    expect(tiling.bottomOverhang).toBe(hairlinePx)
+    expect(tiling.cellBorders.length).toBeGreaterThan(0)
+    expect(new Set(tiling.cellBorders)).toEqual(new Set([`0px ${hairlinePx}px ${hairlinePx}px 0px`]))
+}
+
+/**
+ * Measures, for every item of a grid, its height against the height its own content needs, and the grid height against its rows.
+ * An item's content height is its vertical borders and padding plus its children and the gaps between them; when an item has a
+ * transparent background its first child is measured as the card surface. A row is content sized when its height equals the largest
+ * content height in that row, and the grid is content sized when it equals its rows plus row gaps. Values are compared on the 1/64px
+ * layout grid that Chromium positions boxes on.
+ * @param grid - locator resolving to a single CSS grid of cards
+ */
+export const readGridContentFit = (grid: Locator) =>
+    grid.evaluate((element) => {
+        const toLayoutUnit = (value: number) => Math.round(value * 64) / 64
+        const readVerticalChrome = (target: Element) => {
+            const style = getComputedStyle(target)
+
+            return (
+                Number.parseFloat(style.borderTopWidth) +
+                Number.parseFloat(style.borderBottomWidth) +
+                Number.parseFloat(style.paddingTop) +
+                Number.parseFloat(style.paddingBottom)
+            )
+        }
+        const readRowGap = (target: Element) => {
+            const gap = Number.parseFloat(getComputedStyle(target).rowGap)
+
+            return Number.isNaN(gap) ? 0 : gap
+        }
+        const readContentHeight = (target: Element) => {
+            const children = Array.from(target.children).filter((child) => child.getBoundingClientRect().height > 0)
+
+            return (
+                readVerticalChrome(target) +
+                children.reduce((total, child) => total + child.getBoundingClientRect().height, 0) +
+                readRowGap(target) * Math.max(children.length - 1, 0)
+            )
+        }
+        const isTransparent = (target: Element) => {
+            const color = getComputedStyle(target).backgroundColor
+
+            return color === 'rgba(0, 0, 0, 0)' || color === 'transparent'
+        }
+        const items = Array.from(element.children).map((item) => {
+            const surface = isTransparent(item) && item.firstElementChild ? item.firstElementChild : item
+            const surfaceChrome = surface === item ? 0 : readVerticalChrome(item)
+
+            return {
+                top: toLayoutUnit(item.getBoundingClientRect().top),
+                height: toLayoutUnit(item.getBoundingClientRect().height),
+                contentHeight: toLayoutUnit(readContentHeight(surface) + surfaceChrome),
+            }
+        })
+        const rows = Object.values(Object.groupBy(items, (item) => String(item.top))).flatMap((row) => (row ? [row] : []))
+        const rowGap = readRowGap(element)
+
+        return {
+            itemCount: items.length,
+            rows: rows.map((row) => ({ height: row[0].height, contentHeight: Math.max(...row.map((item) => item.contentHeight)) })),
+            gridHeight: toLayoutUnit(element.getBoundingClientRect().height - readVerticalChrome(element)),
+            rowsHeight: toLayoutUnit(rows.reduce((total, row) => total + row[0].height, 0) + rowGap * Math.max(rows.length - 1, 0)),
+        }
+    })

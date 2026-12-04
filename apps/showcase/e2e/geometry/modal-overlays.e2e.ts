@@ -11,7 +11,14 @@ import {
     VIEWPORT,
     VIEWPORTS,
 } from '../support/constants'
-import { expectFixedHeightRows, readDocumentOverflow, readOverflowingDescendants, readRect, readTextLineCount } from '../support/geometry'
+import {
+    expectFixedHeightRows,
+    readDocumentOverflow,
+    readHangulMidWordBreaks,
+    readOverflowingDescendants,
+    readRect,
+    readTextLineCount,
+} from '../support/geometry'
 import {
     FLOATING_SCROLL_BUTTON_LABELS,
     LIGHTBOX_NEXT_BUTTON_NAME,
@@ -93,6 +100,13 @@ for (const viewport of VIEWPORTS) {
                 expect(controls.escaped).toEqual([])
                 expect(await readOverflowingDescendants(overlay)).toEqual([])
                 expect((await readDocumentOverflow(page)).horizontal).toBe(0)
+            })
+
+            test(`${target.path} ${target.title} 의 문구가 한글 단어 중간에서 줄바꿈되지 않는다`, async ({ page }) => {
+                await gotoStable(page, target.path)
+                const { overlay } = await openModalTarget(page, target)
+
+                expect(await readHangulMidWordBreaks(overlay)).toEqual([])
             })
 
             test(`${target.path} ${target.title} 는 구조 반경 0, 1px 선, 표면 한 곳의 그림자만 가진다`, async ({ page }) => {

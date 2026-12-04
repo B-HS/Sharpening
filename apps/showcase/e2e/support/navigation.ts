@@ -18,17 +18,20 @@ export const waitForLayoutFrames = (page: Page) =>
     )
 
 /**
- * Navigates to a showcase route and resolves once hydration, font loading and the follow-up layout frames have settled.
+ * Navigates to a showcase route and resolves with the document response once hydration, font loading and the follow-up layout frames
+ * have settled.
  * @param page - page bound to the showcase base URL
  * @param path - route path relative to the base URL
  */
 export const gotoStable = async (page: Page, path: string) => {
-    await page.goto(path)
+    const response = await page.goto(path)
     await expect(page.locator('html')).toHaveAttribute(HYDRATED_ATTRIBUTE, HYDRATED_VALUE)
     await page.evaluate(async () => {
         await document.fonts.ready
     })
     await waitForLayoutFrames(page)
+
+    return response
 }
 
 const CLOCK_PAUSE_LEAD_MS = 1000

@@ -9,7 +9,10 @@
         "skipLibCheck": true,
         "esModuleInterop": true,
         "isolatedModules": true,
-        "types": ["node"]
+        "types": ["node"],
+        "paths": {
+            "@entities/*": ["../src/entities/*"]
+        }
     },
     "include": ["./**/*.ts", "../playwright.config.ts"]
 }
