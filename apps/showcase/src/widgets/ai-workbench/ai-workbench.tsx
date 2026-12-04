@@ -39,7 +39,7 @@ export const AiWorkbench: FC = () => (
                                         모델 정보
                                     </button>
                                 </HoverCardTrigger>
-                                <HoverCardContent>
+                                <HoverCardContent className='p-3'>
                                     <p className='text-xs font-semibold'>sharpning-driver-v1</p>
                                     <p className='mt-1 text-2xs text-muted-foreground'>토큰 스키마 v0.1.0 · 66종 레지스트리 참조</p>
                                 </HoverCardContent>

@@ -4,6 +4,7 @@ import { useState, type FC, type ReactNode } from 'react'
 import { Activity, Database, Menu, Server, Terminal } from 'lucide-react'
 import { cn } from '@shared/lib/cn'
 import { Button } from '@shared/ui/button'
+import { GoToTopRail } from '@shared/ui/go-to-top'
 import { Kbd } from '@shared/ui/kbd'
 import { Sidebar, SidebarNavItem } from '@shared/ui/sidebar'
 
@@ -86,6 +87,7 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ headerTitleSlot, headerAct
                     {headerActionsSlot}
                 </div>
                 {children}
+                <GoToTopRail />
             </div>
         </div>
     )

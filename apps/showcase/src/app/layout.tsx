@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import '@app/globals.css'
+import { COMPONENT_DOCS } from '@entities/component-doc/component-doc.generated'
+import { SHOWCASE_LIST } from '@entities/showcase/showcase.constant'
 import { PRE_PAINT_PRESET_SCRIPT } from '@shared/lib/preset-dom'
 import { AppProviders } from '@shared/providers/app-providers.client'
 import { ThemeBar } from '@widgets/theme-bar/theme-bar'
@@ -10,7 +12,7 @@ export const metadata: Metadata = {
         template: '%s | Sharpning',
         default: 'Sharpning Design System',
     },
-    description: '초저반경·무그림자·고밀도 에지 디자인 시스템 6종 실전 시안',
+    description: `초저반경·무그림자·고밀도 헤어라인 디자인 시스템 Sharpning의 ${COMPONENT_DOCS.length}종 컴포넌트 문서와 ${SHOWCASE_LIST.length}종 페이지 예시`,
 }
 
 const RootLayout = ({ children }: { children: ReactNode }) => (

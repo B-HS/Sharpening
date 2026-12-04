@@ -19,7 +19,7 @@ export const HorizontalSeriesStrip: FC<HorizontalSeriesStripProps> = ({ series }
             <div className='flex h-9 items-center justify-between gap-2 border-b border-border bg-muted/20 px-4'>
                 <div className='inline-flex min-w-0 items-center gap-2 text-2xs leading-none font-medium text-foreground [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0'>
                     <MoveHorizontal className='text-signal' />
-                    <span className='sp-micro-label text-foreground max-sm:truncate'>
+                    <span className='sp-micro-label text-foreground max-sm:truncate max-sm:leading-normal'>
                         HORIZONTAL VIRTUAL SCROLL · 마우스 드래그 스와이프 · 휠 가로 전환
                     </span>
                 </div>

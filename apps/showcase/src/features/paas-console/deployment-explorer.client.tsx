@@ -167,7 +167,13 @@ export const DeploymentExplorer: FC<DeploymentExplorerProps> = ({ records }) => 
                     <ToggleGroupItem value='24h'>24H</ToggleGroupItem>
                     <ToggleGroupItem value='7d'>7D</ToggleGroupItem>
                 </ToggleGroup>
-                <DatePicker size='bar' value={selectedDate} onChange={setSelectedDate} className='h-9 border-r border-border' />
+                <DatePicker
+                    size='bar'
+                    value={selectedDate}
+                    onChange={setSelectedDate}
+                    ariaLabel='배포 기준일'
+                    className='h-9 border-r border-border'
+                />
 
                 <div className='ml-auto flex h-9 items-stretch'>
                     <DropdownMenu>

@@ -92,10 +92,13 @@ export const ScannerInspector: FC<ScannerInspectorProps> = ({
                     <TabsContent value='tone' className='flex flex-col gap-3 p-3'>
                         <div className='flex flex-col gap-1.5'>
                             <div className='flex justify-between text-2xs'>
-                                <span className='text-muted-foreground'>노출 (Exposure)</span>
+                                <span id='scanner-exposure-label' className='text-muted-foreground'>
+                                    노출 (Exposure)
+                                </span>
                                 <span className='font-mono tabular-nums'>{adjustments.exposure}</span>
                             </div>
                             <Slider
+                                aria-labelledby='scanner-exposure-label'
                                 value={[adjustments.exposure]}
                                 onValueChange={(vals) => onAdjustmentsChange({ ...adjustments, exposure: vals[0] ?? 0 })}
                                 min={-50}
@@ -104,10 +107,13 @@ export const ScannerInspector: FC<ScannerInspectorProps> = ({
                         </div>
                         <div className='flex flex-col gap-1.5'>
                             <div className='flex justify-between text-2xs'>
-                                <span className='text-muted-foreground'>대비 (Contrast)</span>
+                                <span id='scanner-contrast-label' className='text-muted-foreground'>
+                                    대비 (Contrast)
+                                </span>
                                 <span className='font-mono tabular-nums'>{adjustments.contrast}</span>
                             </div>
                             <Slider
+                                aria-labelledby='scanner-contrast-label'
                                 value={[adjustments.contrast]}
                                 onValueChange={(vals) => onAdjustmentsChange({ ...adjustments, contrast: vals[0] ?? 0 })}
                                 min={-50}
@@ -116,10 +122,13 @@ export const ScannerInspector: FC<ScannerInspectorProps> = ({
                         </div>
                         <div className='flex flex-col gap-1.5'>
                             <div className='flex justify-between text-2xs'>
-                                <span className='text-muted-foreground'>선명도 (Sharpness)</span>
+                                <span id='scanner-sharpness-label' className='text-muted-foreground'>
+                                    선명도 (Sharpness)
+                                </span>
                                 <span className='font-mono tabular-nums'>{adjustments.sharpness}</span>
                             </div>
                             <Slider
+                                aria-labelledby='scanner-sharpness-label'
                                 value={[adjustments.sharpness]}
                                 onValueChange={(vals) => onAdjustmentsChange({ ...adjustments, sharpness: vals[0] ?? 0 })}
                                 min={0}
@@ -168,10 +177,13 @@ export const ScannerInspector: FC<ScannerInspectorProps> = ({
                         {exportFormat !== 'png' && (
                             <div className='flex flex-col gap-1.5'>
                                 <div className='flex justify-between text-2xs'>
-                                    <span className='text-muted-foreground'>압축 품질 (Quality)</span>
+                                    <span id='scanner-quality-label' className='text-muted-foreground'>
+                                        압축 품질 (Quality)
+                                    </span>
                                     <span className='font-mono tabular-nums'>{adjustments.quality}%</span>
                                 </div>
                                 <Slider
+                                    aria-labelledby='scanner-quality-label'
                                     value={[adjustments.quality]}
                                     onValueChange={(vals) => onAdjustmentsChange({ ...adjustments, quality: vals[0] ?? 90 })}
                                     min={40}

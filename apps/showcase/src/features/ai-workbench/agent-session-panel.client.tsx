@@ -10,6 +10,7 @@ import { Bubble } from '@shared/ui/bubble'
 import { Button } from '@shared/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@shared/ui/collapsible'
 import { DirectionProvider } from '@shared/ui/direction'
+import { GoToTopRail } from '@shared/ui/go-to-top'
 import { Input } from '@shared/ui/input'
 import { InputGroup, InputGroupAddon } from '@shared/ui/input-group'
 import { Message } from '@shared/ui/message'
@@ -98,7 +99,7 @@ export const AgentSessionPanel: FC<AgentSessionPanelProps> = ({
     return (
         <DirectionProvider dir={direction}>
             <div className='flex min-h-0 flex-1 flex-col lg:h-[calc(100dvh-var(--sp-dim-header-height))] lg:overflow-hidden'>
-                <div className='flex h-sub-bar shrink-0 items-stretch justify-between gap-2 border-b border-border bg-background pr-0 pl-3.5'>
+                <div className='flex h-sub-bar shrink-0 items-stretch justify-between gap-2 border-b border-border bg-background ps-3.5 pe-0'>
                     <div className='flex min-w-0 items-center'>{headerTitleSlot}</div>
                     <WorkbenchToolbar direction={direction} onDirectionChange={setDirection} onClearAttachments={() => setAttachments([])} />
                 </div>
@@ -195,6 +196,7 @@ export const AgentSessionPanel: FC<AgentSessionPanelProps> = ({
                         </div>
                     }
                 />
+                <GoToTopRail className='lg:hidden' />
             </div>
         </DirectionProvider>
     )

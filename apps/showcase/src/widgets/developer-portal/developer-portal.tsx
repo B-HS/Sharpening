@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import type { FC } from 'react'
-import { COMPONENT_COVERAGE } from '@entities/showcase/showcase.constant'
+import { COMPONENT_DOCS } from '@entities/component-doc/component-doc.generated'
+import { SHOWCASE_LIST } from '@entities/showcase/showcase.constant'
 import { CoverageMatrix } from '@features/coverage-matrix/coverage-matrix.client'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@shared/ui/accordion'
 import { Alert, AlertDescription, AlertTitle } from '@shared/ui/alert'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@shared/ui/breadcrumb'
 import { CodeBlock } from '@shared/ui/code-block'
+import { GoToTopRail } from '@shared/ui/go-to-top'
 import {
     NavigationMenu,
     NavigationMenuContent,
@@ -27,9 +29,27 @@ export const DeployAction = () => (
 const CSS_ONLY_SNIPPET = `<link rel="stylesheet" href="@sharpning/css/sharpning.css" />
 <button class="sp-btn" data-variant="signal">배포 실행</button>`
 
+const GLOBAL_USAGE_LABEL = '전역'
+
+const COVERAGE_ITEMS = COMPONENT_DOCS.map((doc) => {
+    const primaryExample = SHOWCASE_LIST.find((showcase) => showcase.id === doc.usage.examples.at(0)?.id)
+
+    return {
+        slug: doc.slug,
+        name: doc.name,
+        categoryTitle: doc.category.title,
+        usageLabel: [
+            ...(primaryExample ? [`${primaryExample.index} ${primaryExample.navLabel}`] : []),
+            ...(doc.usage.isUsedGlobally ? [GLOBAL_USAGE_LABEL] : []),
+        ].join(' · '),
+    }
+})
+
 export const DeveloperPortal: FC = () => (
     <div className='flex flex-1 flex-col'>
-        <div className='flex h-sub-bar shrink-0 items-stretch justify-between border-b border-border bg-card px-0 md:sticky md:top-header md:z-20'>
+        <div
+            data-sticky-chrome='sub-bar'
+            className='flex h-sub-bar shrink-0 items-stretch justify-between border-b border-border bg-card px-0 md:sticky md:top-header md:z-20'>
             <NavigationMenu>
                 <NavigationMenuList>
                     <NavigationMenuItem>
@@ -37,7 +57,7 @@ export const DeveloperPortal: FC = () => (
                         <NavigationMenuContent>
                             <div className='flex flex-col gap-1'>
                                 <NavigationMenuLink href='#quickstart'>빠른 설치 (Next.js / CSS / Expo)</NavigationMenuLink>
-                                <NavigationMenuLink href='#coverage'>{COMPONENT_COVERAGE.length}종 컴포넌트 커버리지</NavigationMenuLink>
+                                <NavigationMenuLink href='#coverage'>{COMPONENT_DOCS.length}종 컴포넌트 커버리지</NavigationMenuLink>
                             </div>
                         </NavigationMenuContent>
                     </NavigationMenuItem>
@@ -54,12 +74,12 @@ export const DeveloperPortal: FC = () => (
                 </NavigationMenuList>
             </NavigationMenu>
             <div className='hidden w-20 shrink-0 items-center justify-center border-l border-border font-mono text-2xs text-signal tabular-nums sm:flex'>
-                {COMPONENT_COVERAGE.length}/{COMPONENT_COVERAGE.length}
+                {COMPONENT_DOCS.length}/{COMPONENT_DOCS.length}
             </div>
         </div>
 
         <section className='grid gap-px border-b border-border bg-border xl:grid-cols-12'>
-            <div className='flex min-w-0 flex-col justify-between gap-4 bg-card p-4 sm:p-6 xl:col-span-7'>
+            <div className='flex min-w-0 flex-col justify-between bg-card p-4 sm:p-6 xl:col-span-7'>
                 <div className='flex flex-col gap-2.5'>
                     <Breadcrumb>
                         <BreadcrumbList>
@@ -83,7 +103,7 @@ export const DeveloperPortal: FC = () => (
                     </Typography>
                 </div>
 
-                <div id='quickstart' className='scroll-mt-12 md:scroll-mt-24'>
+                <div id='quickstart' className='pt-4'>
                     <Tabs defaultValue='shadcn' className='border border-border bg-card'>
                         <TabsList variant='fitted'>
                             <TabsTrigger value='shadcn'>Next.js + shadcn/ui</TabsTrigger>
@@ -99,7 +119,7 @@ export const DeveloperPortal: FC = () => (
                 </div>
             </div>
 
-            <div id='faq' className='flex scroll-mt-12 flex-col justify-between gap-4 bg-card p-4 sm:p-6 md:scroll-mt-24 xl:col-span-5'>
+            <div id='faq' className='flex flex-col justify-between gap-4 bg-card p-4 sm:p-6 xl:col-span-5'>
                 <Alert variant='info'>
                     <AlertTitle>AI 자동 확장 및 RSC 경계 검증 내장</AlertTitle>
                     <AlertDescription>
@@ -138,8 +158,9 @@ export const DeveloperPortal: FC = () => (
             </div>
         </section>
 
-        <div className='flex-1 p-4 sm:p-6'>
-            <CoverageMatrix items={COMPONENT_COVERAGE} />
+        <div id='coverage' className='flex-1 p-4 sm:p-6'>
+            <CoverageMatrix items={COVERAGE_ITEMS} />
         </div>
+        <GoToTopRail />
     </div>
 )

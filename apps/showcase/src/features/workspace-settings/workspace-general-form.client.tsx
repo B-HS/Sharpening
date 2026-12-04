@@ -78,10 +78,11 @@ export const WorkspaceGeneralForm: FC = () => {
                         render={({ field }) => (
                             <Field>
                                 <div className='flex items-center justify-between'>
-                                    <Label>월간 사용량 상한</Label>
+                                    <Label id='ws-budget-cap-label'>월간 사용량 상한</Label>
                                     <span className='font-mono text-xs font-medium tabular-nums'>{field.value}만원</span>
                                 </div>
                                 <Slider
+                                    aria-labelledby='ws-budget-cap-label'
                                     value={[field.value]}
                                     onValueChange={(nextValues) => field.onChange(nextValues[0] ?? 50)}
                                     min={50}

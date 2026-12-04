@@ -37,7 +37,7 @@ export const PaasConsole: FC = () => (
         <section
             id='overview'
             aria-label='핵심 인프라 지표'
-            className='grid scroll-mt-12 grid-cols-1 gap-px border-b border-border bg-border xs:grid-cols-2 md:scroll-mt-20 xl:grid-cols-4'>
+            className='grid grid-cols-1 gap-px border-b border-border bg-border xs:grid-cols-2 xl:grid-cols-4'>
             <div className='bg-card p-3'>
                 <h2 className='sp-micro-label'>가동률 (SLA)</h2>
                 <p className='mt-1 text-2xl font-semibold tabular-nums'>99.98%</p>
@@ -154,7 +154,7 @@ export const PaasConsole: FC = () => (
                     description='30일이 경과한 비활성 프리뷰 빌드는 일일 배치에서 자동 정리됩니다.'
                     action={
                         <Button asChild variant='outline' size='sm'>
-                            <Link href='/workspace-settings'>보관 및 보안 설정 이동</Link>
+                            <Link href='/examples/workspace-settings'>보관 및 보안 설정 이동</Link>
                         </Button>
                     }
                 />

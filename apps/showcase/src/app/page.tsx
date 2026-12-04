@@ -1,8 +1,13 @@
 import Link from 'next/link'
-import { COMPONENT_COVERAGE, SHOWCASE_LIST } from '@entities/showcase/showcase.constant'
+import type { FC, ReactNode } from 'react'
+import { COMPONENT_DOCS } from '@entities/component-doc/component-doc.generated'
+import { COMPONENT_CATALOG } from '@entities/showcase/component-catalog.constant'
+import { SHOWCASE_LIST } from '@entities/showcase/showcase.constant'
 import { Badge } from '@shared/ui/badge'
 import { Button } from '@shared/ui/button'
+import { GoToTopRail } from '@shared/ui/go-to-top'
 import { Typography } from '@shared/ui/typography'
+import { ComponentDocCategorySection } from '@widgets/component-doc/component-doc-category-section'
 
 const SYSTEM_SPECS = [
     { label: 'STRUCTURE / CONTROL', value: '0px / 2px' },
@@ -10,8 +15,38 @@ const SYSTEM_SPECS = [
     { label: 'FONT WEIGHT', value: '400 · 500 · 600' },
     { label: 'VIEWPORT RANGE', value: '380px – 3840px' },
     { label: 'RENDER BOUNDARY', value: 'RSC + Leaf CSR' },
-    { label: 'ACTIVE PRIMITIVES', value: `${COMPONENT_COVERAGE.length} / ${COMPONENT_COVERAGE.length}` },
+    { label: 'COMPONENTS / EXAMPLES', value: `${COMPONENT_DOCS.length} / ${SHOWCASE_LIST.length}` },
 ] as const
+
+const ENTRY_CELL_CLASS =
+    'flex min-w-0 flex-1 flex-col justify-between gap-3 bg-card p-4 outline-none transition-colors hover:bg-muted/60 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring'
+
+type SectionBarProps = {
+    id: string
+    title: string
+    count: number
+    href: string
+    actionLabel: string
+}
+
+const SectionBar: FC<SectionBarProps> = ({ id, title, count, href, actionLabel }) => (
+    <div className='flex h-9 shrink-0 items-stretch justify-between border-b border-border bg-card'>
+        <h2 id={id} className='flex min-w-0 items-center gap-2 truncate pl-4 text-xs leading-none font-semibold text-foreground'>
+            {title}
+            <span className='font-mono text-2xs font-normal text-muted-foreground tabular-nums'>{count}</span>
+        </h2>
+        <Button asChild size='bar-sm' variant='ghost' className='border-l border-border'>
+            <Link href={href}>{actionLabel}</Link>
+        </Button>
+    </div>
+)
+
+const EntryCellHead: FC<{ index: string; aside: ReactNode }> = ({ index, aside }) => (
+    <div className='flex items-center justify-between gap-2'>
+        <span className='font-mono text-2xs leading-none text-muted-foreground tabular-nums'>{index}</span>
+        {aside}
+    </div>
+)
 
 const HomePage = () => (
     <div className='flex flex-1 flex-col'>
@@ -20,22 +55,32 @@ const HomePage = () => (
                 <div>
                     <Typography variant='eyebrow'>SHARPNING DESIGN SYSTEM · 0PX STRUCTURE / 2PX CONTROL / 1PX HAIRLINE</Typography>
                     <Typography variant='display' className='mt-2'>
-                        실전 SaaS · PaaS · 에디토리얼 6종 시안 & {COMPONENT_COVERAGE.length}종 컴포넌트 허브
+                        초저반경 · 무그림자 · 고밀도 헤어라인 디자인 시스템
                     </Typography>
                     <p className='mt-2 max-w-3xl text-xs leading-relaxed text-muted-foreground'>
                         R-BMS의 OKLCH 3단 깊이, image-crop-scanner의 웜 페이퍼·시그널 정밀 감각, bblog·scrollbar-toc의 에디토리얼·2D 물리 스크롤을
-                        단일 토큰과 1px 헤어라인 격자 위에 결합했습니다. 380px 모바일부터 QHD(2560px)·UHD(3840px)까지 빈 사분면 없이 확장됩니다.
+                        단일 토큰과 1px 헤어라인 격자 위에 결합했습니다. 컴포넌트 문서에서 각 컴포넌트의 실제 동작과 사용법, props를 확인하고 페이지
+                        예시에서 실전 화면 조합을 살펴보세요.
                     </p>
                 </div>
                 <div className='mt-4 flex flex-wrap items-center justify-between gap-2'>
                     <div className='flex flex-wrap items-center gap-2'>
-                        <Badge variant='signal'>{COMPONENT_COVERAGE.length} Components</Badge>
-                        <Badge variant='secondary'>{SHOWCASE_LIST.length} Prototypes</Badge>
+                        <Badge variant='signal'>
+                            <span className='tabular-nums'>{COMPONENT_DOCS.length}</span> Components
+                        </Badge>
+                        <Badge variant='secondary'>
+                            <span className='tabular-nums'>{SHOWCASE_LIST.length}</span> Examples
+                        </Badge>
                         <Badge variant='outline'>Next.js RSC + Pure CSS + Expo</Badge>
                     </div>
-                    <Button asChild size='sm' variant='signal'>
-                        <Link href='/developer-portal#coverage'>{COMPONENT_COVERAGE.length}종 커버리지 인덱스</Link>
-                    </Button>
+                    <div className='flex flex-wrap items-center gap-2'>
+                        <Button asChild size='sm' variant='outline'>
+                            <Link href='/examples'>페이지 예시</Link>
+                        </Button>
+                        <Button asChild size='sm' variant='signal'>
+                            <Link href='/components'>컴포넌트 둘러보기</Link>
+                        </Button>
+                    </div>
                 </div>
             </div>
 
@@ -49,27 +94,54 @@ const HomePage = () => (
             </dl>
         </section>
 
-        <section className='grid flex-1 grid-cols-1 gap-px bg-border md:grid-cols-2 xl:grid-cols-3 4xl:grid-cols-6'>
-            {SHOWCASE_LIST.map((showcase) => (
-                <article key={showcase.id} className='flex flex-col justify-between bg-card p-0'>
-                    <div className='flex flex-col gap-2 p-4'>
-                        <div className='flex items-center justify-between gap-2'>
-                            <span className='font-mono text-2xs leading-none text-muted-foreground tabular-nums'>{showcase.index}</span>
-                            <Badge variant='outline'>{showcase.layoutType}</Badge>
-                        </div>
-                        <h2 className='text-sm font-semibold text-foreground'>{showcase.title}</h2>
-                        <p className='text-xs leading-relaxed text-muted-foreground'>{showcase.summary}</p>
-                        <p className='font-mono text-3xs text-muted-foreground'>{showcase.sourceOrigin}</p>
-                    </div>
-                    <div className='flex h-9 items-stretch justify-between border-t border-border bg-muted/20 pr-0 pl-4'>
-                        <span className='flex items-center font-mono text-2xs leading-none text-muted-foreground'>{showcase.dnaFocus}</span>
-                        <Button asChild size='bar' variant='outline' className='border-l border-border'>
-                            <Link href={showcase.route}>시안 열기</Link>
-                        </Button>
-                    </div>
-                </article>
-            ))}
+        <section aria-labelledby='home-components' className='flex flex-col border-b border-border'>
+            <SectionBar id='home-components' title='컴포넌트' count={COMPONENT_DOCS.length} href='/components' actionLabel='전체 컴포넌트' />
+            <ul className='grid grid-cols-1 gap-px bg-border sm:grid-cols-2 xl:grid-cols-3 3xl:hidden'>
+                {COMPONENT_CATALOG.map((category) => (
+                    <li key={category.id} className='flex'>
+                        <Link href={`/components#${category.id}`} className={ENTRY_CELL_CLASS}>
+                            <div className='flex flex-col gap-2'>
+                                <EntryCellHead
+                                    index={category.index}
+                                    aside={
+                                        <Badge variant='outline'>
+                                            <span className='tabular-nums'>{category.docs.length}</span>종
+                                        </Badge>
+                                    }
+                                />
+                                <h3 className='text-sm font-semibold text-foreground'>{category.title}</h3>
+                                <p className='text-xs leading-relaxed text-muted-foreground'>{category.docs.map((doc) => doc.name).join(' · ')}</p>
+                            </div>
+                            <span className='font-mono text-3xs text-muted-foreground'>{category.id}</span>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+            <div className='hidden flex-col 3xl:flex'>
+                {COMPONENT_CATALOG.map((category) => (
+                    <ComponentDocCategorySection key={category.id} category={category} layout='landing' />
+                ))}
+            </div>
         </section>
+
+        <section aria-labelledby='home-examples' className='flex flex-col'>
+            <SectionBar id='home-examples' title='페이지 예시' count={SHOWCASE_LIST.length} href='/examples' actionLabel='전체 예시' />
+            <ul className='grid grid-cols-1 gap-px bg-border sm:grid-cols-2 xl:grid-cols-3 4xl:grid-cols-6'>
+                {SHOWCASE_LIST.map((showcase) => (
+                    <li key={showcase.id} className='flex'>
+                        <Link href={showcase.route} className={ENTRY_CELL_CLASS}>
+                            <div className='flex flex-col gap-2'>
+                                <EntryCellHead index={showcase.index} aside={<Badge variant='outline'>{showcase.layoutType}</Badge>} />
+                                <h3 className='text-sm font-semibold text-foreground'>{showcase.title}</h3>
+                                <p className='text-xs leading-relaxed text-muted-foreground'>{showcase.summary}</p>
+                            </div>
+                            <span className='font-mono text-3xs text-muted-foreground'>{showcase.dnaFocus}</span>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </section>
+        <GoToTopRail />
     </div>
 )
 

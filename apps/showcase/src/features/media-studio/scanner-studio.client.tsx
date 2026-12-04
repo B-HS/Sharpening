@@ -11,6 +11,7 @@ import { Button } from '@shared/ui/button'
 import { Carousel } from '@shared/ui/carousel'
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from '@shared/ui/context-menu'
 import { Empty } from '@shared/ui/empty'
+import { GoToTopRail } from '@shared/ui/go-to-top'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@shared/ui/hover-card'
 import { Kbd } from '@shared/ui/kbd'
 import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarTrigger } from '@shared/ui/menubar'
@@ -147,7 +148,7 @@ export const ScannerStudio: FC<ScannerStudioProps> = ({ inspectorHeaderSlot, her
                 className='sr-only'
             />
 
-            <Menubar className='h-sub-bar shrink-0 md:sticky md:top-header md:z-20'>
+            <Menubar data-sticky-chrome='sub-bar' className='h-sub-bar shrink-0 md:sticky md:top-header md:z-20 lg:static'>
                 <MenubarMenu>
                     <MenubarTrigger className='w-36 justify-start px-3.5 md:w-rail'>파일</MenubarTrigger>
                     <MenubarContent>
@@ -253,7 +254,7 @@ export const ScannerStudio: FC<ScannerStudioProps> = ({ inspectorHeaderSlot, her
                                                 프로파일 ICC
                                             </button>
                                         </HoverCardTrigger>
-                                        <HoverCardContent align='end'>
+                                        <HoverCardContent align='end' className='p-3'>
                                             <p className='text-xs font-semibold'>Display P3 · sRGB Fallback</p>
                                             <p className='mt-1 text-2xs text-muted-foreground'>원본 비파괴 로컬 캔버스 LUT 파이프라인</p>
                                         </HoverCardContent>
@@ -292,6 +293,7 @@ export const ScannerStudio: FC<ScannerStudioProps> = ({ inspectorHeaderSlot, her
                     />
                 }
             />
+            <GoToTopRail className='lg:hidden' />
         </div>
     )
 }

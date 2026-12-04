@@ -17,6 +17,7 @@ import { InteractiveCommunityPanel } from '@features/tech-blog/interactive-commu
 import { MarkdownStudioPanel } from '@features/tech-blog/markdown-studio-panel.client'
 import { Badge } from '@shared/ui/badge'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@shared/ui/breadcrumb'
+import { GoToTopRail } from '@shared/ui/go-to-top'
 import { LinkGroup } from '@shared/ui/link-group'
 import { LogInfoList } from '@shared/ui/log-info-list'
 import { MediaImage } from '@shared/ui/media-image'
@@ -24,7 +25,7 @@ import { UserCard } from '@shared/ui/user-card'
 
 const AUTHOR_LINKS = [
     { id: 'github', label: 'GitHub 저장소', href: 'https://github.com', icon: <GitBranch /> },
-    { id: 'portal', label: '개발자 포털', href: '/developer-portal', icon: <Code2 />, isExternal: false },
+    { id: 'portal', label: '개발자 포털', href: '/examples/developer-portal', icon: <Code2 />, isExternal: false },
     { id: 'web', label: 'Sharpning 홈', href: '/', icon: <Globe />, isExternal: false },
     { id: 'mail', label: '이메일 문의', href: 'mailto:ops@sharpning.local', icon: <Mail />, isExternal: true },
 ] as const
@@ -117,7 +118,8 @@ export const TechBlog: FC = () => (
                 />
             </div>
 
-            <div aria-hidden='true' data-slot='scrollbar-toc-rail' className='hidden w-8 shrink-0 border-l border-border bg-sidebar lg:block' />
+            <div aria-hidden='true' data-slot='scrollbar-toc-rail' className='hidden w-10 shrink-0 border-l border-border bg-sidebar lg:block' />
         </div>
+        <GoToTopRail />
     </div>
 )

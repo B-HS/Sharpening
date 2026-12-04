@@ -1,9 +1,12 @@
-export type ShowcaseRoute = '/paas-console' | '/ai-workbench' | '/workspace-settings' | '/media-studio' | '/developer-portal' | '/tech-blog'
+export type ShowcaseId = 'paas-console' | 'ai-workbench' | 'workspace-settings' | 'media-studio' | 'developer-portal' | 'tech-blog'
+
+export type ShowcaseRoute = `/examples/${ShowcaseId}`
 
 export type ShowcaseMeta = {
-    id: string
+    id: ShowcaseId
     index: string
     title: string
+    navLabel: string
     layoutType: string
     dnaFocus: string
     sourceOrigin: string
@@ -11,12 +14,11 @@ export type ShowcaseMeta = {
     summary: string
 }
 
-export type ComponentCoverageCategory = 'Layout' | 'Form' | 'Display' | 'Overlay' | 'AI & Trace' | 'Editorial & Scroll'
+export type SiteRoute = '/' | '/components' | '/examples'
 
-export type ComponentCoverageItem = {
-    name: string
-    slug: string
-    category: ComponentCoverageCategory
-    route: ShowcaseRoute
-    showcaseLabel: string
+export type SiteNavItem = {
+    id: string
+    label: string
+    href: Exclude<SiteRoute, '/'>
+    kind: 'link' | 'examples-menu'
 }
