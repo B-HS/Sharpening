@@ -55,6 +55,7 @@
 - `docs/acknowledge/2026-12-03-bblog-expansion-motion-and-virtual-scroll.md`: `bblog`·`scrollbar-toc` 15종 통합, 2D 물리 `VirtualScroll` 및 전사 마이크로 모션 기록
 - `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`: Phase 6 · 8 · 9 패키징 · 릴리스 · CI · E2E · 네이티브 프리미티브 결정 기록과 사용자 결정 대기 항목(일부는 후속 라운드에서 해소 표시)
 - `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`: 터치 영역 · `ScrollbarToc` 활성 판정 · 메뉴 행 높이 · 포커스 한 줄 · `sharp` 토큰 수정과 매트릭스 · 오버레이 캡처 · `components.json` · `.tgz`와 소비자 검증 결정 기록과 사용자 확인 대기 항목(11절)
+- `docs/acknowledge/2026-12-04-toolchain-evaluation-vite-ts7-flashwright.md`: Vite · TypeScript 7 · Flashwright 전환 검토의 측정 결과와 결정(Turbopack 빌드로 전환, TypeScript 5.9와 순정 Playwright 유지)
 - `docs/quality-assurance/phase-8-playwright-visual-geometry.md`: Phase 8 Playwright 스냅샷·기하·인터랙션 E2E 구성, 실행 명령, 기준 이미지 갱신 절차, 테스트 부채
 - `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`: Phase 6 · 8 · 9와 후속 라운드(E2E 범위 확장 · 소비자 검증)의 검증하지 못한 항목의 재현 조건·생략 이유·남은 위험·필요 시점, 해소된 부채
 - `docs/bug/2026-12-04-ai-workbench-sub-bar-wraps-on-mobile.md`: `/ai-workbench` 모바일 보조 헤더에서 제목이 두 줄로 접히고 명령 팔레트 버튼이 잘리는 문제 기록

@@ -4,7 +4,8 @@
     "private": true,
     "scripts": {
         "dev": "next dev",
-        "build": "next build --webpack",
+        "build": "next build",
+        "build:webpack": "next build --webpack",
         "start": "next start",
         "typecheck": "next typegen && tsc --noEmit && tsc -p e2e/tsconfig.json --noEmit",
         "lint": "eslint",
@@ -12,6 +13,12 @@
         "test:e2e:ci": "playwright test --grep-invert @visual",
         "test:e2e:update": "playwright test --update-snapshots"
     },
+    "browserslist": [
+        "chrome 111",
+        "edge 111",
+        "firefox 113",
+        "safari 16.4"
+    ],
     "dependencies": {
         "@hookform/resolvers": "^5.9.1",
         "@sharpning/css": "workspace:*",
