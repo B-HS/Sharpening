@@ -106,3 +106,4 @@
 - `docs/feedback/2026-12-03-context-aware-tab-edge-and-double-border.md`: 장소별 탭 말단 `border-r` 기준 및 이중 보더 방지 피드백
 - `docs/feedback/2026-12-03-two-tier-sidebar-header-parity-and-scroll-precision.md`: 2단 헤더-사이드바 헤더 높이 일치, `1px` 상단 스크롤 제거 및 `data-scroll-behavior` 교정 피드백
 - `docs/feedback/2026-12-04-sharpning-is-the-goal-not-source-product-update.md`: 현재 목적은 Sharpning 자체이며 원본 프로덕트 역이식(Phase 7)은 범위 밖이라는 피드백
+- `docs/feedback/2026-12-04-decision-docs-record-instruction-not-wording.md`: 결정 문서에는 확정된 지시만 적고 표현 해석 과정은 적지 않는다는 피드백
