@@ -9,6 +9,7 @@
     ],
     "scripts": {
         "tokens:build": "bun run scripts/build-tokens.ts",
+        "components:build": "bun run scripts/build-component-docs.ts",
         "verify": "bun run scripts/verify-system.ts",
         "test": "bun test",
         "typecheck": "tsc --noEmit && tsc -p packages/shadcn/tsconfig.json --noEmit && tsc -p packages/native/tsconfig.json --noEmit && bun run --filter @sharpning/showcase typecheck",
