@@ -16,7 +16,7 @@ export const AccordionTrigger: FC<ComponentProps<typeof RadixAccordion.Trigger>>
         <RadixAccordion.Trigger
             data-slot='accordion-trigger'
             className={cn(
-                'flex flex-1 items-center justify-between py-2.5 text-left text-xs font-medium text-foreground transition-colors outline-none hover:bg-muted/40 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring [&[data-state=open]>svg]:rotate-180',
+                'flex flex-1 items-center justify-between py-2.5 text-left text-xs font-medium text-foreground transition-colors outline-none hover:bg-muted/40 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40 [&[data-state=open]>svg]:rotate-180',
                 className,
             )}
             {...props}>

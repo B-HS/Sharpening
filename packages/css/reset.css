@@ -10,9 +10,21 @@
         font-family: var(--sp-font-sans);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        word-break: keep-all;
+        overflow-wrap: break-word;
         scroll-behavior: smooth;
-        scroll-padding-block-start: calc(var(--sp-dim-rail-chrome-height) * 2);
+        scroll-padding-block-start: var(--sp-dim-header-height-mobile);
         scrollbar-width: none;
+    }
+
+    @media (min-width: 768px) {
+        html {
+            scroll-padding-block-start: var(--sp-dim-header-height);
+        }
+
+        html:has([data-sticky-chrome='sub-bar']) {
+            scroll-padding-block-start: calc(var(--sp-dim-header-height) + var(--sp-dim-sub-bar-height));
+        }
     }
 
     body {
@@ -43,6 +55,22 @@
     :focus-visible {
         outline: 1px solid var(--sp-ring);
         outline-offset: 2px;
+    }
+
+    :where(:focus-visible:not([class*='outline-none'])) {
+        scroll-margin-block: 3px;
+    }
+
+    [data-sticky-chrome='header'],
+    [data-sticky-chrome='header'] * {
+        scroll-margin-block-end: 100vh;
+    }
+
+    @media (min-width: 768px) {
+        [data-sticky-chrome='sub-bar'],
+        [data-sticky-chrome='sub-bar'] * {
+            scroll-margin-block-end: 100vh;
+        }
     }
 
     .sp-tabular {

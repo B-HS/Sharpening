@@ -45,8 +45,9 @@ export const SheetContent: FC<SheetContentProps> = ({
             <RadixDialog.Content
                 data-slot='sheet-content'
                 data-side={side}
+                data-has-close-button={hasCloseButton}
                 className={cn(
-                    'fixed z-50 flex flex-col rounded-none border-border bg-popover text-popover-foreground shadow-xl outline-none',
+                    'group/sheet-content fixed z-50 flex flex-col rounded-none border-border bg-popover text-popover-foreground shadow-xl outline-none',
                     SHEET_SIDE_CLASS[side],
                     className,
                 )}
@@ -67,7 +68,11 @@ export const SheetContent: FC<SheetContentProps> = ({
 }
 
 export const SheetHeader: FC<ComponentProps<'div'>> = ({ className, ...props }) => (
-    <div data-slot='sheet-header' className={cn('flex flex-col gap-1 border-b border-border p-4', className)} {...props} />
+    <div
+        data-slot='sheet-header'
+        className={cn('flex flex-col gap-1 border-b border-border p-4 group-data-[has-close-button=true]/sheet-content:pr-11', className)}
+        {...props}
+    />
 )
 
 export const SheetTitle: FC<ComponentProps<typeof RadixDialog.Title>> = ({ className, ...props }) => (

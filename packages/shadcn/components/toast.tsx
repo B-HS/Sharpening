@@ -11,8 +11,8 @@ export const Toaster: FC<ToasterProps> = ({ position = 'bottom-right', closeButt
         toastOptions={{
             unstyled: true,
             classNames: {
-                toast: 'relative flex w-80 flex-row items-center gap-2.5 rounded-[var(--sp-radius-control)] border border-border border-l-4 border-l-primary bg-popover px-3 py-2.5 pr-8 text-xs text-popover-foreground shadow-none [&[data-expanded=false][data-front=false]>*]:opacity-0 [&[data-expanded=false][data-front=false]>*]:pointer-events-none',
-                icon: 'flex size-4 shrink-0 items-center justify-center text-foreground [&>svg]:block [&>svg]:size-4',
+                toast: 'relative flex w-80 flex-row items-center gap-2.5 rounded-[var(--sp-radius-control)] border border-border border-l-4 border-l-primary bg-popover px-3 py-2.5 pr-10 text-xs text-popover-foreground shadow-none [&[data-expanded=false][data-front=false]>*]:opacity-0 [&[data-expanded=false][data-front=false]>*]:pointer-events-none',
+                icon: 'relative flex size-4 shrink-0 items-center justify-center text-foreground [&>svg]:block [&>svg]:size-4',
                 content: 'flex min-w-0 flex-1 flex-col gap-0.5',
                 title: 'text-xs leading-tight font-semibold text-foreground',
                 description: 'text-2xs leading-snug text-muted-foreground',

@@ -5,6 +5,22 @@ import { NavigationMenu as RadixNavigationMenu } from 'radix-ui'
 import type { ComponentProps, FC } from 'react'
 import { cn } from '../lib/cn'
 
+const NAVIGATION_MENU_COLLISION_PADDING_PX = 8
+
+const alignContentWithinViewport = (content: HTMLDivElement | null) => {
+    const anchor = content?.offsetParent
+
+    if (!content || !anchor) {
+        return
+    }
+
+    const anchorLeft = anchor.getBoundingClientRect().left
+    const startLimit = NAVIGATION_MENU_COLLISION_PADDING_PX - anchorLeft
+    const endLimit = document.documentElement.clientWidth - NAVIGATION_MENU_COLLISION_PADDING_PX - content.offsetWidth - anchorLeft
+
+    content.style.left = `${Math.max(startLimit, Math.min(0, endLimit))}px`
+}
+
 export const NavigationMenu: FC<ComponentProps<typeof RadixNavigationMenu.Root>> = ({ className, children, ...props }) => (
     <RadixNavigationMenu.Root
         data-slot='navigation-menu'
@@ -49,13 +65,28 @@ export const NavigationMenuLink: FC<ComponentProps<typeof RadixNavigationMenu.Li
     />
 )
 
-export const NavigationMenuContent: FC<ComponentProps<typeof RadixNavigationMenu.Content>> = ({ className, ...props }) => (
-    <RadixNavigationMenu.Content
-        data-slot='navigation-menu-content'
-        className={cn(
-            'absolute top-full left-0 z-50 mt-1 min-w-64 rounded-none border border-border bg-popover p-1 text-xs text-popover-foreground shadow-lg data-[state=closed]:animate-sp-overlay-out data-[state=open]:animate-sp-overlay-in [&_[data-slot=navigation-menu-link]]:h-7 [&_[data-slot=navigation-menu-link]]:w-full [&_[data-slot=navigation-menu-link]]:justify-start [&_[data-slot=navigation-menu-link]]:rounded-[var(--sp-radius-control)] [&_[data-slot=navigation-menu-link]]:border-r-0 [&_[data-slot=navigation-menu-link]]:px-2.5',
-            className,
-        )}
-        {...props}
-    />
-)
+export const NavigationMenuContent: FC<ComponentProps<typeof RadixNavigationMenu.Content>> = ({ className, ref, ...props }) => {
+    const handleContentRef = (content: HTMLDivElement | null) => {
+        alignContentWithinViewport(content)
+
+        if (typeof ref === 'function') {
+            return ref(content)
+        }
+
+        if (ref) {
+            ref.current = content
+        }
+    }
+
+    return (
+        <RadixNavigationMenu.Content
+            ref={handleContentRef}
+            data-slot='navigation-menu-content'
+            className={cn(
+                'absolute top-full left-0 z-50 mt-1 min-w-64 rounded-none border border-border bg-popover p-1 text-xs text-popover-foreground shadow-lg data-[state=closed]:animate-sp-overlay-out data-[state=open]:animate-sp-overlay-in [&_[data-slot=navigation-menu-link]]:h-7 [&_[data-slot=navigation-menu-link]]:w-full [&_[data-slot=navigation-menu-link]]:justify-start [&_[data-slot=navigation-menu-link]]:rounded-[var(--sp-radius-control)] [&_[data-slot=navigation-menu-link]]:border-r-0 [&_[data-slot=navigation-menu-link]]:px-2.5',
+                className,
+            )}
+            {...props}
+        />
+    )
+}

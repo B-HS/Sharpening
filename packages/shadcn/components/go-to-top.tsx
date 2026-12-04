@@ -1,9 +1,11 @@
 'use client'
 
-import { useEffect, useRef, useState, type FC, type RefObject } from 'react'
+import { useEffect, useRef, useState, type ComponentProps, type FC, type RefObject } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { cn } from '../lib/cn'
 import { Button } from './button'
+
+const GO_TO_TOP_THRESHOLD_PX = 200
 
 export type GoToTopProps = {
     threshold?: number
@@ -13,7 +15,13 @@ export type GoToTopProps = {
     ariaLabel?: string
 }
 
-export const GoToTop: FC<GoToTopProps> = ({ threshold = 200, targetRef, isSmooth = true, className, ariaLabel = '맨 위로 이동' }) => {
+export const GoToTop: FC<GoToTopProps> = ({
+    threshold = GO_TO_TOP_THRESHOLD_PX,
+    targetRef,
+    isSmooth = true,
+    className,
+    ariaLabel = '맨 위로 이동',
+}) => {
     const rafRef = useRef<number | null>(null)
     const [isVisible, setIsVisible] = useState(false)
 
@@ -71,6 +79,7 @@ export const GoToTop: FC<GoToTopProps> = ({ threshold = 200, targetRef, isSmooth
         <div
             data-slot='go-to-top'
             data-visible={isVisible}
+            inert={!isVisible}
             className={cn(
                 'fixed right-4 bottom-4 z-40 transition-[opacity,transform] duration-150 ease-standard',
                 isVisible ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-1.5 opacity-0',
@@ -86,5 +95,52 @@ export const GoToTop: FC<GoToTopProps> = ({ threshold = 200, targetRef, isSmooth
                 <ArrowUp className='size-4' />
             </Button>
         </div>
+    )
+}
+
+export type GoToTopRailProps = ComponentProps<'div'> & {
+    threshold?: number
+}
+
+/**
+ * Reserves the band the window-level `GoToTop` button rests on at the end of the document, so the last content is never covered.
+ * Renders nothing while the document cannot scroll past `threshold`, because the button never appears there.
+ */
+export const GoToTopRail: FC<GoToTopRailProps> = ({ threshold = GO_TO_TOP_THRESHOLD_PX, className, ...props }) => {
+    const railRef = useRef<HTMLDivElement>(null)
+    const [isReserved, setIsReserved] = useState(false)
+
+    useEffect(() => {
+        const syncReservation = () => {
+            const railHeight = railRef.current?.offsetHeight ?? 0
+            const scrollableDistance = document.documentElement.scrollHeight - window.innerHeight - railHeight
+
+            setIsReserved(scrollableDistance > threshold)
+        }
+
+        syncReservation()
+        const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(syncReservation) : null
+
+        resizeObserver?.observe(document.body)
+        window.addEventListener('resize', syncReservation, { passive: true })
+
+        return () => {
+            resizeObserver?.disconnect()
+            window.removeEventListener('resize', syncReservation)
+        }
+    }, [threshold])
+
+    if (!isReserved) {
+        return null
+    }
+
+    return (
+        <div
+            ref={railRef}
+            aria-hidden='true'
+            data-slot='go-to-top-rail'
+            className={cn('h-15 shrink-0 border-t border-border bg-sidebar', className)}
+            {...props}
+        />
     )
 }

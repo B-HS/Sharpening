@@ -7,7 +7,7 @@ export const FieldSet: FC<ComponentProps<'fieldset'>> = ({ className, ...props }
 )
 
 export const FieldLegend: FC<ComponentProps<'legend'>> = ({ className, ...props }) => (
-    <legend data-slot='field-legend' className={cn('mb-1 text-xs font-semibold text-foreground', className)} {...props} />
+    <legend data-slot='field-legend' className={cn('mb-3 text-xs font-semibold text-foreground', className)} {...props} />
 )
 
 export const FieldGroup: FC<ComponentProps<'div'>> = ({ className, ...props }) => (

@@ -1,8 +1,11 @@
 import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react'
 import { Slot } from 'radix-ui'
 import type { ComponentProps, FC } from 'react'
+import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
 import { cn } from '../lib/cn'
 import { buttonVariants } from './button'
+
+const EDGE_LINK_TOUCH_TARGET = `relative ${COARSE_POINTER_TOUCH_TARGET}`
 
 export type PaginationProps = ComponentProps<'nav'> & {
     variant?: 'default' | 'flush'
@@ -23,7 +26,7 @@ export const PaginationContent: FC<ComponentProps<'ul'>> = ({ className, ...prop
     <ul
         data-slot='pagination-content'
         className={cn(
-            'flex items-center gap-1 group-data-[variant=flush]/pagination:h-full group-data-[variant=flush]/pagination:items-stretch group-data-[variant=flush]/pagination:gap-0',
+            'flex items-center gap-1 group-data-[variant=default]/pagination:pointer-coarse:gap-4 group-data-[variant=flush]/pagination:h-full group-data-[variant=flush]/pagination:items-stretch group-data-[variant=flush]/pagination:gap-0',
             className,
         )}
         {...props}
@@ -67,14 +70,14 @@ export const PaginationLink: FC<PaginationLinkProps> = ({ className, isActive = 
 }
 
 export const PaginationPrevious: FC<PaginationLinkProps> = ({ className, children, ...props }) => (
-    <PaginationLink aria-label='이전 페이지' size='sm' className={cn('gap-1 px-2.5', className)} {...props}>
+    <PaginationLink aria-label='이전 페이지' size='sm' className={cn('gap-1 px-2.5', EDGE_LINK_TOUCH_TARGET, className)} {...props}>
         <ChevronLeft className='size-3.5' />
         {children ?? <span className='hidden leading-none sm:inline'>이전</span>}
     </PaginationLink>
 )
 
 export const PaginationNext: FC<PaginationLinkProps> = ({ className, children, ...props }) => (
-    <PaginationLink aria-label='다음 페이지' size='sm' className={cn('gap-1 px-2.5', className)} {...props}>
+    <PaginationLink aria-label='다음 페이지' size='sm' className={cn('gap-1 px-2.5', EDGE_LINK_TOUCH_TARGET, className)} {...props}>
         {children ?? <span className='hidden leading-none sm:inline'>다음</span>}
         <ChevronRight className='size-3.5' />
     </PaginationLink>
@@ -84,9 +87,11 @@ export const PaginationEllipsis: FC<ComponentProps<'span'>> = ({ className, ...p
     <span
         aria-hidden='true'
         data-slot='pagination-ellipsis'
-        className={cn('flex size-7 items-center justify-center text-muted-foreground', className)}
+        className={cn(
+            'flex size-7 items-center justify-center text-muted-foreground group-data-[variant=flush]/pagination:h-full group-data-[variant=flush]/pagination:w-auto group-data-[variant=flush]/pagination:min-w-9 group-data-[variant=flush]/pagination:border-l group-data-[variant=flush]/pagination:border-border group-data-[variant=flush]/pagination:px-3',
+            className,
+        )}
         {...props}>
         <MoreHorizontal className='size-3.5' />
-        <span className='sr-only'>더 많은 페이지</span>
     </span>
 )

@@ -14,7 +14,7 @@
 - `Sheet`: `right` / `left` / `top` / `bottom` 4방향 슬라이드 보조 패널 및 모바일 사이드바 드로어(`SheetFooter` 포함). `hasCloseButton`(기본 `true`)을 `false`로 두면 기본 닫기 버튼을 그리지 않습니다. 고정 높이 바 헤더를 쓰는 시트는 기본 버튼을 끄고 헤더에 바 높이 닫기 셀(`SheetClose asChild` + `Button size='bar-icon'`)을 둡니다(`Sidebar`의 모바일 시트).
 - `Drawer`: 상단 핸들 포인터 드래그(`setPointerCapture`, 64px 임계치)로 닫을 수 있는 하단 시트(`DrawerFooter` 포함).
 - **가운데 정렬**: `DialogContent`와 `AlertDialogContent`는 `fixed inset-0 m-auto h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md`로 자동 여백에 맡겨 가운데에 놓습니다. `-translate-x-1/2 -translate-y-1/2`는 높이가 홀수나 소수일 때 표면을 반 픽셀 위치에 놓아 `1px` 테두리와 글자를 번지게 하므로 쓰지 않습니다. 모든 뷰포트에서 좌우 `16px` 이상 여백을 유지합니다.
-- **닫기 버튼**: `Dialog` · `Sheet` · `Drawer`의 기본 닫기 버튼(`aria-label='닫기'`, `24px`)은 `absolute top-3 right-3`으로 표면 오른쪽 위에서 `12px` 안쪽에 놓이고, `COARSE_POINTER_TOUCH_TARGET`으로 굵은 포인터에서 중앙 `44px` 터치 영역을 가집니다(영역은 표면 안에 들어옵니다). `absolute`가 `::after`의 기준 박스이므로 `relative`를 함께 적지 않습니다. 둘을 같이 적으면 `relative`가 이겨 버튼이 표면 아래로 밀려납니다.
+- **닫기 버튼**: `Dialog` · `Sheet` · `Drawer`의 기본 닫기 버튼(`aria-label='닫기'`, `24px`)은 `absolute top-3 right-3`으로 표면 오른쪽 위에서 `12px` 안쪽에 놓이고, `COARSE_POINTER_TOUCH_TARGET`으로 굵은 포인터에서 중앙 `44px` 터치 영역을 가집니다(영역은 표면 안에 들어옵니다). `absolute`가 `::after`의 기준 박스이므로 `relative`를 함께 적지 않습니다. 둘을 같이 적으면 `relative`가 이겨 버튼이 표면 아래로 밀려납니다. 버튼이 있으면 헤더가 오른쪽 `44px`를 비웁니다. `DialogHeader` · `SheetHeader`는 표면의 `data-has-close-button='true'`일 때만 `pr-11`(`group-data-[has-close-button=true]/dialog-content` · `/sheet-content`)을, 늘 버튼이 있는 `DrawerHeader`는 `pl-4 pr-11 pb-3`을 가져 긴 제목이 버튼 아래로 들어가지 않습니다(`docs/bug/2026-12-04-dialog-header-under-close-button.md`, `2026-12-04-sheet-header-under-close-button.md`, `2026-12-04-drawer-header-under-close-button.md`).
 - **포커스**: 열리면 포커스가 표면 안으로 가고(`AlertDialog`는 취소 버튼), `Escape`로 닫으면 연 요소로 돌아옵니다. `Trigger` 없이 `open` 상태로 여는 경우에도 `internal/use-opener-focus.ts`의 `useOpenerFocus`가 열릴 때 포커스가 있던 요소를 기억했다가 돌려줍니다. 소비자가 `onCloseAutoFocus`에서 `preventDefault`하면 관여하지 않고, 연 요소가 사라졌으면 Radix 기본 동작(`Trigger`)을 따릅니다.
 - **푸터**: `DialogFooter`와 `AlertDialogFooter`는 `640px` 미만에서 `flex-col-reverse`(실행 버튼이 위, 취소가 아래, 전폭), `sm` 이상에서 `flex-row justify-end`(취소 왼쪽, 실행 오른쪽)입니다.
 
@@ -23,7 +23,7 @@
 - `DropdownMenu`: `Item`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Label`, `Separator`, `Shortcut`을 모두 지원합니다.
 - `TooltipProvider`: `@shared/providers/app-providers.client.tsx`에서 전역 마운트합니다.
 - **메뉴 행 높이**: `DropdownMenuItem` · `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` · `ContextMenuItem` · `MenubarItem`(그리고 `SelectItem`, `Combobox` · `ArticleFilter` 옵션 행)은 `h-7`(`28px`) `items-center leading-none`으로 고정합니다. 아이콘(`14px`), `Kbd`(`20px`), 선택 표시가 들어가도 같은 메뉴의 모든 행 높이가 같고 행 세로 중앙에 놓입니다. `py-1.5`처럼 패딩으로 높이를 정하면 내용에 따라 `24` · `26` · `32px`로 달라집니다(`docs/bug/2026-12-04-menu-row-height-inconsistent.md`).
-- **가장자리 배치**: 표면은 Floating UI가 뷰포트 안으로 밀어 넣은 뒤 정수 픽셀로 반올림합니다. 글자 폭으로 크기가 정해지는 `TooltipContent`는 `collisionPadding` 기본값 `8`을 가져, 화면 끝 트리거에서도 반올림으로 뷰포트 밖에 나가지 않고 끝에서 `8px` 떨어집니다(`docs/bug/2026-12-04-tooltip-overflows-viewport-edge.md`). 메뉴 · 팝오버는 `collisionPadding` `0`으로 화면 끝 트리거와 끝을 맞춥니다(`align='end'`).
+- **가장자리 배치**: 표면은 Floating UI가 뷰포트 안으로 밀어 넣은 뒤 정수 픽셀로 반올림합니다. 글자 폭으로 크기가 정해지는 `TooltipContent`는 `collisionPadding` 기본값 `8`을 가져, 화면 끝 트리거에서도 반올림으로 뷰포트 밖에 나가지 않고 끝에서 `8px` 떨어집니다(`docs/bug/2026-12-04-tooltip-overflows-viewport-edge.md`). 메뉴 · 팝오버는 `collisionPadding` `0`으로 화면 끝 트리거와 끝을 맞춥니다(`align='end'`). 포인터 위치에서 여는 `ContextMenuContent`는 맞출 트리거 끝이 없으므로 `collisionPadding` 기본값 `8`을 가져, 화면 아래·오른쪽 끝 근처를 우클릭해도 표면이 뷰포트 끝에서 `8px` 떨어집니다(`docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`). `PopoverContent`는 바깥 패딩이 없고(`p-0`) 내용이 영역별 패딩을 가지며, 짧은 문구만 담을 때는 소비자가 `p-3`을 줍니다(`docs/bug/2026-12-04-popover-content-default-padding.md`).
 - **닫기와 포커스**: 모든 표면은 `Escape`로 닫힙니다. 모달 메뉴(`DropdownMenu`, `Select`)는 바깥 클릭에도 포커스를 트리거로 돌려주고, 비모달 표면(`Popover` 기반 `Combobox` · `DatePicker` · 태그 필터, `Menubar`, `NavigationMenu`)은 바깥 클릭이면 클릭한 곳으로 포커스를 넘깁니다(빈 곳이면 `body`). `ContextMenu`는 우클릭으로 포커스를 받은 요소로, 호버 표면(`Tooltip`, `HoverCard`)은 포커스를 옮기지 않습니다.
 
 ## 3. Alert & Toast & Tooltip (`alert`, `toast`, `tooltip`)
@@ -35,6 +35,7 @@
 ## 4. Empty · Skeleton · Spinner · Progress · Pagination (`empty`, `skeleton`, `spinner`, `progress`, `pagination`)
 
 - `Empty`: Server Component. `hasReticle`(또는 `reticle`) 활성화 시 `.sp-reticle` **4코너 시그널 프레임**을 표시합니다.
+- `Progress`: `value`를 `0`부터 `max`(기본 `100`, `0` 이하면 `100`) 사이로 자르고 막대를 `value / max` 비율로 채우며, 같은 `max`를 `aria-valuemax`로 넘깁니다(`docs/bug/2026-12-04-progress-max-ignored-in-indicator.md`).
 - `Skeleton` / `Spinner`: 둘 다 Server Component. 데이터 로딩의 기본은 `Skeleton`이며 `Spinner`는 인라인 상태 표시(`LIVE` 등)에만 제한합니다.
 - `Pagination`: **Server Component 합성 구조**(`Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`). 단독 배치용 `variant='default'`와 테이블 하단 바 일체형 `variant='flush'`(`h-full`, `border-y-0`, `border-l border-border` 수직 셀 구분)를 모두 지원합니다. 기본 변형의 `icon-sm` 링크는 굵은 포인터에서 터치 영역을 확장하지만 `flush` 링크는 바 높이를 채우므로 확장 `::after`를 `after:hidden`으로 끕니다.
 

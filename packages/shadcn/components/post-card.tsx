@@ -32,12 +32,14 @@ export const PostCard: FC<PostCardProps> = ({
         data-slot='post-card'
         data-notice={isNotice}
         className={cn(
-            'flex flex-col justify-between rounded-none border border-border bg-card p-0 transition-colors duration-150 ease-standard hover:bg-muted/35',
-            isNotice && 'bg-muted/25',
-            isHidden && 'opacity-50',
+            'flex flex-col justify-between rounded-none border border-border bg-card p-0 transition-colors duration-150 ease-standard hover:bg-[color-mix(in_oklab,var(--sp-muted)_35%,var(--sp-card))]',
+            isNotice && 'bg-[color-mix(in_oklab,var(--sp-muted)_25%,var(--sp-card))]',
+            isHidden && '*:opacity-50',
             className,
         )}>
-        <a href={href} className='flex flex-1 flex-col gap-2 p-4 outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring'>
+        <a
+            href={href}
+            className='flex flex-1 flex-col gap-2 p-4 outline-none focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring'>
             <header className='flex items-center justify-between gap-2'>
                 <div className='flex min-w-0 items-center gap-2'>
                     <Badge variant={isNotice ? 'signal' : 'secondary'}>{category}</Badge>

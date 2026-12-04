@@ -1,13 +1,16 @@
 'use client'
 
-import { useState, type FC } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type FC, type KeyboardEvent } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
 import { cn } from '../lib/cn'
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'] as const
-const DEFAULT_ANCHOR_YEAR = 2026
-const DEFAULT_ANCHOR_MONTH = 11
+const DAYS_PER_WEEK = WEEKDAYS.length
+const MONTHS_PER_YEAR = 12
+const SERVER_RENDER_MONTH = { year: 2026, month: 11 } as const
+const DAY_OFFSET_BY_KEY: Partial<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -DAYS_PER_WEEK, ArrowDown: DAYS_PER_WEEK }
+const MONTH_OFFSET_BY_KEY: Partial<Record<string, number>> = { PageUp: -1, PageDown: 1 }
 
 export type CalendarProps = {
     selected?: Date
@@ -16,27 +19,118 @@ export type CalendarProps = {
     className?: string
 }
 
-export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, className }) => {
-    const anchorDate = selected ?? defaultMonth
-    const baseYear = anchorDate ? anchorDate.getFullYear() : DEFAULT_ANCHOR_YEAR
-    const baseMonth = anchorDate ? anchorDate.getMonth() : DEFAULT_ANCHOR_MONTH
-    const anchorKey = `${baseYear}-${baseMonth}`
+const subscribeToCurrentMonth = () => () => undefined
 
-    const [monthNav, setMonthNav] = useState({ anchorKey, delta: 0 })
+const readCurrentMonthKey = () => {
+    const now = new Date()
+    return `${now.getFullYear()}-${now.getMonth()}`
+}
+
+const readServerMonthKey = () => `${SERVER_RENDER_MONTH.year}-${SERVER_RENDER_MONTH.month}`
+
+const getDaysInMonth = (year: number, month: number) => new Date(year, month + 1, 0).getDate()
+
+const isInMonth = (date: Date | null | undefined, year: number, month: number) => date?.getFullYear() === year && date.getMonth() === month
+
+const resolveKeyboardTarget = (key: string, year: number, month: number, day: number) => {
+    const dayOffset = DAY_OFFSET_BY_KEY[key]
+
+    if (dayOffset !== undefined) {
+        return new Date(year, month, day + dayOffset)
+    }
+
+    const monthOffset = MONTH_OFFSET_BY_KEY[key]
+
+    if (monthOffset !== undefined) {
+        return new Date(year, month + monthOffset, Math.min(day, getDaysInMonth(year, month + monthOffset)))
+    }
+
+    const weekday = new Date(year, month, day).getDay()
+
+    if (key === 'Home') {
+        return new Date(year, month, day - weekday)
+    }
+
+    if (key === 'End') {
+        return new Date(year, month, day + DAYS_PER_WEEK - 1 - weekday)
+    }
+
+    return null
+}
+
+export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, className }) => {
+    const gridRef = useRef<HTMLDivElement>(null)
+    const shouldFocusTargetRef = useRef(false)
+
+    const [monthNav, setMonthNav] = useState({ anchorKey: '', delta: 0 })
+    const [focusTarget, setFocusTarget] = useState<Date | null>(null)
+
+    const currentMonthKey = useSyncExternalStore(subscribeToCurrentMonth, readCurrentMonthKey, readServerMonthKey)
+    const anchorDate = selected ?? defaultMonth
+    const [currentYear, currentMonth] = currentMonthKey.split('-').map(Number)
+    const baseYear = anchorDate?.getFullYear() ?? currentYear ?? SERVER_RENDER_MONTH.year
+    const baseMonth = anchorDate?.getMonth() ?? currentMonth ?? SERVER_RENDER_MONTH.month
+    const anchorKey = `${baseYear}-${baseMonth}`
     const activeDelta = monthNav.anchorKey === anchorKey ? monthNav.delta : 0
 
     const viewDate = new Date(baseYear, baseMonth + activeDelta, 1)
     const viewYear = viewDate.getFullYear()
     const viewMonth = viewDate.getMonth()
+    const viewKey = `${viewYear}-${viewMonth}`
 
-    const firstDay = new Date(viewYear, viewMonth, 1).getDay()
-    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate()
-    const leadingBlanks = Array.from({ length: firstDay }, (_, slot) => `blank-${viewYear}-${viewMonth}-${slot}`)
-    const dayNumbers = Array.from({ length: daysInMonth }, (_, index) => index + 1)
+    const firstDay = viewDate.getDay()
+    const daysInMonth = getDaysInMonth(viewYear, viewMonth)
+    const weekCount = Math.ceil((firstDay + daysInMonth) / DAYS_PER_WEEK)
+    const cells = Array.from({ length: weekCount * DAYS_PER_WEEK }, (_, slot) => {
+        const day = slot - firstDay + 1
+        return day >= 1 && day <= daysInMonth ? day : null
+    })
+    const weeks = Array.from({ length: weekCount }, (_, weekIndex) => cells.slice(weekIndex * DAYS_PER_WEEK, (weekIndex + 1) * DAYS_PER_WEEK))
+
+    const resolveTabStopDay = () => {
+        if (focusTarget && isInMonth(focusTarget, viewYear, viewMonth)) {
+            return focusTarget.getDate()
+        }
+
+        if (selected && isInMonth(selected, viewYear, viewMonth)) {
+            return selected.getDate()
+        }
+
+        return 1
+    }
+
+    const tabStopDay = resolveTabStopDay()
 
     const handleMoveMonth = (step: number) => {
         setMonthNav({ anchorKey, delta: activeDelta + step })
     }
+
+    const handleDayKeyDown = (event: KeyboardEvent<HTMLButtonElement>, day: number) => {
+        const target = resolveKeyboardTarget(event.key, viewYear, viewMonth, day)
+
+        if (!target) {
+            return
+        }
+
+        event.preventDefault()
+        const monthStep = (target.getFullYear() - viewYear) * MONTHS_PER_YEAR + target.getMonth() - viewMonth
+
+        if (monthStep !== 0) {
+            handleMoveMonth(monthStep)
+        }
+
+        shouldFocusTargetRef.current = true
+        setFocusTarget(target)
+    }
+
+    useEffect(() => {
+        if (!shouldFocusTargetRef.current) {
+            return
+        }
+
+        shouldFocusTargetRef.current = false
+        gridRef.current?.querySelector<HTMLButtonElement>('button[tabindex="0"]')?.focus()
+    }, [focusTarget, viewKey])
 
     return (
         <div data-slot='calendar' className={cn('w-64 rounded-none border border-border bg-card p-3', className)}>
@@ -59,34 +153,43 @@ export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, 
                     <ChevronRight className='size-3.5' />
                 </button>
             </div>
-            <div role='grid' aria-label={`${viewYear}년 ${viewMonth + 1}월 달력`} className='grid grid-cols-7 gap-px text-center'>
-                {WEEKDAYS.map((weekday) => (
-                    <span key={weekday} role='columnheader' className='py-1 text-3xs font-medium text-muted-foreground'>
-                        {weekday}
-                    </span>
-                ))}
-                {leadingBlanks.map((blankKey) => (
-                    <span key={blankKey} aria-hidden='true' className='h-7' />
-                ))}
-                {dayNumbers.map((day) => {
-                    const isSelected = selected?.getFullYear() === viewYear && selected?.getMonth() === viewMonth && selected?.getDate() === day
+            <div ref={gridRef} role='grid' aria-label={`${viewYear}년 ${viewMonth + 1}월 달력`} className='flex flex-col gap-px text-center'>
+                <div role='row' className='grid grid-cols-7 gap-px'>
+                    {WEEKDAYS.map((weekday) => (
+                        <span key={weekday} role='columnheader' className='py-1 text-3xs font-medium text-muted-foreground'>
+                            {weekday}
+                        </span>
+                    ))}
+                </div>
+                {weeks.map((week, weekIndex) => (
+                    <div key={`${viewKey}-week-${weekIndex}`} role='row' className='grid grid-cols-7 gap-px'>
+                        {week.map((day, weekdayIndex) => {
+                            if (day === null) {
+                                return <span key={`${viewKey}-blank-${weekIndex}-${weekdayIndex}`} role='gridcell' className='h-7' />
+                            }
 
-                    return (
-                        <button
-                            key={`${viewYear}-${viewMonth}-${day}`}
-                            type='button'
-                            role='gridcell'
-                            aria-selected={isSelected}
-                            aria-label={`${viewYear}년 ${viewMonth + 1}월 ${day}일`}
-                            onClick={() => onSelect?.(new Date(viewYear, viewMonth, day))}
-                            className={cn(
-                                'h-7 rounded-[var(--sp-radius-control)] text-2xs font-medium tabular-nums transition-colors',
-                                isSelected ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-muted',
-                            )}>
-                            {day}
-                        </button>
-                    )
-                })}
+                            const isSelected = isInMonth(selected, viewYear, viewMonth) && selected?.getDate() === day
+
+                            return (
+                                <button
+                                    key={`${viewKey}-${day}`}
+                                    type='button'
+                                    role='gridcell'
+                                    tabIndex={day === tabStopDay ? 0 : -1}
+                                    aria-selected={isSelected}
+                                    aria-label={`${viewYear}년 ${viewMonth + 1}월 ${day}일`}
+                                    onClick={() => onSelect?.(new Date(viewYear, viewMonth, day))}
+                                    onKeyDown={(event) => handleDayKeyDown(event, day)}
+                                    className={cn(
+                                        'h-7 rounded-[var(--sp-radius-control)] text-2xs font-medium tabular-nums transition-colors focus-visible:-outline-offset-1',
+                                        isSelected ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-muted',
+                                    )}>
+                                    {day}
+                                </button>
+                            )
+                        })}
+                    </div>
+                ))}
             </div>
         </div>
     )

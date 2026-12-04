@@ -133,7 +133,7 @@ export const LogFeed: FC<LogFeedProps> = ({
             )}
 
             {entries.length === 0 ? (
-                <Empty title='기록된 마이크로 로그가 없습니다' description='새 작업 메모를 남기면 시간순 피드가 생성됩니다.' />
+                <Empty title='기록된 마이크로 로그가 없습니다' description='새 작업 메모를 남기면 시간순 피드가 생성됩니다.' className='flex-1' />
             ) : (
                 <div className='flex flex-col'>
                     {entries.map((entry) => (
@@ -188,7 +188,7 @@ export const LogFeed: FC<LogFeedProps> = ({
                                 </div>
                             )}
 
-                            <p className='text-xs leading-relaxed break-words whitespace-pre-wrap text-foreground'>{entry.body}</p>
+                            <p className='text-xs leading-relaxed whitespace-pre-wrap text-foreground'>{entry.body}</p>
                         </article>
                     ))}
                 </div>

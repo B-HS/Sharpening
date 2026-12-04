@@ -20,6 +20,7 @@ export type ComboboxProps = {
     placeholder?: string
     searchPlaceholder?: string
     ariaLabel?: string
+    disabled?: boolean
     className?: string
 }
 
@@ -31,6 +32,7 @@ export const Combobox: FC<ComboboxProps> = ({
     placeholder = '항목 선택',
     searchPlaceholder = '검색...',
     ariaLabel,
+    disabled = false,
     className,
 }) => {
     const listboxId = useId()
@@ -41,6 +43,12 @@ export const Combobox: FC<ComboboxProps> = ({
     const selected = options.find((option) => option.value === value)
     const filtered = options.filter((option) => option.label.toLowerCase().includes(query.toLowerCase()))
     const safeActiveIndex = filtered.length > 0 ? Math.min(activeIndex, filtered.length - 1) : -1
+    const getOptionId = (index: number) => `${listboxId}-option-${index}`
+
+    const handleMoveActiveIndex = (nextIndex: number) => {
+        setActiveIndex(nextIndex)
+        document.getElementById(getOptionId(nextIndex))?.scrollIntoView({ block: 'nearest' })
+    }
 
     const handleSelectOption = (nextValue: string) => {
         onChange(nextValue)
@@ -52,13 +60,13 @@ export const Combobox: FC<ComboboxProps> = ({
     const handleSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
         if (event.key === 'ArrowDown' && filtered.length > 0) {
             event.preventDefault()
-            setActiveIndex((safeActiveIndex + 1) % filtered.length)
+            handleMoveActiveIndex((safeActiveIndex + 1) % filtered.length)
             return
         }
 
         if (event.key === 'ArrowUp' && filtered.length > 0) {
             event.preventDefault()
-            setActiveIndex((safeActiveIndex - 1 + filtered.length) % filtered.length)
+            handleMoveActiveIndex((safeActiveIndex - 1 + filtered.length) % filtered.length)
             return
         }
 
@@ -88,15 +96,21 @@ export const Combobox: FC<ComboboxProps> = ({
                     aria-expanded={isOpen}
                     aria-controls={listboxId}
                     aria-label={ariaLabel ?? placeholder}
+                    disabled={disabled}
                     data-slot='combobox'
                     className={cn('w-48 justify-between', className)}>
-                    <span className='truncate leading-none'>{selected?.label ?? placeholder}</span>
+                    <span className={cn('truncate leading-normal', !selected && 'text-muted-foreground')}>{selected?.label ?? placeholder}</span>
                     <ChevronsUpDown className='size-3.5 text-muted-foreground' />
                 </Button>
             </PopoverTrigger>
             <PopoverContent align='start' className='w-56 p-0'>
                 <Input
+                    role='combobox'
                     aria-label={searchPlaceholder}
+                    aria-expanded={isOpen}
+                    aria-controls={listboxId}
+                    aria-autocomplete='list'
+                    aria-activedescendant={safeActiveIndex >= 0 ? getOptionId(safeActiveIndex) : undefined}
                     value={query}
                     onChange={(event) => {
                         setQuery(event.target.value)
@@ -117,8 +131,10 @@ export const Combobox: FC<ComboboxProps> = ({
                             return (
                                 <button
                                     key={option.value}
+                                    id={getOptionId(index)}
                                     type='button'
                                     role='option'
+                                    tabIndex={-1}
                                     aria-selected={isSelected}
                                     onMouseEnter={() => setActiveIndex(index)}
                                     onClick={() => handleSelectOption(option.value)}
@@ -126,7 +142,7 @@ export const Combobox: FC<ComboboxProps> = ({
                                         'flex h-7 w-full items-center justify-between rounded-[var(--sp-radius-control)] px-2 text-left text-xs leading-none transition-colors [&_svg]:block [&_svg]:shrink-0',
                                         isHighlighted ? 'bg-muted text-foreground' : 'hover:bg-muted',
                                     )}>
-                                    <span className='truncate leading-none'>{option.label}</span>
+                                    <span className='truncate leading-normal'>{option.label}</span>
                                     {isSelected && <Check className='size-3 text-signal' />}
                                 </button>
                             )

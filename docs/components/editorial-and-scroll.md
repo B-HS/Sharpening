@@ -55,6 +55,7 @@
 
 - **주요 Props**: `content: string`, `hasHardBreaks?: boolean`, `className?: string`. 보조 유틸 `extractMarkdownToc(content)` 제공.
 - **고도화**: 클라이언트 `useEffect` 비동기 파싱 대신 순수 TypeScript 동기 GFM 파서(`internal/markdown-parser.ts`)로 서버(RSC)에서 즉시 렌더링합니다. 한글·영문 결정적 헤딩 슬러그, `CodeBlock` 구문 강조 연동, GFM 표, 체크리스트, GitHub 콜아웃(`[!NOTE]`~`[!CAUTION]`), 안전 URL 검증(`javascript:` 차단) 및 `<u>`/`<kbd>` 화이트리스트를 지원합니다.
+- **해시 이동 위치**: 헤딩과 `.sp-prose` 헤딩 규칙에는 `scroll-margin`이 없고, `reset.css`의 `html` `scroll-padding-block-start`(`80px`) 하나가 이동 위치를 정합니다. 둘을 함께 두면 오프셋이 더해져 헤딩이 `160px` 이상 아래에 놓입니다(`docs/bug/2026-12-04-markdown-anchor-double-offset.md`).
 
 ### Editor (`@shared/ui/editor`, `'use client'`)
 
@@ -75,15 +76,17 @@
 
 ### UserCard (`@shared/ui/user-card`, Server Component)
 
-- `p-0` 아키텍처 프로필 카드 (`Avatar`, `Badge`, `handle`, `bio`, 3열 `tabular-nums` 통계 격자, 하단 풀블리드 `LinkGroup`).
+- `p-0` 아키텍처 프로필 카드 (`Avatar`, `Badge`, `handle`, `bio`, 통계 개수만큼 균등 분할한 한 줄 `tabular-nums` 통계 띠(`grid-flow-col auto-cols-fr`, 셀 사이 `border-l`, 첫 셀 `border-l-0`), 하단 풀블리드 `LinkGroup`).
+- 이름 줄은 `flex-wrap`이라 폭이 모자라면 `roleLabel` 배지가 다음 줄로 내려가고, 그래도 넘치는 이름만 말줄임됩니다. 링크 바 `LinkGroup`의 접근성 이름은 `<name> 링크`입니다.
 
 ### LinkGroup (`@shared/ui/link-group`, Server Component)
 
 - `variant?: 'bordered' | 'flush'`, `showLabels?: boolean`, 아이콘 전용 모드에서 `Tooltip` 자동 연결.
+- 나머지 `nav` 속성(`aria-label` 등)은 루트 `nav`로 전달됩니다. 기본 접근성 이름은 `링크 모음`이고, 한 화면에 여러 묶음이 있으면 묶음마다 다른 `aria-label`을 줍니다(`UserCard`는 `<name> 링크`).
 
 ### LogInfoList (`@shared/ui/log-info-list`, Server Component)
 
-- 아이콘+라벨+값/링크 헤어라인 목록 (`leading-none` SVG 정렬, `tabular-nums`, `last:border-b-0`).
+- 아이콘+라벨+값/링크 헤어라인 목록 (행 `py-2 leading-4` 한 줄 `32px`, `items-center` 아이콘 정렬, `tabular-nums`, `last:border-b-0`). 말줄임(`truncate`) 문구에는 `leading-none`을 주지 않아 `g` · `p` · `y` 하강부가 잘리지 않습니다.
 
 ### CommentThread (`@shared/ui/comment-thread`, `'use client'`)
 

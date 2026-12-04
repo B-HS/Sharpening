@@ -25,7 +25,7 @@ export const Attachment: FC<AttachmentProps> = ({ name, sizeLabel, mime, onRemov
         ) : (
             <Paperclip className='size-3.5 text-muted-foreground' />
         )}
-        <span className='truncate leading-none font-medium text-foreground'>{name}</span>
+        <span className='truncate leading-normal font-medium text-foreground'>{name}</span>
         {sizeLabel && <span className='shrink-0 font-mono text-2xs leading-none text-muted-foreground tabular-nums'>{sizeLabel}</span>}
         {onRemove && (
             <button

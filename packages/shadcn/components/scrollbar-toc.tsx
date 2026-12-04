@@ -8,18 +8,19 @@ const TOC_GROUP_SLOT = 'scrollbar-toc-group'
 const TOC_GROUP_Z_INDEX = 'var(--sp-z-scroll-indicator)'
 const TOC_ACTIVE_ATTRIBUTE = 'data-active'
 const TOC_ACTIVE_ARIA_CURRENT = 'location'
+const TOC_TRACK_INSET_PX = 8
 
 type TocEntry = {
     button: HTMLButtonElement
     heading: Element
 }
 
-const readDocumentOffsetTop = (element: Element | null, accumulatedOffset = 0): number => {
-    if (!(element instanceof HTMLElement)) {
-        return accumulatedOffset
-    }
+const readDocumentTop = (element: Element) => element.getBoundingClientRect().top + window.scrollY
 
-    return readDocumentOffsetTop(element.offsetParent, accumulatedOffset + element.offsetTop)
+const readDocumentScrollPadding = () => {
+    const scrollPadding = Number.parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop)
+
+    return Number.isFinite(scrollPadding) ? scrollPadding : 0
 }
 
 export type ScrollbarTocProps = {
@@ -35,7 +36,7 @@ export type ScrollbarTocProps = {
 export const ScrollbarToc: FC<ScrollbarTocProps> = ({
     containerSelector = 'article',
     containerRef,
-    scrollOffset = 88,
+    scrollOffset,
     rightOffset = 8,
     buttonHeight = 22,
     exceptLevel,
@@ -48,6 +49,7 @@ export const ScrollbarToc: FC<ScrollbarTocProps> = ({
     const activeButtonRef = useRef<HTMLButtonElement | null>(null)
     const pinnedHeadingRef = useRef<Element | null>(null)
     const hasReachedPinnedHeadingRef = useRef(false)
+    const scrollOffsetRef = useRef(0)
     const exceptLevelKey = exceptLevel ? exceptLevel.join(',') : ''
 
     useEffect(() => {
@@ -61,7 +63,8 @@ export const ScrollbarToc: FC<ScrollbarTocProps> = ({
 
         const readMaxScrollY = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
 
-        const readScrollTarget = (heading: Element, maxScrollY: number) => Math.min(readDocumentOffsetTop(heading) - scrollOffset, maxScrollY)
+        const readScrollTarget = (heading: Element, maxScrollY: number) =>
+            Math.min(Math.floor(readDocumentTop(heading) - scrollOffsetRef.current), maxScrollY)
 
         const resolveActiveButton = () => {
             const maxScrollY = readMaxScrollY()
@@ -123,12 +126,15 @@ export const ScrollbarToc: FC<ScrollbarTocProps> = ({
                 cleanupRef.current = null
             }
 
+            const resolvedScrollOffset = scrollOffset ?? readDocumentScrollPadding()
+
+            scrollOffsetRef.current = resolvedScrollOffset
             tocEntriesRef.current = []
             syncActiveItem()
 
             const target = resolveContainer()
 
-            if (!target) {
+            if (!target || readMaxScrollY() === 0) {
                 return
             }
 
@@ -139,10 +145,11 @@ export const ScrollbarToc: FC<ScrollbarTocProps> = ({
                       .filter((value) => Number.isFinite(value))
                 : undefined
 
-            const libraryScrollOffset = -scrollOffset
+            const libraryScrollOffset = -resolvedScrollOffset
+            const trackTop = resolvedScrollOffset + TOC_TRACK_INSET_PX
             const positions = calculateHeadingPositions(parseHeading(target, parsedLevels), libraryScrollOffset).map((position) => ({
                 ...position,
-                fixedTop: Math.max(0, position.fixedTop),
+                fixedTop: Math.max(trackTop, position.fixedTop),
             }))
             const groups = renderButtons(positions, { scrollOffset: libraryScrollOffset, rightOffset, buttonHeight })
             const assignedPositionIndexes = new Set<number>()

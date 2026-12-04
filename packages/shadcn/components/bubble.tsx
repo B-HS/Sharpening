@@ -13,7 +13,7 @@ export const Bubble: FC<BubbleProps> = ({ className, roleVariant = 'assistant', 
             'rounded-[var(--sp-radius-control)] border border-border px-3 py-2 text-xs leading-relaxed text-foreground shadow-none',
             roleVariant === 'user' && 'bg-muted',
             roleVariant === 'assistant' && 'bg-card',
-            roleVariant === 'system' && 'border-l-2 border-l-signal bg-sidebar font-mono text-2xs text-muted-foreground',
+            roleVariant === 'system' && 'border-s-2 border-s-signal bg-sidebar font-mono text-2xs text-muted-foreground',
             className,
         )}
         {...props}

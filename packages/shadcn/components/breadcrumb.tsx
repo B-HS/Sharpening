@@ -49,12 +49,7 @@ export const BreadcrumbSeparator: FC<ComponentProps<'li'>> = ({ children, classN
 )
 
 export const BreadcrumbEllipsis: FC<ComponentProps<'span'>> = ({ className, ...props }) => (
-    <span
-        role='presentation'
-        aria-hidden='true'
-        data-slot='breadcrumb-ellipsis'
-        className={cn('flex size-5 items-center justify-center', className)}
-        {...props}>
+    <span data-slot='breadcrumb-ellipsis' className={cn('flex size-5 items-center justify-center', className)} {...props}>
         <MoreHorizontal className='size-3.5' />
         <span className='sr-only'>생략됨</span>
     </span>

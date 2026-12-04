@@ -38,8 +38,8 @@ export const UserCard: FC<UserCardProps> = ({ name, handle, roleLabel, bio, avat
                 <AvatarFallback>{avatarFallback ?? getFallbackInitials(name)}</AvatarFallback>
             </Avatar>
             <div className='flex min-w-0 flex-1 flex-col gap-1'>
-                <div className='flex items-center justify-between gap-2'>
-                    <h2 className='truncate text-sm font-semibold text-foreground'>{name}</h2>
+                <div className='flex flex-wrap items-center justify-between gap-x-2 gap-y-1'>
+                    <h2 className='min-w-0 truncate text-sm font-semibold text-foreground'>{name}</h2>
                     {roleLabel && <Badge variant='outline'>{roleLabel}</Badge>}
                 </div>
                 {handle && <p className='truncate font-mono text-2xs text-muted-foreground'>{handle}</p>}
@@ -48,13 +48,13 @@ export const UserCard: FC<UserCardProps> = ({ name, handle, roleLabel, bio, avat
         </div>
 
         {stats && stats.length > 0 && (
-            <dl className='grid grid-cols-3 gap-px border-t border-border bg-border'>
+            <dl className='grid auto-cols-fr grid-flow-col border-t border-border bg-muted/20'>
                 {stats.map((stat) => (
-                    <div key={stat.label} className='flex flex-col gap-0.5 bg-muted/20 px-3 py-2'>
-                        <dt className='sp-eyebrow'>{stat.label}</dt>
+                    <div key={stat.label} className='flex min-w-0 flex-col gap-0.5 border-l border-border px-3 py-2 first:border-l-0'>
+                        <dt className='sp-eyebrow truncate'>{stat.label}</dt>
                         <dd
                             className={cn(
-                                'font-mono text-xs font-semibold tabular-nums',
+                                'truncate font-mono text-xs font-semibold tabular-nums',
                                 stat.value === 0 ? 'text-muted-foreground' : 'text-foreground',
                             )}>
                             {stat.value}
@@ -66,7 +66,7 @@ export const UserCard: FC<UserCardProps> = ({ name, handle, roleLabel, bio, avat
 
         {links && links.length > 0 && (
             <div className='h-9 border-t border-border bg-card'>
-                <LinkGroup links={links} variant='flush' />
+                <LinkGroup links={links} variant='flush' aria-label={`${name} 링크`} />
             </div>
         )}
     </section>

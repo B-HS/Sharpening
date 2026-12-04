@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, type ComponentProps, type FC, type ReactNode } from 'react'
+import { isValidElement, useEffect, type ComponentProps, type FC, type ReactNode } from 'react'
 import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { Slot } from 'radix-ui'
 import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
@@ -126,7 +126,8 @@ export const SidebarNavItem: FC<SidebarNavItemProps> = ({
 }) => {
     const resolvedActive = isActive ?? active
     const resolvedCollapsed = isCollapsed ?? collapsed
-    const fallbackLabel = typeof children === 'string' ? children : undefined
+    const labelSource = asChild && isValidElement<{ children?: ReactNode }>(children) ? children.props.children : children
+    const fallbackLabel = typeof labelSource === 'string' ? labelSource : undefined
     const Comp = asChild ? Slot.Root : 'a'
 
     return (
@@ -137,7 +138,7 @@ export const SidebarNavItem: FC<SidebarNavItemProps> = ({
             aria-label={resolvedCollapsed ? (props['aria-label'] ?? fallbackLabel) : props['aria-label']}
             title={resolvedCollapsed ? (props.title ?? fallbackLabel) : props.title}
             className={cn(
-                'flex h-9 items-center gap-2.5 rounded-none px-3 text-xs leading-none font-medium transition-colors',
+                'flex h-9 items-center gap-2.5 rounded-none px-3 text-xs leading-none font-medium transition-colors focus-visible:-outline-offset-1',
                 resolvedActive
                     ? 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground'
                     : 'text-sidebar-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground',
@@ -146,7 +147,9 @@ export const SidebarNavItem: FC<SidebarNavItemProps> = ({
             )}
             {...props}>
             {icon && <span className='inline-flex shrink-0 items-center justify-center [&>svg]:block [&>svg]:size-4'>{icon}</span>}
-            {!resolvedCollapsed && <span className='truncate leading-none'>{children}</span>}
+            <Slot.Slottable child={children}>
+                {(label) => !resolvedCollapsed && <span className='truncate leading-normal'>{label}</span>}
+            </Slot.Slottable>
         </Comp>
     )
 }

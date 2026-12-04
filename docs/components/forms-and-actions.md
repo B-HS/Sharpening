@@ -15,6 +15,8 @@
 - `variant`: `default` | `outline` | `secondary` | `ghost` | `destructive` | `signal` | `link`
 - `size`: `xs` | `sm` | `default` | `lg` | `bar` | `bar-sm` | `bar-icon` | `icon` | `icon-xs` | `icon-sm` | `icon-lg`
 - `ButtonGroup`은 `variant='default' | 'flush'`를 지원하며, 헤더·툴바 내에서는 `ButtonGroup variant='flush'`와 `Button size='bar'`를 조합해 상하 여백·상하 테두리 없는 일체형 셀을 구성합니다.
+- 가로 `default` 묶음은 묶음이 높이를 소유합니다. 기본 `h-8`(`32px`)이고 자식 `Button`의 `size`가 `sm` · `xs` · `lg`(`icon-*` 포함)이면 `h-7` · `h-6` · `h-9`가 되며, 자식 버튼은 `h-full`로 테두리 안쪽을 채웁니다. 묶음 높이가 같은 크기의 단독 `Button`과 같아 한 행에 나란히 둘 수 있습니다. 한 묶음 안의 버튼 크기는 하나로 맞춥니다(`docs/bug/2026-12-04-button-group-default-height-exceeds-button.md`).
+- 묶음 안 구분선은 논리 방향(`border-e`, 마지막 자식 `border-e-0`, `flush` 묶음의 시작선 `border-s`)이라 `dir='rtl'`에서도 이웃 쪽에 한 줄로 놓입니다(`docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`).
 - `bar-icon`은 `h-full w-10`(폭 `40px`) 아이콘 셀이며 `relative`만 유지하고 터치 확장 `::after`는 없습니다. 화면 오른쪽 끝에 붙는 셀(ThemeBar 프리셋 버튼 등)에 확장이 있으면 굵은 포인터에서 확장이 문서 밖으로 나가 가로로 넘칩니다.
 - 바 사이즈(`bar`, `bar-sm`, `bar-icon`)는 **4면 `border-0`이 기본**입니다. 인접 셀과의 분할선은 `className`에 `border-l border-border` 또는 `border-r border-border` 중 **한쪽만** 추가해 이중 보더를 방지합니다.
 - 둘 다 Server Component 호환이며, `Button asChild`로 `next/link`의 `<Link>`를 감싸 라우트 이동 버튼으로 사용할 수 있습니다.
@@ -22,6 +24,8 @@
 ## 2. Field · Label · Input · Input Group · Textarea (`field`, `label`, `input`, `input-group`, `textarea`)
 
 - `FieldSet`, `FieldLegend`, `FieldGroup`, `Field`, `FieldLabel`, `FieldDescription`, `FieldError` 합성 구조를 제공합니다.
+- `FieldLegend`는 아래 여백 `mb-3`(`12px`)을 직접 가집니다. `legend`는 `fieldset`의 flex 항목이 아니라 `FieldSet`의 `gap-3`을 받지 못하기 때문입니다(`docs/bug/2026-12-04-field-legend-gap-collapsed.md`).
+- `InputGroup`은 안쪽 `Input`의 테두리를 지우므로 오류 테두리를 묶음이 이어받습니다. 안에 `aria-invalid='true'`인 요소가 있으면 `has-[[aria-invalid=true]]:border-destructive`, 포커스 동안에는 `has-[[aria-invalid=true]]:focus-within:border-ring`입니다. `InputGroupAddon`의 구분선은 `first:border-e last:border-s`입니다.
 - 다필드 폼은 `react-hook-form` + `zodResolver`로 검증하고 `FieldError errors={[form.formState.errors.fieldName]}`으로 인라인 오류(`role='alert'`)를 표시합니다. 인라인 오류가 있을 때는 중복 토스트를 띄우지 않습니다.
 
 ```tsx
@@ -38,20 +42,28 @@
 
 - `size`: `'sm'`(`28px`) | `'default'`(`32px`, 기본값) | `'lg'`(`36px`). 기본 `size-8`(`32px`)이 `Button size='default'`(`h-8`) 및 `Input`(`h-8`)과 정확히 일치합니다.
 - 고정 길이 슬롯 배열을 유지해 중간 자리 `Backspace`/`Delete` 시 뒤쪽 숫자가 밀리지 않으며, `ArrowLeft`/`ArrowRight` 이동, `autoComplete='one-time-code'`, 6자리 클립보드 `onPaste` 일괄 입력을 지원합니다.
+- 슬롯은 `maxLength={1}`이라 내용이 선택돼 있어야 새 숫자로 바뀝니다. `onFocus`에서 내용을 선택하고, 값이 있는데 선택이 접히면 `onSelect`에서 다시 선택하므로 채워진 슬롯을 눌러 바로 다른 숫자를 입력할 수 있습니다(`docs/bug/2026-12-04-input-otp-filled-slot-ignores-click-input.md`).
 
 ## 4. Checkbox · Radio Group · Switch (`checkbox`, `radio-group`, `switch`)
 
 - `Checkbox`와 `RadioGroupItem`은 `rounded-[var(--sp-radius-control)]` 직각 기반(원형 금지).
+- `Checkbox`의 `checked='indeterminate'`는 선택 상태와 같은 `primary` 채움에 `Minus` 아이콘으로 표시하고, 포커스 동안 `data-[state=indeterminate]:focus-visible:border-ring`입니다(`docs/bug/2026-12-04-checkbox-indeterminate-unstyled.md`).
 - `Switch`는 `h-5 w-9` 트랙 + `size-3.5` `1px` 반경 썸.
 
 ## 5. Slider (`slider`)
 
 - `image-crop-scanner`의 `.range-edge` DNA 계승: **`h-px`(`1px`) 트랙** + `bg-signal` 채움 + `h-3.5 w-2.5` `1px` 반경 시그널 썸 + 포커스 때 썸 테두리만 `ring` 색으로 전환(`focus-visible:border-ring`, 바깥 링 없음).
+- 접근성 이름: 루트에 준 `aria-label` · `aria-labelledby`는 썸이 하나면 `role='slider'` 썸으로 옮겨집니다. 썸이 둘 이상이면 루트가 `role='group'`으로 이름을 갖고, `thumbLabels`로 썸마다 이름을 줍니다(없으면 Radix 기본 이름)(`docs/bug/2026-12-04-slider-thumb-missing-accessible-name.md`).
 - 무손실 `PNG` 저장 시 품질 슬라이더처럼 맥락상 효력이 없는 슬라이더는 비활성 방치 대신 조건부로 생략합니다.
 
 ## 6. Native Select · Select · Combobox · Calendar · Date Picker (`native-select`, `select`, `combobox`, `calendar`, `date-picker`)
 
+- `NativeSelect`: `className`은 `<select>`가 아니라 `data-slot='native-select'` 래퍼에 붙어 폭과 배치를 정하고, 아이콘은 래퍼 오른쪽 끝을 따라갑니다. `aria-invalid:border-destructive`와 `aria-invalid:focus-visible:border-ring`을 가지며, 비활성일 때 아이콘도 `peer-disabled:opacity-40`으로 흐려집니다(`docs/bug/2026-12-04-native-select-invalid-width-disabled-icon.md`).
+- `SelectTrigger`: 선택 전 문구는 Radix 의 `data-placeholder`로 흐리게 합니다(`data-[placeholder]:text-muted-foreground`). `<button>`에는 `::placeholder`가 없어 `placeholder:` 변형이 듣지 않습니다. 오류 테두리는 `aria-invalid:border-destructive` + `aria-invalid:focus-visible:border-ring`입니다.
 - `Select`: `position='popper'`(기본)에서 `SelectContent` 표면이 테두리를 포함해 트리거 폭을 최소 폭(`min-w-(--radix-select-trigger-width)`)으로 가지므로, 열린 목록의 왼쪽 · 오른쪽 끝이 트리거와 맞습니다. 최소 폭을 안쪽 뷰포트에 두면 표면 테두리만큼 `2px` 넓어집니다(`docs/bug/2026-12-04-select-list-wider-than-trigger.md`). `SelectItem` 행은 `h-7`(`28px`) `leading-none`입니다.
 - `Combobox`: 기본 `size='default'`(`32px`) 및 바 일체형 `size='bar'`를 지원합니다. `PopoverContent`는 외곽 패딩 없는 `p-0` 구조로 검색 `Input`의 `border-b`가 좌우 양끝에 밀착되며, `useId()` 기반 `aria-controls`, `role='listbox'`, `role='option'`, `aria-selected`, 키보드 탐색을 지원합니다. 옵션 행은 `h-7`(`28px`)로 고정합니다.
+- `Combobox` 키보드 · 상태: 검색 입력이 `role='combobox'`로 `aria-activedescendant`에 강조된 옵션의 `id`를 알리고, 옵션은 `tabIndex={-1}`이라 `Tab` 순서에 들지 않습니다. 화살표로 옮긴 옵션은 `scrollIntoView({ block: 'nearest' })`로 보이게 합니다. `disabled`를 지원하고, 선택 전 문구는 `text-muted-foreground`입니다. 트리거와 옵션의 말줄임 문구는 `truncate leading-normal`입니다(`leading-none`과 함께 쓰면 글자 아래쪽이 잘립니다, `docs/bug/2026-12-04-truncate-leading-none-clips-descenders.md`).
 - `Calendar`의 `24px` 이전 달 · 다음 달 버튼은 `COARSE_POINTER_TOUCH_TARGET`으로 굵은 포인터에서 중앙 `44px` 터치 영역을 가집니다. 테두리가 있는 원시 `button`이라 `outline-none focus-visible:border-ring`으로 포커스를 테두리 한 줄로 표시합니다.
 - `Calendar` / `DatePicker`: `DatePicker` 역시 기본 `size='default'`(`32px`) 및 `size='bar'`를 지원하며, `role='grid'`, `aria-selected`, 외부 `selected` 변경 시 표시 월 자동 동기화 및 `tabular-nums` 고정폭 표기를 제공합니다.
+- `Calendar` 격자: `role='grid'` 아래에 요일 머리글 줄과 주마다 `role='row'` 줄을 둡니다. 날짜 버튼은 로빙 `tabIndex`(키보드로 옮긴 날짜, 선택된 날짜, 1일 순)로 `Tab` 정지가 하나이고, `Arrow` · `Home` · `End` · `PageUp` · `PageDown`으로 옮기며 달 경계를 넘으면 표시 월이 따라갑니다. 날짜 버튼의 포커스 선은 `focus-visible:-outline-offset-1`로 칸 안쪽에 그립니다. `selected`와 `defaultMonth`가 없으면 브라우저의 이번 달을 보여 주고, 서버 렌더링과 하이드레이션 중에는 고정 기준 달을 씁니다(`docs/bug/2026-12-04-calendar-grid-without-rows.md`, `docs/bug/2026-12-04-calendar-fixed-default-month.md`).
+- `DatePicker`: `id`, `ariaLabel`, `disabled`를 받습니다. `ariaLabel`을 주면 트리거의 접근성 이름이 `<ariaLabel>, <표시 문구>`가 됩니다. 날짜에만 `font-mono tabular-nums`를 주고 선택 전 문구는 본문 글꼴 `text-muted-foreground`입니다(`docs/bug/2026-12-04-date-picker-combobox-trigger-name-disabled.md`).

@@ -28,7 +28,7 @@ export const TabsTrigger: FC<ComponentProps<typeof RadixTabs.Trigger>> = ({ clas
     <RadixTabs.Trigger
         data-slot='tabs-trigger'
         className={cn(
-            'inline-flex h-full shrink-0 items-center justify-center gap-1.5 rounded-none border-r border-border px-3.5 text-xs leading-none font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none select-none group-data-[variant=fitted]/tabs-list:flex-1 group-data-[variant=fitted]/tabs-list:last:border-r-0 hover:bg-muted/60 hover:text-foreground focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring data-[state=active]:bg-card data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-[inset_0_-1px_0_0_var(--sp-foreground)] [&_svg]:pointer-events-none [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0',
+            'inline-flex h-full shrink-0 items-center justify-center gap-1.5 rounded-none border-r border-border px-3.5 text-xs leading-none font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none select-none group-data-[variant=fitted]/tabs-list:flex-1 group-data-[variant=fitted]/tabs-list:last:border-r-0 hover:bg-muted/60 hover:text-foreground rtl:border-r-0 rtl:border-l group-data-[variant=fitted]/tabs-list:rtl:last:border-l-0 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring data-[state=active]:bg-card data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-[inset_0_-1px_0_0_var(--sp-foreground)] [&_svg]:pointer-events-none [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0',
             className,
         )}
         {...props}

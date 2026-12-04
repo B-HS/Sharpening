@@ -13,7 +13,7 @@ export const typographyVariants = cva('text-foreground', {
             metric: 'text-2xl leading-8 font-semibold tracking-tight tabular-nums',
             submetric: 'text-xl leading-7 font-semibold tracking-tight tabular-nums',
             body: 'text-xs leading-relaxed font-normal',
-            doc: 'text-sm leading-6 font-normal break-keep',
+            doc: 'text-sm leading-6 font-normal',
             muted: 'text-xs text-muted-foreground',
             micro: 'text-2xs font-medium tracking-[0.025em] text-muted-foreground uppercase',
             eyebrow: 'text-3xs font-medium tracking-[0.16em] text-muted-foreground uppercase',

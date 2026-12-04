@@ -80,11 +80,11 @@ export const MediaImage: FC<MediaImageProps> = ({
                 role='img'
                 aria-label={alt || fallbackLabel}
                 className={cn(
-                    'flex min-h-24 w-full flex-col items-center justify-center gap-1.5 border border-border bg-muted/40 p-4 text-center text-2xs text-muted-foreground',
+                    'flex min-h-24 w-full flex-col items-center justify-center gap-1.5 bg-muted/40 p-3 text-center text-2xs text-muted-foreground',
                     containerClassName,
                 )}>
                 <ImageOff className='size-4 shrink-0' aria-hidden='true' />
-                <span className='leading-none'>{alt || fallbackLabel}</span>
+                <span className='leading-4'>{alt || fallbackLabel}</span>
             </div>
         )
     }

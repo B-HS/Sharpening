@@ -176,7 +176,7 @@ export const CommentThread: FC<CommentThreadProps> = ({
             {!isActivated && <div className='p-6 text-center text-xs text-muted-foreground'>댓글 영역을 불러오는 중입니다...</div>}
 
             {isActivated && comments.length === 0 && (
-                <Empty title='작성된 댓글이 없습니다' description='첫 번째 의견을 남겨 토론을 시작하세요.' className='min-h-32' />
+                <Empty title='작성된 댓글이 없습니다' description='첫 번째 의견을 남겨 토론을 시작하세요.' className='min-h-32 flex-1' />
             )}
 
             {isActivated && comments.length > 0 && (
@@ -259,7 +259,7 @@ export const CommentThread: FC<CommentThreadProps> = ({
                                     ) : (
                                         <p
                                             className={cn(
-                                                'text-xs leading-relaxed break-words whitespace-pre-wrap',
+                                                'text-xs leading-relaxed whitespace-pre-wrap',
                                                 isMasked ? 'text-muted-foreground italic' : 'text-foreground',
                                             )}>
                                             {isMasked ? '비밀글입니다.' : comment.body}

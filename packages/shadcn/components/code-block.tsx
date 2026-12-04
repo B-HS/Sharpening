@@ -50,11 +50,11 @@ export const CodeBlock: FC<CodeBlockProps> = ({
             <div className='flex h-8 items-center justify-between border-b border-border bg-card px-3'>
                 <div className='flex min-w-0 items-center gap-2'>
                     <span className='font-mono text-3xs leading-none font-medium tracking-[0.12em] text-muted-foreground uppercase'>{language}</span>
-                    {filename && <span className='truncate font-mono text-2xs leading-none text-foreground'>{filename}</span>}
+                    {filename && <span className='truncate font-mono text-2xs leading-normal text-foreground'>{filename}</span>}
                 </div>
                 <CodeBlockCopy code={resolvedText} />
             </div>
-            <pre className='overflow-x-auto overflow-y-hidden p-3 font-mono text-2xs leading-relaxed'>
+            <pre dir='ltr' className='overflow-x-auto overflow-y-hidden p-3 font-mono text-2xs leading-relaxed'>
                 {hasCustomChildren ? (
                     <code>{children}</code>
                 ) : (

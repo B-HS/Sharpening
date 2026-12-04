@@ -855,7 +855,6 @@
         font-weight: var(--sp-weight-semibold);
         letter-spacing: var(--sp-tracking-tight);
         color: var(--sp-foreground);
-        scroll-margin-top: 5.5rem;
     }
 
     .sp-prose code:not(pre code) {

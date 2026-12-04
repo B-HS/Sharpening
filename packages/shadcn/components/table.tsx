@@ -2,7 +2,7 @@ import type { ComponentProps, FC } from 'react'
 import { cn } from '../lib/cn'
 
 export const Table: FC<ComponentProps<'table'>> = ({ className, ...props }) => (
-    <div data-slot='table-container' className='w-full overflow-x-auto overflow-y-hidden'>
+    <div data-slot='table-container' className='relative w-full overflow-x-auto overflow-y-hidden'>
         <table data-slot='table' className={cn('w-full border-collapse text-xs tabular-nums', className)} {...props} />
     </div>
 )

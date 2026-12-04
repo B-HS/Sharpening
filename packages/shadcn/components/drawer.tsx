@@ -100,7 +100,7 @@ export const DrawerContent: FC<ComponentProps<typeof RadixDialog.Content>> = ({
 }
 
 export const DrawerHeader: FC<ComponentProps<'div'>> = ({ className, ...props }) => (
-    <div data-slot='drawer-header' className={cn('flex flex-col gap-1 border-b border-border px-4 pb-3', className)} {...props} />
+    <div data-slot='drawer-header' className={cn('flex flex-col gap-1 border-b border-border pr-11 pb-3 pl-4', className)} {...props} />
 )
 
 export const DrawerTitle: FC<ComponentProps<typeof RadixDialog.Title>> = ({ className, ...props }) => (

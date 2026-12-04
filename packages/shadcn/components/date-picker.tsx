@@ -12,10 +12,22 @@ export type DatePickerProps = {
     onChange?: (date: Date) => void
     size?: 'sm' | 'default' | 'lg' | 'bar' | 'bar-sm'
     placeholder?: string
+    id?: string
+    ariaLabel?: string
+    disabled?: boolean
     className?: string
 }
 
-export const DatePicker: FC<DatePickerProps> = ({ value, onChange, size = 'default', placeholder = '날짜 선택', className }) => {
+export const DatePicker: FC<DatePickerProps> = ({
+    value,
+    onChange,
+    size = 'default',
+    placeholder = '날짜 선택',
+    id,
+    ariaLabel,
+    disabled = false,
+    className,
+}) => {
     const [isOpen, setIsOpen] = useState(false)
 
     const formatted = value
@@ -30,9 +42,16 @@ export const DatePicker: FC<DatePickerProps> = ({ value, onChange, size = 'defau
     return (
         <Popover open={isOpen} onOpenChange={setIsOpen}>
             <PopoverTrigger asChild>
-                <Button variant='outline' size={size} data-slot='date-picker' className={cn('justify-start font-mono tabular-nums', className)}>
+                <Button
+                    id={id}
+                    variant='outline'
+                    size={size}
+                    disabled={disabled}
+                    aria-label={ariaLabel ? `${ariaLabel}, ${formatted}` : undefined}
+                    data-slot='date-picker'
+                    className={cn('justify-start', className)}>
                     <CalendarIcon className='size-3.5 text-muted-foreground' />
-                    <span className='leading-none'>{formatted}</span>
+                    <span className={cn('leading-none', value ? 'font-mono tabular-nums' : 'text-muted-foreground')}>{formatted}</span>
                 </Button>
             </PopoverTrigger>
             <PopoverContent align='start' className='w-auto p-0'>

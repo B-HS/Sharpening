@@ -36,7 +36,7 @@ export const ToggleGroupItem: FC<ToggleGroupItemProps> = ({ className, ...props 
     <RadixToggleGroup.Item
         data-slot='toggle-group-item'
         className={cn(
-            'inline-flex h-full items-center justify-center gap-1.5 border-r border-border px-2.5 text-2xs leading-none font-medium text-muted-foreground transition-colors outline-none select-none last:border-r-0 hover:bg-muted/60 hover:text-foreground focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring data-[state=on]:bg-foreground data-[state=on]:text-background [&_svg]:pointer-events-none [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0',
+            'inline-flex h-full items-center justify-center gap-1.5 border-r border-border px-2.5 text-2xs leading-none font-medium text-muted-foreground transition-colors outline-none select-none last:border-r-0 hover:bg-muted/60 disabled:pointer-events-none disabled:opacity-40 hover:text-foreground focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring data-[state=on]:bg-foreground data-[state=on]:text-background [&_svg]:pointer-events-none [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0',
             className,
         )}
         {...props}

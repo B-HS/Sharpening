@@ -31,6 +31,11 @@ const CALLOUT_STYLE: Record<MarkdownCalloutTone, { label: string; borderClass: s
     caution: { label: 'CAUTION', borderClass: 'border-l-destructive' },
 }
 
+const CHECKLIST_STATE_LABEL = {
+    checked: '완료: ',
+    unchecked: '미완료: ',
+} as const
+
 const ALIGN_CLASS = {
     left: 'text-left',
     center: 'text-center',
@@ -134,10 +139,7 @@ export const Markdown: FC<MarkdownProps> = ({ content, hasHardBreaks = true, cla
                 if (block.type === 'heading') {
                     const HeadingTag = `h${block.level}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
                     return (
-                        <HeadingTag
-                            key={blockKey}
-                            id={block.id}
-                            className={cn('group flex scroll-mt-20 items-center gap-1.5', HEADING_CLASS[block.level])}>
+                        <HeadingTag key={blockKey} id={block.id} className={cn('group flex items-center gap-1.5', HEADING_CLASS[block.level])}>
                             <span>{renderInlineNodes(parseMarkdownInline(block.text), blockKey)}</span>
                             <a
                                 href={`#${block.id}`}
@@ -228,6 +230,9 @@ export const Markdown: FC<MarkdownProps> = ({ content, hasHardBreaks = true, cla
                                                 {item.isChecked && <Check className='size-3' />}
                                             </span>
                                             <span className={item.isChecked ? 'text-muted-foreground line-through' : undefined}>
+                                                <span className='sr-only'>
+                                                    {item.isChecked ? CHECKLIST_STATE_LABEL.checked : CHECKLIST_STATE_LABEL.unchecked}
+                                                </span>
                                                 {renderInlineNodes(parseMarkdownInline(item.text), `${blockKey}-li-${itemIndex}`)}
                                             </span>
                                         </li>

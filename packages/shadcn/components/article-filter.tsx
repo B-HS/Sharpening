@@ -2,6 +2,7 @@
 
 import { useState, type FC, type FormEvent } from 'react'
 import { Check, ChevronsUpDown, Plus, Search, X } from 'lucide-react'
+import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
 import { cn } from '../lib/cn'
 import { Badge } from './badge'
 import { Button } from './button'
@@ -97,8 +98,12 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
 
     return (
         <div data-slot='article-filter' className={cn('flex flex-col border-b border-border bg-card', className)}>
-            <div className='flex flex-col justify-between gap-2 border-b border-border lg:flex-row lg:items-stretch lg:gap-0'>
-                <VirtualScroll orientation='horizontal' alwaysVisible={false} className='min-w-0 flex-1' viewportClassName='flex h-9 items-stretch'>
+            <div className='flex flex-col justify-between border-b border-border lg:flex-row lg:items-stretch'>
+                <VirtualScroll
+                    orientation='horizontal'
+                    alwaysVisible={false}
+                    className='min-w-0 flex-1'
+                    viewportClassName='flex h-9 items-stretch lg:h-full'>
                     <nav aria-label='카테고리 필터' className='flex h-full items-stretch gap-0'>
                         <button
                             type='button'
@@ -124,7 +129,13 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                                     )}>
                                     <span>{category.label}</span>
                                     {typeof category.count === 'number' && (
-                                        <span className='font-mono text-3xs tabular-nums opacity-70'>{category.count}</span>
+                                        <span
+                                            className={cn(
+                                                'font-mono text-3xs tabular-nums opacity-70',
+                                                category.count === 0 && !isActive && 'text-muted-foreground',
+                                            )}>
+                                            {category.count}
+                                        </span>
                                     )}
                                 </button>
                             )
@@ -211,7 +222,7 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
             </div>
 
             {selectedTags.length > 0 && (
-                <div className='flex flex-wrap items-center gap-1.5 bg-muted/20 px-3 py-2'>
+                <div className='flex flex-wrap items-center gap-1.5 bg-muted/20 px-3 py-2 pointer-coarse:gap-y-6'>
                     <span className='sp-eyebrow mr-1'>ACTIVE TAGS</span>
                     {selectedTags.map((tag) => (
                         <Badge key={tag.id} variant='secondary' className='gap-1 pr-1'>
@@ -220,7 +231,7 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                                 type='button'
                                 aria-label={`${tag.label} 태그 제거`}
                                 onClick={() => handleToggleTag(tag.id)}
-                                className='inline-flex size-3.5 items-center justify-center text-muted-foreground hover:text-foreground'>
+                                className={`relative inline-flex size-3.5 items-center justify-center text-muted-foreground hover:text-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
                                 <X className='size-2.5' />
                             </button>
                         </Badge>

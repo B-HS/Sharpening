@@ -25,10 +25,10 @@ export const LogInfoList: FC<LogInfoListProps> = ({ items, className }) => (
             return (
                 <li
                     key={item.id}
-                    className='flex items-center justify-between gap-3 border-b border-border px-3 py-2 text-xs leading-none last:border-b-0'>
+                    className='flex items-center justify-between gap-3 border-b border-border px-3 py-2 text-xs leading-4 last:border-b-0'>
                     <span className='inline-flex min-w-0 items-center gap-2 text-muted-foreground [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0'>
                         {item.icon}
-                        {item.label && <span className='truncate leading-none'>{item.label}</span>}
+                        {item.label && <span className='truncate'>{item.label}</span>}
                     </span>
 
                     {item.href ? (

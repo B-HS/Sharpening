@@ -4,16 +4,23 @@ import { ContextMenu as RadixContextMenu } from 'radix-ui'
 import type { ComponentProps, FC } from 'react'
 import { cn } from '../lib/cn'
 
+const CONTEXT_MENU_COLLISION_PADDING_PX = 8
+
 export const ContextMenu: FC<ComponentProps<typeof RadixContextMenu.Root>> = (props) => <RadixContextMenu.Root data-slot='context-menu' {...props} />
 
 export const ContextMenuTrigger: FC<ComponentProps<typeof RadixContextMenu.Trigger>> = (props) => (
     <RadixContextMenu.Trigger data-slot='context-menu-trigger' {...props} />
 )
 
-export const ContextMenuContent: FC<ComponentProps<typeof RadixContextMenu.Content>> = ({ className, ...props }) => (
+export const ContextMenuContent: FC<ComponentProps<typeof RadixContextMenu.Content>> = ({
+    className,
+    collisionPadding = CONTEXT_MENU_COLLISION_PADDING_PX,
+    ...props
+}) => (
     <RadixContextMenu.Portal data-slot='context-menu-portal'>
         <RadixContextMenu.Content
             data-slot='context-menu-content'
+            collisionPadding={collisionPadding}
             className={cn(
                 'z-50 min-w-44 rounded-none border border-border bg-popover p-1 text-xs text-popover-foreground shadow-lg outline-none data-[state=closed]:animate-sp-overlay-out data-[state=open]:animate-sp-overlay-in',
                 className,

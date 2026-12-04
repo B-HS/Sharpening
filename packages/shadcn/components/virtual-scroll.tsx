@@ -646,6 +646,7 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
                     }}
                     className={cn(
                         'sp-virtual-track top-0 right-0 bottom-0 w-2.5 select-none',
+                        orientation === 'both' && 'bottom-2.5',
                         resolvedMode === 'window' && 'fixed top-header-mobile md:top-header',
                     )}>
                     <div
@@ -675,7 +676,11 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
                         isHoveringRef.current = false
                         scheduleAutoHide()
                     }}
-                    className={cn('sp-virtual-track right-0 bottom-0 left-0 h-2.5 select-none', resolvedMode === 'window' && 'fixed')}>
+                    className={cn(
+                        'sp-virtual-track right-0 bottom-0 left-0 h-2.5 select-none',
+                        orientation === 'both' && 'right-2.5',
+                        resolvedMode === 'window' && 'fixed',
+                    )}>
                     <div
                         ref={horizontalThumbRef}
                         data-slot='virtual-scroll-thumb-x'

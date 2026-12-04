@@ -4,6 +4,8 @@ import { Menubar as RadixMenubar } from 'radix-ui'
 import type { ComponentProps, FC } from 'react'
 import { cn } from '../lib/cn'
 
+const MENUBAR_COLLISION_PADDING_PX = 8
+
 export const Menubar: FC<ComponentProps<typeof RadixMenubar.Root>> = ({ className, ...props }) => (
     <RadixMenubar.Root data-slot='menubar' className={cn('flex h-9 items-stretch gap-0 border-b border-border bg-card px-0', className)} {...props} />
 )
@@ -21,11 +23,17 @@ export const MenubarTrigger: FC<ComponentProps<typeof RadixMenubar.Trigger>> = (
     />
 )
 
-export const MenubarContent: FC<ComponentProps<typeof RadixMenubar.Content>> = ({ className, sideOffset = 4, ...props }) => (
+export const MenubarContent: FC<ComponentProps<typeof RadixMenubar.Content>> = ({
+    className,
+    sideOffset = 4,
+    collisionPadding = MENUBAR_COLLISION_PADDING_PX,
+    ...props
+}) => (
     <RadixMenubar.Portal data-slot='menubar-portal'>
         <RadixMenubar.Content
             data-slot='menubar-content'
             sideOffset={sideOffset}
+            collisionPadding={collisionPadding}
             className={cn(
                 'z-50 min-w-44 rounded-none border border-border bg-popover p-1 text-xs text-popover-foreground shadow-lg outline-none data-[state=closed]:animate-sp-overlay-out data-[state=open]:animate-sp-overlay-in',
                 className,

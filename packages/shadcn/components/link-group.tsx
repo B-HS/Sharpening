@@ -1,4 +1,4 @@
-import type { FC, ReactNode } from 'react'
+import type { ComponentProps, FC, ReactNode } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { cn } from '../lib/cn'
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip'
@@ -11,20 +11,20 @@ export type LinkGroupItem = {
     isExternal?: boolean
 }
 
-export type LinkGroupProps = {
+export type LinkGroupProps = Omit<ComponentProps<'nav'>, 'children'> & {
     links: readonly LinkGroupItem[]
     variant?: 'bordered' | 'flush'
     showLabels?: boolean
-    className?: string
 }
 
 const isExternalHref = (href: string) => href.startsWith('http://') || href.startsWith('https://')
 
-export const LinkGroup: FC<LinkGroupProps> = ({ links, variant = 'bordered', showLabels = false, className }) => (
+export const LinkGroup: FC<LinkGroupProps> = ({ links, variant = 'bordered', showLabels = false, className, ...props }) => (
     <nav
         data-slot='link-group'
         data-variant={variant}
-        aria-label='외부 링크 모음'
+        aria-label='링크 모음'
+        {...props}
         className={cn(
             'inline-flex items-stretch gap-0',
             variant === 'bordered' && 'border border-border bg-card',
@@ -52,7 +52,7 @@ export const LinkGroup: FC<LinkGroupProps> = ({ links, variant = 'bordered', sho
                         sizeClass,
                     )}>
                     {item.icon ?? <ExternalLink />}
-                    {showLabels && <span className='truncate leading-none'>{item.label}</span>}
+                    {showLabels && <span className='truncate leading-normal'>{item.label}</span>}
                 </a>
             )
 

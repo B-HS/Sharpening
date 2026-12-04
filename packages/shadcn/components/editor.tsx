@@ -89,6 +89,7 @@ export const Editor: FC<EditorProps> = ({
     const initialContent = value ?? defaultValue
     const editableRef = useRef<HTMLDivElement>(null)
     const fileInputRef = useRef<HTMLInputElement>(null)
+    const toolbarScrollRef = useRef<HTMLDivElement>(null)
     const historyRef = useRef<EditorHistoryStack>(createEditorHistoryStack(initialContent))
     const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
     const isComposingRef = useRef(false)
@@ -101,6 +102,7 @@ export const Editor: FC<EditorProps> = ({
     const [isLinkBarOpen, setIsLinkBarOpen] = useState(false)
     const [linkUrl, setLinkUrl] = useState('https://')
     const [isUploadingImage, setIsUploadingImage] = useState(false)
+    const [isToolbarOverflowing, setIsToolbarOverflowing] = useState(false)
 
     const currentValue = value !== undefined ? value : internalValue
     const lineCount = currentValue ? currentValue.split('\n').length : 1
@@ -372,6 +374,21 @@ export const Editor: FC<EditorProps> = ({
         }
     }, [currentValue, viewMode])
 
+    useEffect(() => {
+        const toolbarScroll = toolbarScrollRef.current
+        if (!toolbarScroll || typeof ResizeObserver === 'undefined') {
+            return
+        }
+
+        const syncToolbarOverflow = () => setIsToolbarOverflowing(toolbarScroll.scrollWidth > toolbarScroll.clientWidth)
+        syncToolbarOverflow()
+
+        const resizeObserver = new ResizeObserver(syncToolbarOverflow)
+        resizeObserver.observe(toolbarScroll)
+
+        return () => resizeObserver.disconnect()
+    }, [])
+
     useEffect(
         () => () => {
             if (debounceTimerRef.current) {
@@ -394,7 +411,12 @@ export const Editor: FC<EditorProps> = ({
             />
 
             <div className='flex h-9 shrink-0 items-stretch justify-between border-b border-border bg-muted/30'>
-                <div className='flex h-full min-w-0 items-stretch overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
+                <div
+                    ref={toolbarScrollRef}
+                    className={cn(
+                        'flex h-full min-w-0 items-stretch overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+                        isToolbarOverflowing && '[&>*:last-child]:border-r-0',
+                    )}>
                     <EditorToolbarButton label='실행 취소' shortcut='Ctrl+Z' isDisabled={!historyFlags.canUndo} onClick={handleUndo}>
                         <Undo2 className='size-3.5' />
                     </EditorToolbarButton>
@@ -444,6 +466,8 @@ export const Editor: FC<EditorProps> = ({
                         type='button'
                         variant={viewMode === 'write' ? 'default' : 'ghost'}
                         size='bar-sm'
+                        aria-label='작성'
+                        aria-pressed={viewMode === 'write'}
                         onClick={() => setViewMode('write')}
                         className='border-r border-border'>
                         <PenLine className='size-3' />
@@ -453,12 +477,20 @@ export const Editor: FC<EditorProps> = ({
                         type='button'
                         variant={viewMode === 'split' ? 'default' : 'ghost'}
                         size='bar-sm'
+                        aria-label='분할'
+                        aria-pressed={viewMode === 'split'}
                         onClick={() => setViewMode('split')}
-                        className='hidden border-r border-border md:inline-flex'>
+                        className='border-r border-border'>
                         <Columns2 className='size-3' />
-                        <span>분할</span>
+                        <span className='hidden sm:inline'>분할</span>
                     </Button>
-                    <Button type='button' variant={viewMode === 'preview' ? 'default' : 'ghost'} size='bar-sm' onClick={() => setViewMode('preview')}>
+                    <Button
+                        type='button'
+                        variant={viewMode === 'preview' ? 'default' : 'ghost'}
+                        size='bar-sm'
+                        aria-label='미리보기'
+                        aria-pressed={viewMode === 'preview'}
+                        onClick={() => setViewMode('preview')}>
                         <Eye className='size-3' />
                         <span className='hidden sm:inline'>미리보기</span>
                     </Button>
@@ -483,7 +515,7 @@ export const Editor: FC<EditorProps> = ({
                 </form>
             )}
 
-            <div className={cn('grid min-w-0 grid-cols-1', viewMode === 'split' && 'md:grid-cols-2')}>
+            <div className={cn('grid min-w-0 flex-1 grid-cols-1', viewMode === 'split' && 'md:grid-cols-2')}>
                 {viewMode !== 'preview' && (
                     <div
                         className={cn(
@@ -514,7 +546,7 @@ export const Editor: FC<EditorProps> = ({
                                 handleInput()
                             }}
                             className={cn(
-                                'w-full flex-1 p-3 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap text-foreground outline-none',
+                                'w-full flex-1 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-foreground focus-visible:-outline-offset-1',
                                 minHeightClassName,
                             )}
                         />

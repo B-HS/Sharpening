@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, type ChangeEvent, type ClipboardEvent, type FC, type KeyboardEvent } from 'react'
+import { useRef, type ChangeEvent, type ClipboardEvent, type FC, type KeyboardEvent, type SyntheticEvent } from 'react'
 import { cn } from '../lib/cn'
 
 const OTP_SLOT_SIZE = {
@@ -108,6 +108,14 @@ export const InputOtp: FC<InputOtpProps> = ({
         }
     }
 
+    const handleSelect = (event: SyntheticEvent<HTMLInputElement>) => {
+        const slot = event.currentTarget
+
+        if (slot.value !== '' && slot.selectionStart === slot.selectionEnd) {
+            slot.select()
+        }
+    }
+
     const handlePaste = (index: number, event: ClipboardEvent<HTMLInputElement>) => {
         const pastedDigits = event.clipboardData.getData('text').replace(/\D/g, '')
 
@@ -144,6 +152,8 @@ export const InputOtp: FC<InputOtpProps> = ({
                         value={digit}
                         disabled={disabled}
                         aria-label={`${ariaLabel} ${slotNumber}`}
+                        onFocus={(event) => event.currentTarget.select()}
+                        onSelect={handleSelect}
                         onChange={(event) => handleChange(index, event)}
                         onKeyDown={(event) => handleKeyDown(index, event)}
                         onPaste={(event) => handlePaste(index, event)}

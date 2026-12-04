@@ -5,6 +5,8 @@ import { DropdownMenu as RadixDropdownMenu } from 'radix-ui'
 import type { ComponentProps, FC } from 'react'
 import { cn } from '../lib/cn'
 
+const DROPDOWN_MENU_COLLISION_PADDING_PX = 8
+
 export const DropdownMenu: FC<ComponentProps<typeof RadixDropdownMenu.Root>> = (props) => (
     <RadixDropdownMenu.Root data-slot='dropdown-menu' {...props} />
 )
@@ -17,11 +19,17 @@ export const DropdownMenuGroup: FC<ComponentProps<typeof RadixDropdownMenu.Group
     <RadixDropdownMenu.Group data-slot='dropdown-menu-group' {...props} />
 )
 
-export const DropdownMenuContent: FC<ComponentProps<typeof RadixDropdownMenu.Content>> = ({ className, sideOffset = 4, ...props }) => (
+export const DropdownMenuContent: FC<ComponentProps<typeof RadixDropdownMenu.Content>> = ({
+    className,
+    sideOffset = 4,
+    collisionPadding = DROPDOWN_MENU_COLLISION_PADDING_PX,
+    ...props
+}) => (
     <RadixDropdownMenu.Portal data-slot='dropdown-menu-portal'>
         <RadixDropdownMenu.Content
             data-slot='dropdown-menu-content'
             sideOffset={sideOffset}
+            collisionPadding={collisionPadding}
             className={cn(
                 'z-50 min-w-44 rounded-none border border-border bg-popover p-1 text-xs text-popover-foreground shadow-lg outline-none data-[state=closed]:animate-sp-overlay-out data-[state=open]:animate-sp-overlay-in',
                 className,

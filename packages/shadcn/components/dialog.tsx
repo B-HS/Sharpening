@@ -31,8 +31,9 @@ export const DialogContent: FC<ComponentProps<typeof RadixDialog.Content> & { ha
             />
             <RadixDialog.Content
                 data-slot='dialog-content'
+                data-has-close-button={hasCloseButton}
                 className={cn(
-                    'fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md flex-col rounded-none border border-border bg-popover text-popover-foreground shadow-xl outline-none data-[state=closed]:animate-sp-overlay-out data-[state=open]:animate-sp-overlay-in',
+                    'group/dialog-content fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md flex-col rounded-none border border-border bg-popover text-popover-foreground shadow-xl outline-none data-[state=closed]:animate-sp-overlay-out data-[state=open]:animate-sp-overlay-in',
                     className,
                 )}
                 {...props}
@@ -52,7 +53,11 @@ export const DialogContent: FC<ComponentProps<typeof RadixDialog.Content> & { ha
 }
 
 export const DialogHeader: FC<ComponentProps<'div'>> = ({ className, ...props }) => (
-    <div data-slot='dialog-header' className={cn('flex flex-col gap-1 border-b border-border p-4', className)} {...props} />
+    <div
+        data-slot='dialog-header'
+        className={cn('flex flex-col gap-1 border-b border-border p-4 group-data-[has-close-button=true]/dialog-content:pr-11', className)}
+        {...props}
+    />
 )
 
 export const DialogTitle: FC<ComponentProps<typeof RadixDialog.Title>> = ({ className, ...props }) => (
