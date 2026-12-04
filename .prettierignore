@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+dist
+build
+test-results
+playwright-report
+blob-report
+coverage
+vendor
+bun.lock
+**/next-env.d.ts

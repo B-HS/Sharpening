@@ -1,0 +1,14 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "noEmit": false,
+        "rootDir": ".",
+        "outDir": "dist",
+        "declaration": true,
+        "sourceMap": false,
+        "declarationMap": false,
+        "incremental": false
+    },
+    "include": ["components/**/*.tsx", "internal/**/*.ts", "internal/**/*.tsx", "lib/**/*.ts"],
+    "exclude": ["node_modules", "dist"]
+}

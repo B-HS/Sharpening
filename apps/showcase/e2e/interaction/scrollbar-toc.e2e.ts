@@ -1,0 +1,626 @@
+import { expect, test, type Page } from '@playwright/test'
+import { BELOW_LG_VIEWPORTS, LG_UP_VIEWPORTS, ROUTE_PATH, SLOT, TOC_RAIL_WIDTH_PX, VIEWPORT } from '../support/constants'
+import { readDocumentOverflow, readRect } from '../support/geometry'
+import { installReactRenderCounter, readReactRenderStats, readWindowScroll, SERIES_STRIP_ALWAYS_VISIBLE_SWITCH_NAME } from '../support/interaction'
+import { gotoStable, waitForLayoutFrames } from '../support/navigation'
+import { applyViewport } from '../support/viewport'
+
+const TOC_ITEM_SELECTOR = '[data-bscroll-toc="true"]'
+const TOC_GROUP_SLOT = 'scrollbar-toc-group'
+const TOC_RAIL_SLOT = 'scrollbar-toc-rail'
+const ARTICLE_HEADING_SELECTOR = '#markdown-article article :is(h1, h2, h3, h4, h5, h6)'
+const TOC_SCROLL_OFFSET_PX = 88
+const TOC_COLLAPSED_HEIGHT_PX = '2px'
+const TOC_EXPANDED_HEIGHT_PX = '22px'
+const TOC_EXPANDED_WIDTH_PX = '168px'
+const TOC_COLLAPSED_DEFAULT_WIDTH_PX = '12px'
+const TOC_COLLAPSED_WIDTH_BY_LEVEL: Record<string, string> = { '1': '18px', '2': '14px', '3': '10px' }
+const CATEGORY_NAV_NAME = '카테고리 필터'
+const SHRINKING_CATEGORY_NAME = /성능·물리/
+const MIN_SHIFTED_TARGET_COUNT = 2
+const READER_SECTION_SELECTOR = '#markdown-article'
+const HEIGHT_PRESERVING_SHIFT_PX = 40
+const TOC_RAIL_VIEWPORTS = [{ id: 'lg-1024x768', width: 1024, height: 768 }, ...LG_UP_VIEWPORTS]
+const NO_ACTIVE_INDEX = -1
+const MIN_PINNED_UNREACHABLE_TARGET_COUNT = 2
+const TOC_ACTIVE_VALUE = 'true'
+const TOC_ARIA_CURRENT_VALUE = 'location'
+const REPLACED_ITEM_MARKER_ATTRIBUTE = 'data-e2e-replaced'
+const RERENDER_ACTIVE_INDEX = 1
+const SCROLLBAR_TOC_PROP_KEYS = ['containerRef', 'contentKey']
+const EDITOR_TAB_NAME = '실시간 Markdown Editor'
+const READER_TAB_NAME = '아티클 리더 & Scrollbar TOC'
+const INACTIVE_TONE_HEADING_LEVEL = '2'
+const TOC_COLOR_TRANSITION_PROPERTIES = ['background-color', 'color']
+const TOC_TRANSITION_DURATION = '0.15s'
+const TOC_TRANSITION_TIMING_FUNCTION = 'cubic-bezier(0.2, 0, 0, 1)'
+const REDUCED_MOTION_TRANSITION_DURATION = '1e-05s'
+
+const readArticleHeadings = (page: Page) =>
+    page
+        .locator(ARTICLE_HEADING_SELECTOR)
+        .evaluateAll((headings) => headings.map((heading) => ({ text: heading.textContent ?? '', level: heading.tagName.slice(1) })))
+
+type HeadingScrollTarget = Awaited<ReturnType<typeof readHeadingScrollTargets>>[number]
+
+const appendTrailingScrollRoom = async (page: Page) => {
+    await page.evaluate(() => {
+        const scrollRoom = document.createElement('div')
+        scrollRoom.style.height = `${window.innerHeight}px`
+        scrollRoom.style.flexShrink = '0'
+        document.body.append(scrollRoom)
+    })
+    await waitForLayoutFrames(page)
+}
+
+const readHeadingScrollTargets = (page: Page) =>
+    page.locator(ARTICLE_HEADING_SELECTOR).evaluateAll((headings, scrollOffset) => {
+        const readDocumentOffsetTop = (element: Element | null, total: number): number => {
+            if (!(element instanceof HTMLElement)) {
+                return total
+            }
+
+            return readDocumentOffsetTop(element.offsetParent, total + element.offsetTop)
+        }
+
+        const maxScrollY = document.documentElement.scrollHeight - window.innerHeight
+
+        return headings.map((heading) => {
+            const offsetTop = readDocumentOffsetTop(heading, 0)
+
+            return { text: heading.textContent ?? '', offsetTop, scrollY: offsetTop - scrollOffset, maxScrollY }
+        })
+    }, TOC_SCROLL_OFFSET_PX)
+
+const expectDistinctReachableTargets = (targets: HeadingScrollTarget[]) => {
+    expect(targets.length).toBeGreaterThan(1)
+    expect(new Set(targets.map((target) => target.scrollY)).size).toBe(targets.length)
+    for (const target of targets) {
+        expect(target.scrollY).toBeGreaterThan(0)
+        expect(target.scrollY).toBeLessThanOrEqual(target.maxScrollY)
+    }
+}
+
+const readClampedScrollTarget = (target: HeadingScrollTarget) => Math.min(target.scrollY, target.maxScrollY)
+
+const findExpectedActiveIndexAtDocumentEnd = (targets: HeadingScrollTarget[], scrollY: number) =>
+    targets.findLastIndex((target) => readClampedScrollTarget(target) <= scrollY)
+
+const countUnreachableTargets = (targets: HeadingScrollTarget[]) => targets.filter((target) => target.scrollY > target.maxScrollY).length
+
+const expectTocClickScrollsFromTop = async (page: Page, target: HeadingScrollTarget, minHeadingTop: number) => {
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    expect((await readWindowScroll(page)).scrollY).toBe(0)
+
+    await page.locator(TOC_ITEM_SELECTOR).getByText(target.text, { exact: true }).click()
+
+    await expect.poll(async () => (await readWindowScroll(page)).scrollY).toBe(readClampedScrollTarget(target))
+    const headingRect = await readRect(page.locator(ARTICLE_HEADING_SELECTOR).getByText(target.text, { exact: true }))
+    expect(headingRect.top).toBeGreaterThanOrEqual(minHeadingTop)
+}
+
+const scrollWindowTo = async (page: Page, top: number) => {
+    await page.evaluate((scrollTop) => window.scrollTo({ top: scrollTop, behavior: 'instant' }), top)
+    expect((await readWindowScroll(page)).scrollY).toBe(top)
+}
+
+const readActiveTocItems = (page: Page) =>
+    page
+        .locator(TOC_ITEM_SELECTOR)
+        .evaluateAll((items) =>
+            items.flatMap((item, index) =>
+                item.hasAttribute('data-active') || item.hasAttribute('aria-current')
+                    ? [{ index, dataActive: item.getAttribute('data-active'), ariaCurrent: item.getAttribute('aria-current') }]
+                    : [],
+            ),
+        )
+
+const expectActiveTocItem = async (page: Page, expectedIndex: number) => {
+    await waitForLayoutFrames(page)
+    expect(await readActiveTocItems(page)).toEqual(
+        expectedIndex === NO_ACTIVE_INDEX ? [] : [{ index: expectedIndex, dataActive: TOC_ACTIVE_VALUE, ariaCurrent: TOC_ARIA_CURRENT_VALUE }],
+    )
+}
+
+const findExpectedActiveIndex = (targets: HeadingScrollTarget[], scrollY: number) => targets.findLastIndex((target) => target.scrollY <= scrollY)
+
+const markTocItemsReplaced = (page: Page) =>
+    page
+        .locator(TOC_ITEM_SELECTOR)
+        .evaluateAll((items, marker) => items.forEach((item) => item.setAttribute(marker, 'true')), REPLACED_ITEM_MARKER_ATTRIBUTE)
+
+const expectTocItemsReplaced = async (page: Page, itemCount: number) => {
+    await expect(page.locator(`[${REPLACED_ITEM_MARKER_ATTRIBUTE}]`)).toHaveCount(0)
+    await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(itemCount)
+}
+
+const readTokenColors = (page: Page) =>
+    page.evaluate(() => {
+        const readColor = (token: string) => {
+            const probe = document.createElement('span')
+            probe.style.color = `var(${token})`
+            document.body.append(probe)
+            const color = getComputedStyle(probe).color
+            probe.remove()
+
+            return color
+        }
+
+        return { foreground: readColor('--sp-foreground'), mutedForeground: readColor('--sp-muted-foreground') }
+    })
+
+const readTocItemAppearance = (page: Page, index: number) =>
+    page
+        .locator(TOC_ITEM_SELECTOR)
+        .nth(index)
+        .evaluate((item) => {
+            const rect = item.getBoundingClientRect()
+            const style = getComputedStyle(item)
+            const durations = style.transitionDuration.split(', ')
+            const timingFunctions = style.transitionTimingFunction.split(/,\s(?![^(]*\))/)
+            const transitions = style.transitionProperty.split(', ').map((property, propertyIndex) => ({
+                property,
+                duration: durations[propertyIndex % durations.length],
+                timingFunction: timingFunctions[propertyIndex % timingFunctions.length],
+            }))
+
+            return {
+                rect: { top: rect.top, right: rect.right, width: rect.width, height: rect.height },
+                backgroundColor: style.backgroundColor,
+                color: style.color,
+                transitions,
+            }
+        })
+
+const readTocItemTops = (page: Page) => page.locator(TOC_ITEM_SELECTOR).evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top))
+
+const readTocItemPlacements = (page: Page) =>
+    page.locator(TOC_ITEM_SELECTOR).evaluateAll(
+        (items, groupSlot) =>
+            items.map((item) => {
+                const rect = item.getBoundingClientRect()
+                const underlying = document
+                    .elementsFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
+                    .find((element) => !element.closest(`[data-slot="${groupSlot}"]`))
+
+                return {
+                    top: rect.top,
+                    right: rect.right,
+                    bottom: rect.bottom,
+                    left: rect.left,
+                    underlyingSlot: underlying?.getAttribute('data-slot') ?? underlying?.tagName ?? '',
+                }
+            }),
+        TOC_GROUP_SLOT,
+    )
+
+test.describe('ScrollbarToc 클릭 이동', () => {
+    for (const viewport of LG_UP_VIEWPORTS) {
+        test.describe(viewport.id, () => {
+            applyViewport(viewport)
+
+            test('헤딩마다 수준이 표시된 인디케이터를 렌더링하고 호버하면 라벨 폭으로 펼친다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                const headings = await readArticleHeadings(page)
+                const tocItems = page.locator(TOC_ITEM_SELECTOR)
+                expect(headings.length).toBeGreaterThan(1)
+
+                await expect(tocItems).toHaveCount(headings.length)
+                expect(await tocItems.evaluateAll((items) => items.map((item) => item.tagName))).toEqual(headings.map(() => 'BUTTON'))
+                expect(
+                    await tocItems.evaluateAll((items) =>
+                        items.map((item) => ({ text: item.textContent ?? '', level: item.getAttribute('data-heading-level') ?? '' })),
+                    ),
+                ).toEqual(headings)
+
+                for (const [index, heading] of headings.entries()) {
+                    await expect(tocItems.nth(index)).toHaveCSS('height', TOC_COLLAPSED_HEIGHT_PX)
+                    await expect(tocItems.nth(index)).toHaveCSS(
+                        'width',
+                        TOC_COLLAPSED_WIDTH_BY_LEVEL[heading.level] ?? TOC_COLLAPSED_DEFAULT_WIDTH_PX,
+                    )
+                }
+
+                await tocItems.first().hover()
+                for (const index of headings.keys()) {
+                    await expect(tocItems.nth(index)).toHaveCSS('height', TOC_EXPANDED_HEIGHT_PX)
+                    await expect(tocItems.nth(index)).toHaveCSS('width', TOC_EXPANDED_WIDTH_PX)
+                }
+            })
+
+            test('항목을 클릭하면 sticky 헤더 오프셋만큼 띄운 헤딩 위치로 이동한다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                await appendTrailingScrollRoom(page)
+                const themeBarRect = await readRect(page.locator(SLOT.THEME_BAR))
+                expect(TOC_SCROLL_OFFSET_PX).toBeGreaterThan(themeBarRect.height)
+
+                const targets = await readHeadingScrollTargets(page)
+                expectDistinctReachableTargets(targets)
+                await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(targets.length)
+
+                for (const target of targets) {
+                    await expectTocClickScrollsFromTop(page, target, themeBarRect.bottom)
+                }
+            })
+
+            test('본문 위쪽 레이아웃이 바뀌면 인디케이터 위치를 다시 계산한다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                const initialTocTops = await readTocItemTops(page)
+                expect(initialTocTops.length).toBeGreaterThan(1)
+
+                await page.getByRole('switch', { name: SERIES_STRIP_ALWAYS_VISIBLE_SWITCH_NAME }).click()
+                await expect.poll(() => readTocItemTops(page)).not.toEqual(initialTocTops)
+                await waitForLayoutFrames(page)
+                const recalculatedTocTops = await readTocItemTops(page)
+
+                await page.evaluate(() => window.dispatchEvent(new Event('resize')))
+                await waitForLayoutFrames(page)
+                expect(await readTocItemTops(page)).toEqual(recalculatedTocTops)
+            })
+        })
+    }
+
+    for (const viewport of LG_UP_VIEWPORTS) {
+        test.describe(`${viewport.id} 레이아웃 변경 후 클릭`, () => {
+            applyViewport(viewport)
+
+            test('본문 위쪽 레이아웃이 바뀐 뒤 클릭해도 클릭 시점의 헤딩 위치로 이동한다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                await appendTrailingScrollRoom(page)
+                const themeBarRect = await readRect(page.locator(SLOT.THEME_BAR))
+                const targetsBeforeShift = await readHeadingScrollTargets(page)
+                expectDistinctReachableTargets(targetsBeforeShift)
+
+                await page.getByRole('switch', { name: SERIES_STRIP_ALWAYS_VISIBLE_SWITCH_NAME }).click()
+                await page.getByRole('navigation', { name: CATEGORY_NAV_NAME }).getByRole('button', { name: SHRINKING_CATEGORY_NAME }).click()
+                await waitForLayoutFrames(page)
+
+                const targetsAfterShift = await readHeadingScrollTargets(page)
+                expectDistinctReachableTargets(targetsAfterShift)
+                expect(targetsAfterShift.map((target) => target.text)).toEqual(targetsBeforeShift.map((target) => target.text))
+                for (const [index, target] of targetsAfterShift.entries()) {
+                    expect(target.offsetTop).toBeLessThan(targetsBeforeShift[index].offsetTop)
+                }
+                expect(
+                    targetsAfterShift.filter((target, index) => target.scrollY !== targetsBeforeShift[index].scrollY).length,
+                ).toBeGreaterThanOrEqual(MIN_SHIFTED_TARGET_COUNT)
+
+                for (const target of targetsAfterShift) {
+                    await expectTocClickScrollsFromTop(page, target, themeBarRect.bottom)
+                }
+            })
+
+            test('문서 높이가 그대로인 채 본문만 밀려 재계산이 일어나지 않아도 클릭 시점의 헤딩 위치로 이동한다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                await appendTrailingScrollRoom(page)
+                const themeBarRect = await readRect(page.locator(SLOT.THEME_BAR))
+                const targetsBeforeShift = await readHeadingScrollTargets(page)
+                expectDistinctReachableTargets(targetsBeforeShift)
+                const tocTopsBeforeShift = await readTocItemTops(page)
+                expect(tocTopsBeforeShift.length).toBe(targetsBeforeShift.length)
+                const documentHeightBeforeShift = await page.evaluate(() => document.documentElement.scrollHeight)
+
+                await page.locator(READER_SECTION_SELECTOR).evaluate((section, shiftPx) => {
+                    if (section instanceof HTMLElement) {
+                        section.style.position = 'relative'
+                        section.style.top = `${shiftPx}px`
+                    }
+                }, HEIGHT_PRESERVING_SHIFT_PX)
+                await waitForLayoutFrames(page)
+
+                const targetsAfterShift = await readHeadingScrollTargets(page)
+                expectDistinctReachableTargets(targetsAfterShift)
+                expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(documentHeightBeforeShift)
+                expect(await readTocItemTops(page)).toEqual(tocTopsBeforeShift)
+                for (const [index, target] of targetsAfterShift.entries()) {
+                    expect(target.offsetTop).toBeGreaterThan(targetsBeforeShift[index].offsetTop)
+                }
+                expect(
+                    targetsAfterShift.filter((target, index) => target.scrollY !== targetsBeforeShift[index].scrollY).length,
+                ).toBeGreaterThanOrEqual(MIN_SHIFTED_TARGET_COUNT)
+
+                for (const target of targetsAfterShift) {
+                    await expectTocClickScrollsFromTop(page, target, themeBarRect.bottom)
+                }
+            })
+        })
+    }
+
+    for (const viewport of TOC_RAIL_VIEWPORTS) {
+        test.describe(`${viewport.id} 인디케이터 레일`, () => {
+            applyViewport(viewport)
+
+            test('인디케이터는 어느 스크롤 위치에서도 본문과 겹치지 않는 우측 레일 안에 놓인다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                const rail = page.locator(SLOT.SCROLLBAR_TOC_RAIL)
+                await expect(rail).toBeVisible()
+                expect((await readRect(rail)).width).toBe(TOC_RAIL_WIDTH_PX)
+                expect((await readDocumentOverflow(page)).horizontal).toBe(0)
+
+                const maxScrollY = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)
+                for (const scrollY of [0, Math.round(maxScrollY / 2), maxScrollY]) {
+                    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), scrollY)
+                    const railRect = await readRect(rail)
+                    const visiblePlacements = (await readTocItemPlacements(page)).filter(
+                        (placement) => placement.bottom > 0 && placement.top < viewport.height,
+                    )
+                    expect(visiblePlacements.length).toBeGreaterThan(0)
+
+                    for (const placement of visiblePlacements) {
+                        expect(placement.underlyingSlot).toBe(TOC_RAIL_SLOT)
+                        expect(placement.left).toBeGreaterThanOrEqual(railRect.left)
+                        expect(placement.right).toBeLessThanOrEqual(railRect.right)
+                        expect(placement.top).toBeGreaterThanOrEqual(railRect.top)
+                        expect(placement.bottom).toBeLessThanOrEqual(railRect.bottom)
+                    }
+                }
+            })
+        })
+    }
+
+    for (const viewport of BELOW_LG_VIEWPORTS) {
+        test.describe(viewport.id, () => {
+            applyViewport(viewport)
+
+            test('lg 미만 뷰포트에서는 인디케이터와 레일을 숨긴다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                const headingCount = (await readArticleHeadings(page)).length
+                const tocItems = page.locator(TOC_ITEM_SELECTOR)
+                expect(headingCount).toBeGreaterThan(1)
+
+                await expect(tocItems).toHaveCount(headingCount)
+                for (const index of Array.from({ length: headingCount }, (_, itemIndex) => itemIndex)) {
+                    await expect(tocItems.nth(index)).toBeHidden()
+                }
+                await expect(page.locator(SLOT.SCROLLBAR_TOC_RAIL)).toHaveCount(1)
+                await expect(page.locator(SLOT.SCROLLBAR_TOC_RAIL)).toBeHidden()
+            })
+        })
+    }
+})
+
+test.describe('ScrollbarToc 현재 위치 표시', () => {
+    for (const viewport of LG_UP_VIEWPORTS) {
+        test.describe(viewport.id, () => {
+            applyViewport(viewport)
+
+            test('기준선을 지난 마지막 헤딩만 활성으로 표시하고 첫 헤딩 이전에는 활성 항목이 없다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                await appendTrailingScrollRoom(page)
+                const targets = await readHeadingScrollTargets(page)
+                expectDistinctReachableTargets(targets)
+                await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(targets.length)
+
+                await expectActiveTocItem(page, NO_ACTIVE_INDEX)
+                for (const [index, target] of targets.entries()) {
+                    expect(target.scrollY - 1).toBeGreaterThan(index === 0 ? 0 : targets[index - 1].scrollY)
+
+                    await scrollWindowTo(page, target.scrollY - 1)
+                    await expectActiveTocItem(page, index - 1)
+                    await scrollWindowTo(page, target.scrollY)
+                    await expectActiveTocItem(page, index)
+                }
+
+                await scrollWindowTo(page, 0)
+                await expectActiveTocItem(page, NO_ACTIVE_INDEX)
+            })
+
+            test('항목을 클릭해 이동하면 그 항목이 활성이 된다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                await appendTrailingScrollRoom(page)
+                const themeBarRect = await readRect(page.locator(SLOT.THEME_BAR))
+                const targets = await readHeadingScrollTargets(page)
+                expectDistinctReachableTargets(targets)
+                await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(targets.length)
+
+                for (const [index, target] of targets.entries()) {
+                    await expectTocClickScrollsFromTop(page, target, themeBarRect.bottom)
+                    await expectActiveTocItem(page, index)
+                }
+            })
+
+            test('문서 크기 변화나 창 resize 로 인디케이터를 다시 그려도 활성 항목을 유지한다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                await appendTrailingScrollRoom(page)
+                await page.evaluate(() => {
+                    document.documentElement.style.overflowAnchor = 'none'
+                })
+                const targets = await readHeadingScrollTargets(page)
+                expectDistinctReachableTargets(targets)
+                expect(targets.length).toBeGreaterThan(RERENDER_ACTIVE_INDEX + 1)
+                const scrollY = Math.floor((targets[RERENDER_ACTIVE_INDEX].scrollY + targets[RERENDER_ACTIVE_INDEX + 1].scrollY) / 2)
+
+                await scrollWindowTo(page, scrollY)
+                await expectActiveTocItem(page, RERENDER_ACTIVE_INDEX)
+
+                await markTocItemsReplaced(page)
+                await page.getByRole('switch', { name: SERIES_STRIP_ALWAYS_VISIBLE_SWITCH_NAME }).evaluate((element) => {
+                    if (element instanceof HTMLElement) {
+                        element.click()
+                    }
+                })
+                await expectTocItemsReplaced(page, targets.length)
+                const targetsAfterResize = await readHeadingScrollTargets(page)
+                expect(targetsAfterResize[RERENDER_ACTIVE_INDEX].offsetTop).toBeLessThan(targets[RERENDER_ACTIVE_INDEX].offsetTop)
+                expect(findExpectedActiveIndex(targetsAfterResize, scrollY)).toBe(RERENDER_ACTIVE_INDEX)
+                expect((await readWindowScroll(page)).scrollY).toBe(scrollY)
+                await expectActiveTocItem(page, RERENDER_ACTIVE_INDEX)
+
+                await markTocItemsReplaced(page)
+                await page.evaluate(() => window.dispatchEvent(new Event('resize')))
+                await expectTocItemsReplaced(page, targets.length)
+                expect((await readWindowScroll(page)).scrollY).toBe(scrollY)
+                await expectActiveTocItem(page, RERENDER_ACTIVE_INDEX)
+            })
+
+            test('스크롤로 활성 항목이 바뀌는 동안 ScrollbarToc 는 다시 렌더링되지 않는다', async ({ page }) => {
+                await installReactRenderCounter(page, SCROLLBAR_TOC_PROP_KEYS)
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                const initialStats = await readReactRenderStats(page)
+                expect(initialStats.injectedRendererCount).toBeGreaterThan(0)
+                expect(initialStats.trackedRenderCount).toBeGreaterThan(0)
+                await appendTrailingScrollRoom(page)
+                const targets = await readHeadingScrollTargets(page)
+                expectDistinctReachableTargets(targets)
+                const renderCountBeforeScroll = (await readReactRenderStats(page)).trackedRenderCount
+
+                for (const [index, target] of targets.entries()) {
+                    await scrollWindowTo(page, target.scrollY)
+                    await expectActiveTocItem(page, index)
+                }
+                await scrollWindowTo(page, 0)
+                await expectActiveTocItem(page, NO_ACTIVE_INDEX)
+                expect((await readReactRenderStats(page)).trackedRenderCount).toBe(renderCountBeforeScroll)
+
+                await page.getByRole('tab', { name: EDITOR_TAB_NAME }).click()
+                await page.getByRole('tab', { name: READER_TAB_NAME }).click()
+                await expect.poll(async () => (await readReactRenderStats(page)).trackedRenderCount).toBeGreaterThan(renderCountBeforeScroll)
+            })
+        })
+    }
+
+    for (const viewport of LG_UP_VIEWPORTS) {
+        test.describe(`${viewport.id} 빈 블록 없는 실제 문서`, () => {
+            applyViewport(viewport)
+
+            test('최대 스크롤로 닿지 못하는 헤딩의 목표는 문서 끝이고 끝까지 스크롤하면 마지막 헤딩이 활성이다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                const targets = await readHeadingScrollTargets(page)
+                expect(targets.length).toBeGreaterThan(1)
+                expect(countUnreachableTargets(targets)).toBeGreaterThan(0)
+                await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(targets.length)
+                const maxScrollY = targets[0].maxScrollY
+                expect(maxScrollY).toBeGreaterThan(0)
+
+                await expectActiveTocItem(page, NO_ACTIVE_INDEX)
+                for (const scrollY of [...new Set(targets.map(readClampedScrollTarget))]) {
+                    await scrollWindowTo(page, scrollY - 1)
+                    await expectActiveTocItem(page, findExpectedActiveIndexAtDocumentEnd(targets, scrollY - 1))
+                    await scrollWindowTo(page, scrollY)
+                    await expectActiveTocItem(page, findExpectedActiveIndexAtDocumentEnd(targets, scrollY))
+                }
+
+                await scrollWindowTo(page, maxScrollY)
+                await expectActiveTocItem(page, targets.length - 1)
+                await scrollWindowTo(page, 0)
+                await expectActiveTocItem(page, NO_ACTIVE_INDEX)
+            })
+
+            test('닿지 못하는 항목을 포함해 어느 항목을 클릭해도 이동을 마치면 그 항목이 활성이 된다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                const themeBarRect = await readRect(page.locator(SLOT.THEME_BAR))
+                const targets = await readHeadingScrollTargets(page)
+                expect(countUnreachableTargets(targets)).toBeGreaterThan(0)
+                await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(targets.length)
+
+                for (const [index, target] of targets.entries()) {
+                    await expectTocClickScrollsFromTop(page, target, themeBarRect.bottom)
+                    await expectActiveTocItem(page, index)
+                }
+            })
+        })
+    }
+
+    for (const viewport of [VIEWPORT.QHD, VIEWPORT.UHD]) {
+        test.describe(`${viewport.id} 문서 끝 클릭 기억`, () => {
+            applyViewport(viewport)
+
+            test('닿지 못하는 항목을 클릭한 기억은 문서 끝을 벗어나면 지워지고 다시 끝에 닿으면 마지막 헤딩이 활성이다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                const themeBarRect = await readRect(page.locator(SLOT.THEME_BAR))
+                const targets = await readHeadingScrollTargets(page)
+                expect(countUnreachableTargets(targets)).toBeGreaterThanOrEqual(MIN_PINNED_UNREACHABLE_TARGET_COUNT)
+                await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(targets.length)
+                const pinnedIndex = targets.findIndex((target) => target.scrollY > target.maxScrollY)
+                expect(pinnedIndex).toBeLessThan(targets.length - 1)
+                const maxScrollY = targets[pinnedIndex].maxScrollY
+
+                await expectTocClickScrollsFromTop(page, targets[pinnedIndex], themeBarRect.bottom)
+                await expectActiveTocItem(page, pinnedIndex)
+                await page.evaluate(() => window.dispatchEvent(new Event('resize')))
+                await waitForLayoutFrames(page)
+                await expectActiveTocItem(page, pinnedIndex)
+
+                await scrollWindowTo(page, maxScrollY - 1)
+                await expectActiveTocItem(page, findExpectedActiveIndexAtDocumentEnd(targets, maxScrollY - 1))
+                await scrollWindowTo(page, maxScrollY)
+                await expectActiveTocItem(page, targets.length - 1)
+            })
+        })
+    }
+
+    test.describe(`${VIEWPORT.DESKTOP.id} 모션`, () => {
+        applyViewport(VIEWPORT.DESKTOP, { reducedMotion: 'no-preference' })
+
+        test('활성 항목은 크기와 위치를 그대로 둔 채 감속 곡선 150ms 로 foreground 색만 바뀐다', async ({ page }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            await appendTrailingScrollRoom(page)
+            const colors = await readTokenColors(page)
+            expect(colors.foreground).not.toBe(colors.mutedForeground)
+            const headings = await readArticleHeadings(page)
+            const targets = await readHeadingScrollTargets(page)
+            expectDistinctReachableTargets(targets)
+            const activeIndex = headings.findIndex((heading) => heading.level === INACTIVE_TONE_HEADING_LEVEL)
+            expect(activeIndex).toBeGreaterThan(NO_ACTIVE_INDEX)
+
+            await scrollWindowTo(page, targets[activeIndex].scrollY - 1)
+            await expectActiveTocItem(page, activeIndex - 1)
+            await expect.poll(async () => (await readTocItemAppearance(page, activeIndex)).backgroundColor).toBe(colors.mutedForeground)
+            const inactiveAppearance = await readTocItemAppearance(page, activeIndex)
+            for (const property of TOC_COLOR_TRANSITION_PROPERTIES) {
+                expect(inactiveAppearance.transitions.filter((transition) => transition.property === property)).toEqual([
+                    { property, duration: TOC_TRANSITION_DURATION, timingFunction: TOC_TRANSITION_TIMING_FUNCTION },
+                ])
+            }
+
+            await scrollWindowTo(page, targets[activeIndex].scrollY)
+            await expectActiveTocItem(page, activeIndex)
+            await expect.poll(async () => (await readTocItemAppearance(page, activeIndex)).backgroundColor).toBe(colors.foreground)
+            expect((await readTocItemAppearance(page, activeIndex)).rect).toEqual(inactiveAppearance.rect)
+        })
+    })
+
+    test.describe(`${VIEWPORT.DESKTOP.id} 동작 줄이기`, () => {
+        applyViewport(VIEWPORT.DESKTOP)
+
+        test('prefers-reduced-motion 에서는 활성 색이 즉시 바뀌고 펼친 라벨에서도 활성 항목만 foreground 글자색이다', async ({ page }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            await appendTrailingScrollRoom(page)
+            const colors = await readTokenColors(page)
+            const headings = await readArticleHeadings(page)
+            const targets = await readHeadingScrollTargets(page)
+            expectDistinctReachableTargets(targets)
+            const activeIndex = headings.findIndex((heading) => heading.level === INACTIVE_TONE_HEADING_LEVEL)
+            expect(activeIndex).toBeGreaterThan(NO_ACTIVE_INDEX)
+            expect(headings.length).toBeGreaterThan(2)
+
+            await scrollWindowTo(page, targets[activeIndex].scrollY - 1)
+            await expectActiveTocItem(page, activeIndex - 1)
+            const inactiveAppearance = await readTocItemAppearance(page, activeIndex)
+            expect(inactiveAppearance.backgroundColor).toBe(colors.mutedForeground)
+            for (const property of TOC_COLOR_TRANSITION_PROPERTIES) {
+                expect(inactiveAppearance.transitions.filter((transition) => transition.property === property)).toEqual([
+                    { property, duration: REDUCED_MOTION_TRANSITION_DURATION, timingFunction: TOC_TRANSITION_TIMING_FUNCTION },
+                ])
+            }
+
+            await scrollWindowTo(page, targets[activeIndex].scrollY)
+            await expectActiveTocItem(page, activeIndex)
+            const activeAppearance = await readTocItemAppearance(page, activeIndex)
+            expect(activeAppearance.backgroundColor).toBe(colors.foreground)
+            expect(activeAppearance.rect).toEqual(inactiveAppearance.rect)
+
+            const hoveredIndex = activeIndex === 0 ? 1 : 0
+            await page.locator(TOC_ITEM_SELECTOR).nth(hoveredIndex).hover()
+            await expect(page.locator(TOC_ITEM_SELECTOR).nth(activeIndex)).toHaveCSS('width', TOC_EXPANDED_WIDTH_PX)
+            for (const index of headings.keys()) {
+                const appearance = await readTocItemAppearance(page, index)
+                expect(appearance.rect.width).toBe(Number.parseFloat(TOC_EXPANDED_WIDTH_PX))
+                expect(appearance.rect.height).toBe(Number.parseFloat(TOC_EXPANDED_HEIGHT_PX))
+                if (index !== hoveredIndex) {
+                    expect(appearance.color).toBe(index === activeIndex ? colors.foreground : colors.mutedForeground)
+                }
+            }
+        })
+    })
+})

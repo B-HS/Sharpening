@@ -1,0 +1,36 @@
+{
+    "name": "@sharpning/css",
+    "version": "0.1.0",
+    "private": true,
+    "sideEffects": [
+        "*.css"
+    ],
+    "files": [
+        "dist/sharpning.css",
+        "sharpning.css",
+        "tokens.css",
+        "reset.css",
+        "layout.css",
+        "components.css"
+    ],
+    "scripts": {
+        "build": "bun run ../../scripts/build-css.ts",
+        "prepack": "bun run build"
+    },
+    "exports": {
+        ".": "./sharpning.css",
+        "./sharpning.css": "./sharpning.css",
+        "./bundle": "./dist/sharpning.css",
+        "./bundle.css": "./dist/sharpning.css",
+        "./dist/sharpning.css": "./dist/sharpning.css",
+        "./tokens": "./tokens.css",
+        "./tokens.css": "./tokens.css",
+        "./reset": "./reset.css",
+        "./reset.css": "./reset.css",
+        "./layout": "./layout.css",
+        "./layout.css": "./layout.css",
+        "./components": "./components.css",
+        "./components.css": "./components.css",
+        "./package.json": "./package.json"
+    }
+}

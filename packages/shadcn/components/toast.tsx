@@ -1,0 +1,34 @@
+'use client'
+
+import { Toaster as SonnerToaster, type ToasterProps } from 'sonner'
+import type { FC } from 'react'
+import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
+
+export const Toaster: FC<ToasterProps> = ({ position = 'bottom-right', closeButton = true, ...props }) => (
+    <SonnerToaster
+        position={position}
+        closeButton={closeButton}
+        toastOptions={{
+            unstyled: true,
+            classNames: {
+                toast: 'relative flex w-80 flex-row items-center gap-2.5 rounded-[var(--sp-radius-control)] border border-border border-l-4 border-l-primary bg-popover px-3 py-2.5 pr-8 text-xs text-popover-foreground shadow-none [&[data-expanded=false][data-front=false]>*]:opacity-0 [&[data-expanded=false][data-front=false]>*]:pointer-events-none',
+                icon: 'flex size-4 shrink-0 items-center justify-center text-foreground [&>svg]:block [&>svg]:size-4',
+                content: 'flex min-w-0 flex-1 flex-col gap-0.5',
+                title: 'text-xs leading-tight font-semibold text-foreground',
+                description: 'text-2xs leading-snug text-muted-foreground',
+                actionButton:
+                    'inline-flex h-7 shrink-0 items-center justify-center rounded-[var(--sp-radius-control)] bg-primary px-2.5 text-2xs leading-none font-medium text-primary-foreground',
+                cancelButton:
+                    'inline-flex h-7 shrink-0 items-center justify-center rounded-[var(--sp-radius-control)] border border-border bg-transparent px-2.5 text-2xs leading-none font-medium text-muted-foreground',
+                closeButton: `absolute top-1/2 right-2 inline-flex size-5 -translate-y-1/2 items-center justify-center rounded-[var(--sp-radius-control)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground [&>svg]:block [&>svg]:size-3 ${COARSE_POINTER_TOUCH_TARGET}`,
+                success: 'border-l-success [&_[data-icon]]:text-success',
+                error: 'border-l-destructive [&_[data-icon]]:text-destructive',
+                warning: 'border-l-warning [&_[data-icon]]:text-warning',
+                info: 'border-l-ring [&_[data-icon]]:text-ring',
+            },
+        }}
+        {...props}
+    />
+)
+
+export const AppToaster = Toaster

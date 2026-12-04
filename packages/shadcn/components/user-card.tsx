@@ -1,0 +1,73 @@
+import type { FC } from 'react'
+import { cn } from '../lib/cn'
+import { Avatar, AvatarFallback, AvatarImage } from './avatar'
+import { Badge } from './badge'
+import { LinkGroup, type LinkGroupItem } from './link-group'
+
+export type UserCardStat = {
+    label: string
+    value: string | number
+}
+
+export type UserCardProps = {
+    name: string
+    handle?: string
+    roleLabel?: string
+    bio?: string
+    avatarSrc?: string
+    avatarFallback?: string
+    stats?: readonly UserCardStat[]
+    links?: readonly LinkGroupItem[]
+    className?: string
+}
+
+const getFallbackInitials = (name: string) =>
+    name
+        .trim()
+        .split(/\s+/)
+        .map((part) => part.charAt(0))
+        .join('')
+        .toUpperCase()
+        .slice(0, 2)
+
+export const UserCard: FC<UserCardProps> = ({ name, handle, roleLabel, bio, avatarSrc, avatarFallback, stats, links, className }) => (
+    <section data-slot='user-card' className={cn('flex flex-col rounded-none border border-border bg-card p-0', className)}>
+        <div className='flex items-start gap-3 p-4'>
+            <Avatar className='size-11 shrink-0'>
+                {avatarSrc && <AvatarImage src={avatarSrc} alt={name} />}
+                <AvatarFallback>{avatarFallback ?? getFallbackInitials(name)}</AvatarFallback>
+            </Avatar>
+            <div className='flex min-w-0 flex-1 flex-col gap-1'>
+                <div className='flex items-center justify-between gap-2'>
+                    <h2 className='truncate text-sm font-semibold text-foreground'>{name}</h2>
+                    {roleLabel && <Badge variant='outline'>{roleLabel}</Badge>}
+                </div>
+                {handle && <p className='truncate font-mono text-2xs text-muted-foreground'>{handle}</p>}
+                {bio && <p className='mt-1 text-xs leading-relaxed text-muted-foreground'>{bio}</p>}
+            </div>
+        </div>
+
+        {stats && stats.length > 0 && (
+            <dl className='grid grid-cols-3 gap-px border-t border-border bg-border'>
+                {stats.map((stat) => (
+                    <div key={stat.label} className='flex flex-col gap-0.5 bg-muted/20 px-3 py-2'>
+                        <dt className='sp-eyebrow'>{stat.label}</dt>
+                        <dd
+                            className={cn(
+                                'font-mono text-xs font-semibold tabular-nums',
+                                stat.value === 0 ? 'text-muted-foreground' : 'text-foreground',
+                            )}>
+                            {stat.value}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        )}
+
+        {links && links.length > 0 && (
+            <div className='h-9 border-t border-border bg-card'>
+                <LinkGroup links={links} variant='flush' />
+            </div>
+        )}
+    </section>
+)

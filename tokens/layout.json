@@ -1,0 +1,71 @@
+{
+    "radius": {
+        "structure": { "css": "0px", "px": 0 },
+        "control": { "css": "2px", "px": 2 },
+        "thumb": { "css": "1px", "px": 1 },
+        "sharp": { "css": "0px", "px": 0 }
+    },
+    "spacing": {
+        "unit": { "css": "0.25rem", "px": 4 },
+        "gutter": { "css": "1px", "px": 1 },
+        "inset": { "css": "12px", "px": 12 },
+        "dialog-inset": { "css": "16px", "px": 16 },
+        "list-bottom": { "css": "9rem", "px": 144 }
+    },
+    "dimensions": {
+        "sidebar-width": { "css": "16rem", "px": 256 },
+        "sidebar-width-icon": { "css": "3rem", "px": 48 },
+        "sidebar-width-mobile": { "css": "18rem", "px": 288 },
+        "bar-cell-width": { "css": "14.5rem", "px": 232 },
+        "context-panel-width": { "css": "20rem", "px": 320 },
+        "header-height-mobile": { "css": "2.5rem", "px": 40 },
+        "header-height": { "css": "2.75rem", "px": 44 },
+        "sub-bar-height": { "css": "2.5rem", "px": 40 },
+        "rail-chrome-height": { "css": "2.5rem", "px": 40 },
+        "nav-item-height": { "css": "2.25rem", "px": 36 },
+        "sub-header-height": { "css": "1.5rem", "px": 24 },
+        "control-xs": { "css": "1.5rem", "px": 24 },
+        "control-sm": { "css": "1.75rem", "px": 28 },
+        "control-md": { "css": "2rem", "px": 32 },
+        "control-lg": { "css": "2.25rem", "px": 36 },
+        "touch-min": { "css": "2.75rem", "px": 44 },
+        "chart-height": { "css": "14rem", "px": 224 }
+    },
+    "zIndex": {
+        "rail": 10,
+        "raised": 20,
+        "sticky-header": 30,
+        "scroll-indicator": 40,
+        "overlay": 50
+    },
+    "motion": {
+        "ease-standard": "cubic-bezier(0.2, 0, 0, 1)",
+        "ease-exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "micro-duration": "0.12s",
+        "fade-duration": "0.15s",
+        "panel-duration": "0.18s",
+        "bar-duration": "0.2s",
+        "indicator-duration": "0.16s"
+    },
+    "breakpoints": {
+        "xs": { "css": "23.75rem", "px": 380 },
+        "sm": { "css": "40rem", "px": 640 },
+        "md": { "css": "48rem", "px": 768 },
+        "lg": { "css": "64rem", "px": 1024 },
+        "xl": { "css": "80rem", "px": 1280 },
+        "2xl": { "css": "96rem", "px": 1536 },
+        "3xl": { "css": "120rem", "px": 1920 },
+        "4xl": { "css": "160rem", "px": 2560 },
+        "5xl": { "css": "240rem", "px": 3840 }
+    },
+    "shadow": {
+        "2xs": "none",
+        "xs": "none",
+        "sm": "none",
+        "base": "none",
+        "md": "0px 2px 8px 0px oklch(0 0 0 / 0.1)",
+        "lg": "0px 4px 16px 0px oklch(0 0 0 / 0.12)",
+        "xl": "0px 8px 24px 0px oklch(0 0 0 / 0.14)",
+        "2xl": "0px 16px 40px 0px oklch(0 0 0 / 0.18)"
+    }
+}

@@ -1,0 +1,164 @@
+# Next.js App Router + shadcn/ui 어댑터 가이드
+
+Sharpning의 네이티브 기준 구현 환경입니다. Next.js 16 App Router, React 19, Tailwind CSS v4, shadcn `radix-nova`, React Compiler, 변형 FSD 아키텍처를 전제로 합니다.
+
+## 1. 워크스페이스 의존성 및 Tailwind v4 스타일 연결
+
+소비 앱의 `package.json`에 `@sharpning/shadcn`과 `@sharpning/css`를 등록하고, `src/app/globals.css`에서 반드시 `@import 'tailwindcss';`를 먼저 선언한 뒤 테마와 계층화된 기본 스타일을 불러옵니다.
+
+```css
+@import 'tailwindcss';
+@import '@sharpning/shadcn/theme';
+@import '@sharpning/css/reset';
+@import '@sharpning/css/layout';
+@import '@sharpning/css/components';
+```
+
+- `@sharpning/shadcn/theme`에는 `@source './components';`와 `@source './internal';`이 포함되어 있어 모노레포 외부 디렉터리에 있는 81종 컴포넌트의 유틸리티 클래스가 누락 없이 스캔됩니다.
+- `@sharpning/css/{reset,layout,components}`는 각각 `@layer base`와 `@layer components`로 감싸져 있어 Tailwind v4의 `@layer utilities`(`border-primary`, `border-transparent`, `outline-none` 등)를 덮어쓰지 않습니다.
+- 루트 `layout.tsx`의 `<html>`에는 기본 프리셋 속성과 `suppressHydrationWarning`, 그리고 Next.js 16에서 `scroll-behavior: smooth` 라우트 전환 경고를 차단하는 **`data-scroll-behavior='smooth'`** 를 반드시 함께 선언합니다.
+
+```tsx
+<html lang='ko' data-scroll-behavior='smooth' data-palette='neutral' data-theme='dark' data-radius='micro' className='dark' suppressHydrationWarning>
+```
+
+## 1-1. 외부 프로젝트 설치 방법
+
+모노레포 내부 앱(`apps/showcase`)은 빌드 산출물 없이 `tsconfig` paths로 소스를 직접 소비합니다. 모노레포 밖의 Next.js 프로젝트는 아래 두 방식 중 하나를 고릅니다. 레지스트리 방식은 먼저 `bun run --filter @sharpning/shadcn build`로 `packages/shadcn/dist/`를 생성하고, 패키지 방식은 `bun pm pack`의 `prepack`이 각 패키지의 `build`를 자동으로 실행합니다.
+
+| 방식       | 소스 소유                               | 갱신 방법                | 적합한 경우                        |
+| ---------- | --------------------------------------- | ------------------------ | ---------------------------------- |
+| 레지스트리 | 소비 프로젝트로 복사되어 직접 수정 가능 | `shadcn add`로 다시 받기 | 컴포넌트를 프로젝트별로 고쳐 쓸 때 |
+| 패키지     | `node_modules`의 빌드 산출물            | 패키지 버전 올리기       | 디자인 시스템을 그대로 따를 때     |
+
+### 레지스트리 방식 (shadcn CLI)
+
+- 빌드 산출물: `packages/shadcn/dist/r/`에 81종 컴포넌트(`registry:ui`), 내부 모듈(`lib-cn`, `internal-*`, `registry:lib`), 테마(`theme`, `registry:theme`) 아이템 JSON과 인덱스 `registry.json`이 생성됩니다.
+- 아이템 간 의존은 `@sharpning/<name>` 네임스페이스로 기록되므로 소비자 `components.json`에 레지스트리를 등록합니다. `dist/r/`를 정적 호스팅(사내 CDN, 로컬 `http://localhost:<port>/r/` 등)한 URL을 씁니다.
+
+```json
+{
+    "registries": {
+        "@sharpning": "https://<host>/r/{name}.json"
+    }
+}
+```
+
+```bash
+bunx shadcn@latest add @sharpning/theme @sharpning/button @sharpning/code-block
+```
+
+- 로컬 파일로 바로 설치할 때는 네임스페이스 대신 절대 경로 의존으로 다시 빌드합니다(shadcn CLI의 네임스페이스 템플릿은 URL만 받습니다).
+
+```bash
+bun run scripts/build-registry.ts --base-url /abs/path/r --out-dir /abs/path/r
+bunx shadcn@latest add /abs/path/r/theme.json /abs/path/r/button.json
+```
+
+- `--out-dir`로 지정한 디렉터리는 비우지 않습니다. 아이템 JSON과 `registry.json`만 새로 쓰거나 덮어쓰므로 컴포넌트를 삭제하거나 이름을 바꿨다면 남은 이전 JSON은 직접 지웁니다. `--out-dir` 없이 실행하면 `packages/shadcn/dist/`를 비운 뒤 `dist/r/`에 씁니다.
+- 설치 위치: 컴포넌트는 `aliases.ui`(예: `@/components/ui/button.tsx`), 내부 모듈은 `aliases.lib` 아래 `sharpning/cn.ts`, `sharpning/internal/*`에 놓이며 import는 소비자 alias(`@/components/ui/*`, `@/lib/sharpning/*`)로 자동 변환됩니다. npm 의존성(`radix-ui`, `lucide-react` 등)은 `peerDependencies` 범위로 함께 설치됩니다.
+- `theme` 아이템은 소비자 Tailwind CSS 파일에 `@theme inline` 매핑(덮어쓰기), `--sp-*` 토큰 선택자(`data-palette`/`data-theme`/`data-radius`), `@custom-variant dark`, `@layer base`, 모션 `@keyframes`를 병합합니다. 소스가 프로젝트 안에 있으므로 `@source` 지정은 필요 없습니다.
+
+### 패키지 방식 (`@sharpning/shadcn`)
+
+- 저장소 루트에서 두 패키지의 tarball을 만듭니다. `prepack`이 `build`를 먼저 실행하므로 `dist/`는 항상 현재 소스로 다시 생성됩니다.
+
+```bash
+bun pm pack --cwd packages/css --destination /abs/path/tarballs
+bun pm pack --cwd packages/shadcn --destination /abs/path/tarballs
+```
+
+- 소비 프로젝트에서 두 tarball을 한 명령으로 함께 설치합니다. `@sharpning/css`는 `@sharpning/shadcn`의 peer 의존성(저장소에서는 `workspace:^`, pack 결과에서는 `^<현재 버전>`)이므로 반드시 같이 설치합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `scrollbar-toc`, `sonner`, `tailwind-merge`)은 bun, pnpm, npm이 npm 레지스트리에서 자동으로 설치합니다.
+
+```bash
+bun add /abs/path/tarballs/sharpning-css-0.1.0.tgz /abs/path/tarballs/sharpning-shadcn-0.1.0.tgz
+```
+
+- pnpm(`pnpm add <두 tarball>`)과 npm(`npm install <두 tarball>`)도 같은 인자로 설치됩니다. pnpm은 파일 tarball로 설치한 `@sharpning/css`를 semver 범위와 비교하지 못해 `unmet peer @sharpning/css` 경고를 출력하지만 설치와 모듈 해석은 정상입니다.
+- `globals.css`는 위 1절과 같이 `@sharpning/shadcn/theme`을 불러옵니다. 테마는 토큰을 패키지 지정자 `@import '@sharpning/css/tokens.css'`로 불러오므로 peer로 설치된 `@sharpning/css`에서 해석되고, `@source './components'`, `@source './internal'`은 tarball에 포함된 소스를 스캔합니다.
+- 컴포넌트는 `@sharpning/shadcn/components/<name>`, 유틸은 `@sharpning/shadcn/lib/cn`으로 import합니다. `dist/`의 파일 단위 ESM(`.js`, 상대 import `.js` 확장자 포함)과 `.d.ts`로 해석되며 `'use client'` 디렉티브가 파일 첫 줄에 보존됩니다. `moduleResolution`은 `bundler`, `nodenext` 모두 지원합니다.
+- 소비 프로젝트에는 `transpilePackages`, `tsconfig` paths, 별도 `@source` 지정이 필요 없습니다. 서버 컴포넌트 페이지에서 `Card`, `Badge`, `Button` 같은 서버 렌더링 컴포넌트와 `Dialog` 같은 `'use client'` 컴포넌트를 그대로 import해 렌더링할 수 있습니다.
+
+#### 패키지 방식 검증 (`bun run test:consumer`)
+
+패키지 방식 설치는 저장소 루트의 두 스크립트로 반복 검증합니다.
+
+```bash
+bun run pack:packages
+bun run test:consumer
+```
+
+- `bun run pack:packages`(`scripts/pack-packages.ts`)는 `@sharpning/css`, `@sharpning/shadcn`, `@sharpning/native`를 `prepack`(빌드 포함)과 함께 묶어 저장소 루트 `dist/packages/`에 `.tgz` 3개를 만듭니다. 실행할 때마다 이전 `.tgz`를 지우고 경로, 크기, 포함 파일 수를 출력합니다.
+- `bun run test:consumer`(`scripts/consumer-smoke.ts`)는 위 묶음을 만든 뒤 `fixtures/consumer-next` 템플릿을 OS 임시 디렉터리에 복사해 이 절의 안내대로 `bun add <tarball 3개>`로 설치하고 아래 단계를 차례로 실행합니다. 실패하면 단계 이름과 원인을 출력하고 0이 아닌 코드로 끝나며 임시 디렉터리를 남깁니다. 성공하면 임시 디렉터리를 지웁니다.
+    1. `next typegen` + `tsc --noEmit` 타입체크
+    2. `next build --webpack`
+    3. 빌드 산출물 검사: 패키지 컴포넌트 안에서만 쓰는 유틸리티(`rounded-[var(--sp-radius-control)]`, `max-h-[calc(100dvh-2rem)]`, `internal/`의 `pointer-coarse:after:size-(--sp-dim-touch-min)`)가 CSS에 생성됐는지(`node_modules` 안 `@source` 스캔), `--sp-*` 토큰 정의와 `data-radius='sharp'` 규칙, 서버 렌더링 HTML의 `data-slot` 마크업과 `@sharpning/native/tokens` 값
+    4. `next start` 후 HTTP 200, 마크업, 링크된 CSS 응답 확인
+    5. 템플릿의 Playwright 스펙(`fixtures/consumer-next/e2e/consumer.e2e.ts`): `Button`과 `.sp-btn` 높이 `32px` · 반경 `2px`, `--sp-primary` 색 적용, `data-radius='sharp'` 전환 시 반경 `0px`, `Dialog` 하이드레이션과 열림, 콘솔 오류 0건
+- 브라우저 단계는 새 의존성을 받지 않고 저장소에 설치된 `@playwright/test`(`apps/showcase`)를 임시 프로젝트의 `node_modules/@playwright/test`에 심볼릭 링크로 연결해 씁니다. 처음 실행하는 환경에서는 `apps/showcase`에서 `bunx playwright install chromium`을 먼저 실행합니다. CI `verify` 잡은 `build:packages` 다음에 Chromium 설치와 이 검증을 실행합니다.
+- 템플릿 `package.json`은 `next`, `react`, `react-dom`과 Tailwind·TypeScript 도구만 선언합니다. 세 패키지의 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `scrollbar-toc`, `sonner`, `tailwind-merge`, `react-native`)은 실제 소비자와 같이 `bun add <tarball>`의 peer 자동 설치로 받으므로, 패키지의 `peerDependencies`에서 빠진 의존성은 `next build`의 `Module not found`로 드러납니다. `scripts/consumer-smoke.test.ts`가 템플릿이 이 peer들을 직접 선언하지 않는지 확인합니다.
+- 다른 템플릿으로 검증하려면 `bun run scripts/consumer-smoke.ts --template=<디렉터리>`를 씁니다.
+- `@sharpning/native`는 `react-native`를 peer 의존성으로 선언하므로 bun은 토큰만 읽는 웹 소비자에도 `react-native`를 자동 설치합니다. 설치와 빌드는 정상입니다.
+
+## 2. FSD 레이어 및 파일 네이밍 규칙
+
+```text
+src/
+  app/          라우트 진입점 (layout.tsx, page.tsx — Server Component 유지)
+  widgets/      화면 단위 조립 및 서버 데이터 결합 (Server Component 우선, 1파일 1컴포넌트)
+  features/     상호작용·상태 리프 모듈 (*.client.tsx, 비즈니스 fetch 금지, 엄격 1파일 1컴포넌트)
+  entities/     도메인 타입(*.type.ts), Zod 스키마(*.schema.ts), 상수(*.constant.ts), 쿼리(*.query.ts)
+  shared/       공용 상수, 유틸, 전역 Provider 래퍼(providers/app-providers.client.tsx)
+```
+
+- `tsconfig.json`에서 `@shared/ui/*`는 모노레포 SSOT인 `packages/shadcn/components/*`에 매핑하며, 배럴 파일(`index.ts`)은 만들지 않습니다.
+- React Compiler(`reactCompiler: true`)를 활성화하고 `useCallback`, `useMemo`는 작성하지 않습니다.
+
+## 3. Server Component(RSC) vs Client Component(CSR) 정석 경계
+
+Next.js App Router에서 흔히 발생하는 오해를 막기 위해 아래 5가지 원칙을 예외 없이 적용합니다.
+
+### 3.1 두 컴포넌트의 실제 실행 모델 이해
+
+- **Server Component (기본값, 지시어 없음)**: 서버에서만 실행되며 클라이언트 JS 번들에 포함되지 않습니다(0 KB). 정적 헤더, 메트릭 격자, 표(`Table`), 문서 본문, 코드 하이라이팅/줄 번호(`CodeBlock`)는 모두 Server Component로 렌더링합니다.
+- **Client Component (`'use client'`, 파일명 `*.client.tsx`)**: 브라우저 전용이 아니라 **서버에서 초기 HTML로 먼저 SSR 렌더링된 뒤 클라이언트에서 하이드레이션(CSR)** 됩니다.
+    - 렌더 본문에서 `window`, `document`, `localStorage`, 비결정적 `Math.random()` / `new Date()`(시각 표시용)를 직접 호출하면 하이드레이션 불일치가 발생합니다.
+    - 사용자 클릭·입력에 따른 DOM/저장소 반영은 `useState` + `useEffect` 우회 없이 **이벤트 핸들러에서 직접 처리**합니다. `useEffect`는 키보드 단축키 리스너나 타이머 등 외부 시스템 구독에만 사용합니다.
+
+### 3.2 `'use client'` 선언 여부 4단계 판단 기준
+
+새 컴포넌트를 작성할 때 아래 질문 중 하나라도 "예"일 때만 `*.client.tsx`로 분리하고 `'use client'`를 선언합니다.
+
+1. `useState`, `useRef`, `useEffect`, `useForm`, `usePathname` 등 클라이언트 React Hook을 호출하는가?
+2. `<button onClick={...}>`, `<input onChange={...}>`, `onDrop` 등 브라우저 이벤트 리스너를 바인딩하는가?
+3. `navigator.clipboard`, `localStorage`, `HTMLCanvasElement` 등 브라우저 전용 API를 호출하는가?
+4. 내부 상태를 가진 `@radix-ui/*` 대화형 프리미티브(`Dialog`, `Popover`, `Select`, `Tabs` 등) 또는 `sonner`를 직접 감싸는가?
+
+위 4가지에 해당하지 않는 모든 레이아웃, 카드, 배지, 표, 빈 상태, 타이포그래피, 정적 코드 블록은 Server Component로 유지합니다.
+
+### 3.3 거대 클라이언트 모놀리스 우회 금지 및 Interleaving
+
+- `widgets/*`에 `'use client'`를 선언하지 못한다는 규칙을 우회하려고 페이지 전체 마크업(200줄 이상)을 `features/*-client.tsx` 한 파일에 몰아넣는 패턴은 **엄격히 금지**합니다.
+- 접이식 사이드바 셸(`ConsoleShell`)이나 `Drawer`(`WorkspaceAuditDrawer`)처럼 클라이언트 상태 컨테이너가 서버 콘텐츠를 감싸야 할 때는 **`children` 또는 `ReactNode` 슬롯 props(Interleaving)** 로 서버에서 이미 렌더링된 엘리먼트를 주입합니다.
+- `CodeBlock`처럼 본문은 정적이고 복사 버튼 하나만 대화가 필요한 경우, 본문(`code-block.tsx`)은 Server Component로 두고 버튼(`code-block-copy.client.tsx`)만 최소 클라이언트 리프로 분리합니다.
+
+### 3.4 직렬화 경계 및 합성 내비게이션
+
+- Server Component에서 Client Component로 함수(`onClick`, `onPageChange` 등 비직렬화 값)를 props로 전달하면 런타임 오류가 발생합니다.
+- 경로 이동이 필요한 `BreadcrumbLink`, `SidebarNavItem`, `PaginationLink`, `Button`은 콜백 prop 대신 **`asChild` + `next/link`의 `<Link>`** 합성 패턴을 사용해 소프트 내비게이션과 서버 렌더링 호환성을 동시에 확보합니다.
+
+```tsx
+<BreadcrumbLink asChild>
+    <Link href='/'>Sharpning</Link>
+</BreadcrumbLink>
+```
+
+### 3.5 Radix 프리미티브 명시적 `FC` 래핑
+
+- `'use client'` 파일에서 `export const Dialog = RadixDialog.Root`처럼 외부 모듈의 점 표기 프로퍼티를 그대로 재export하면 Next.js RSC 프록시 경계 충돌 및 `data-slot` 누락이 발생할 수 있습니다.
+- 모든 서브 컴포넌트는 반드시 명시적 arrow `FC`로 감싸고 고유 `data-slot`을 부여합니다.
+
+## 4. 폼 검증 표준 (`react-hook-form` + `zodResolver`)
+
+- 2개 이상의 입력을 다루는 설정·생성 폼(`WorkspaceGeneralForm`, `WorkspaceInviteDialog`)은 `entities/<domain>/<domain>.schema.ts`에 Zod 스키마와 `z.infer` 타입을 정의하고 `useForm` + `zodResolver`로 검증합니다.
+- 필드 오류는 `FieldError`(`role='alert'`)로 입력 아래에 인라인 표시하며, 인라인 검증 오류가 있을 때는 중복 에러 토스트를 띄우지 않습니다.

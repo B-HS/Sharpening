@@ -1,0 +1,42 @@
+{
+    "name": "@sharpning/native",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "bun run scripts/build-dist.ts",
+        "prepack": "bun run build"
+    },
+    "exports": {
+        "./tokens": {
+            "types": "./dist/tokens.d.ts",
+            "default": "./dist/tokens.js"
+        },
+        "./components/*": {
+            "types": "./dist/components/*.d.ts",
+            "default": "./dist/components/*.js"
+        },
+        "./theme/*": {
+            "types": "./dist/theme/*.d.ts",
+            "default": "./dist/theme/*.js"
+        },
+        "./styles/*": {
+            "types": "./dist/styles/*.d.ts",
+            "default": "./dist/styles/*.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "peerDependencies": {
+        "react": "^19.0.0",
+        "react-native": ">=0.79.0"
+    },
+    "devDependencies": {
+        "@types/react": "^19.3.3",
+        "react": "19.3.0",
+        "react-native": "^0.88.1"
+    }
+}

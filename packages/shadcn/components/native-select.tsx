@@ -1,0 +1,19 @@
+import type { ComponentProps, FC } from 'react'
+import { ChevronDown } from 'lucide-react'
+import { cn } from '../lib/cn'
+
+export type NativeSelectProps = ComponentProps<'select'>
+
+export const NativeSelect: FC<NativeSelectProps> = ({ className, children, ...props }) => (
+    <div data-slot='native-select' className='relative w-full'>
+        <select
+            className={cn(
+                'h-8 w-full appearance-none rounded-[var(--sp-radius-control)] border border-input bg-transparent pr-7 pl-2.5 text-xs text-foreground shadow-none transition-colors outline-none focus-visible:border-ring disabled:pointer-events-none disabled:opacity-40',
+                className,
+            )}
+            {...props}>
+            {children}
+        </select>
+        <ChevronDown className='pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2 text-muted-foreground' />
+    </div>
+)

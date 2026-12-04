@@ -1,0 +1,57 @@
+# 컴포넌트 명세 — 폼 · 입력 · 액션 (17종)
+
+대상: `button`, `button-group`, `input`, `input-group`, `input-otp`, `textarea`, `label`, `field`, `checkbox`, `radio-group`, `switch`, `slider`, `native-select`, `select`, `combobox`, `calendar`, `date-picker`.
+
+## 공통 불변식
+
+- 반경: 컨트롤 전역 `var(--sp-radius-control)` (기본 `2px`, `sharp` 모드 `0px`). 슬라이더·스위치 썸 `var(--sp-radius-thumb)` (`1px`). 바(Bar) 일체형 사이즈(`bar`, `bar-sm`, `bar-icon`, `flush`)는 `rounded-none border-y-0`.
+- 높이 리듬 및 동일 행 높이 일치: `xs` `24px`, `sm` `28px`, `default` `32px`(폼·단일 행 기본값), `lg` `36px`, `bar` `100%`(`h-full`). 같은 행에 배치되는 `Input`·`InputGroup`·`InputOtp`·`Select`·`Combobox`·`DatePicker`·`Button`은 반드시 동일한 높이 토큰(기본 `32px`, 툴바 내부 `36px` `h-9`)으로 맞추며, 다줄 `Textarea` 옆에 단줄 `Button`을 나란히 배치하지 않습니다.
+- 수직 중앙 정렬: 텍스트와 SVG 아이콘이 함께 들어가는 모든 액션·입력 보조 요소는 `leading-none`과 `[&_svg]:block [&_svg]:shrink-0`을 적용해 한글 베이스라인 편차를 제거합니다.
+- 포커스 및 호버: 테두리(`border`)가 있는 모든 컨트롤은 `outline-none`으로 전역 아웃라인을 끄고 외부 `ring-1` 중첩 없이 **`focus-visible:border-ring` `1px` 단독**으로 포커스를 표시합니다. 바 셀(`Button` · `Toggle`의 `bar`, `bar-sm`, `bar-icon`)과 `ButtonGroup` 안 `Button`은 이웃과 테두리를 나누므로 테두리 색은 그대로 두고 `focus-visible:ring-1 focus-visible:ring-inset` 한 줄만 씁니다(`Button`은 `focus-visible:border-ring`을 바 밖 크기에만 둡니다). 선택 · 켜짐 · 오류 상태가 테두리 색을 바꾸는 컨트롤은 `data-[state=checked]:focus-visible:border-ring`, `data-[state=on]:focus-visible:border-ring`, `aria-invalid:focus-visible:border-ring`으로 포커스 동안 포커스 테두리가 상태 색을 이깁니다. 호버 시에는 테두리 흑화(`hover:border-foreground`) 없이 배경만 미세 전환(`hover:bg-muted/60`)합니다. 오류 상태는 `aria-invalid:border-destructive`(포커스가 없을 때).
+- 터치 영역 확장: 아이콘 버튼 `icon`(`32px`), `icon-sm`(`28px`), `icon-xs`(`24px`)는 `relative` + `COARSE_POINTER_TOUCH_TARGET`(`internal/touch-target.ts`)을 가집니다. 굵은 포인터에서만 버튼 중앙에 `--sp-dim-touch-min`(`44px`) 정사각형 `::after`를 두므로 크기와 무관하게 히트 영역이 `44px` 이상입니다. 예전 `-inset-2`는 `::after`의 기준이 테두리 안쪽 패딩 박스라 `1px` 테두리가 있는 `icon-xs`에서 `38px`, `icon-sm`에서 `42px`에 그쳤습니다(`docs/bug/2026-12-04-icon-touch-target-below-44px.md`). `24px` 아이콘 버튼을 나란히 둘 때는 묶음에 `COARSE_POINTER_ICON_XS_ROW_GAP`(굵은 포인터에서 `gap-5`, `20px`)을 주어 이웃 버튼의 히트 영역이 겹치지 않게 합니다. 바 높이를 채우는 셀(`bar`, `bar-sm`, `bar-icon`, `flush` 페이지네이션 링크)과 `icon-lg`(`36px`)에는 확장을 적용하지 않습니다. 이유는 `docs/ai/RULES.md` 7절을 따릅니다.
+
+## 1. Button & Button Group (`button`, `button-group`)
+
+- `variant`: `default` | `outline` | `secondary` | `ghost` | `destructive` | `signal` | `link`
+- `size`: `xs` | `sm` | `default` | `lg` | `bar` | `bar-sm` | `bar-icon` | `icon` | `icon-xs` | `icon-sm` | `icon-lg`
+- `ButtonGroup`은 `variant='default' | 'flush'`를 지원하며, 헤더·툴바 내에서는 `ButtonGroup variant='flush'`와 `Button size='bar'`를 조합해 상하 여백·상하 테두리 없는 일체형 셀을 구성합니다.
+- `bar-icon`은 `h-full w-10`(폭 `40px`) 아이콘 셀이며 `relative`만 유지하고 터치 확장 `::after`는 없습니다. 화면 오른쪽 끝에 붙는 셀(ThemeBar 프리셋 버튼 등)에 확장이 있으면 굵은 포인터에서 확장이 문서 밖으로 나가 가로로 넘칩니다.
+- 바 사이즈(`bar`, `bar-sm`, `bar-icon`)는 **4면 `border-0`이 기본**입니다. 인접 셀과의 분할선은 `className`에 `border-l border-border` 또는 `border-r border-border` 중 **한쪽만** 추가해 이중 보더를 방지합니다.
+- 둘 다 Server Component 호환이며, `Button asChild`로 `next/link`의 `<Link>`를 감싸 라우트 이동 버튼으로 사용할 수 있습니다.
+
+## 2. Field · Label · Input · Input Group · Textarea (`field`, `label`, `input`, `input-group`, `textarea`)
+
+- `FieldSet`, `FieldLegend`, `FieldGroup`, `Field`, `FieldLabel`, `FieldDescription`, `FieldError` 합성 구조를 제공합니다.
+- 다필드 폼은 `react-hook-form` + `zodResolver`로 검증하고 `FieldError errors={[form.formState.errors.fieldName]}`으로 인라인 오류(`role='alert'`)를 표시합니다. 인라인 오류가 있을 때는 중복 토스트를 띄우지 않습니다.
+
+```tsx
+<Field>
+    <FieldLabel htmlFor='ws-name' data-invalid={Boolean(errors.workspaceName)}>
+        워크스페이스 이름
+    </FieldLabel>
+    <Input id='ws-name' aria-invalid={Boolean(errors.workspaceName)} {...form.register('workspaceName')} />
+    <FieldError errors={[errors.workspaceName]} />
+</Field>
+```
+
+## 3. Input OTP (`input-otp`)
+
+- `size`: `'sm'`(`28px`) | `'default'`(`32px`, 기본값) | `'lg'`(`36px`). 기본 `size-8`(`32px`)이 `Button size='default'`(`h-8`) 및 `Input`(`h-8`)과 정확히 일치합니다.
+- 고정 길이 슬롯 배열을 유지해 중간 자리 `Backspace`/`Delete` 시 뒤쪽 숫자가 밀리지 않으며, `ArrowLeft`/`ArrowRight` 이동, `autoComplete='one-time-code'`, 6자리 클립보드 `onPaste` 일괄 입력을 지원합니다.
+
+## 4. Checkbox · Radio Group · Switch (`checkbox`, `radio-group`, `switch`)
+
+- `Checkbox`와 `RadioGroupItem`은 `rounded-[var(--sp-radius-control)]` 직각 기반(원형 금지).
+- `Switch`는 `h-5 w-9` 트랙 + `size-3.5` `1px` 반경 썸.
+
+## 5. Slider (`slider`)
+
+- `image-crop-scanner`의 `.range-edge` DNA 계승: **`h-px`(`1px`) 트랙** + `bg-signal` 채움 + `h-3.5 w-2.5` `1px` 반경 시그널 썸 + 포커스 때 썸 테두리만 `ring` 색으로 전환(`focus-visible:border-ring`, 바깥 링 없음).
+- 무손실 `PNG` 저장 시 품질 슬라이더처럼 맥락상 효력이 없는 슬라이더는 비활성 방치 대신 조건부로 생략합니다.
+
+## 6. Native Select · Select · Combobox · Calendar · Date Picker (`native-select`, `select`, `combobox`, `calendar`, `date-picker`)
+
+- `Select`: `position='popper'`(기본)에서 `SelectContent` 표면이 테두리를 포함해 트리거 폭을 최소 폭(`min-w-(--radix-select-trigger-width)`)으로 가지므로, 열린 목록의 왼쪽 · 오른쪽 끝이 트리거와 맞습니다. 최소 폭을 안쪽 뷰포트에 두면 표면 테두리만큼 `2px` 넓어집니다(`docs/bug/2026-12-04-select-list-wider-than-trigger.md`). `SelectItem` 행은 `h-7`(`28px`) `leading-none`입니다.
+- `Combobox`: 기본 `size='default'`(`32px`) 및 바 일체형 `size='bar'`를 지원합니다. `PopoverContent`는 외곽 패딩 없는 `p-0` 구조로 검색 `Input`의 `border-b`가 좌우 양끝에 밀착되며, `useId()` 기반 `aria-controls`, `role='listbox'`, `role='option'`, `aria-selected`, 키보드 탐색을 지원합니다. 옵션 행은 `h-7`(`28px`)로 고정합니다.
+- `Calendar`의 `24px` 이전 달 · 다음 달 버튼은 `COARSE_POINTER_TOUCH_TARGET`으로 굵은 포인터에서 중앙 `44px` 터치 영역을 가집니다. 테두리가 있는 원시 `button`이라 `outline-none focus-visible:border-ring`으로 포커스를 테두리 한 줄로 표시합니다.
+- `Calendar` / `DatePicker`: `DatePicker` 역시 기본 `size='default'`(`32px`) 및 `size='bar'`를 지원하며, `role='grid'`, `aria-selected`, 외부 `selected` 변경 시 표시 월 자동 동기화 및 `tabular-nums` 고정폭 표기를 제공합니다.

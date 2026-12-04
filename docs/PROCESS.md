@@ -1,0 +1,94 @@
+# PROCESS
+
+## 작업: E2E 범위 확장 · 남은 결함 정리 · 최종 패키지 묶음과 외부 소비자 검증 (완료)
+
+사용자 지시(2026-12-04): E2E 범위 확장과 남은 결함·미구현 정리를 모두 끝낸 뒤, 마지막에 패키지 `.tgz` 파일을 만들어 외부 소비자 검증을 한다. 쇼케이스 빌드와 Playwright 는 한 번에 한 에이전트만 실행할 수 있어 E2E 관련 단계는 직렬로 진행한다.
+
+- [x] 1. 남은 결함·미구현 — `icon-xs` 터치 영역을 `RULES.md` 의 44px 규칙에 맞춤, `ScrollbarToc` 현재 위치(활성) 표시 구현, 쓰이지 않는 `buttonTopOffset` prop 정리
+- [x] 2. `packages/shadcn/components.json` 경로·alias 정리 및 실제 CLI 동작 확인 — `tailwind.css` 경로 수정. `add`용 `tsconfig` `paths`는 넣지 않기로 결정(alias import가 타입체크를 통과하면 파일 단위 `tsc` 빌드 산출물이 깨진 채 묶일 수 있음)
+- [x] 3. E2E 범위 확장(모달 계열) — `Dialog`, `AlertDialog`, `Sheet`, `Drawer`, `Command`, `ImageLightbox`, 접힌 `Sidebar` 상태의 시각·기하 검증
+- [x] 4. E2E 범위 확장(플로팅 계열) — 메뉴·팝오버·툴팁·셀렉트·콤보박스·날짜 선택·내비게이션 드롭다운·토스트 상태의 시각·기하 검증
+- [x] 5. E2E 범위 확장(`data-radius='sharp'`) — 라우트 7 x 뷰포트 5 스냅샷과 반경 기하 단언. `sharp`가 기본 팔레트에서 무시되던 토큰 명시도 결함을 `scripts/build-tokens.ts`에서 수정(반경 기본값을 `:root` 단독 규칙으로 분리)
+- [x] 6. 독립 리뷰 및 지적 사항 반영 — 제품 코드·테스트 2개 관점 지적 7건 중 6건 수정(`ScrollbarToc` 문서 끝 헤딩 활성, 숨은 토스트 닫기 탭, `MessageScroller`·첨부 칩 터치 영역 겹침, `HoverCard` 공허한 테스트, 누락된 툴팁 대상), 1건은 문서 정리로 7번에서 처리. 이어서 결정 대기로 남았던 일관성 결함 3건(포커스 표시 한 줄, `NavigationMenu` 드롭다운 왼쪽 정렬·28px, `Command` 항목 28px) 수정과 키보드 포커스 E2E 131건 추가
+- [x] 7. 통합 — `ROADMAP.md`·`HANDOFF.md`·`llms.txt`·`AGENTS.md`·`CHANGELOG.md`·`docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`·테스트 부채 문서 동기화. 최종 통과: `tokens:build`(생성물 변화 없음), `format:check`, `typecheck`, `lint`, `verify`(컴포넌트 81종 · TS/TSX 207개 · 문서 84개 위반 0건), `bun test` 173 pass, `build:packages`, `test:e2e` 1560 pass(프로덕션 빌드 포함), `test:e2e:ci` 1265 pass
+- [x] 8. 최종 패키지 묶음 — `bun run pack:packages`가 `dist/packages/`에 `.tgz` 3개 생성(`sharpning-css-0.1.0.tgz` 12,180바이트, `sharpning-shadcn-0.1.0.tgz` 204,810바이트, `sharpning-native-0.1.0.tgz` 14,331바이트). `bun run test:consumer`가 `fixtures/consumer-next` 템플릿을 임시 디렉터리에 복사해 `.tgz` 설치 → 타입체크 → `next build --webpack` → 산출물 검사 → `next start` HTTP 확인 → Playwright 계산 스타일 확인까지 통과(전 게이트 통과 뒤 마지막에 실행)
+
+남은 결정(사용자 확인 필요): `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 11절(예: `@sharpning/native`의 `react-native` peer를 선택 사항으로 둘지, 오류 필드의 포커스 표시 정책), 공개 배포 여부와 라이선스, Git 저장소화. 저장소 밖 스크래치 디렉터리에 임시 프로젝트 약 15GB가 남아 있으며 삭제 명령이 권한에서 거부돼 지우지 못했다.
+
+## 작업: ROADMAP Phase 6 · 8 · 9 병렬 진행 (완료)
+
+`docs/ROADMAP.md`의 Phase 6(패키지 빌드·배포 파이프라인), Phase 8(Playwright 시각 회귀·기하 E2E), Phase 9(React Native 프리미티브)를 워크플로 병렬 트랙으로 진행한다. Phase 7(원본 3개 프로덕트 역이식)은 `bblog`(`vercel`)·`image-crop-scanner`(`prod`)·`R-BMS`(`dev`) 배포 브랜치를 수정하는 작업이라 이번 실행에서 제외했다. 작업을 마친 뒤 사용자가 현재 목적은 Sharpning 자체이며 원본 프로덕트 갱신이 아니라고 확정해 Phase 7은 범위 밖으로 보류한다(`docs/feedback/2026-12-04-sharpning-is-the-goal-not-source-product-update.md`).
+
+트랙별 파일 소유권: 루트 `package.json`·`tsconfig.json`·`bun.lock`·`scripts/verify-system.ts`·공유 문서(`llms.txt`, `HANDOFF.md`, `ROADMAP.md`, `AGENTS.md`)는 메인 세션(통합 단계)만 수정한다.
+
+- [x] 0. 사전 조사 및 계획 등록 — 로드맵·핸드오프·검증 게이트 확인, 트랙 분해와 파일 소유권 확정
+- [x] 1. 의존성 사전 설치 — `@playwright/test@1.65.2` + Chromium(`apps/showcase`), `react-native@0.88.1`·`react@19.3.0`·`@types/react`(`packages/native`), 기준선 게이트(`verify` 81종 위반 0건, `bun test` 12 pass, `format:check`, 루트 `tsc`) 통과 확인
+- [x] 2. Phase 6-1 `@sharpning/css` 단일 번들·레이어 배포 검증 및 `exports`/`files` 확정 — `scripts/build-css.ts` 결정적 연결 번들(`dist/sharpning.css`), 번들 서브패스 3종 추가, tarball 14개 서브패스 해석 확인
+- [x] 3. Phase 6-2 `@sharpning/shadcn` 레지스트리 JSON 빌드(`scripts/build-registry.ts`) 및 `tsc` ESM·타입 빌드 — 컴포넌트 81 + 지원 모듈 7 + 테마 1 아이템, 스크래치 소비자에서 `shadcn add`(로컬 파일·URL) 전 아이템 설치 및 `tsc` 통과 확인
+- [x] 4. Phase 9 `@sharpning/native` 프리미티브 7종(`SpButton`, `SpCard`, `SpInput`, `SpBadge`, `SpSectionRow`, `SpTabs`, `SpEmpty`) 및 일관성 테스트 — `SpThemeProvider`/`useSpTheme`, 순수 스타일 빌더, 불변식 테스트 50건
+- [x] 5. Phase 6-3 `@sharpning/native` ESM + `.d.ts` 패키징 및 `exports` 검증 — `tsc` 빌드와 상대 import `.js` 보정, 서브패스 exports, 패키징 테스트 13건
+- [x] 6. Phase 6-4 SemVer 릴리스 스크립트 및 CI 워크플로 — `scripts/release.ts`(기본 dry-run, publish 미구현), `CHANGELOG.md`, `.github/workflows/ci.yml`(verify + e2e 잡)
+- [x] 7. Phase 8 Playwright 인프라, DOM 기하 단언, 뷰포트×프리셋 스냅샷, 인터랙션 E2E — 스냅샷 140·기하 144·하이드레이션 1·인터랙션 42건, 실제 결함 6건 수정(`docs/bug/2026-12-04-*`)
+- [x] 8. 통합 — 루트 스크립트·`tsconfig`·`.prettierignore` 연결, `verify-system.ts` 검사 대상에 `packages/native`·`apps/showcase/e2e` 추가, `scripts/editor-history.test.ts` 추가, 전 게이트 통과(`verify` 180개 파일 위반 0건, `bun test` 124 pass, `test:e2e` 327 pass)
+- [x] 9. 독립 리뷰 및 지적 사항 반영 — 5개 관점 리뷰와 반증 검증으로 지적 40건 중 확인 34 · 개연성 4 · 반증 2건 판정, 반증 2건을 뺀 38건과 사전 인지 2건(ArticleFilter 접근성 이름, fitted 탭 줄바꿈) 수정. 통합 단계에서 `theme.css` 토큰 import를 패키지 지정자로 변경(pkg-3), `.gitignore` vendor dist 예외(R1), `/developer-portal` 보조 바 내비게이션 라벨 줄바꿈 수정, `scripts/lib/is-record.ts` 공용화 처리
+- [x] 10. 문서 동기화 및 최종 게이트 — `ROADMAP.md`, `HANDOFF.md`, `llms.txt`, `AGENTS.md`, `CHANGELOG.md`, 컴포넌트 명세·`RULES.md`·`CHECKLIST.md`, `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`, `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/bug/2026-12-04-*` 14건 정리. 최종 통과: `tokens:build`(생성물 변화 없음), `format:check`, `typecheck`, `lint`, `verify`(컴포넌트 81종 · TS/TSX 186개 · CSS 8개 · 문서 61개 위반 0건), `bun test` 145 pass, `build:packages`, `test:e2e` 396 pass(프로덕션 빌드 포함), `test:e2e:ci` 256 pass
+
+남은 결정(사용자 확인 필요): 공개 배포 여부와 라이선스, Git 저장소화(기준 이미지 약 26MiB 보관 방식 포함). Phase 7은 범위 밖으로 보류했고 다음 작업은 `docs/ROADMAP.md` 후속 과제 중 Sharpning 안에서 끝나는 일에서 고른다. 근거는 `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`와 `docs/ROADMAP.md` 후속 과제 절에 있다.
+
+## 작업: Sharpning 전체 감사 교정 및 표준화 페이즈 진행 (완료)
+
+`R-BMS`와 `image-crop-scanner`의 웹페이지·디자인 언어를 통합하는 `sharpning` 저장소의 빌드·CSS·Next.js(SSR/CSR)·shadcn 66종 컴포넌트·FSD 구조·AI 문서 결함을 전수 교정하고, 실동작 쇼케이스와 검증 파이프라인을 완성한다.
+
+- [x] 1. 전체 감사 진단 및 작업 기준 수립 — `R-BMS`, `image-crop-scanner`, `sharpning`, `llm-rules` 대조 완료 및 6대 구조 결함 식별 (`docs/PROCESS.md`)
+- [x] 2. 워크스페이스 · 토큰 파이프라인 · CSS 캐스케이드 계층 교정 — `@sharpning/*` 워크스페이스 연결, `theme.css`의 `@source './components'` 추가 및 중복 `@import 'tailwindcss'` 제거, `packages/css` `@layer base/components` 분리, `.sp-reticle` 4코너 복원, 전 워크스페이스 `typecheck` 통과
+- [x] 3. `packages/shadcn` 66종 컴포넌트 SSR/CSR 경계 · 프리미티브 · 접근성 교정 — 원시 `Radix*.Root` 재export 0건 달성, `CodeBlock` 서버 컴포넌트 전환(`CodeBlockCopy` 리프 분리), `Pagination` 합성 서버 컴포넌트화, `Label`/`Attachment` 클라이언트 경계 보정, `Typography` 시맨틱 태그 매핑, `InputOtp`·`DataTable`·`Calendar`·`Command`·`Combobox`·`ResizableSplit`·`Sidebar`·`Breadcrumb`·`Drawer` 버그 및 WAI-ARIA 수정 완료
+- [x] 4. `apps/showcase` FSD · Next.js App Router(RSC/CSR) 정석 재설계 및 실동작 고도화 — 거대 클라이언트 모놀리스 및 다중 export 해체, 13개 `*.client.tsx` 최소 리프 분리, 반응형·영속 `ThemeSwitcher`, `react-hook-form`+`zodResolver` 설정·초대 폼, 드래그앤드롭·다중 탭 보정 스튜디오 구현 및 전수 `typecheck` 통과
+- [x] 5. AI-Driven `docs/` 전면 정정 및 표준화 — `nextjs-shadcn.md` SSR/CSR 가이드 재작성, `PROVENANCE.md`·`SHOWCASE-BLUEPRINTS.md`·`RULES.md`·`DECISION-MATRIX.md`·`EXTENDING-SHADCN.md`·어댑터·컴포넌트 명세·`llms.txt` 동기화 완료
+- [x] 6. 자동 검증 게이트(`scripts/verify-system.ts`) 및 `bun:test` 고도화 — 문자열 리터럴 제외 렉서 주석 검사, 원시 Radix 재export·`*.client.tsx`·SFC 다중 export·`@layer`/`@source` 게이트 추가 및 테스트 5건 통과
+- [x] 7. 통합 검증 및 마무리 — `tokens:build`, `format:check`, 루트·패키지·쇼케이스 `typecheck`, `eslint`, `bun test`(5 pass), `bun run verify`(컴포넌트 66종·TS/TSX 109개·CSS 7개·문서 26개 위반 0건), `next build --webpack` 프로덕션 정적/서버 빌드 및 Tailwind v4 CSS 번들 생성 확인 완료
+
+기준 문서: `AGENTS.md`, `docs/llms.txt`, `R-BMS/docs/acknowledge/design.md`, `R-BMS/docs/web/2026-10-14-design-direction.md`, `image-crop-scanner/docs/memory/edge-design.md`, `/Users/hyunseokbyun/development/llm-rules/docs/claudecode/rules/{core,common,frontend,fsd,comments}.md`
+
+## 작업: 시각 정밀도 · 바(Bar) 크롬 · 정렬 · 패딩 9개 항목 표준화 (완료)
+
+사용자 리뷰에서 확인된 리사이저 폭, 동일 행 컨트롤 높이 일치, 텍스트+아이콘 중앙 정렬, 카드 패딩 및 구분선 밀착, 탭·토글 경계 가시성, 토스트 수평 정렬, 헤더·툴바·페이지네이션·탭 바 `h-full` 무여백 규칙 등 9개 항목을 코드와 AI 문서 전반에 반영한다.
+
+- [x] 1. 작업 계획 등록 — 9개 교정 항목을 `docs/PROCESS.md` 체크리스트로 구조화
+- [x] 2. 토큰 및 순수 CSS(`packages/css`) 보정 — 라이트/다크 경계선 가시성 보강, `.sp-tabs` 좌우 패딩 제거 및 셀 경계 추가, `.sp-segmented` 테두리 가시화, `.sp-toast` 수평 정렬, `.sp-btn[data-size='bar']` 일체형 바 버튼 및 `leading-none` 정렬 반영
+- [x] 3. `packages/shadcn` 컴포넌트 교정 — `ResizableSplit` `1px`/`2px` 선택(`handleWidth`), 컨트롤 기본 높이 `h-8`(32px) 통일(`InputOtp`, `Combobox`, `DatePicker`, `ToggleGroup`), 아이콘+텍스트 `leading-none` 중앙 정렬(`Button`, `Attachment`, `Badge` 등), `TabsList` `px-0` 및 셀 구분선, `ToggleGroup` 가시적 테두리 및 `flush` 변형, `Toaster`/`Tooltip` 수평 정렬, `Button`/`Toggle`/`Pagination`/`Menubar`/`NavigationMenu` 바 일체형(`bar`/`flush`) 지원
+- [x] 4. `apps/showcase` 전 화면 적용 — 홈 카드 `p-0` 및 구분선 양끝 밀착(Image 4), `ThemeBar`·`PaasConsole`(헤더·필터·페이지네이션·탭)·`AiWorkbench`(프롬프트+실행 버튼 높이 일치 및 헤더)·`WorkspaceSettings`(OTP+검증 버튼 높이 일치 및 풀블리드 구분선)·`MediaStudio`(인스펙터 패딩 제거 및 메뉴바)·`DeveloperPortal` 일괄 반영
+- [x] 5. AI 디자인 가이드 및 `docs/feedback/` 문서화 — `RULES.md`, `DECISION-MATRIX.md`, `HARNESS-CONTRACT.md`, `CHECKLIST.md`, `layouts-and-states.md`, `components/*.md`에 9개 시각·구조 규칙 명문화 및 `docs/feedback/` 기록 생성
+- [x] 6. 검증 게이트(`verify-system.ts`) 보강 및 빌드 확인 — `w-1` 두꺼운 리사이저·토스트 수직 적층·탭 패딩·버튼 중앙 정렬 안티패턴 검사 추가 후 `format:check`, `lint`, `typecheck`, `verify`, `bun test`, `bun run build` 통과 확인
+
+기준 문서: `AGENTS.md`, `docs/ai/RULES.md`, `docs/patterns/layouts-and-states.md`
+
+## 작업: 1px 선 일원화 · 최소 헤더 · 반응형(380px~3840px) 밀도 · 포커스/호버 정밀화 10개 항목 (완료)
+
+2차 시각 검수에서 확인된 전 구간 `1px` 선 통일, 활성 버튼 상하 보더 정합성, 바 버튼 무간격 통합 및 아이콘·드롭다운 최소화, 모바일 상하/태블릿·PC 좌우 배치, `380px~3840px`(QHD/UHD) 전 해상도 공백 해소, 마지막 탭 우측 보더 제거, 절제된 호버, `1px` 포커스 아웃라인, 단일 헤더 및 `1자` 수직선 정렬을 반영한다.
+
+- [x] 1. 작업 계획 등록 및 토큰·브레이크포인트 갱신 — 전 프리셋 단일 `--sp-border` `1px` 대비 통일 및 `xs(380px)`~`5xl(3840px)` 브레이크포인트·바 열 폭 토큰 생성
+- [x] 2. `packages/css` · `packages/shadcn` 정밀 교정 — 모든 구분선·리사이저·탭 인디케이터·포커스 아웃라인 `1px` 고정(`ring` 중첩 제거), 호버 시 테두리 흑화 제거(배경만 미세 전환), 마지막 탭/버튼탭 `last:border-r-0`, 활성 셀 상하 `1px` 보더 일치, `Questionnaire` 태블릿·PC 좌우 배치 적용
+- [x] 3. 헤더 최소화 및 `1자` 수직선 관통 정렬 — `ThemeSwitcher` 아이콘 클릭 전환(Dark/Light) + 프리셋 `DropdownMenu` 최소화 및 무간격(`gap-0`) 통합, 중복 2단 헤더 제거 및 상하 바 열 트랙(`256px` 스파인 등) 일직선 정렬
+- [x] 4. 전 시안 `380px~3840px`(Mobile~QHD~UHD) 다단 밀도 개편 — 홈 허브, `/workspace-settings`(다단 헤어라인 격자 전환), `/paas-console`(와이드 우측 쿼터·상태 레일 병렬화), `/ai-workbench`, `/media-studio`, `/developer-portal` 고해상도 공백 해소
+- [x] 5. AI 디자인 가이드 및 `docs/feedback/` 문서화 — 10개 규칙을 `AGENTS.md`, `RULES.md`, `DECISION-MATRIX.md`, `HARNESS-CONTRACT.md`, `CHECKLIST.md`, 패턴·컴포넌트 문서 및 `docs/feedback/`에 명문화
+- [x] 6. 검증 게이트 강화 및 통합 빌드 확인 — `verify-system.ts`에 `2px` 포커스 중첩·`hover:border-foreground`·`w-0.5` 리사이저·말단 탭 보더 차단 규칙 추가 후 전 검증 및 `next build` 통과 확인
+
+## 작업: Sticky 헤더 제어 · 맥락별 탭 말단 보더 · 이중 보더(Double Border) 방지 마무리 (완료)
+
+최종 검수에서 확인된 최상단 `sticky` 및 모바일 헤더 높이·중첩 제어, 배치 장소(오픈형 바 vs 내장형 컨테이너)에 따른 마지막 탭 `border-r` 분기, 이중 보더(`2px` 겹침) 원천 차단을 코드와 가이드라인에 반영한다.
+
+- [x] 1. 이중 보더 및 `sticky` 구간 전수 점검 — `button`(`size='bar*'` 잔존 `border-x`), `item`(`last:border-b-0` 누락), `coverage-matrix` 격자 경계, 모바일 서브바 `sticky` 중첩 지점 식별
+- [x] 2. 토큰 · CSS · shadcn · 쇼케이스 수정 — 모바일 컴팩트 헤더(`40px`) 및 최상단 단일 `sticky` 적용, `size='bar*'` 기본 `border-0` 전환으로 이중 보더 제거, `TabsList`(`variant='bar' | 'fitted'`) 맥락별 말단 `border-r` 분기 반영
+- [x] 3. AI 디자인 가이드 및 `docs/feedback/` 명문화 — Sticky 중첩 예산·모바일 헤더 높이, 장소별 말단 `border-r` 판별 기준, 단일 경계 소유(이중 보더 금지) 3대 규칙 문서화
+- [x] 4. 검증 게이트 보강 및 최종 빌드 확인 — `verify-system.ts` 갱신 후 `tokens:build`, `format:check`, `lint`, `typecheck`, `verify`, `bun test`, `bun run build` 통과 확인
+
+## 작업: bblog · scrollbar-toc 통합 고도화, 2D 물리 VirtualScroll, 마이크로 애니메이션, 스크롤/2단 헤더 정밀화 및 Handoff 문서화 (완료)
+
+`bblog` 및 `scrollbar-toc` 컴포넌트 15종을 Sharpning 디자인 시스템 규격으로 이식·고도화하고, 2D 관성 물리 `VirtualScroll`, 전사 마이크로 모션, `data-scroll-behavior="smooth"`, `1px` 상단 스크롤 제거, 2단 헤더-사이드바 헤더 높이 일치 및 차기 페이즈/핸드오프 문서를 완결한다.
+
+- [x] 1. `scrollbar-toc` 로컬 벤더 의존성 연결 및 워크스페이스 구성
+- [x] 2. 토큰 확장(`sub-bar-height`, 마이크로 모션), 전사 애니메이션, `data-scroll-behavior="smooth"`, `1px` 상단 스크롤 제거 및 2단 헤더-사이드바 높이 일치
+- [x] 3. `code-block` 구문 하이라이팅 고도화 및 `bblog`/`scrollbar-toc` 신규 15종 컴포넌트 구현 (총 81종)
+- [x] 4. `06 기술 블로그 & 마크다운 스튜디오 (/tech-blog)` 시안 구현 및 전역 `VirtualScroll`/`GoToTop` 연결
+- [x] 5. AI 가이드·카탈로그·`PROVENANCE`·`ROADMAP.md`·`HANDOFF.md`·`llms.txt` 정비
+- [x] 6. 검증 게이트 강화, 물리 엔진·마크다운 파서 단위 테스트 추가 및 전 게이트·프로덕션 빌드 확인

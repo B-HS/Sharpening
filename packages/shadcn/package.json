@@ -1,0 +1,60 @@
+{
+    "name": "@sharpning/shadcn",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "sideEffects": [
+        "*.css"
+    ],
+    "files": [
+        "dist",
+        "components",
+        "internal",
+        "lib",
+        "theme.css",
+        "registry.json"
+    ],
+    "scripts": {
+        "build": "bun run build:registry && bun run build:lib",
+        "build:registry": "bun run ../../scripts/build-registry.ts",
+        "build:lib": "tsc -p tsconfig.build.json && bun run ../../scripts/build-registry.ts --fix-lib-imports",
+        "prepack": "bun run build"
+    },
+    "exports": {
+        "./theme": "./theme.css",
+        "./theme.css": "./theme.css",
+        "./registry": "./registry.json",
+        "./components/*": {
+            "types": "./dist/components/*.d.ts",
+            "default": "./dist/components/*.js"
+        },
+        "./lib/*": {
+            "types": "./dist/lib/*.d.ts",
+            "default": "./dist/lib/*.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "peerDependencies": {
+        "@sharpning/css": "workspace:^",
+        "class-variance-authority": "^0.7.1",
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.0.0",
+        "radix-ui": "^1.0.0",
+        "react": "^19.0.0",
+        "scrollbar-toc": "^1.0.3",
+        "sonner": "^2.0.0",
+        "tailwind-merge": "^3.0.0"
+    },
+    "devDependencies": {
+        "@sharpning/css": "workspace:*",
+        "@types/react": "^19",
+        "class-variance-authority": "^0.7.1",
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.84.0",
+        "radix-ui": "^1.8.1",
+        "react": "19.3.0",
+        "scrollbar-toc": "file:../../vendor/scrollbar-toc",
+        "sonner": "^2.0.8",
+        "tailwind-merge": "^3.7.2"
+    }
+}

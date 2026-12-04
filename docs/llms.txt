@@ -1,0 +1,107 @@
+# Sharpning Design System — llms.txt
+
+> 초저반경(구조 0px / 컨트롤 2px), 무그림자 표면, OKLCH 3단 깊이, 고밀도 `1px` 헤어라인 격자 디자인 시스템 (81종 컴포넌트 · 6종 실전 시안 · 패키지 `.tgz` 3종 · Playwright E2E 1560건).
+> 기본 프리셋: `data-palette='neutral'`, `data-theme='dark'`, `data-radius='micro'` (1급 프리셋: `warm`, `light`, `sharp`).
+
+## 상황별 필독 라우팅
+
+- 처음 진입하는 모든 AI 하네스 · 새 세션: `AGENTS.md` -> `docs/HANDOFF.md` -> `docs/PROCESS.md` -> `docs/ai/HARNESS-CONTRACT.md` -> `docs/ai/RULES.md`
+- 다음 단계 계획 · 후속 과제 확인: `docs/ROADMAP.md` -> `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`(미결 사항 11절) -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`(미결 사항 6절)
+- 설계 근거·출처 확인: `docs/foundations/PROVENANCE.md` -> `docs/tokens.json`
+- 새 페이지 설계 시: `docs/ai/DECISION-MATRIX.md` -> `docs/patterns/SHOWCASE-BLUEPRINTS.md`
+- Next.js App Router + shadcn/ui 프로젝트 (SSR/CSR 경계 필독): `docs/adapters/nextjs-shadcn.md` -> `docs/components/CATALOG.md`
+- 에디토리얼·마크다운·2D 물리 스크롤·TOC 컴포넌트: `docs/components/editorial-and-scroll.md`
+- Non-shadcn 웹(HTML/Nuxt/Svelte): `docs/adapters/nuxt.md` 또는 `docs/adapters/svelte.md` -> `packages/css/sharpning.css`
+- React Native / Expo 프로젝트: `docs/adapters/react-native-expo.md` -> `packages/native/tokens.ts`(소비는 `@sharpning/native/tokens`, 빌드 산출물 `dist/tokens.js`)
+- 패키지 빌드 · tarball 설치 · 릴리스: `docs/adapters/nextjs-shadcn.md`(shadcn 레지스트리 · 패키지 설치), `docs/adapters/react-native-expo.md` 1-1절(`@sharpning/native` 패키징) -> `bun run build:packages` -> `scripts/release.ts`(`bun run release`) -> `CHANGELOG.md` -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 2~3절
+- 패키지 묶음(`.tgz`) · 외부 소비자 설치 검증: `bun run pack:packages`(`scripts/pack-packages.ts`, 산출물 `dist/packages/*.tgz`) -> `bun run test:consumer`(`scripts/consumer-smoke.ts`, 템플릿 `fixtures/consumer-next`) -> `docs/adapters/nextjs-shadcn.md` 패키지 방식 검증 절 -> 실패 원인은 `docs/bug/2026-12-04-consumer-fixture-masks-missing-peers.md`, 남은 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-1절
+- E2E(Playwright 스냅샷·기하·인터랙션) 검증 · 실패 분석: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` -> `bun run test:e2e:ci` / `bun run test:e2e` -> 관련 `docs/bug/2026-12-04-*.md` -> 테스트 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`
+- 향후 새 shadcn/ui 컴포넌트를 추가할 때: `docs/ai/EXTENDING-SHADCN.md`(이 저장소 안에서 `shadcn add`를 실행하지 않는 이유는 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 9절)
+- 구현 완료 전 자가 점검: `docs/ai/CHECKLIST.md` + `scripts/verify-system.ts`
+
+## 전체 문서 목록
+
+- `AGENTS.md`: AI 에이전트 루트 진입점
+- `CLAUDE.md`: Claude Code 진입점 (`AGENTS.md` 및 `docs/llms.txt` 연결)
+- `docs/HANDOFF.md`: 멀티 하네스·새 세션 즉시 재개용 핸드오프 기준 문서
+- `docs/ROADMAP.md`: 검증 이후 차기 페이즈 로드맵(Phase 6 · 8 · 9 완료 요약, Phase 7 보류 사유, 후속 과제)
+- `docs/PROCESS.md`: 진행 중·누적 작업 체크리스트
+- `CHANGELOG.md`: Keep a Changelog 형식 변경 이력(`scripts/release.ts`가 `[Unreleased]`를 릴리스 섹션으로 옮김)
+- `docs/tokens.json`: 기계 판독용 전체 토큰 사전 (OKLCH + HEX + 치수 + 모션 + 불변식)
+- `docs/ai/HARNESS-CONTRACT.md`: 멀티 하네스 일관성 실행 계약 및 드리프트 방지표
+- `docs/ai/RULES.md`: 디자인·모션·스크롤·2단 헤더·CSS 계층·SSR/CSR·코드 절대 불변식
+- `docs/ai/DECISION-MATRIX.md`: 레이아웃·Server/Client 경계·컴포넌트 선택 의사결정 트리
+- `docs/ai/CHECKLIST.md`: 코드 생성 완료 전 자가 검증 체크리스트
+- `docs/ai/EXTENDING-SHADCN.md`: 신규 shadcn/ui 컴포넌트 10단계 자동 변환 프로토콜
+- `docs/adapters/nextjs-shadcn.md`: Next.js 16 App Router + Tailwind v4 + shadcn/ui 및 SSR/CSR 정석 경계 가이드
+- `docs/adapters/nuxt.md`: Nuxt + shadcn-vue / 순수 CSS 어댑터 가이드
+- `docs/adapters/svelte.md`: SvelteKit + shadcn-svelte / 순수 CSS 어댑터 가이드
+- `docs/adapters/react-native-expo.md`: React Native + Expo 네이티브 토큰·스타일 변환 가이드
+- `docs/foundations/PROVENANCE.md`: `R-BMS` · `image-crop-scanner` · `bblog` · `scrollbar-toc` · `llm-rules` 원본 근거 대장
+- `docs/foundations/design-tokens.md`: 컬러·깊이·타이포·치수·반경·그림자·마이크로 모션 파운데이션 명세
+- `docs/patterns/layouts-and-states.md`: 6종 레이아웃, 2D 물리 스크롤, Sticky/2단 헤더 및 State Triad 패턴
+- `docs/patterns/SHOWCASE-BLUEPRINTS.md`: 6종 실전 시안 아키타입 및 Server/Client 경계 블루프린트
+- `docs/components/CATALOG.md`: 81종 전체 컴포넌트 인덱스 (shadcn JSX + Non-shadcn `.sp-*` 병기)
+- `docs/components/forms-and-actions.md`: 폼·입력·액션 17종 상세 명세
+- `docs/components/layout-and-navigation.md`: 레이아웃·내비게이션 12종 상세 명세
+- `docs/components/data-display-and-typography.md`: 데이터 표시·타이포그래피 11종 상세 명세
+- `docs/components/overlays-and-feedback.md`: 오버레이·피드백·상태 18종 상세 명세
+- `docs/components/ai-and-observability.md`: AI·대화·관측 8종 상세 명세
+- `docs/components/editorial-and-scroll.md`: 에디토리얼·마크다운·2D 물리 스크롤·커뮤니티 15종 상세 명세
+- `docs/acknowledge/2026-12-03-initial-architecture.md`: 초기 설계 및 프리셋 결정 기록
+- `docs/acknowledge/2026-12-03-rsc-boundary-refactor.md`: Next.js Server/Client 경계 재설계 및 FSD 단일 책임 정립 기록
+- `docs/acknowledge/2026-12-03-full-audit-standardization.md`: Tailwind v4 캐스케이드·`@source` 스캔·컴포넌트 표준화 교정 기록
+- `docs/acknowledge/2026-12-03-visual-precision-and-bar-chrome.md`: 시각 정밀도·바(Bar) 크롬·정렬·패딩 9개 항목 표준화 기록
+- `docs/acknowledge/2026-12-03-bblog-expansion-motion-and-virtual-scroll.md`: `bblog`·`scrollbar-toc` 15종 통합, 2D 물리 `VirtualScroll` 및 전사 마이크로 모션 기록
+- `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`: Phase 6 · 8 · 9 패키징 · 릴리스 · CI · E2E · 네이티브 프리미티브 결정 기록과 사용자 결정 대기 항목(일부는 후속 라운드에서 해소 표시)
+- `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`: 터치 영역 · `ScrollbarToc` 활성 판정 · 메뉴 행 높이 · 포커스 한 줄 · `sharp` 토큰 수정과 매트릭스 · 오버레이 캡처 · `components.json` · `.tgz`와 소비자 검증 결정 기록과 사용자 확인 대기 항목(11절)
+- `docs/quality-assurance/phase-8-playwright-visual-geometry.md`: Phase 8 Playwright 스냅샷·기하·인터랙션 E2E 구성, 실행 명령, 기준 이미지 갱신 절차, 테스트 부채
+- `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`: Phase 6 · 8 · 9와 후속 라운드(E2E 범위 확장 · 소비자 검증)의 검증하지 못한 항목의 재현 조건·생략 이유·남은 위험·필요 시점, 해소된 부채
+- `docs/bug/2026-12-04-ai-workbench-sub-bar-wraps-on-mobile.md`: `/ai-workbench` 모바일 보조 헤더에서 제목이 두 줄로 접히고 명령 팔레트 버튼이 잘리는 문제 기록
+- `docs/bug/2026-12-04-article-filter-tag-combobox-missing-name.md`: `ArticleFilter` 태그 필터 콤보박스에 접근성 이름이 없는 문제와 `tagFilterLabel` 기록
+- `docs/bug/2026-12-04-attachment-row-touch-targets-overlap.md`: `Attachment` 두 줄로 접힌 첨부 칩의 제거 버튼 터치 영역이 겹치던 문제 기록
+- `docs/bug/2026-12-04-centered-dialog-half-pixel-blur.md`: `Dialog` · `AlertDialog` 가운데 정렬이 반 픽셀 위치에서 `1px` 선과 글자를 번지게 하던 문제 기록
+- `docs/bug/2026-12-04-collapsed-sidebar-footer-keycap-overflow.md`: 접힌 `Sidebar` 푸터의 `Ctrl+B` 글자가 `Kbd` 테두리 밖으로 나가던 문제 기록
+- `docs/bug/2026-12-04-command-item-row-height.md`: `Command` 팔레트에서 단축키가 있는 행이 `32px`로 다른 메뉴 행(`28px`)과 다르던 문제 기록
+- `docs/bug/2026-12-04-command-palette-escape-skips-query-clear.md`: `Command` 팔레트가 검색어가 있어도 `Escape` 한 번에 닫히던 문제 기록
+- `docs/bug/2026-12-04-consumer-fixture-masks-missing-peers.md`: 소비자 검증 템플릿이 `@sharpning/shadcn`의 peer 누락을 가리던 문제 기록
+- `docs/bug/2026-12-04-controlled-overlay-focus-not-restored.md`: `Trigger` 없이 여는 모달을 닫은 뒤 포커스가 연 요소로 돌아오지 않던 문제 기록
+- `docs/bug/2026-12-04-developer-portal-mobile-horizontal-overflow.md`: `/developer-portal` 모바일(380px) 문서 가로 오버플로 110px 기록
+- `docs/bug/2026-12-04-developer-portal-sub-bar-nav-label-wraps-on-mobile.md`: `/developer-portal` 모바일 보조 바의 내비게이션 라벨이 두 줄로 접히는 문제 기록
+- `docs/bug/2026-12-04-editor-undo-caret-jumps-to-document-end.md`: `Editor` 되돌리기 후 커서가 편집 위치가 아니라 문서 끝으로 가는 문제 기록
+- `docs/bug/2026-12-04-fitted-tabs-label-wraps-on-mobile.md`: `Tabs` fitted 탭 라벨이 좁은 폭에서 두 줄로 접히는 문제 기록
+- `docs/bug/2026-12-04-focus-indicator-double-line.md`: 포커스 표시가 테두리와 아웃라인 · 링으로 두 줄이거나 아예 없던 문제와 한 줄 통일 기록
+- `docs/bug/2026-12-04-icon-touch-target-below-44px.md`: 굵은 포인터에서 아이콘 버튼 터치 영역이 `44px`에 못 미치고 이웃 버튼과 겹치던 문제 기록
+- `docs/bug/2026-12-04-image-lightbox-counter-wraps-on-mobile.md`: `ImageLightbox` 헤더 카운터가 `380px`에서 두 줄로 접히던 문제 기록
+- `docs/bug/2026-12-04-image-lightbox-nav-button-jumps-on-press.md`: `ImageLightbox` 이전/다음 버튼이 누르는 순간 아래로 튀는 문제 기록
+- `docs/bug/2026-12-04-image-lightbox-nav-buttons-cover-image.md`: `ImageLightbox` 이전/다음 버튼이 이미지 좌우 가장자리를 덮던 문제 기록
+- `docs/bug/2026-12-04-media-image-skeleton-stuck-after-hydration.md`: `MediaImage` 하이드레이션 전에 로드되거나 실패한 이미지가 스켈레톤에 머무는 문제 기록
+- `docs/bug/2026-12-04-menu-row-height-inconsistent.md`: 메뉴 · 목록 행 높이가 항목에 따라 `24` · `26` · `28` · `32px`로 갈리던 문제 기록
+- `docs/bug/2026-12-04-message-scroller-button-covers-last-content.md`: `MessageScroller` 최신 메시지 이동 버튼과 터치 영역이 목록 끝 내용을 가리던 문제 기록
+- `docs/bug/2026-12-04-navigation-menu-dropdown-link-centered.md`: `NavigationMenu` 드롭다운 링크가 메뉴 행인데 가운데 정렬 · `32px`이던 문제 기록
+- `docs/bug/2026-12-04-overlay-close-button-misplaced.md`: `Dialog` · `Sheet` · `Drawer` 닫기 버튼이 오른쪽 위가 아니라 표면 아래 바깥에 놓이던 문제 기록
+- `docs/bug/2026-12-04-scrollbar-toc-active-unreachable-headings.md`: `ScrollbarToc` 최대 스크롤로 닿지 못하는 문서 끝 헤딩이 활성이 되지 않던 문제 기록
+- `docs/bug/2026-12-04-scrollbar-toc-indicator-overlaps-content.md`: `/tech-blog` `ScrollbarToc` 인디케이터가 본문 우측 컨트롤과 겹치는 문제 기록
+- `docs/bug/2026-12-04-scrollbar-toc-offset-and-indicator-target.md`: `ScrollbarToc` 인디케이터 클릭 불가와 `scrollOffset` 부호 문제 기록
+- `docs/bug/2026-12-04-scrollbar-toc-stale-position-after-layout-shift.md`: `ScrollbarToc` 본문 위쪽 레이아웃 변경 뒤 클릭 위치가 낡는 문제 기록
+- `docs/bug/2026-12-04-select-list-wider-than-trigger.md`: `Select` 열린 목록이 트리거보다 `2px` 넓던 문제 기록
+- `docs/bug/2026-12-04-series-strip-border-colored-block-on-wide-screens.md`: `/tech-blog` 시리즈 레일의 고해상도 보더색 빈 블록 문제 기록
+- `docs/bug/2026-12-04-series-strip-switch-covered-on-mobile.md`: `/tech-blog` 시리즈 레일 모바일 `alwaysVisible` 스위치 가림 문제 기록
+- `docs/bug/2026-12-04-sharp-radius-ignored-in-neutral-dark.md`: `data-radius='sharp'`가 기본 팔레트(`neutral-dark`)에서 컨트롤 반경을 `0px`로 바꾸지 못하던 문제 기록
+- `docs/bug/2026-12-04-toast-hidden-close-button-tappable.md`: `Toast` 접힌 더미의 숨은 뒤쪽 닫기 버튼이 탭을 받던 문제 기록
+- `docs/bug/2026-12-04-toast-stack-behind-content-visible.md`: `Toast` 접힌 더미에서 뒤쪽 토스트의 글자가 앞 토스트 위로 비치던 문제 기록
+- `docs/bug/2026-12-04-tooltip-overflows-viewport-edge.md`: `Tooltip`이 화면 가장자리 트리거에서 뷰포트 밖으로 `0.14px` 나가던 문제 기록
+- `docs/bug/2026-12-04-touch-target-expansion-horizontal-overflow.md`: 터치 영역 확장으로 굵은 포인터 기기에서 모든 라우트가 가로 8px 넘치는 문제 기록
+- `docs/feedback/2026-12-03-resizer-hairline-width.md`: 리사이저 및 모든 구분선 `1px` 단일 두께 일원화 피드백
+- `docs/feedback/2026-12-03-same-row-control-height-parity.md`: 동일 행 이종 컨트롤 높이 일치 교정 피드백
+- `docs/feedback/2026-12-03-icon-text-center-and-toast-row.md`: 텍스트+SVG 중앙 정렬 및 토스트 수평 배치 교정 피드백
+- `docs/feedback/2026-12-03-card-zero-padding-full-bleed-divider.md`: 카드·패널 외곽 `p-0` 및 구분선 양끝 밀착 교정 피드백
+- `docs/feedback/2026-12-03-flush-bar-chrome-and-visible-tab-borders.md`: 바(Bar) `h-full` 일체형 버튼·무여백 탭·다중 옵션 테두리 가시성 피드백
+- `docs/feedback/2026-12-03-unified-1px-lines-focus-and-subtle-hover.md`: `1px` 포커스 아웃라인 및 보더 흑화 없는 절제된 호버 피드백
+- `docs/feedback/2026-12-03-bar-active-border-gapless-minimal-icons.md`: 바 무간격 통합·활성 상하 보더 정합성·아이콘 최소화·말단 보더 제거 피드백
+- `docs/feedback/2026-12-03-single-header-and-collinear-vertical-lines.md`: 단일 헤더 우선 및 2단 바 `1자` 수직선 정렬 피드백
+- `docs/feedback/2026-12-03-responsive-380-to-3840-uhd-and-horizontal-options.md`: `380px~3840px` 전 해상도 밀도 최적화 및 태블릿·PC 좌우 배치 피드백
+- `docs/feedback/2026-12-03-sticky-header-and-mobile-height-budget.md`: 최상단 `sticky` 헤더 및 모바일 높이·중첩 예산 피드백
+- `docs/feedback/2026-12-03-context-aware-tab-edge-and-double-border.md`: 장소별 탭 말단 `border-r` 기준 및 이중 보더 방지 피드백
+- `docs/feedback/2026-12-03-two-tier-sidebar-header-parity-and-scroll-precision.md`: 2단 헤더-사이드바 헤더 높이 일치, `1px` 상단 스크롤 제거 및 `data-scroll-behavior` 교정 피드백
+- `docs/feedback/2026-12-04-sharpning-is-the-goal-not-source-product-update.md`: 현재 목적은 Sharpning 자체이며 원본 프로덕트 역이식(Phase 7)은 범위 밖이라는 피드백

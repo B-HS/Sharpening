@@ -1,0 +1,11 @@
+# Sharpning Design System — Claude Code Entrypoint
+
+이 저장소의 단일 AI 진입 규칙은 `AGENTS.md`와 `docs/llms.txt`입니다.
+
+1. `AGENTS.md` — 디자인 핵심 불변식, Next.js SSR/CSR 경계 원칙 및 `llm-rules` 코드 컨벤션
+2. `docs/PROCESS.md` — 진행 중·누적 작업 체크리스트
+3. `docs/llms.txt` — 전체 문서 인덱스 및 상황별 필독 라우팅
+4. `docs/ai/HARNESS-CONTRACT.md` — Read -> Decide -> Build -> Verify 표준 실행 계약
+5. `docs/foundations/PROVENANCE.md` — 모든 시각·구조·코드 결정의 파일 근거 대장
+
+작업 완료 전 반드시 `bun run verify`, `bun run typecheck`, `bun test`, `bun run format:check` 통과를 확인합니다.

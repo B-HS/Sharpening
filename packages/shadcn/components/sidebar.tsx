@@ -1,0 +1,152 @@
+'use client'
+
+import { useEffect, type ComponentProps, type FC, type ReactNode } from 'react'
+import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
+import { Slot } from 'radix-ui'
+import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
+import { cn } from '../lib/cn'
+import { Button } from './button'
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from './sheet'
+
+export type SidebarProps = ComponentProps<'aside'> & {
+    isCollapsed?: boolean
+    collapsed?: boolean
+    onToggle?: () => void
+    isMobileOpen?: boolean
+    onMobileOpenChange?: (isOpen: boolean) => void
+    hasKeyboardShortcut?: boolean
+    brand?: ReactNode
+    footer?: ReactNode
+}
+
+export const Sidebar: FC<SidebarProps> = ({
+    className,
+    isCollapsed,
+    collapsed = false,
+    onToggle,
+    isMobileOpen = false,
+    onMobileOpenChange,
+    hasKeyboardShortcut = false,
+    brand,
+    footer,
+    children,
+    ...props
+}) => {
+    const resolvedCollapsed = isCollapsed ?? collapsed
+
+    useEffect(() => {
+        if (!hasKeyboardShortcut || !onToggle) {
+            return
+        }
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'b') {
+                event.preventDefault()
+                onToggle()
+            }
+        }
+
+        window.addEventListener('keydown', handleKeyDown)
+        return () => window.removeEventListener('keydown', handleKeyDown)
+    }, [hasKeyboardShortcut, onToggle])
+
+    return (
+        <>
+            <aside
+                data-slot='sidebar'
+                data-collapsed={resolvedCollapsed}
+                className={cn(
+                    'hidden shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-180 ease-standard md:flex',
+                    resolvedCollapsed ? 'w-12' : 'w-64',
+                    className,
+                )}
+                {...props}>
+                <div data-slot='sidebar-header' className='flex h-sub-bar shrink-0 items-center gap-2 border-b border-sidebar-border px-2'>
+                    {onToggle && (
+                        <button
+                            type='button'
+                            onClick={onToggle}
+                            aria-label={resolvedCollapsed ? '사이드바 펼치기' : '사이드바 접기'}
+                            className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--sp-radius-control)] text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
+                            {resolvedCollapsed ? <PanelLeftOpen className='size-4' /> : <PanelLeftClose className='size-4' />}
+                        </button>
+                    )}
+                    {!resolvedCollapsed && <div className='min-w-0 truncate text-sm font-semibold tracking-tight text-foreground'>{brand}</div>}
+                </div>
+                <nav aria-label='주 메뉴' className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
+                    {children}
+                </nav>
+                {footer && <div className='flex h-sub-bar shrink-0 items-center border-t border-sidebar-border'>{footer}</div>}
+            </aside>
+
+            {onMobileOpenChange && (
+                <Sheet open={isMobileOpen} onOpenChange={onMobileOpenChange}>
+                    <SheetContent side='left' hasCloseButton={false} className='w-72 bg-sidebar p-0 text-sidebar-foreground md:hidden'>
+                        <SheetHeader className='h-sub-bar shrink-0 flex-row items-center justify-between gap-2 border-b border-sidebar-border py-0 pr-0 pl-3'>
+                            <SheetTitle className='min-w-0 truncate text-sm font-semibold tracking-tight text-foreground'>
+                                {brand ?? '메뉴'}
+                            </SheetTitle>
+                            <SheetDescription className='sr-only'>모바일 내비게이션 메뉴</SheetDescription>
+                            <SheetClose asChild>
+                                <Button variant='ghost' size='bar-icon' aria-label='닫기' className='border-l border-sidebar-border'>
+                                    <X className='size-4' />
+                                </Button>
+                            </SheetClose>
+                        </SheetHeader>
+                        <nav aria-label='모바일 주 메뉴' className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
+                            {children}
+                        </nav>
+                        {footer && <div className='flex h-sub-bar shrink-0 items-center border-t border-sidebar-border'>{footer}</div>}
+                    </SheetContent>
+                </Sheet>
+            )}
+        </>
+    )
+}
+
+export type SidebarNavItemProps = ComponentProps<'a'> & {
+    isActive?: boolean
+    active?: boolean
+    isCollapsed?: boolean
+    collapsed?: boolean
+    icon?: ReactNode
+    asChild?: boolean
+}
+
+export const SidebarNavItem: FC<SidebarNavItemProps> = ({
+    className,
+    isActive,
+    active = false,
+    isCollapsed,
+    collapsed = false,
+    icon,
+    asChild = false,
+    children,
+    ...props
+}) => {
+    const resolvedActive = isActive ?? active
+    const resolvedCollapsed = isCollapsed ?? collapsed
+    const fallbackLabel = typeof children === 'string' ? children : undefined
+    const Comp = asChild ? Slot.Root : 'a'
+
+    return (
+        <Comp
+            data-slot='sidebar-nav-item'
+            data-active={resolvedActive}
+            aria-current={resolvedActive ? 'page' : undefined}
+            aria-label={resolvedCollapsed ? (props['aria-label'] ?? fallbackLabel) : props['aria-label']}
+            title={resolvedCollapsed ? (props.title ?? fallbackLabel) : props.title}
+            className={cn(
+                'flex h-9 items-center gap-2.5 rounded-none px-3 text-xs leading-none font-medium transition-colors',
+                resolvedActive
+                    ? 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground'
+                    : 'text-sidebar-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground',
+                resolvedCollapsed && 'justify-center px-0',
+                className,
+            )}
+            {...props}>
+            {icon && <span className='inline-flex shrink-0 items-center justify-center [&>svg]:block [&>svg]:size-4'>{icon}</span>}
+            {!resolvedCollapsed && <span className='truncate leading-none'>{children}</span>}
+        </Comp>
+    )
+}

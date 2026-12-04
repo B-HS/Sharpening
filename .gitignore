@@ -1,0 +1,14 @@
+node_modules
+.next
+dist
+!vendor/scrollbar-toc/dist
+out
+.DS_Store
+*.tsbuildinfo
+test-results
+playwright-report
+blob-report
+.env
+.env.local
+next-env.d.ts
+*.log

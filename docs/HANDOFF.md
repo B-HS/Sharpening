@@ -1,0 +1,77 @@
+# Sharpning 세션 핸드오프 (HANDOFF)
+
+이 문서는 다른 AI 하네스(Claude Code, Codex, Cursor, Antigravity 등)나 새 세션이 현재까지의 모든 설계 결정과 검증 상태를 손실 없이 이어받기 위한 단일 기준 문서입니다.
+
+## 1. 프로젝트 목표 및 현재 도달 상태
+
+- **목표**: `R-BMS`, `image-crop-scanner`, `bblog`, `scrollbar-toc`의 웹 화면·시각 언어·에디토리얼·스크롤 컴포넌트를 단일 디자인 토큰과 `1px` 헤어라인 아키텍처로 통합한 AI-Driven 디자인 시스템(`sharpning/`) 구축.
+- **현재 상태**: **검증 단계(Phase 1 ~ Phase 5)와 Phase 6 · 8 · 9 완료**(2026-12-04). 같은 날 후속 라운드로 남은 결함 정리 · E2E 범위 확장(모달 · 플로팅 · `sharp` · 키보드 포커스) · 패키지 `.tgz` 묶음과 외부 소비자 검증까지 끝났습니다(결정과 근거는 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`). 현재 목적은 Sharpning 자체의 완성이며 Phase 7(원본 3개 프로덕트 역이식)은 범위 밖으로 보류했습니다(`docs/feedback/2026-12-04-sharpning-is-the-goal-not-source-product-update.md`). 다음 작업은 `docs/ROADMAP.md` 후속 과제 중에서 사용자가 지정합니다. 저장소는 아직 Git 저장소가 아닙니다.
+    - **토큰 SSOT**: `tokens/{palette,semantic,typography,layout}.json` -> `scripts/build-tokens.ts` -> `packages/css/tokens.css`, `packages/shadcn/theme.css`, `packages/native/tokens.ts`, `docs/tokens.json`.
+    - **컴포넌트 패키지**: `@sharpning/shadcn` **81종** (`packages/shadcn/components/*.tsx`, 내부 모듈 `packages/shadcn/internal/*`, 레지스트리 `packages/shadcn/registry.json`), `scrollbar-toc@1.0.3` 로컬 벤더 연결(`vendor/scrollbar-toc`).
+    - **실전 시안 앱 (`apps/showcase`, Next.js 16.4.6 App Router)**: 6종 시안(`/`, `/paas-console`, `/ai-workbench`, `/workspace-settings`, `/media-studio`, `/developer-portal`, `/tech-blog`)에서 81종 전체 100% 실동작 배치 완료.
+    - **패키징 (Phase 6)**: 세 패키지(`@sharpning/css`, `@sharpning/shadcn`, `@sharpning/native`)가 `bun run build:packages`로 빌드되고 `bun pm pack --cwd packages/<이름>`으로 tarball이 만들어집니다. 모두 `private: true`이며 `publish`는 구현하지 않았습니다(공개 배포 · 라이선스는 사용자 결정 대기). `@sharpning/shadcn`은 `@sharpning/css`를 `peerDependencies`로 요구합니다. 레지스트리 JSON 92개(컴포넌트 81 + 지원 모듈 9 + 테마 1 + 인덱스 1)는 `packages/shadcn/dist/r/`에 생성됩니다. `bun run pack:packages`는 세 패키지의 `.tgz`를 저장소 루트 `dist/packages/`에 만들고(`sharpning-css-0.1.0.tgz`, `sharpning-shadcn-0.1.0.tgz`, `sharpning-native-0.1.0.tgz`), `bun run test:consumer`는 `fixtures/consumer-next` 템플릿을 임시 디렉터리에 복사해 이 `.tgz` 3개를 `bun add`로 설치한 뒤 타입체크 · `next build --webpack` · 빌드 산출물 검사 · `next start` · Playwright를 실행합니다.
+    - **릴리스 · CI**: `bun run release`(`scripts/release.ts`, 기본 dry-run, lockstep SemVer), 변경 이력 `CHANGELOG.md`, `.github/workflows/ci.yml`(실제 실행기에서는 미검증).
+    - **E2E (Phase 8)**: `apps/showcase`에 Playwright 1560건(27개 파일; 스냅샷 295, 기하 985, 하이드레이션 2, 인터랙션 278)과 `test:e2e:ci`(`@visual` 제외) 1265건. 기준 이미지는 295장 약 33.54MiB이고 darwin 전용입니다. 스냅샷은 전체 페이지 `micro` 140, `sharp`(`neutral-dark`) 35, 열린 모달 · 접힌 `Sidebar` 영역 44, 열린 플로팅 표면 · 쌓인 토스트 영역 76입니다.
+    - **네이티브 (Phase 9)**: `@sharpning/native`에 `SpButton`, `SpCard`, `SpInput`, `SpBadge`, `SpSectionRow`, `SpTabs`, `SpEmpty`와 `SpThemeProvider`. 기기 · Expo에서는 실행해 보지 않았습니다.
+    - **단위 테스트**: `bun test` 173건(`packages/native` 77 + `scripts` 96, 13개 파일). `bun run verify`는 컴포넌트 81종 · TS/TSX 207개 · CSS 8개 · 문서 84개 · 위반 0건입니다. 버그 기록은 `docs/bug/` 35건입니다.
+    - **미결 사항**: 사용자 결정은 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 11절과 `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 6절(해소된 항목은 표시됨), 검증 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`(해소는 5절, 새 부채는 6절), 후속 과제는 `docs/ROADMAP.md`의 마지막 절에 있습니다.
+
+## 2. 확정된 핵심 불변식 (절대 훼손 금지)
+
+1. **시각 불변식**:
+    - 구조 반경 `0px`, 컨트롤 반경 `2px`(Sharp 모드 `0px`), 썸 `1px` (`rounded-md` 이상·장식용 `rounded-full` 금지).
+    - 굵기 `400 / 500 / 600` (`font-bold` 이상 금지), 표면 그림자 `none`(포털 오버레이·플로팅 버튼만 허용).
+    - 모든 선·리사이저(`w-px`)·슬라이더 트랙(`h-px`)·포커스 보더(`focus-visible:border-ring`, 외부 `ring-1` 중첩 금지)·탭 활성 막대는 단일 `1px` `--sp-border` 톤으로 통일.
+    - 호버 시 테두리 흑화(`hover:border-foreground`) 금지, 미세 배경 전환만 허용.
+    - 외곽 카드·패널 `p-0` + 내부 영역별 패딩으로 구분선 좌우 `100%` 밀착, 이중 보더(`2px` 겹침) 금지.
+2. **헤더 · 사이드바 · 스크롤 불변식**:
+    - 최상단 `ThemeBar`는 `sticky top-0`, 모바일 `40px`(`h-header-mobile`), 데스크톱 `44px`(`md:h-header`), **`border-b`만 소유**(`border-y`/`border-t` 금지), 내부 가로 스크롤 래퍼에 `overflow-y-hidden` 필수.
+    - **2단 헤더 + 좌측 `Sidebar` 구조에서는 좌측 `Sidebar` 헤더와 우측 2단 헤더 모두 `h-sub-bar`(`40px`)** 로 통일해 수직(`256px`)·수평(`header + sub-bar`) `1px` 직교 십자 유지.
+    - Next.js `<html>`에 `data-scroll-behavior='smooth'` 필수.
+    - 데스크톱 분할 워크벤치(`/ai-workbench`, `/media-studio`)는 `lg:h-[calc(100dvh-var(--sp-dim-header-height))] lg:overflow-hidden`으로 이중 스크롤 차단.
+    - `VirtualScroll`은 가로/세로/`alwaysVisible`, 모바일 네이티브 터치 패스스루, 마우스 휠 가로 변환 및 RAF 관성 물리 스와이프를 프레임당 React 리렌더 `0`회로 처리.
+3. **코드 · SSR/CSR · FSD 불변식**:
+    - Arrow function 전용(`function` 금지), `FC<Props>`, `useCallback`/`useMemo`/중첩 삼항 금지, 코드·CSS·JSX 내부 주석(`//`, `/*`, `{/*`) 및 이모지·아스키아트 전면 금지(공개 API 영어 JSDoc만 예외).
+    - `apps/showcase/src/app/**/{layout,page}.tsx` 및 `widgets/**`는 Server Component 유지, 클라이언트 리프는 `features/*/*.client.tsx` **1파일 1컴포넌트(SFC)**, 배럴 파일(`index.ts`) 금지.
+
+## 3. 저장소 구조 및 검증 명령어
+
+- **핵심 경로**:
+    - `tokens/` · `scripts/build-tokens.ts` — 디자인 토큰 원본 및 생성기
+    - `packages/css/` — 프레임워크 무관 순수 CSS (`@layer base / components`)와 단일 번들 `dist/sharpning.css`
+    - `packages/shadcn/` — 81종 Next.js/React/Tailwind v4 컴포넌트, `registry.json`, 빌드 산출물 `dist/`(레지스트리 `dist/r/`, 라이브러리 ESM)
+    - `packages/native/` — React Native / Expo 토큰 모듈, 프리미티브 7종(`components/`), 스타일 빌더(`styles/`), 테마(`theme/`), 불변식 · 패키징 테스트(`tests/`), 빌드 스크립트(`scripts/build-dist.ts`)
+    - `scripts/` — 빌드 · 검증 · 릴리스 · 패키지 묶음 스크립트: `build-tokens.ts`, `build-css.ts`, `build-registry.ts`, `verify-system.ts`, `release.ts`, `pack-packages.ts`(`.tgz` 3개 생성), `consumer-smoke.ts`(외부 소비자 설치 · 빌드 검증)와 각 단위 테스트, 공용 모듈 `scripts/lib/`(`collect-files`, `module-specifiers`, `json-guards`, `is-record`)
+    - `fixtures/consumer-next/` — 소비자 검증 템플릿(Next.js 앱, 루트 `workspaces` 밖, `next` · `react` · `react-dom`과 도구만 선언하고 peer는 `bun add`의 자동 설치에 맡김, 자체 Playwright 스펙 `e2e/consumer.e2e.ts`)
+    - `dist/packages/` — `bun run pack:packages`가 만드는 `.tgz` 3개(Git 무시 대상, 실행마다 이전 파일을 지움)
+    - `.github/workflows/ci.yml` — `verify` 잡(소비자 검증 단계 포함) + `e2e` 잡
+    - `CHANGELOG.md` — Keep a Changelog 형식 변경 이력(`[Unreleased]`가 비면 릴리스가 거부됨)
+    - `vendor/scrollbar-toc/` — 오프라인 재현용 패키징된 `scrollbar-toc@1.0.3`
+    - `apps/showcase/` — 6종 시안 및 81종 커버리지 검증 앱, `e2e/`(Playwright: `visual`, `geometry`, `hydration`, `interaction`, `support`, `__screenshots__`; 열린 표면 대상 목록은 `support/modal-targets.ts` · `support/floating-targets.ts`)
+    - `docs/` — AI-Driven 규칙, 어댑터, 카탈로그, 출처, 피드백, 로드맵(`docs/ROADMAP.md`), 결정 기록(`docs/acknowledge`), 버그 기록(`docs/bug`), 검증 항목과 테스트 부채(`docs/quality-assurance`)
+- **필수 검증 명령어** (`/Users/hyunseokbyun/development/sharpning` 기준):
+    1. `bun run tokens:build`
+    2. `bun run format:check`
+    3. `bun run typecheck`
+    4. `bun run lint`
+    5. `bun run verify` (`컴포넌트 81종, ... 위반 0건` 확인)
+    6. `bun test` (현재 173건, `packages/native` 77 + `scripts` 96)
+    7. `bun run build:packages` (`css` · `shadcn` · `native` 빌드, `prepack`이 같은 빌드를 호출)
+    8. `bun run build` (`next build --webpack`, macOS 샌드박스에서 Turbopack 대신 `--webpack` 사용)
+    9. `bun run test:e2e:ci` (Playwright `@visual` 제외 1265건, 서버가 없으면 빌드 후 포트 `3288`에서 직접 띄움)
+    10. `bun run test:e2e` (스냅샷 포함 전체 1560건, darwin + Chromium 전용. 의도한 시각 변경 뒤에는 서버를 내리고 `bun run test:e2e:update`로 기준 이미지를 갱신한 뒤 다시 실행)
+    11. `bun run pack:packages` (`prepack` 빌드 포함으로 `dist/packages/`에 `.tgz` 3개 생성, 경로 · 크기 · 파일 수 출력)
+    12. `bun run test:consumer` (`.tgz`를 임시 Next.js 앱에 설치해 타입체크 · 빌드 · 산출물 검사 · 서버 · 브라우저를 검증. 처음 실행하는 환경에서는 `apps/showcase`에서 `bunx playwright install chromium`이 먼저 필요하고 웜 캐시에서 약 11~13초)
+- **릴리스**: `bun run release <patch|minor|major|x.y.z> [--pack] [--apply]`. 기본은 dry-run입니다. `--pack` 점검 전에는 `bun run build:packages`를 먼저 실행합니다. 절차는 `CHANGELOG.md`의 `[Unreleased]`에 기록 -> dry-run 확인 -> `--apply` -> 전 게이트입니다.
+- **주의**: 루트 `bun run typecheck`는 `apps/showcase`의 `next typegen`을 포함합니다. E2E는 재사용 서버가 소스 변경을 반영하지 않으므로 `src`나 `packages/shadcn`을 고쳤다면 서버를 내리고 다시 빌드하며, 끝나면 포트 `3288`을 비웁니다(포트 `3000`의 `next dev`는 출처를 알 수 없으므로 건드리지 않습니다). `bun run pack:packages`가 실패하면 기존 `.tgz`도 지워지므로 다시 실행합니다. 이 저장소 안에서 `shadcn add`를 실행하지 않습니다(`docs/ai/EXTENDING-SHADCN.md`). `packages/css`와 `packages/shadcn`의 생성 파일(`tokens.css`, `theme.css`)은 손으로 고치지 않습니다.
+
+## 4. 다음 세션 즉시 재개 프롬프트
+
+아래 프롬프트를 새 세션이나 다른 하네스에 그대로 붙여 넣어 다음 작업을 바로 시작할 수 있습니다.
+
+```text
+sharpning/ 저장소의 AGENTS.md, docs/llms.txt, docs/HANDOFF.md, docs/ROADMAP.md, docs/PROCESS.md를 먼저 읽고 현재 완료 상태(Phase 1~6·8·9, 81종 컴포넌트·6종 시안, 패키징·릴리스·`.tgz` 소비자 검증·E2E 1560건·네이티브 프리미티브 7종)와 모든 디자인·SSR/CSR·코드 불변식을 파악해 줘.
+docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md 11절과 docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md 6절의 미결 사항, docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md 5·6절의 해소·신규 테스트 부채를 확인해 줘.
+목적은 sharpning 자체의 완성이야. docs/ROADMAP.md의 Phase 7(원본 3개 프로덕트 역이식)은 범위 밖이니 제안하거나 진행하지 말고, bblog · image-crop-scanner · R-BMS 저장소는 읽기 전용 참고 자료로만 다뤄 줘. 내가 지정하는 sharpning 후속 과제를 docs/PROCESS.md에 등록해 진행해 줘.
+끝나면 bun run verify · typecheck · lint · test · format:check · build:packages · build와 bun run test:e2e:ci를 모두 통과시키고, 패키지나 소비자 경로를 바꿨다면 bun run pack:packages · test:consumer도 통과시켜 줘.
+```

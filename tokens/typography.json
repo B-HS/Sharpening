@@ -1,0 +1,28 @@
+{
+    "fontFamily": {
+        "sans": "'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif",
+        "serif": "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif",
+        "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace"
+    },
+    "fontSize": {
+        "3xs": { "rem": "0.5625rem", "px": 9, "lineHeight": 1.33 },
+        "2xs": { "rem": "0.6875rem", "px": 11, "lineHeight": 1.36 },
+        "xs": { "rem": "0.75rem", "px": 12, "lineHeight": 1.42 },
+        "sm": { "rem": "0.875rem", "px": 14, "lineHeight": 1.43 },
+        "base": { "rem": "1rem", "px": 16, "lineHeight": 1.5 },
+        "lg": { "rem": "1.125rem", "px": 18, "lineHeight": 1.33 },
+        "xl": { "rem": "1.25rem", "px": 20, "lineHeight": 1.4 },
+        "2xl": { "rem": "1.5rem", "px": 24, "lineHeight": 1.33 }
+    },
+    "fontWeight": {
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600
+    },
+    "letterSpacing": {
+        "tight": "-0.015em",
+        "normal": "0em",
+        "micro": "0.025em",
+        "eyebrow": "0.16em"
+    }
+}
