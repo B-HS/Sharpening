@@ -17,7 +17,17 @@
 - [x] 6-2. Linux CI 재현(Docker) — 첫 CI(`7560c24`) e2e 실패 11건의 원인 3가지(Linux 헤드리스의 합성 터치 제스처가 패닝을 시작하지 않음, 한글 대체 글꼴 WenQuanYi Zen Hei 로 380 헤더 6px 넘침, NavigationMenu 호버 열림과 Enter 토글 경합)를 aarch64 컨테이너에서 재현. 글꼴은 번들하지 않고 CI 에 `fonts-noto-cjk` 를 설치한다(사용자 결정, `docs/acknowledge/2026-12-05-linux-ci-korean-font.md`)
 - [x] 7. 독립 리뷰(패키지 · 쇼케이스 앱 · E2E와 기준 이미지 3관점) 및 지적 사항 반영 — 지적 14건(중요 1건: `SidebarNavItem` 이 radix-ui 1.5.0 미만에서 라벨 · asChild 를 잃음) 모두 사실 확인 뒤 수정, Linux 3건 수정, 통합 검증 중 Editor 툴팁 경합 1건 추가 수정. macOS 2491건 2회 연속 · Linux(Docker, CI 조건) 2003건 통과, 기준 이미지 59장 갱신. 커밋 `00afa85` · `1a5f1f5` · `d89be06` · `5b784d5`
 - [x] 7-2. `scrollbar-toc` 통합과 고도화 — `vendor/scrollbar-toc`의 빌드 산출물(v1.0.3) 대신 원본 소스(`https://github.com/B-HS/scrollbar-toc`)를 워크스페이스 패키지 `packages/scrollbar-toc`(작업용 이름 `@sharpning/scrollbar-toc`, 사용자 결정)로 옮겨 tsc ESM 으로 빌드한다. 순수 계산(`core`)과 DOM 컨트롤러(`createScrollbarToc`)로 나누고 래퍼 기능을 코어로 옮겼으며, 원본 결함 14건과 독립 리뷰 지적 3건을 고쳤다. 1024px 이상 굵은 포인터 기기에서는 숨긴다(사용자 결정). 결정 기록 `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`. macOS 2501건 2회 연속 · Linux 2013건 · 소비자 검증(tarball 4개) 통과, 기준 이미지 변경 0. 커밋 `3714a13` · `c1938c9` · `34c578a`. 배포 이름 · 라이선스 · npm 게시는 배포 논의에서 정한다
-- [ ] 7-3. 폴더 및 파일 정리 — 전수 조사로 정리안(이동 · 삭제 목록과 근거)을 만들어 사용자 확인 뒤 실행
+- [ ] 7-3. 폴더 및 파일 정리 — 전수 조사(코드 · 문서 · 저장소 구조)로 만든 정리안 15묶음 중 사용자가 고른 10묶음을 실행한다(동작 변화 없는 정리만, 묶음 하나가 커밋 하나). 보류: E2E 반복 상수 승격, 파일 안에서만 쓰는 export 정리, docs/bug 색인(skills 작업 때 정함)
+    - [ ] 1. 쓰이지 않는 타입 · 함수 · 설정 제거
+    - [ ] 2. shadcn 내부 모듈 단위 테스트를 `packages/shadcn/tests/` 로 이동, native 테스트 보조 모듈 위치 맞춤
+    - [ ] 3. 컴포넌트 카탈로그 상수를 `entities/component-doc` 으로 이동
+    - [ ] 4. E2E 스펙의 support 중복 재선언 제거
+    - [ ] 5. native · scrollbar-toc 빌드 스크립트와 scripts 헬퍼 공통화
+    - [ ] 6. 쇼케이스의 쓰이지 않는 `@sharpning/native` 의존 제거
+    - [ ] 7. `.gitignore` · `.prettierignore` 정리
+    - [ ] 8. 현행 문서의 낡은 사실 수정(예전 예시 경로, 이름, 수치)
+    - [ ] 9. `llms.txt` 색인과 진행 기록 동기화, 해소된 결정 표시
+    - [ ] 10. `ROADMAP.md` 를 `docs/history/` 로 이동(사용자 결정), `HANDOFF.md` 사실 갱신(사용자 결정)
 - [ ] 8. 문서 동기화, 전 게이트 통과, 커밋 · 푸시, CI 결과 확인 — 초기 커밋 뒤 미커밋으로 쌓인 변경을 논리 단위별 커밋으로 나눈다(맞물린 파일은 같은 커밋, 각 커밋은 별도 작업 디렉터리에서 타입체크 · 단위 테스트 확인). 이후 워크플로는 단계 경계마다 커밋한다(`docs/feedback/2026-12-05-commit-at-each-verified-stage.md`)
     - [x] 8-1. 6-1 까지의 변경을 6개 커밋으로 분할 — 패키지 결함 수정(`7153e79`), 문서 생성기와 81종 문서 · 데모(`0357dc8`), 사이트 개편(`0f84911`), Turbopack · browserslist(`917d477`), E2E 재구성과 예전 기준 이미지 258장 삭제(`76310f5`), 진행 기록. 활성 기준 이미지 487장
 
