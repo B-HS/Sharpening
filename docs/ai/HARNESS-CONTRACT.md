@@ -20,9 +20,9 @@ Claude Code, Codex, Gemini, Cursor, OpenCode, Pi 등 어떤 AI 코딩 하네스�
 4. **Verify (기계 검증 게이트 통과)** — 아래 목록이 완료 전 검증 게이트의 정본입니다. `CLAUDE.md`, `AGENTS.md`, `docs/ai/CHECKLIST.md`, `docs/ai/EXTENDING-SHADCN.md`는 이 목록을 가리킵니다. CI(`.github/workflows/ci.yml`)와 같은 명령입니다.
     - 항상: `bun run format:check`, `bun run typecheck`, `bun run lint`, `bun run verify`(위반 0건), `bun test`, `bun run build`.
     - 토큰 값을 바꿨다면: 먼저 `bun run tokens:build`를 실행하고 생성 파일 4개를 함께 커밋합니다.
-    - 기존 컴포넌트 소스(`packages/shadcn/components/*`), `docs/components/*.md`(`CATALOG.md` 포함), `CHANGELOG.md`, 내용 파일(`apps/showcase/src/entities/component-doc/content/*`), 데모 파일(`apps/showcase/src/features/component-demo/*`)을 바꿨다면: `bun run components:build`(새 컴포넌트 편입 중이면 `--strict`)로 생성물 3개를 갱신해 함께 커밋합니다. 갱신하지 않으면 `bun test`(`scripts/build-component-docs.test.ts`)가 실패합니다. 최신 여부만 볼 때는 `bun run components:build -- --check`입니다.
+    - 기존 컴포넌트 소스(`packages/shadcn/components/*`), `docs/components/*.md`(`CATALOG.md` 포함), `CHANGELOG.md`, 내용 파일(`apps/showcase/src/entities/component-doc/content/*`), 데모 파일(`apps/showcase/src/features/component-demo/*`)을 바꿨다면: `bun run components:build`(새 컴포넌트 편입 중이면 `--strict`)로 생성물 3개를 갱신해 함께 커밋합니다. 갱신하지 않으면 `bun test`(`scripts/build-component-docs.test.ts`)가 실패하므로 생성물이 최신인지는 이 테스트로 확인합니다. `bun run components:build -- --check`는 문서 원천의 계약 위반만 보고 생성물은 비교하지 않습니다.
     - `packages/*` 소스나 빌드 스크립트를 바꿨다면: `bun run build:packages`, `bun run test:consumer`.
-    - 화면·레이아웃·상호작용을 바꿨다면: `bun run test:e2e:ci`(`@visual` 제외, Linux 에서도 실행 가능). darwin 에서는 `bun run test:e2e`(시각 스냅샷 포함)도 실행합니다. 기준 이미지는 `apps/showcase/e2e/__screenshots__/darwin/`에만 있어 다른 플랫폼에서는 `@visual`을 통과할 수 없습니다. 의도한 시각 변경의 기준 이미지 갱신 절차는 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`를 따릅니다.
+    - 화면·레이아웃·상호작용을 바꿨다면: `bun run test:e2e:ci`(`@visual` 제외, Linux 에서도 실행 가능). darwin 에서는 그 대신 `bun run test:e2e`를 실행합니다(시각 스냅샷 포함, `test:e2e:ci`의 테스트를 모두 포함). 기준 이미지는 `apps/showcase/e2e/__screenshots__/darwin/`에만 있어 다른 플랫폼에서는 `@visual`을 통과할 수 없습니다. 의도한 시각 변경의 기준 이미지 갱신 절차는 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`를 따릅니다.
     - `docs/ai/CHECKLIST.md`의 항목을 자가 점검합니다.
 
 ## 2. 하네스 간 드리프트 방지 — 대표 금지 패턴과 정답
@@ -57,3 +57,82 @@ Claude Code, Codex, Gemini, Cursor, OpenCode, Pi 등 어떤 AI 코딩 하네스�
 | 컴포넌트 내부에 `#e4572e` 등 hex 직접 기입                                     | `bg-signal`, `text-signal`, `border-border`, `var(--sp-signal)` 사용                                                             | `docs/ai/RULES.md` §3                    |
 | 로딩을 중앙 스피너 1개로 대체                                                  | 실제 레이아웃과 같은 높이·열의 `Skeleton` 사용 (`State Triad`)                                                                   | `docs/patterns/layouts-and-states.md` §3 |
 | `function Foo()`, `useMemo`, `useCallback`, 코드 내 주석 사용                  | Arrow `FC<FooProps>`, React Compiler 위임, 주석 0건(배경은 `docs/`)                                                              | `docs/ai/RULES.md` §8                    |
+
+## 3. 도구별 연결과 skills
+
+이 절이 도구별 연결과 skills 운영의 정본입니다. 결정 기록은 `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`입니다.
+
+### 3.1 skills 구성
+
+skills 는 4개입니다. 실제 파일은 `.claude/skills/<이름>/SKILL.md`에 있습니다.
+
+| skill              | 쓰는 때                                                                                            |
+| ------------------ | -------------------------------------------------------------------------------------------------- |
+| `sharpning-design` | 화면 · 위젯을 만들거나 이미 있는 화면의 모양 · 배치를 고칠 때                                      |
+| `sharpning-review` | 코드를 규칙과 대조해 점검할 때, 고쳐 달라는 말 없이 화면이 어긋나 보인다는 제보의 원인을 확인할 때 |
+| `sharpning-extend` | 패키지에 컴포넌트를 더하거나 패키지 컴포넌트 · 토큰 · 컴포넌트 문서를 바꿀 때                      |
+| `sharpning-verify` | 작업을 끝내기 전에 검증할 때, 검사 실패를 진단하거나 기준 이미지를 갱신할 때                       |
+
+- 도구는 각 `SKILL.md`의 `description`으로 skill 을 고릅니다. 위 표는 그 문장의 요약이고, `description`의 쓰는 때를 고치면 표도 함께 고칩니다.
+- 패키지 컴포넌트(`packages/*` 소스)를 고치는 요청은 `sharpning-extend`에서 시작하고, 모양을 정하는 단계에서 `sharpning-design`을 함께 씁니다.
+- 규칙의 정본은 `docs/`입니다. skills 는 절차와 읽을 문서의 위치만 담습니다.
+- skills 는 `docs/`의 경로를 직접 가리킵니다. 규칙 본문을 skill 폴더에 복사하지 않습니다.
+- 규칙을 바꿀 때는 `docs/`의 정본을 고칩니다.
+
+### 3.2 도구별 연결
+
+세 도구가 같은 `AGENTS.md`와 같은 skills 파일을 읽도록 연결했습니다. 도구마다 따로 둔 사본은 없습니다. Gemini CLI 는 실제 인식을 확인하지 못했습니다(아래 Gemini CLI 항목).
+
+| 도구        | 진입 파일   | `AGENTS.md` 연결                    | skills 경로                                                |
+| ----------- | ----------- | ----------------------------------- | ---------------------------------------------------------- |
+| Claude Code | `CLAUDE.md` | `CLAUDE.md`의 `@AGENTS.md` import   | `.claude/skills`                                           |
+| OpenCode    | `AGENTS.md` | 직접 읽기                           | `.claude/skills`                                           |
+| Gemini CLI  | `GEMINI.md` | `GEMINI.md`의 `@./AGENTS.md` import | `.agents/skills`(`.claude/skills`로 가는 상대 심볼릭 링크) |
+
+- **Claude Code**
+    - `CLAUDE.md`가 있으면 `AGENTS.md`를 자동으로 읽지 않습니다. 그래서 `CLAUDE.md`에 `@AGENTS.md` 줄을 둡니다.
+    - import 는 코드 스팬과 코드 블록 안에서는 무시됩니다. 그래서 이 줄을 백틱이나 코드 블록으로 감싸지 않습니다.
+    - 프로젝트 skills 는 `.claude/skills/<이름>/SKILL.md`에서 읽습니다.
+    - 이 항목은 공식 문서 기준입니다. 조사 시점의 로컬 버전은 2.1.337 입니다.
+- **OpenCode**
+    - `AGENTS.md`가 기본 규칙 파일입니다. 한 디렉터리에 `AGENTS.md`와 `CLAUDE.md`가 함께 있으면 `AGENTS.md`를 읽습니다.
+    - 프로젝트 skills 는 `.opencode/skills`와 호환 경로 `.claude/skills` · `.agents/skills`에서 읽습니다. 그래서 OpenCode 전용 연결 파일을 두지 않습니다.
+    - skill 의 ID 는 디렉터리 이름입니다. `name`은 표시 이름으로만 씁니다.
+    - 같은 ID 가 여러 경로에 있으면 나중에 읽는 경로가 앞 경로를 덮습니다. `.claude/skills` 다음에 `.agents/skills`를 읽습니다. 이 저장소에서는 두 경로가 같은 파일입니다.
+    - 환경 변수 `OPENCODE_DISABLE_PROJECT_CONFIG=1`이 있으면 프로젝트의 skills 를 읽지 않습니다. 이 변수는 사용자 환경 설정이라 저장소에서 다루지 않습니다.
+    - 환경 변수 `OPENCODE_DISABLE_CLAUDE_CODE=1`이나 `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1`이 있으면 `.claude/skills`를 읽지 않습니다.
+    - skills 경로와 환경 변수의 동작은 로컬 v2.4.3 에서 확인했습니다. `AGENTS.md`를 읽는 방식과 같은 ID 를 덮는 순서는 공식 문서 기준입니다. 덮는 순서는 로컬에서 같은 ID 로 확인하지 않았습니다.
+- **Gemini CLI**
+    - 기본 컨텍스트 파일은 `GEMINI.md`입니다. `AGENTS.md`는 기본으로 읽지 않습니다. 그래서 `GEMINI.md`에 `@./AGENTS.md` 줄을 둡니다.
+    - 작업 공간 skills 는 `.gemini/skills`와 `.agents/skills`에서 읽습니다. `.claude/skills`는 읽지 않습니다. 그래서 `.agents/skills`를 `.claude/skills`로 가는 상대 심볼릭 링크로 둡니다.
+    - skill 은 skills 디렉터리에서 한 단계 아래의 `<이름>/SKILL.md`까지만 찾습니다. frontmatter 에서는 `name`과 `description`만 읽습니다.
+    - 폴더 신뢰 기능을 켜면 신뢰한 폴더에서만 작업 공간 skills 를 읽습니다. 이 기능은 기본으로 꺼져 있습니다.
+    - Gemini CLI 는 설치돼 있지 않습니다. 이 항목은 공식 문서와 소스(v0.72.0) 기준입니다. 실제 인식은 확인하지 못했습니다. 심볼릭 링크로 둔 skills 디렉터리를 따라가는지도 확인하지 못했습니다.
+
+### 3.3 skill 을 고치거나 더할 때
+
+아래 6개 항목은 `scripts/skills.test.ts`가 `.claude/skills` 바로 아래의 모든 디렉터리에 대해 검사합니다.
+
+- `SKILL.md`의 첫 줄은 `---`입니다. frontmatter 에는 `name`과 `description` 두 필드만 씁니다. 세 도구가 공통으로 읽는 필드입니다.
+- `name`은 디렉터리 이름과 같습니다. 형식은 `^[a-z0-9]+(-[a-z0-9]+)*$`이고 64자 이하입니다.
+- `description`은 한 줄로 씁니다. 길이는 1자 이상 1024자 이하입니다. `: `(콜론 뒤 공백)와 꺾쇠(`<`, `>`)를 넣지 않습니다. YAML 특수문자로 시작하지 않습니다. frontmatter 를 YAML 로 읽은 `name`과 `description`은 줄에 적은 글자와 같아야 합니다. 공백 뒤 `#`으로 뒤가 주석이 되는 값과 끝의 `:`로 파싱이 깨지는 값이 여기서 걸립니다.
+- 본문은 500줄 미만입니다.
+- 본문에 특정 도구 전용 문법을 쓰지 않습니다. 테스트는 네 가지를 검사합니다. `$ARGUMENTS`, `${CLAUDE_`로 시작하는 치환, `$` 뒤에 숫자가 오는 위치 인자, 백틱 바로 앞에 `!`를 붙인 명령 주입입니다.
+- 본문의 백틱 안에 저장소 루트 기준으로 적은 경로는 하나 이상 있어야 하고 모두 실제로 있어야 합니다. 테스트는 `REPOSITORY_PATH_PREFIXES`의 접두사(`docs/`, `apps/`, `packages/` 등)로 시작하는 토큰만 경로로 봅니다. 그래서 경로는 하위 디렉터리 기준이 아니라 저장소 루트 기준 전체 경로로 적습니다. 와일드카드(`*`)나 꺾쇠 자리표시가 든 경로는 그 앞 디렉터리까지 있어야 합니다.
+
+같은 테스트가 아래 연결도 검사합니다.
+
+- 3.1 의 skill 4개가 모두 있습니다.
+- `.agents/skills`는 `.claude/skills`와 같은 실제 경로로 가는 상대 심볼릭 링크입니다.
+- `CLAUDE.md`에 `@AGENTS.md` 줄이 있습니다. `GEMINI.md`에 `@./AGENTS.md` 줄이 있습니다.
+
+테스트는 `bun test scripts/skills.test.ts`로 실행합니다. 검증 게이트의 `bun test`에도 포함됩니다.
+
+아래 항목은 테스트가 검사하지 않습니다.
+
+- 본문은 한국어로 씁니다.
+- 이름 인자(`$이름`)와 `@경로` import 같은 그 밖의 도구 전용 문법도 본문에 쓰지 않습니다.
+- 저장소 루트 기준이 아닌 경로, 절 번호, 함수 이름은 테스트가 보지 않습니다. 가리키는 대상이 실제로 있는지 직접 확인합니다.
+- `SKILL.md`는 검증 게이트의 `bun run format:check` 대상입니다.
+- skill 디렉터리는 `.claude/skills` 바로 아래에 둡니다. Gemini CLI 가 그보다 깊은 `SKILL.md`를 찾지 않기 때문입니다.
+- skill 목록이나 쓰는 때가 바뀌면 3.1 의 표, `scripts/skills.test.ts`의 `EXPECTED_SKILL_NAMES`, `AGENTS.md` 문서 진입 순서 9번, `docs/llms.txt`의 skills 라우팅 줄, `docs/HANDOFF.md` 1절의 skills 항목을 함께 고칩니다.
