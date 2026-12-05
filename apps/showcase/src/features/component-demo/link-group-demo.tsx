@@ -33,7 +33,7 @@ export const LinkGroupDemo: FC = () => (
         <section className='flex flex-col gap-2'>
             <p className='text-2xs font-medium text-muted-foreground'>flush · 바 높이 채움</p>
             <div className='flex h-10 items-stretch border border-border bg-card'>
-                <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>sharpning-console</span>
+                <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>sharpening-console</span>
                 <div className='w-36 shrink-0 border-s border-border'>
                     <LinkGroup links={PROJECT_LINKS} variant='flush' aria-label='콘솔 링크' />
                 </div>

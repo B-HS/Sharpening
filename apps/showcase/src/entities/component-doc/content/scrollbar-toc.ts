@@ -3,7 +3,7 @@ import type { ComponentDocContent } from '@entities/component-doc/component-doc.
 export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     summary: '본문 헤딩의 문서 위치를 뷰포트 오른쪽 가장자리에 짧은 막대로 표시하고, 누르면 그 헤딩으로 이동하는 스크롤바 목차입니다.',
     description: [
-        '`@sharpning/scrollbar-toc`의 `createScrollbarToc`(`@sharpning/scrollbar-toc/dom`)로 인디케이터를 만들고, 효과 정리 때 `destroy`로 지우는 래퍼입니다. 컴포넌트 자체는 `null`을 렌더링하고, 인디케이터 묶음(`div[data-slot="scrollbar-toc-group"]`, `position: fixed`)을 `document.body`에 직접 붙입니다.',
+        '`@sharpening/scrollbar-toc`의 `createScrollbarToc`(`@sharpening/scrollbar-toc/dom`)로 인디케이터를 만들고, 효과 정리 때 `destroy`로 지우는 래퍼입니다. 컴포넌트 자체는 `null`을 렌더링하고, 인디케이터 묶음(`div[data-slot="scrollbar-toc-group"]`, `position: fixed`)을 `document.body`에 직접 붙입니다.',
         '항목은 `button[type="button"][data-bscroll-toc="true"][data-heading-level="1".."6"]`이고 텍스트는 앞뒤 공백을 다듬은 헤딩 텍스트입니다. 텍스트가 없거나 상자를 그리지 않는(`display: none`, `hidden`) 헤딩은 항목을 만들지 않습니다. 접힌 상태에서는 높이 `2px` 막대(폭 `h1` `18px`, `h2` `14px`, `h3` `10px`, 그 외 `12px`)이고, 어느 항목에든 포인터를 올리거나 키보드 포커스가 오면 모든 항목이 `168x22px` 라벨로 펼쳐집니다.',
         '인디케이터의 세로 위치는 `(헤딩 문서 위치 - scrollOffset) / 문서 높이 × 뷰포트 높이`이며 `scrollOffset + 8px`보다 위로 올라가지 않습니다. 펼친 묶음이 뷰포트 아래 끝을 넘으면 아래 끝 `8px` 위에서 끝나도록 당기므로, 헤딩이 많은 긴 문서에서도 묶음이 뷰포트 밖으로 밀려나지 않습니다. 이미 뷰포트 안에서 끝나는 묶음은 위 공식 그대로 둡니다.',
         '펼친 인디케이터가 트랙에 다 들어가지 않으면 트랙 위에서 서로 가장 가까운 이웃 둘을 인디케이터 하나로 포개기를 다 들어갈 때까지 반복합니다(거리가 같으면 문서 앞쪽부터). 포갠 인디케이터는 포갠 헤딩 중 문서에서 가장 앞선 헤딩의 라벨을 쓰고 누르면 그 헤딩으로 이동하며, 포갠 헤딩 수를 `data-heading-count`로 노출하고 그중 하나가 현재 위치이면 활성입니다. 다 들어가는 문서는 포개지 않습니다.',
@@ -11,7 +11,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '컨테이너 · 문서 · `body` 크기 변화(`ResizeObserver`), 컨테이너 내용 변화(`MutationObserver`), 창 `resize`가 있으면 다음 프레임에 인디케이터를 다시 그립니다. 다시 그릴 때마다 `containerRef`와 `containerSelector`로 컨테이너를 새로 찾으므로, 본문 요소가 교체되거나 나중에 나타나도 새 요소의 헤딩을 그립니다. 문서가 스크롤되지 않으면(최대 스크롤 `0`) 인디케이터를 그리지 않습니다.',
     ],
     usageNotes: [
-        '`scrollOffset`은 넘기지 않는 것이 기본입니다. 넘기지 않으면 `html`의 `scroll-padding-block-start` 계산값을 읽어 쓰므로, 클릭 이동 위치가 해시 이동 · 키보드 포커스 이동과 같은 기준(고정 헤더 바로 아래)에 놓입니다. `@sharpning/css/reset`은 이 값을 주 헤더 높이(모바일 `40px`, `md` 이상 `44px`)로 두고, `md` 이상에서 `data-sticky-chrome="sub-bar"`인 고정 보조 헤더가 문서에 있으면 보조 헤더 높이(`40px`)를 더합니다.',
+        '`scrollOffset`은 넘기지 않는 것이 기본입니다. 넘기지 않으면 `html`의 `scroll-padding-block-start` 계산값을 읽어 쓰므로, 클릭 이동 위치가 해시 이동 · 키보드 포커스 이동과 같은 기준(고정 헤더 바로 아래)에 놓입니다. `@sharpening/css/reset`은 이 값을 주 헤더 높이(모바일 `40px`, `md` 이상 `44px`)로 두고, `md` 이상에서 `data-sticky-chrome="sub-bar"`인 고정 보조 헤더가 문서에 있으면 보조 헤더 높이(`40px`)를 더합니다.',
         '`scrollOffset`을 직접 넘길 때는 양수로, 고정 헤더 높이 합을 줍니다. 이 값이 클릭 이동 위치와 활성 판정 기준선을 정하고, 인디케이터는 그보다 `8px` 아래에서 시작합니다. 클릭하면 헤딩 요소의 상단이 기준선에 오므로, 바 안에 놓인 헤딩은 헤딩 요소가 바 높이를 채우게 합니다.',
         '인디케이터는 뷰포트 오른쪽 `rightOffset` + 최대 폭 `18px` 띠를 화면 전체 높이로 차지합니다. 문서(`html`)가 오른쪽에서 왼쪽으로 쓰는 방향(`dir="rtl"`)이면 같은 띠가 왼쪽에 놓입니다. 풀블리드 화면에서는 `lg` 이상에서 본문 행의 마지막 열로 전체 높이의 레일(`border-s border-border bg-sidebar`)을 두어 본문 컨트롤과 겹치지 않게 합니다.',
         '한 화면에 인스턴스를 둘 이상 두면 인디케이터가 같은 오른쪽 띠에 섞이고, 한 항목에 포인터를 올리면 모든 인스턴스의 라벨이 함께 펼쳐집니다. 두 번째 인스턴스가 필요하면 `rightOffset`을 달리하고 필요할 때만 마운트합니다.',

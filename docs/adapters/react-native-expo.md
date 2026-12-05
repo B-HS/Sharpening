@@ -1,25 +1,25 @@
 # React Native / Expo 어댑터 가이드
 
-React Native 및 Expo 환경에서는 웹 CSS 대신 `packages/native/tokens.ts`의 `SHARPNING_NATIVE_TOKENS`를 단일 진실 소스로 사용합니다. 이 모듈은 브라우저·Node 전역 객체에 의존하지 않아 Metro 번들러와 Expo Web SSR 모두에서 안전합니다.
+React Native 및 Expo 환경에서는 웹 CSS 대신 `packages/native/tokens.ts`의 `SHARPENING_NATIVE_TOKENS`를 단일 진실 소스로 사용합니다. 이 모듈은 브라우저·Node 전역 객체에 의존하지 않아 Metro 번들러와 Expo Web SSR 모두에서 안전합니다.
 
 ## 1. 토큰 임포트 및 테마 선택
 
 ```tsx
 import { StyleSheet } from 'react-native'
-import { SHARPNING_NATIVE_TOKENS, type SharpningNativeThemeKey } from '@sharpning/native/tokens'
+import { SHARPENING_NATIVE_TOKENS, type SharpeningNativeThemeKey } from '@sharpening/native/tokens'
 
-const themeKey: SharpningNativeThemeKey = 'neutralDark'
-const colors = SHARPNING_NATIVE_TOKENS.themes[themeKey]
+const themeKey: SharpeningNativeThemeKey = 'neutralDark'
+const colors = SHARPENING_NATIVE_TOKENS.themes[themeKey]
 ```
 
 ## 1-1. 패키징과 설치
 
-`@sharpning/native`는 `private: true` 워크스페이스 패키지이며 공개 배포 여부와 라이선스는 미결입니다. 지금은 모노레포 워크스페이스나 `bun pm pack` tarball로 설치합니다. 아래 명령의 첫 두 줄은 저장소 루트에서 실행하고, `pack`은 `--cwd`로 패키지 디렉터리에서 돌립니다(루트에서 `--cwd` 없이 실행하면 루트 패키지 `sharpning` 전체가 묶입니다). `<출력 디렉터리>`는 절대 경로로 적습니다.
+`@sharpening/native`는 `private: true` 워크스페이스 패키지이며 공개 배포 여부와 라이선스는 미결입니다. 지금은 모노레포 워크스페이스나 `bun pm pack` tarball로 설치합니다. 아래 명령의 첫 두 줄은 저장소 루트에서 실행하고, `pack`은 `--cwd`로 패키지 디렉터리에서 돌립니다(루트에서 `--cwd` 없이 실행하면 루트 패키지 `sharpening` 전체가 묶입니다). `<출력 디렉터리>`는 절대 경로로 적습니다.
 
 ```bash
-bun run --filter @sharpning/native build
+bun run --filter @sharpening/native build
 bun pm pack --cwd packages/native --destination <출력 디렉터리>
-cd <소비 앱 디렉터리> && bun add <출력 디렉터리>/sharpning-native-0.1.0.tgz
+cd <소비 앱 디렉터리> && bun add <출력 디렉터리>/sharpening-native-0.1.0.tgz
 ```
 
 - 빌드는 `tsc -p tsconfig.build.json`으로 `dist/`에 ESM(`.js`, JSX는 `react-jsx`로 컴파일)과 `.d.ts`를 내보낸 뒤 `packages/native/scripts/build-dist.ts`가 `scripts/lib/module-specifiers.ts`의 `fixDistImports`로 상대 import에 `.js` 확장자를 붙입니다. 테스트와 빌드 스크립트는 `dist/`에 포함되지 않습니다. 빌드 스크립트가 매번 `dist/`를 지우고 다시 생성하므로 이전 빌드 파일은 남지 않습니다.
@@ -29,37 +29,37 @@ cd <소비 앱 디렉터리> && bun add <출력 디렉터리>/sharpning-native-0
 - 해석 조건은 번들러마다 다릅니다. React Native CLI 기본 Metro 설정은 모든 플랫폼에서 `react-native` 조건을, Expo 기본 Metro 설정(`@expo/metro-config` 58.0.25 `unstable_conditionsByPlatform` 기준)은 iOS·Android에서 `react-native`, Expo Web에서 `browser` 조건을 씁니다. `./tokens`는 모든 조건이 같은 `dist/tokens.js`를 가리키므로 플랫폼과 관계없이 앱이 직접 임포트한 토큰과 컴포넌트 내부 토큰이 한 모듈로 묶입니다.
 - 타입 해석은 `moduleResolution: bundler`에서 검증했습니다. `./tokens`의 타입은 `dist/tokens.d.ts`에서 읽습니다.
 - 검증: `bun test packages/native/tests/package-build.test.ts`가 임시 디렉터리에 빌드해 `exports` 대상 존재, 상대 import 확장자, 외부 의존, `dist` 토큰 모듈 import를 확인합니다.
-- tarball 설치 검증: 저장소 루트의 `bun run pack:packages`가 네 패키지의 tarball을 `dist/packages/`에 만들고, `bun run test:consumer`가 그 tarball을 깨끗한 Next.js 앱(`fixtures/consumer-next`)에 설치해 서버 컴포넌트에서 `@sharpning/native/tokens`를 읽어 렌더링한 값을 확인합니다(`docs/adapters/nextjs-shadcn.md` 1-1절). 이 검증은 웹 번들러(webpack) 기준이며 Metro/Expo 번들은 여전히 미검증입니다. `react-native`가 peer라서 bun은 이 웹 소비자에도 `react-native`를 자동 설치합니다.
+- tarball 설치 검증: 저장소 루트의 `bun run pack:packages`가 네 패키지의 tarball을 `dist/packages/`에 만들고, `bun run test:consumer`가 그 tarball을 깨끗한 Next.js 앱(`fixtures/consumer-next`)에 설치해 서버 컴포넌트에서 `@sharpening/native/tokens`를 읽어 렌더링한 값을 확인합니다(`docs/adapters/nextjs-shadcn.md` 1-1절). 이 검증은 웹 번들러(webpack) 기준이며 Metro/Expo 번들은 여전히 미검증입니다. `react-native`가 peer라서 bun은 이 웹 소비자에도 `react-native`를 자동 설치합니다.
 
 ## 2. 웹 -> React Native 시각 규칙 변환표
 
-| Sharpning 웹 규칙                       | React Native / Expo 변환                                                              | 비고                                |
+| Sharpening 웹 규칙                      | React Native / Expo 변환                                                              | 비고                                |
 | --------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------- |
 | `1px` 헤어라인 테두리 (`border-border`) | `borderWidth: StyleSheet.hairlineWidth`, `borderColor: colors.border`                 | 고해상도 레티나에서도 1px 질감 유지 |
-| 구조 반경 `0px` / 컨트롤 반경 `2px`     | `borderRadius: SHARPNING_NATIVE_TOKENS.radius.structure` (0) 또는 `.control` (2)      | `borderRadius >= 4` 금지            |
+| 구조 반경 `0px` / 컨트롤 반경 `2px`     | `borderRadius: SHARPENING_NATIVE_TOKENS.radius.structure` (0) 또는 `.control` (2)     | `borderRadius >= 4` 금지            |
 | 표면 무그림자 (`shadow-none`)           | `elevation: 0`, `shadowOpacity: 0`                                                    | Modal/BottomSheet 오버레이만 예외   |
-| 굵기 상한 `600`                         | `fontWeight: SHARPNING_NATIVE_TOKENS.fontWeight.semibold` (`'600'`)                   | `'700'` / `'bold'` 금지             |
-| 숫자 고정폭 (`tabular-nums`)            | `...SHARPNING_NATIVE_TOKENS.tabularNumsStyle` (`fontVariant: ['tabular-nums']`)       | 모든 카운트·가격·타이머 필수        |
-| 터치 타겟 `44px`                        | `minHeight: SHARPNING_NATIVE_TOKENS.dimensions['touch-min']` (44) 또는 `hitSlop={8}`  | 아이콘 버튼 필수                    |
+| 굵기 상한 `600`                         | `fontWeight: SHARPENING_NATIVE_TOKENS.fontWeight.semibold` (`'600'`)                  | `'700'` / `'bold'` 금지             |
+| 숫자 고정폭 (`tabular-nums`)            | `...SHARPENING_NATIVE_TOKENS.tabularNumsStyle` (`fontVariant: ['tabular-nums']`)      | 모든 카운트·가격·타이머 필수        |
+| 터치 타겟 `44px`                        | `minHeight: SHARPENING_NATIVE_TOKENS.dimensions['touch-min']` (44) 또는 `hitSlop={8}` | 아이콘 버튼 필수                    |
 | `gap-px bg-border` 격자                 | 부모 `backgroundColor: colors.border`, `gap: 1` + 자식 `backgroundColor: colors.card` | Flex/Grid 동일 효과                 |
 
 ## 3. NativeWind v4 병행 사용 시
 
-NativeWind v4를 사용하는 Expo 프로젝트에서는 `tailwind.config`에 `SHARPNING_NATIVE_TOKENS` 값을 매핑하고, `docs/ai/RULES.md`의 금지 클래스(`rounded-md` 이상, `font-bold` 이상, 카드 `shadow-*`)를 동일하게 차단합니다.
+NativeWind v4를 사용하는 Expo 프로젝트에서는 `tailwind.config`에 `SHARPENING_NATIVE_TOKENS` 값을 매핑하고, `docs/ai/RULES.md`의 금지 클래스(`rounded-md` 이상, `font-bold` 이상, 카드 `shadow-*`)를 동일하게 차단합니다.
 
-## 4. 프리미티브 컴포넌트 7종 (`@sharpning/native/components/*`)
+## 4. 프리미티브 컴포넌트 7종 (`@sharpening/native/components/*`)
 
 네이티브 모듈 없이 `react-native` 코어(`View`, `Text`, `Pressable`, `TextInput`, `ScrollView`, `StyleSheet`)만 사용하므로 Expo Go에 별도 네이티브 설정이 필요 없습니다. Expo Web은 Expo의 웹 의존성(`react-dom`, `react-native-web`)이 설치된 프로젝트에서 `react-native-web`이 같은 코어 컴포넌트를 제공한다는 전제이며, 이 저장소에서는 Expo 앱(기기·웹 번들)으로 실행 검증하지 않았습니다. 배럴 파일 없이 컴포넌트마다 경로를 직접 임포트합니다.
 
 ```tsx
-import { SpThemeProvider } from '@sharpning/native/components/sp-theme-provider'
-import { SpButton } from '@sharpning/native/components/sp-button'
-import { SpCard } from '@sharpning/native/components/sp-card'
-import { SpInput } from '@sharpning/native/components/sp-input'
-import { SpBadge } from '@sharpning/native/components/sp-badge'
-import { SpSectionRow } from '@sharpning/native/components/sp-section-row'
-import { SpTabs } from '@sharpning/native/components/sp-tabs'
-import { SpEmpty } from '@sharpning/native/components/sp-empty'
+import { SpThemeProvider } from '@sharpening/native/components/sp-theme-provider'
+import { SpButton } from '@sharpening/native/components/sp-button'
+import { SpCard } from '@sharpening/native/components/sp-card'
+import { SpInput } from '@sharpening/native/components/sp-input'
+import { SpBadge } from '@sharpening/native/components/sp-badge'
+import { SpSectionRow } from '@sharpening/native/components/sp-section-row'
+import { SpTabs } from '@sharpening/native/components/sp-tabs'
+import { SpEmpty } from '@sharpening/native/components/sp-empty'
 ```
 
 | 컴포넌트       | 주요 props                                                                                                                      | 웹 대응물                     | 네이티브 변환 요점                                                                                                                                                                                                                 |
@@ -90,7 +90,7 @@ const [tab, setTab] = useState('logs')
 
 ## 5. 테마 · 반경 모드 전환
 
-웹의 `data-palette` x `data-theme` 조합은 `SHARPNING_NATIVE_TOKENS.themes`의 키(`neutralDark`, `neutralLight`, `warmDark`, `warmLight`)로, `data-radius`(`micro`/`sharp`)는 `radiusMode`로 옮깁니다. 기본값은 웹 기본 프리셋과 같은 `neutralDark` + `micro`입니다.
+웹의 `data-palette` x `data-theme` 조합은 `SHARPENING_NATIVE_TOKENS.themes`의 키(`neutralDark`, `neutralLight`, `warmDark`, `warmLight`)로, `data-radius`(`micro`/`sharp`)는 `radiusMode`로 옮깁니다. 기본값은 웹 기본 프리셋과 같은 `neutralDark` + `micro`입니다.
 
 ```tsx
 import { useColorScheme } from 'react-native'
@@ -103,12 +103,12 @@ const scheme = useColorScheme()
 ```
 
 - `SpThemeProvider` 밖에서는 `neutralDark` + `micro`로 동작합니다.
-- 프리미티브가 아닌 화면 코드에서 같은 테마 값이 필요하면 `useSpTheme()`(`@sharpning/native/theme/use-sp-theme`)으로 `colors`, `radius`, `hairlineWidth`를 읽습니다.
+- 프리미티브가 아닌 화면 코드에서 같은 테마 값이 필요하면 `useSpTheme()`(`@sharpening/native/theme/use-sp-theme`)으로 `colors`, `radius`, `hairlineWidth`를 읽습니다.
 - `sharp` 모드는 컨트롤 반경만 `0`으로 바꾸며 구조 반경은 항상 `0`입니다.
 
 ## 6. 스타일 빌더와 일관성 테스트
 
-컴포넌트는 스타일 값을 직접 적지 않고 `@sharpning/native/styles/create-sp-*-styles`의 순수 함수에 테마를 넘겨 스타일을 받습니다. 빌더는 `react-native` 런타임을 임포트하지 않고 `hairlineWidth`를 테마로 주입받으므로 Bun 테스트 러너에서 그대로 검사할 수 있습니다.
+컴포넌트는 스타일 값을 직접 적지 않고 `@sharpening/native/styles/create-sp-*-styles`의 순수 함수에 테마를 넘겨 스타일을 받습니다. 빌더는 `react-native` 런타임을 임포트하지 않고 `hairlineWidth`를 테마로 주입받으므로 Bun 테스트 러너에서 그대로 검사할 수 있습니다.
 
 ```bash
 bun test packages/native

@@ -31,8 +31,8 @@ const IMPORT_SPECIFIER_PATTERN = /^(?:(?:import|export)[^'"\n]*\sfrom|\}\s*from|
 const RELATIVE_SPECIFIER_IN_CONTENT = /(?:from|import)\s*['"]\.\.?\//
 const SHADCN_PACKAGE_JSON_PATH = path.resolve(import.meta.dir, '..', 'packages', 'shadcn', 'package.json')
 const SCROLLBAR_TOC_PACKAGE_JSON_PATH = path.resolve(import.meta.dir, '..', 'packages', 'scrollbar-toc', 'package.json')
-const CSS_PACKAGE_NAME = '@sharpning/css'
-const SCROLLBAR_TOC_PACKAGE_NAME = '@sharpning/scrollbar-toc'
+const CSS_PACKAGE_NAME = '@sharpening/css'
+const SCROLLBAR_TOC_PACKAGE_NAME = '@sharpening/scrollbar-toc'
 const WORKSPACE_PROTOCOL = 'workspace:'
 
 const input = await readRegistryBuildInput()
@@ -44,7 +44,7 @@ const scanSpecifiers = (source: string) => Array.from(source.matchAll(IMPORT_SPE
 
 const sourceOf = (item: RegistryItem) => {
     const file = item.files[0]
-    const source = file ? input.sources.get(file.path.replace(/^sharpning\//, '')) : undefined
+    const source = file ? input.sources.get(file.path.replace(/^sharpening\//, '')) : undefined
 
     if (source === undefined) {
         throw new Error(`원본 소스 없음: ${item.name}`)
@@ -116,27 +116,27 @@ describe('shadcn 레지스트리 빌드', () => {
                     ),
                 )
                     .sort()
-                    .map((name) => `@sharpning/${name}`)
+                    .map((name) => `@sharpening/${name}`)
 
                 expect({ name: item.name, registryDependencies: item.registryDependencies }).toEqual({
                     name: item.name,
                     registryDependencies: expected,
                 })
-                item.registryDependencies.forEach((dependency) => expect(itemByName.has(dependency.replace('@sharpning/', ''))).toBe(true))
+                item.registryDependencies.forEach((dependency) => expect(itemByName.has(dependency.replace('@sharpening/', ''))).toBe(true))
             })
     })
 
     test('internal 과 lib 내부 모듈이 누락 없이 아이템으로 포함되고 설치 콘텐츠에 상대 import 가 남지 않는다', () => {
         const supportFiles = Array.from(input.sources.keys()).filter((filePath) => !filePath.startsWith('components/'))
-        const shippedPaths = new Set(items.flatMap((item) => item.files.map((file) => file.path.replace(/^sharpning\//, ''))))
+        const shippedPaths = new Set(items.flatMap((item) => item.files.map((file) => file.path.replace(/^sharpening\//, ''))))
 
         supportFiles.forEach((filePath) => expect(shippedPaths.has(filePath)).toBe(true))
         items.flatMap((item) => item.files).forEach((file) => expect(RELATIVE_SPECIFIER_IN_CONTENT.test(file.content)).toBe(false))
 
         const codeBlock = itemByName.get('code-block')?.files[0]?.content ?? ''
-        expect(codeBlock).toContain("from '@/registry/sharpning/lib/sharpning/internal/code-highlight'")
-        expect(codeBlock).toContain("from '@/registry/sharpning/lib/sharpning/cn'")
-        expect(itemByName.get('markdown')?.files[0]?.content).toContain("from '@/registry/sharpning/ui/code-block'")
+        expect(codeBlock).toContain("from '@/registry/sharpening/lib/sharpening/internal/code-highlight'")
+        expect(codeBlock).toContain("from '@/registry/sharpening/lib/sharpening/cn'")
+        expect(itemByName.get('markdown')?.files[0]?.content).toContain("from '@/registry/sharpening/ui/code-block'")
         expect(itemByName.get('internal-code-block-copy-client')?.files[0]?.content.startsWith("'use client'")).toBe(true)
     })
 
@@ -178,8 +178,8 @@ describe('레지스트리 빌드 순수 함수', () => {
     })
 
     test('레지스트리 의존 참조는 기본 네임스페이스, base URL 지정 시 아이템 JSON 경로가 된다', () => {
-        expect(toRegistryDependency('components/button')).toBe('@sharpning/button')
-        expect(toRegistryDependency('internal/code-block-copy.client')).toBe('@sharpning/internal-code-block-copy-client')
+        expect(toRegistryDependency('components/button')).toBe('@sharpening/button')
+        expect(toRegistryDependency('internal/code-block-copy.client')).toBe('@sharpening/internal-code-block-copy-client')
         expect(toRegistryDependency('lib/cn', 'https://example.com/r/')).toBe('https://example.com/r/lib-cn.json')
     })
 
@@ -229,12 +229,12 @@ describe('레지스트리 빌드 순수 함수', () => {
     })
 
     test('패키지 디렉터리별로 레지스트리 import 경로와 설치 대상을 매핑하고 지원하지 않는 디렉터리는 예외를 던진다', () => {
-        expect(toRegistryImportPath('components/button')).toBe('@/registry/sharpning/ui/button')
-        expect(toRegistryImportPath('lib/cn')).toBe('@/registry/sharpning/lib/sharpning/cn')
-        expect(toRegistryImportPath('internal/code-highlight')).toBe('@/registry/sharpning/lib/sharpning/internal/code-highlight')
+        expect(toRegistryImportPath('components/button')).toBe('@/registry/sharpening/ui/button')
+        expect(toRegistryImportPath('lib/cn')).toBe('@/registry/sharpening/lib/sharpening/cn')
+        expect(toRegistryImportPath('internal/code-highlight')).toBe('@/registry/sharpening/lib/sharpening/internal/code-highlight')
         expect(toInstallTarget('components/button.tsx')).toBe('@ui/button.tsx')
-        expect(toInstallTarget('lib/cn.ts')).toBe('@lib/sharpning/cn.ts')
-        expect(toInstallTarget('internal/code-highlight.ts')).toBe('@lib/sharpning/internal/code-highlight.ts')
+        expect(toInstallTarget('lib/cn.ts')).toBe('@lib/sharpening/cn.ts')
+        expect(toInstallTarget('internal/code-highlight.ts')).toBe('@lib/sharpening/internal/code-highlight.ts')
         expect(() => toRegistryImportPath('hooks/use-x')).toThrow()
         expect(() => toInstallTarget('hooks/use-x.ts')).toThrow()
     })
@@ -254,7 +254,7 @@ describe('레지스트리 빌드 순수 함수', () => {
             [SCROLLBAR_TOC_PACKAGE_NAME]: '^0.2.0',
             react: '^19.0.0',
         })
-        expect(() => resolvePublishedPeerDependencies({ '@sharpning/missing': 'workspace:^' }, versions)).toThrow()
+        expect(() => resolvePublishedPeerDependencies({ '@sharpening/missing': 'workspace:^' }, versions)).toThrow()
     })
 
     test('use client 디렉티브 판별은 첫 문장만 본다', () => {
@@ -318,8 +318,8 @@ describe('레지스트리 빌드 파일 출력', () => {
     })
 })
 
-describe('@sharpning/shadcn package.json', () => {
-    test('@sharpning/css 와 @sharpning/scrollbar-toc 는 dependencies 가 아니라 peerDependencies 와 워크스페이스 devDependencies 로만 둔다', async () => {
+describe('@sharpening/shadcn package.json', () => {
+    test('@sharpening/css 와 @sharpening/scrollbar-toc 는 dependencies 가 아니라 peerDependencies 와 워크스페이스 devDependencies 로만 둔다', async () => {
         const parsed: unknown = JSON.parse(await readFile(SHADCN_PACKAGE_JSON_PATH, 'utf8'))
 
         if (

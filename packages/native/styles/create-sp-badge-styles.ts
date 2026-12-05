@@ -1,5 +1,5 @@
 import type { TextStyle, ViewStyle } from 'react-native'
-import { SHARPNING_NATIVE_TOKENS } from '../tokens'
+import { SHARPENING_NATIVE_TOKENS } from '../tokens'
 import type { SpColorToken, SpTheme } from '../theme/create-sp-theme'
 import { createSpTextStyle } from './create-sp-text-style'
 import { resolveSpColor, type SpColorRef } from './resolve-sp-color'
@@ -9,7 +9,7 @@ export const SP_BADGE_VARIANTS = ['default', 'secondary', 'outline', 'signal', '
 
 export type SpBadgeVariant = (typeof SP_BADGE_VARIANTS)[number]
 
-const { spacing } = SHARPNING_NATIVE_TOKENS
+const { spacing } = SHARPENING_NATIVE_TOKENS
 
 const BADGE_HEIGHT = spacing.unit * 5
 const BADGE_PADDING_X = spacing.unit * 1.5

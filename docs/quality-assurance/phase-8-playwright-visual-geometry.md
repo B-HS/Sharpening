@@ -66,7 +66,7 @@
 ### 3.1 스냅샷 매트릭스 (`e2e/visual/snapshot-matrix.e2e.ts`, `@visual`)
 
 - [x] 8개 라우트 x 뷰포트 5종 x 프리셋 4종 = 160건을 전체 페이지로 캡처해 기준 이미지와 비교합니다. 기대 결과: `threshold` 0, `maxDiffPixels` 0 에서 차이 0픽셀.
-- [x] 프리셋은 UI 클릭이 아니라 앱의 영속 키(`sharpning-preset`)를 `storageState`로 탐색 전에 주입하고, 앱의 pre-paint 스크립트가 `html`에 반영한 `data-palette`, `data-theme`, `data-radius`, 테마 클래스를 단언한 뒤 캡처합니다.
+- [x] 프리셋은 UI 클릭이 아니라 앱의 영속 키(`sharpening-preset`)를 `storageState`로 탐색 전에 주입하고, 앱의 pre-paint 스크립트가 `html`에 반영한 `data-palette`, `data-theme`, `data-radius`, 테마 클래스를 단언한 뒤 캡처합니다.
 - [x] 같은 빌드에서 전체 스위트를 두 번 연속 실행해 두 번 모두 차이 0으로 통과함을 확인했습니다(추가로 `--repeat-each=3` 420건 통과).
 - [x] 기준 이미지의 픽셀 하나를 1/255만 바꾼 음성 대조에서 `1 pixels are different`로 실패함을 확인했습니다(허용 오차가 실제로 0임을 검증).
 
@@ -132,7 +132,7 @@
 #### `data-radius='sharp'` 전체 페이지 (`e2e/visual/sharp-radius.e2e.ts`, `@visual`, 40건)
 
 - [x] `sharp`(컨트롤 반경 `0px`)는 1급 프리셋이지만 반경이 팔레트 · 테마와 독립으로 동작하므로 매트릭스를 두 배로 늘리지 않고 8개 라우트 x 뷰포트 5종 x `neutral-dark` = 40건으로 덮습니다. 파일은 `<라우트>/<뷰포트>--neutral-dark-sharp.png`입니다. 기대 결과: `threshold` 0, `maxDiffPixels` 0 에서 차이 0픽셀.
-- [x] 프리셋은 `localStorage`(`sharpning-preset`)에 `{ palette: 'neutral', theme: 'dark', radius: 'sharp' }`를 탐색 전에 주입하는 기존 경로(`createPresetStorageState`, 앱의 pre-paint 스크립트)를 그대로 씁니다. 캡처 전에 `html`의 `data-palette` · `data-theme` · `data-radius`와 테마 클래스를 단언하고, 추가로 `--sp-radius-structure` · `--sp-radius-control` · `--sp-radius-thumb`의 **계산값**이 `0px`임을 단언합니다. 속성만 보면 이 단계에서 찾은 캐스케이드 결함(`docs/bug/2026-12-04-sharp-radius-ignored-in-neutral-dark.md`)을 놓칩니다.
+- [x] 프리셋은 `localStorage`(`sharpening-preset`)에 `{ palette: 'neutral', theme: 'dark', radius: 'sharp' }`를 탐색 전에 주입하는 기존 경로(`createPresetStorageState`, 앱의 pre-paint 스크립트)를 그대로 씁니다. 캡처 전에 `html`의 `data-palette` · `data-theme` · `data-radius`와 테마 클래스를 단언하고, 추가로 `--sp-radius-structure` · `--sp-radius-control` · `--sp-radius-thumb`의 **계산값**이 `0px`임을 단언합니다. 속성만 보면 이 단계에서 찾은 캐스케이드 결함(`docs/bug/2026-12-04-sharp-radius-ignored-in-neutral-dark.md`)을 놓칩니다.
 - [x] 같은 빌드에서 2회 연속 차이 0 으로 통과했습니다.
 - [x] 기준 이미지를 같은 라우트 · 뷰포트의 `micro` 이미지와 비교했습니다. 35쌍 모두 이미지 크기(문서 높이)가 같아 레이아웃은 그대로이고, 다른 픽셀은 쌍당 `60 ~ 3,711`개입니다. `380` · `1440`의 `workspace-settings` · `tech-blog` · `paas-console` · `home` · `ai-workbench`를 직접 열어 배지 · 입력 · 버튼 모서리가 직각이 된 것과, 알파 합성 경계(둥근 모서리 경로와 직사각형 경로의 `1/255 ~ 2/255` 차이)뿐이고 잘림 · 겹침 · 빈 블록이 없음을 확인했습니다.
 - 덮지 않는 조합: `sharp` x `neutral-light` · `warm-dark` · `warm-light`(120건), 열린 모달 · 플로팅 표면 · 토스트의 `sharp` 모습(8절).
@@ -435,7 +435,7 @@
 - [x] 페이지마다(81종 x 2폭): 응답 `200`, 문서 `article` · 머리 각 1개, `h1`이 표시 이름, 무대 1개가 `data-state='ready'`. 섹션 `data-section` 순서가 생성 데이터에서 계산한 기대 목록(미리보기 · 설치 · 설명 · 내용이 있으면 사용 지침 · 접근성 · Props · 변형이 있으면 변형 · data-slot · 쓰인 예시 · 히스토리)과 같고, 머리의 섹션 링크 `href`가 같은 순서입니다.
 - [x] Props: 자체 props 가 있는 컴포넌트 export 마다 표가 1개이고 `data-export` 이름과 `tbody` 행 수가 생성 데이터(`exports[].props.length`)와 같습니다(전체 68개 표 273행, 표가 없는 19종은 빈 목록과 비교).
 - [x] 문서 가로 넘침 `0`, 무대 `scrollWidth - clientWidth` `0`, `main` 안 말줄임 요소의 글자 세로 잘림(`scrollHeight > clientHeight`) `0`. 잘림 판정은 `.truncate`에 `line-height: 1`을 주입한 변형에서 `/components/sidebar` 115곳을 잡아 판별력을 확인했습니다. 2026-12-05 공통 다듬기에서 `main` 안 한글 단어 중간 줄바꿈 `0`(`readHangulMidWordBreaks`)을 더했습니다.
-- [x] `코드` 탭을 누르면 탭이 `data-state='active'`이고, 미리보기 코드 블록의 줄들이 생성 데이터의 데모 소스(`@sharpning/shadcn` 경로로 바꾼 표시용 소스)와 줄 단위로 같습니다(빈 줄은 코드 블록이 높이 유지용 공백 한 칸으로 그림). 맨 앞 import 문의 경로 중 `@sharpning/shadcn/`이 1개 이상이고 앱 별칭(`@app` · `@widgets` · `@features` · `@entities` · `@shared`)과 상대 경로가 `0`개입니다. 문자열 안 예시 코드(`code-block` 데모의 `./deploy`)는 import 문이 아니라 세지 않습니다.
+- [x] `코드` 탭을 누르면 탭이 `data-state='active'`이고, 미리보기 코드 블록의 줄들이 생성 데이터의 데모 소스(`@sharpening/shadcn` 경로로 바꾼 표시용 소스)와 줄 단위로 같습니다(빈 줄은 코드 블록이 높이 유지용 공백 한 칸으로 그림). 맨 앞 import 문의 경로 중 `@sharpening/shadcn/`이 1개 이상이고 앱 별칭(`@app` · `@widgets` · `@features` · `@entities` · `@shared`)과 상대 경로가 `0`개입니다. 문자열 안 예시 코드(`code-block` 데모의 `./deploy`)는 import 문이 아니라 세지 않습니다.
 - [x] `미리보기`로 돌아오면 무대가 다시 `ready`이고 넘침 `0`입니다. 페이지를 여는 순간부터 끝까지 콘솔 오류 · 경고(React 하이드레이션 경고 포함), 페이지 오류, 실패 요청, `400` 이상 응답이 `0`건입니다(허용 목록 없음).
 
 #### 레이아웃 기하 (`geometry/component-doc-layout.e2e.ts`, 77건, 허용 오차 0)
@@ -457,7 +457,7 @@
 - [x] 섹션 링크(같은 4폭, 4건): 맨 위에서 섹션 링크를 하나씩 누를 때마다 주소 해시가 바뀌고, `scrollY`가 `min(round(섹션 위 - 크롬 높이), 최대 스크롤)`이며, 문서 끝에 막히지 않은 섹션(2개 이상임을 먼저 단언)은 위쪽이 반올림해 크롬 아래 끝입니다. 브라우저의 해시 이동은 스크롤 위치를 반올림하므로 섹션 위가 `83.6 ~ 84.4`처럼 소수로 놓이고 화면에는 크롬 바로 아래 화소 줄에 그려집니다.
 - [x] ScrollbarToc 클릭(`1024` · `1440` · `2560`, 3건): 인디케이터 수가 미리보기를 뺀 섹션 수와 같고, 하나씩 누를 때마다 `scrollY`가 `min(floor(섹션 위 - 크롬 높이), 최대 스크롤)`, 막히지 않은 섹션은 위쪽이 크롬 아래 끝 이상이고 `floor`가 크롬 아래 끝입니다(헤더 밑으로 들어가지 않음).
 - [x] 스크롤 없는 화면(`3840`, 1건): `/components/button`은 스크롤 여유 `0`이고 인디케이터 `0`개입니다.
-- [x] 404(`380` · `1440` x `/components/does-not-exist` · `/does-not-exist`, 4건): 상태 `404`, 제목 `페이지를 찾을 수 없음 | Sharpning`, 문서의 `h1` 정확히 `1`개와 그 이름 `페이지를 찾을 수 없습니다`(`getByRole('heading', { level: 1 })`), 한국어 설명 문구, 문서 셸 없음, 링크 2개(`메인으로 이동` -> `/`, `컴포넌트 개요` -> `/components`)이고 `컴포넌트 개요`를 누르면 개요로 갑니다.
+- [x] 404(`380` · `1440` x `/components/does-not-exist` · `/does-not-exist`, 4건): 상태 `404`, 제목 `페이지를 찾을 수 없음 | Sharpening`, 문서의 `h1` 정확히 `1`개와 그 이름 `페이지를 찾을 수 없습니다`(`getByRole('heading', { level: 1 })`), 한국어 설명 문구, 문서 셸 없음, 링크 2개(`메인으로 이동` -> `/`, `컴포넌트 개요` -> `/components`)이고 `컴포넌트 개요`를 누르면 개요로 갑니다.
 
 #### 고친 패키지 결함의 회귀 (`interaction/component-defect-regressions.e2e.ts`, 39건)
 
@@ -581,16 +581,16 @@
 
 ```bash
 docker pull mcr.microsoft.com/playwright:v1.65.2-noble
-docker run -d --name sharpning-linux --init --cpus=4 --memory=16g --shm-size=2g -e CI=true -v "$PWD":/src:ro mcr.microsoft.com/playwright:v1.65.2-noble sleep infinity
-docker exec sharpning-linux bash -lc 'export DEBIAN_FRONTEND=noninteractive; apt-get update -qq && apt-get install -y -qq unzip && curl -fsSL https://bun.sh/install | bash -s bun-v1.4.5'
-docker exec sharpning-linux bash -lc 'mkdir -p /work && tar -C /src --exclude=node_modules --exclude=.next --exclude=.git --exclude=./dist --exclude="./packages/*/dist" --exclude=./apps/showcase/out --exclude=test-results --exclude=playwright-report --exclude=blob-report --exclude="*.tsbuildinfo" --exclude=next-env.d.ts --exclude=.DS_Store --exclude=".env*" -cf - . | tar -C /work -xf - && cd /work && /root/.bun/bin/bun install --frozen-lockfile'
-docker exec sharpning-linux bash -lc 'export PATH=/root/.bun/bin:$PATH; cd /work/apps/showcase && bunx playwright test --grep-invert @visual --workers=2'
+docker run -d --name sharpening-linux --init --cpus=4 --memory=16g --shm-size=2g -e CI=true -v "$PWD":/src:ro mcr.microsoft.com/playwright:v1.65.2-noble sleep infinity
+docker exec sharpening-linux bash -lc 'export DEBIAN_FRONTEND=noninteractive; apt-get update -qq && apt-get install -y -qq unzip && curl -fsSL https://bun.sh/install | bash -s bun-v1.4.5'
+docker exec sharpening-linux bash -lc 'mkdir -p /work && tar -C /src --exclude=node_modules --exclude=.next --exclude=.git --exclude=./dist --exclude="./packages/*/dist" --exclude=./apps/showcase/out --exclude=test-results --exclude=playwright-report --exclude=blob-report --exclude="*.tsbuildinfo" --exclude=next-env.d.ts --exclude=.DS_Store --exclude=".env*" -cf - . | tar -C /work -xf - && cd /work && export PATH=/root/.bun/bin:$PATH && bun install --frozen-lockfile'
+docker exec sharpening-linux bash -lc 'export PATH=/root/.bun/bin:$PATH; cd /work/apps/showcase && bunx playwright test --grep-invert @visual --workers=2'
 ```
 
-- 위 마지막 명령은 CI 의 글꼴 단계 전 상태(`WenQuanYi Zen Hei`)를 재현합니다. CI 와 같은 글꼴 상태로 실행하려면 그 전에 `docker exec sharpning-linux bash -lc 'export DEBIAN_FRONTEND=noninteractive; apt-get install -y -qq --no-install-recommends fonts-noto-cjk && apt-get remove -y -qq fonts-wqy-zenhei && fc-cache -f && fc-match "sans-serif:lang=ko"'`를 실행하고 마지막 줄이 `Noto Sans CJK KR`인지 봅니다.
+- 위 마지막 명령은 CI 의 글꼴 단계 전 상태(`WenQuanYi Zen Hei`)를 재현합니다. CI 와 같은 글꼴 상태로 실행하려면 그 전에 `docker exec sharpening-linux bash -lc 'export DEBIAN_FRONTEND=noninteractive; apt-get install -y -qq --no-install-recommends fonts-noto-cjk && apt-get remove -y -qq fonts-wqy-zenhei && fc-cache -f && fc-match "sans-serif:lang=ko"'`를 실행하고 마지막 줄이 `Noto Sans CJK KR`인지 봅니다.
 - 컨테이너의 `os.cpus()`는 호스트 코어 수를 돌려주므로 CI 와 같은 워커 2개를 `--workers=2`로 명시합니다. `CI=true`라 매 실행 새로 빌드하고 서버를 재사용하지 않습니다.
 - 좁혀 실행할 때는 마지막 명령의 인자를 `e2e/interaction/virtual-scroll.e2e.ts --grep "터치 스와이프" --reporter=list`, `e2e/geometry/floating-overlays.e2e.ts --grep "NavigationMenu 드롭다운 의 트리거와 표면 항목에 호버" --repeat-each=10 --workers=2`, `e2e/geometry/theme-bar.e2e.ts --grep "mobile-380x812.*가로 스크롤 래퍼"`로 바꿉니다.
-- 작업 트리를 고친 뒤에는 `/work`를 지우고 복사 명령부터 다시 실행합니다. 끝나면 `docker rm -f sharpning-linux`로 컨테이너를 지웁니다.
+- 작업 트리를 고친 뒤에는 `/work`를 지우고 복사 명령부터 다시 실행합니다. 끝나면 `docker rm -f sharpening-linux`로 컨테이너를 지웁니다.
 - 2026-12-05 진단 기록: 원본 작업 트리에서 2003건 중 10건 실패(`9.6분`, 콜드 Turbopack 빌드 포함), 글꼴 단계만 적용하면 3건 실패(`8.1분`), 글꼴 단계와 두 E2E 수정을 모두 적용하면 2003건 통과(`7.8분`)였습니다. 워커 2개로 반복하면 수정 전 `NavigationMenu` 호버 테스트는 50건 중 7건 · 10건이 실패했고, 호버 뒤 `400ms` 지연을 넣으면 뷰포트 5종이 모두 실패했습니다.
 - 2026-12-05 통합 단계 기록(같은 이미지, `--cpus=4`, `CI=true`, `bun run test:e2e:ci --workers=2`, `ci.yml`의 글꼴 단계 스크립트를 그대로 실행해 `Noto Sans CJK KR` 확인): 수정 3종을 넣은 작업 트리에서 첫 실행 2003건 통과, 두 번째 실행에서 `Editor 굵게 Tooltip` 호버 테두리 1건이 `instant-open`으로 실패했습니다(`docs/bug/2026-12-05-e2e-navigation-menu-hover-then-enter-closes.md` '후속 수정'). `openEditorTab`을 고친 작업 트리와, 404 제목 단언을 역할 기준으로 바꾼 최종 작업 트리에서 각각 2003건 통과(둘 다 `7.9분`, 콜드 Turbopack 빌드 포함, 호스트 부하 없음)였습니다. 이어서 터치 스와이프 `--repeat-each=10` 10건, `NavigationMenu` · `Editor 굵게 Tooltip` 호버 테두리 `--repeat-each=10` 100건이 통과했고, 호버 뒤 `400ms` 지연 변형에서 호버로 여는 대상 9개 x 뷰포트 5종 45건이 통과했습니다(고치기 전 `openEditorTab`으로는 `Editor 굵게 Tooltip` 5건 실패). 터치 판별력 변형(터치 가드 제거, `touch-action: pan-y`)도 Linux 에서 각각 `data-dragging` 기록과 `pointerup:touch`로 실패했습니다.
 - 2026-12-05 scrollbar-toc 라운드 기록: CI e2e 잡 조건(`mcr.microsoft.com/playwright:v1.65.2-noble` aarch64, `--cpus=4`, `CI=true`, 워커 2)을 재현한 Linux 컨테이너에서 `bun run test:e2e:ci` 2013건(전체 2501건에서 `@visual` 488건 제외)이 통과했습니다(`docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md` 0절).

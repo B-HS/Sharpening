@@ -10,7 +10,7 @@ export type SpBadgeProps = Omit<ViewProps, 'style' | 'children'> & {
 }
 
 /**
- * Sharpning native badge with a single-line tabular label; a zero value is muted except on the filled `default` variant.
+ * Sharpening native badge with a single-line tabular label; a zero value is muted except on the filled `default` variant.
  */
 export const SpBadge: FC<SpBadgeProps> = ({ label, variant = 'secondary', ...props }) => {
     const theme = useSpTheme()

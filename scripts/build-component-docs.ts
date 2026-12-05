@@ -119,18 +119,18 @@ const DEMO_EXPORT_SUFFIX = 'Demo'
 const DEMO_CLIENT_SUFFIX = '-demo.client.tsx'
 const DEMO_SERVER_SUFFIX = '-demo.tsx'
 const FC_TYPE_NAME = 'FC'
-const PACKAGE_IMPORT_PREFIX = '@sharpning/shadcn'
+const PACKAGE_IMPORT_PREFIX = '@sharpening/shadcn'
 const SHOWCASE_UI_ALIAS = '@shared/ui/'
 const SHOWCASE_CN_ALIAS = '@shared/lib/cn'
 const PACKAGE_UI_PATH = `${PACKAGE_IMPORT_PREFIX}/components/`
 const PACKAGE_CN_PATH = `${PACKAGE_IMPORT_PREFIX}/lib/cn`
 const FRAMEWORK_PACKAGES = ['react', 'react-dom', 'next'] as const
-const EXCLUDED_PEER_PACKAGES = new Set(['@sharpning/css', '@sharpning/scrollbar-toc'])
+const EXCLUDED_PEER_PACKAGES = new Set(['@sharpening/css', '@sharpening/scrollbar-toc'])
 const NON_REGISTRY_NPM_PACKAGES = new Set(['react', 'react-dom'])
 const MISSING_VIOLATION_CODES = new Set<ContractViolationCode>(['missing-content', 'missing-demo'])
 const UNRELEASED_VERSION = 'Unreleased'
 const RELEASE_ADDITION_CATEGORY = '추가'
-const COMPONENT_ANNOUNCEMENT_PATTERN = /^`@sharpning\/shadcn`\s*컴포넌트/
+const COMPONENT_ANNOUNCEMENT_PATTERN = /^`@sharpening\/shadcn`\s*컴포넌트/
 const CATEGORY_TITLE_PATTERN = /^#\s+컴포넌트 명세\s+—\s+(.+?)\s*\(?(\d+)종\)?\s*$/m
 const CATEGORY_TARGET_PATTERN = /^대상:\s*(.+)$/m
 const CATEGORY_HEADING_SLUG_PATTERN = /^###\s+.+?\(`@shared\/ui\/([a-z0-9-]+)`/gm
@@ -254,7 +254,7 @@ export const parseCatalog = (markdown: string) =>
 
 /**
  * Finds the changelog entry that introduced a component. Component announcements are `추가` entries that start with
- * `` `@sharpning/shadcn` 컴포넌트 ``. The oldest announcement naming the slug in inline code introduced that component (it may still be in
+ * `` `@sharpening/shadcn` 컴포넌트 ``. The oldest announcement naming the slug in inline code introduced that component (it may still be in
  * `[Unreleased]`); every other component belongs to the oldest released announcement. Neither the component count nor its wording matters.
  */
 export const findComponentIntroduction = (entries: readonly ChangelogEntry[], slug: string) => {
@@ -465,8 +465,8 @@ export const checkContentExampleRoutes = (slug: string, file: string, content: C
         }))
 
 /**
- * Lists the npm packages a demo may import: the framework packages and the `@sharpning/shadcn` peers, without the Sharpning packages that components
- * already wrap (`@sharpning/css` is imported once by the app, `@sharpning/scrollbar-toc` is used through `ScrollbarToc`).
+ * Lists the npm packages a demo may import: the framework packages and the `@sharpening/shadcn` peers, without the Sharpening packages that components
+ * already wrap (`@sharpening/css` is imported once by the app, `@sharpening/scrollbar-toc` is used through `ScrollbarToc`).
  */
 export const resolveDemoAllowedPackages = (peerDependencies: Readonly<Record<string, string>>) =>
     new Set([...FRAMEWORK_PACKAGES, ...Object.keys(peerDependencies).filter((name) => !EXCLUDED_PEER_PACKAGES.has(name))])

@@ -1,5 +1,5 @@
 {
-    "name": "@sharpning/shadcn",
+    "name": "@sharpening/shadcn",
     "version": "0.1.0",
     "private": true,
     "type": "module",
@@ -35,8 +35,8 @@
         "./package.json": "./package.json"
     },
     "peerDependencies": {
-        "@sharpning/css": "workspace:^",
-        "@sharpning/scrollbar-toc": "workspace:^",
+        "@sharpening/css": "workspace:^",
+        "@sharpening/scrollbar-toc": "workspace:^",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "lucide-react": "^1.0.0",
@@ -46,8 +46,8 @@
         "tailwind-merge": "^3.0.0"
     },
     "devDependencies": {
-        "@sharpning/css": "workspace:*",
-        "@sharpning/scrollbar-toc": "workspace:*",
+        "@sharpening/css": "workspace:*",
+        "@sharpening/scrollbar-toc": "workspace:*",
         "@types/react": "^19",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",

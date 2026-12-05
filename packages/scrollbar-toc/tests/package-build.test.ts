@@ -13,7 +13,7 @@ import { compileScrollbarTocDist } from '../scripts/build-dist'
 const PACKAGE_DIR = path.resolve(import.meta.dirname, '..')
 const CORE_SOURCE_DIR = path.join(PACKAGE_DIR, 'src', 'core')
 const BUILD_TIMEOUT_MS = 120_000
-const PACKAGE_NAME = '@sharpning/scrollbar-toc'
+const PACKAGE_NAME = '@sharpening/scrollbar-toc'
 const TARBALL_ROOT = 'package/'
 const DIST_PREFIX = './dist/'
 const WILDCARD = '*'
@@ -87,7 +87,7 @@ afterAll(async () => {
     if (workDir) await rm(workDir, { recursive: true, force: true })
 })
 
-describe('@sharpning/scrollbar-toc package.json', () => {
+describe('@sharpening/scrollbar-toc package.json', () => {
     test('비공개 ESM 패키지이고 다른 패키지와 같은 버전이며 부수 효과가 없다고 선언한다', async () => {
         const packageJson = await readPackageJson()
         const shadcnPackageJson: unknown = JSON.parse(await readFile(path.join(PACKAGE_DIR, '..', 'shadcn', 'package.json'), 'utf8'))
@@ -130,7 +130,7 @@ describe('@sharpning/scrollbar-toc package.json', () => {
     })
 })
 
-describe('@sharpning/scrollbar-toc 소스 경계', () => {
+describe('@sharpening/scrollbar-toc 소스 경계', () => {
     test('core 모듈은 DOM 타입 없이도 타입 검사를 통과해 브라우저 전역을 참조하지 않는다', async () => {
         const coreFiles = (await listCoreModuleNames()).map((moduleName) => path.join(CORE_SOURCE_DIR, `${moduleName}${SOURCE_EXTENSION}`))
         const program = ts.createProgram(coreFiles, {
@@ -150,7 +150,7 @@ describe('@sharpning/scrollbar-toc 소스 경계', () => {
     })
 })
 
-describe('@sharpning/scrollbar-toc dist 빌드', () => {
+describe('@sharpening/scrollbar-toc dist 빌드', () => {
     test('exports 의 모든 대상 파일(.js 와 .d.ts)이 core 모듈마다, dom 진입점마다 존재한다', async () => {
         const packageJson = await readPackageJson()
         const coreModuleNames = await listCoreModuleNames()
@@ -195,7 +195,7 @@ describe('@sharpning/scrollbar-toc dist 빌드', () => {
     })
 })
 
-describe('@sharpning/scrollbar-toc tarball', () => {
+describe('@sharpening/scrollbar-toc tarball', () => {
     let tarballEntries: string[] = []
     let consumerDir = ''
 

@@ -13,8 +13,8 @@ describe('토큰 빌드 파이프라인', () => {
         expect(result.shadcnTheme).not.toContain("@import 'tailwindcss'")
         expect(result.shadcnTheme).toContain('@theme inline')
         expect(result.shadcnTheme).toContain('--color-signal: var(--sp-signal);')
-        expect(result.nativeTokens).toContain('SHARPNING_NATIVE_TOKENS')
-        expect(result.docsCatalog).toContain('"system": "sharpning"')
+        expect(result.nativeTokens).toContain('SHARPENING_NATIVE_TOKENS')
+        expect(result.docsCatalog).toContain('"system": "sharpening"')
     })
 
     test('굵기 상한 600 이하와 표면 무그림자 불변식을 지킨다', async () => {

@@ -70,7 +70,7 @@ export const AgentSessionPanel: FC<AgentSessionPanelProps> = ({
 
         const assistantMessage: SessionLogEntry = {
             id: `msg-a-${runIndex}`,
-            author: 'Sharpning Agent',
+            author: 'Sharpening Agent',
             timestamp: `02:02:${String(11 + runIndex).padStart(2, '0')}`,
             roleVariant: 'assistant',
             body:

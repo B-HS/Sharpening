@@ -2,11 +2,11 @@
 
 Svelte 5 / SvelteKit 환경에서도 단일 토큰과 동일한 시각 계약을 유지합니다.
 
-실제 SvelteKit 앱에서 `@sharpning/css`의 `.` · `./bundle` import 빌드는 검증하지 않았고, 아래 `<link>` 예시는 정적 자산 복사를 전제로 하며 실행해 보지 않았습니다(`docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 1-1절 4번).
+실제 SvelteKit 앱에서 `@sharpening/css`의 `.` · `./bundle` import 빌드는 검증하지 않았고, 아래 `<link>` 예시는 정적 자산 복사를 전제로 하며 실행해 보지 않았습니다(`docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 1-1절 4번).
 
-## 방식 A — Non-shadcn 순수 CSS (`@sharpning/css`)
+## 방식 A — Non-shadcn 순수 CSS (`@sharpening/css`)
 
-`src/routes/+layout.svelte`에서 `@sharpning/css` 번들을 1회 import 하고, `src/app.html`에 기본 프리셋 속성을 선언합니다.
+`src/routes/+layout.svelte`에서 `@sharpening/css` 번들을 1회 import 하고, `src/app.html`에 기본 프리셋 속성을 선언합니다.
 
 ```html
 <html lang="ko" data-palette="neutral" data-theme="dark" data-radius="micro"></html>
@@ -14,14 +14,14 @@ Svelte 5 / SvelteKit 환경에서도 단일 토큰과 동일한 시각 계약을
 
 ```svelte
 <script lang="ts">
-    import '@sharpning/css'
+    import '@sharpening/css'
     let { children } = $props()
 </script>
 
 {@render children()}
 ```
 
-번들러 없이 소비하거나 `@import`가 없는 단일 파일이 필요하면 `import '@sharpning/css/bundle'` 또는 `src/app.html`의 `<link rel="stylesheet" href="%sveltekit.assets%/sharpning.css" />`로 `node_modules/@sharpning/css/dist/sharpning.css`를 복사해 연결합니다. 개별 레이어는 `@sharpning/css/tokens`, `/reset`, `/layout`, `/components` 순서로 import 합니다.
+번들러 없이 소비하거나 `@import`가 없는 단일 파일이 필요하면 `import '@sharpening/css/bundle'` 또는 `src/app.html`의 `<link rel="stylesheet" href="%sveltekit.assets%/sharpening.css" />`로 `node_modules/@sharpening/css/dist/sharpening.css`를 복사해 연결합니다. 개별 레이어는 `@sharpening/css/tokens`, `/reset`, `/layout`, `/components` 순서로 import 합니다.
 
 컴포넌트에서는 `.sp-card`, `.sp-btn`, `.sp-input`, `.sp-grid-hairline`, `.sp-reticle`, `.sp-trace-row` 등을 직접 사용합니다.
 
@@ -29,7 +29,7 @@ Svelte 5 / SvelteKit 환경에서도 단일 토큰과 동일한 시각 계약을
 
 ## 방식 B — Tailwind v4 + shadcn-svelte (Bits UI)
 
-1. `src/app.css` 최상단에 `@import 'tailwindcss';`와 `@import '@sharpning/shadcn/theme';`을 순서대로 추가합니다.
+1. `src/app.css` 최상단에 `@import 'tailwindcss';`와 `@import '@sharpening/shadcn/theme';`을 순서대로 추가합니다.
 2. `shadcn-svelte`(Bits UI) 컴포넌트 생성 후 `docs/ai/RULES.md` 불변식을 적용합니다.
     - `rounded-md` 이상 금지 -> `rounded-none` 또는 `rounded-[var(--sp-radius-control)]`
     - 표면 `shadow`/`shadow-xs`/`shadow-sm` 제거(`shadow-none`). `shadow-md` 이상은 `docs/ai/RULES.md` 4절의 떠 있는 표면과 플로팅 스크롤 버튼에만 쓰고, 웹 대응 컴포넌트와 같은 단계를 씁니다(`Dialog` · `AlertDialog` · `Sheet` `shadow-xl`, `Drawer` `shadow-2xl`, `Popover` · `HoverCard` · `DropdownMenu` · `ContextMenu` · `Menubar` · `Select` · `NavigationMenu` 콘텐츠 `shadow-lg`, `Tooltip` `shadow-md`)

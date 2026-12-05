@@ -3,8 +3,8 @@ import type { ReactNode } from 'react'
 import './globals.css'
 
 export const metadata: Metadata = {
-    title: 'Sharpning 소비자 스모크',
-    description: '패키지 방식으로 설치한 Sharpning 을 소비하는 최소 Next.js 앱',
+    title: 'Sharpening 소비자 스모크',
+    description: '패키지 방식으로 설치한 Sharpening 을 소비하는 최소 Next.js 앱',
 }
 
 const RootLayout = ({ children }: { children: ReactNode }) => (

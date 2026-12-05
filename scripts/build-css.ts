@@ -3,7 +3,7 @@ import path from 'node:path'
 
 const ROOT_DIR = path.resolve(import.meta.dir, '..')
 const CSS_PACKAGE_DIR = path.join(ROOT_DIR, 'packages', 'css')
-const ENTRY_FILE = 'sharpning.css'
+const ENTRY_FILE = 'sharpening.css'
 const DIST_DIR = 'dist'
 const IMPORT_LINE_PATTERN = /^@import\s+(?:url\(\s*)?(['"])([^'"]+)\1\s*\)?\s*;[ \t]*$/gm
 const ANY_IMPORT_PATTERN = /@import\b/
@@ -92,5 +92,5 @@ export const buildCss = async (packageDir = CSS_PACKAGE_DIR) => {
 
 if (import.meta.main) {
     const { outFile, bytes } = await buildCss()
-    console.log(`@sharpning/css 번들 생성: ${path.relative(ROOT_DIR, outFile)} (${bytes} bytes)`)
+    console.log(`@sharpening/css 번들 생성: ${path.relative(ROOT_DIR, outFile)} (${bytes} bytes)`)
 }

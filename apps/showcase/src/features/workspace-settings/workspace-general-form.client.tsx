@@ -17,7 +17,7 @@ export const WorkspaceGeneralForm: FC = () => {
     const form = useForm<WorkspaceGeneralValues>({
         resolver: zodResolver(workspaceGeneralSchema),
         defaultValues: {
-            workspaceName: 'Sharpning Core',
+            workspaceName: 'Sharpening Core',
             billingCurrency: 'krw',
             planTier: 'pro',
             budgetCapManwon: 250,

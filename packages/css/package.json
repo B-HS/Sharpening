@@ -1,13 +1,13 @@
 {
-    "name": "@sharpning/css",
+    "name": "@sharpening/css",
     "version": "0.1.0",
     "private": true,
     "sideEffects": [
         "*.css"
     ],
     "files": [
-        "dist/sharpning.css",
-        "sharpning.css",
+        "dist/sharpening.css",
+        "sharpening.css",
         "tokens.css",
         "reset.css",
         "layout.css",
@@ -18,11 +18,11 @@
         "prepack": "bun run build"
     },
     "exports": {
-        ".": "./sharpning.css",
-        "./sharpning.css": "./sharpning.css",
-        "./bundle": "./dist/sharpning.css",
-        "./bundle.css": "./dist/sharpning.css",
-        "./dist/sharpning.css": "./dist/sharpning.css",
+        ".": "./sharpening.css",
+        "./sharpening.css": "./sharpening.css",
+        "./bundle": "./dist/sharpening.css",
+        "./bundle.css": "./dist/sharpening.css",
+        "./dist/sharpening.css": "./dist/sharpening.css",
         "./tokens": "./tokens.css",
         "./tokens.css": "./tokens.css",
         "./reset": "./reset.css",

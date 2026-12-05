@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test'
-import { PRESET_STORAGE_KEY, type SharpningPreset } from '../../src/shared/constants/preset'
+import { PRESET_STORAGE_KEY, type SharpeningPreset } from '../../src/shared/constants/preset'
 import { E2E_BASE_URL } from './constants'
 
 /**
@@ -7,7 +7,7 @@ import { E2E_BASE_URL } from './constants'
  * so the app applies it through its own pre-paint script instead of a UI interaction.
  * @param preset - palette, theme and radius to persist under the app storage key
  */
-export const createPresetStorageState = (preset: SharpningPreset) => ({
+export const createPresetStorageState = (preset: SharpeningPreset) => ({
     cookies: [],
     origins: [
         {
@@ -22,7 +22,7 @@ export const createPresetStorageState = (preset: SharpningPreset) => ({
  * @param page - page that already navigated to a showcase route
  * @param preset - preset expected on the html element
  */
-export const expectPresetApplied = async (page: Page, preset: SharpningPreset) => {
+export const expectPresetApplied = async (page: Page, preset: SharpeningPreset) => {
     const root = page.locator('html')
 
     await expect(root).toHaveAttribute('data-palette', preset.palette)

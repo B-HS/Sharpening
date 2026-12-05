@@ -9,7 +9,7 @@ export type SpInputProps = Omit<TextInputProps, 'style' | 'placeholderTextColor'
 }
 
 /**
- * Sharpning native single-line input: 32pt height, hairline border that turns to the ring token on focus.
+ * Sharpening native single-line input: 32pt height, hairline border that turns to the ring token on focus.
  * A transparent 44pt touch area around the input focuses it, keeping the 32pt layout footprint.
  */
 export const SpInput: FC<SpInputProps> = ({ isInvalid = false, editable, onFocus, onBlur, accessibilityState, ...props }) => {

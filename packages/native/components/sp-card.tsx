@@ -12,7 +12,7 @@ export type SpCardProps = Omit<ViewProps, 'style'> & {
 }
 
 /**
- * Sharpning native card: zero outer padding, padded header/content/footer regions and full-bleed hairline dividers.
+ * Sharpening native card: zero outer padding, padded header/content/footer regions and full-bleed hairline dividers.
  */
 export const SpCard: FC<SpCardProps> = ({ title, description, action, footer, children, ...props }) => {
     const theme = useSpTheme()

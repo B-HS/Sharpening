@@ -12,7 +12,7 @@ export type SpButtonProps = Omit<PressableProps, 'style' | 'children' | 'hitSlop
 }
 
 /**
- * Sharpning native button. Icon sizes render only `icon` and announce `label` as the accessibility label.
+ * Sharpening native button. Icon sizes render only `icon` and announce `label` as the accessibility label.
  */
 export const SpButton: FC<SpButtonProps> = ({
     label,

@@ -12,7 +12,7 @@ export type SpEmptyProps = Omit<ViewProps, 'style' | 'children'> & {
 }
 
 /**
- * Sharpning native empty state: optional icon, title, muted description and a single action.
+ * Sharpening native empty state: optional icon, title, muted description and a single action.
  */
 export const SpEmpty: FC<SpEmptyProps> = ({ title, description, icon, action, ...props }) => {
     const theme = useSpTheme()

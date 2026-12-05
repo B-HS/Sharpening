@@ -1,13 +1,13 @@
-import { DEFAULT_PRESET, PALETTE_MODES, PRESET_STORAGE_KEY, RADIUS_MODES, THEME_MODES, type SharpningPreset } from '@shared/constants/preset'
+import { DEFAULT_PRESET, PALETTE_MODES, PRESET_STORAGE_KEY, RADIUS_MODES, THEME_MODES, type SharpeningPreset } from '@shared/constants/preset'
 
-const PRESET_CHANGE_EVENT = 'sharpning:preset-change'
+const PRESET_CHANGE_EVENT = 'sharpening:preset-change'
 
 const isOneOf = <T extends string>(allowed: readonly T[], candidate: unknown): candidate is T =>
     typeof candidate === 'string' && allowed.some((item) => item === candidate)
 
-let cachedSnapshot: SharpningPreset = DEFAULT_PRESET
+let cachedSnapshot: SharpeningPreset = DEFAULT_PRESET
 
-export const readPresetSnapshot = (): SharpningPreset => {
+export const readPresetSnapshot = (): SharpeningPreset => {
     if (typeof document === 'undefined') {
         return DEFAULT_PRESET
     }
@@ -46,7 +46,7 @@ export const subscribePresetChange = (onStoreChange: () => void) => {
     }
 }
 
-export const applyPresetToDom = (preset: SharpningPreset) => {
+export const applyPresetToDom = (preset: SharpeningPreset) => {
     if (typeof document === 'undefined') {
         return
     }

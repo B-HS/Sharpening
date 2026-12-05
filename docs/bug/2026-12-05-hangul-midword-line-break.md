@@ -47,7 +47,7 @@
 
 ## 후속 수정 (2026-12-05) — `keep-all`이 중국어 · 일본어 줄바꿈까지 막던 문제
 
-- 증상: 처음 해결은 `html`에 언어 조건 없이 `word-break: keep-all`을 줬고, 이 문서는 "한글이 아닌 글자에는 영향이 없습니다"라고 적었습니다. 사실이 아닙니다. CSS Text 3의 `keep-all`은 글자(typographic letter unit)와 UAX14 `NU` · `AL` · `AI` · `ID` 분류 글자 사이의 암묵적 줄바꿈 기회를 모두 막고, 규격 본문도 "이 방식에서는 CJK 글자 열이 끊기지 않는다"고 적습니다. 한자와 가나(`ID`)도 대상이라, `@sharpning/css/reset`을 쓰는 앱의 띄어쓰기 없는 중국어 · 일본어 문장은 문장부호 자리에서만 줄이 바뀌고, 앞 줄에 자리가 있어도 통째로 다음 줄로 밀리거나 넘칠 때 `overflow-wrap: break-word`의 비상 줄바꿈으로 금칙 처리 없이 끊깁니다. 라틴 · 숫자 문구는 `keep-all`이어도 `normal`과 같습니다.
+- 증상: 처음 해결은 `html`에 언어 조건 없이 `word-break: keep-all`을 줬고, 이 문서는 "한글이 아닌 글자에는 영향이 없습니다"라고 적었습니다. 사실이 아닙니다. CSS Text 3의 `keep-all`은 글자(typographic letter unit)와 UAX14 `NU` · `AL` · `AI` · `ID` 분류 글자 사이의 암묵적 줄바꿈 기회를 모두 막고, 규격 본문도 "이 방식에서는 CJK 글자 열이 끊기지 않는다"고 적습니다. 한자와 가나(`ID`)도 대상이라, `@sharpening/css/reset`을 쓰는 앱의 띄어쓰기 없는 중국어 · 일본어 문장은 문장부호 자리에서만 줄이 바뀌고, 앞 줄에 자리가 있어도 통째로 다음 줄로 밀리거나 넘칠 때 `overflow-wrap: break-word`의 비상 줄바꿈으로 금칙 처리 없이 끊깁니다. 라틴 · 숫자 문구는 `keep-all`이어도 `normal`과 같습니다.
 - 해결: `keep-all`을 한국어 콘텐츠로 좁혔습니다.
     - `:where([lang]:lang(ko)) { word-break: keep-all }`: `lang`이 한국어(`ko`, `ko-KR` 등)인 요소에 주고 자손이 물려받습니다. 보통 `<html lang="ko">` 하나입니다.
     - `:where([lang]:not(:lang(ko))) { word-break: normal }`: 한국어 문서 안에서 `lang="ja"` · `lang="zh"` 등 다른 언어를 선언한 요소는 부모의 `keep-all`을 물려받지 않고 기본 줄바꿈으로 돌아가며, 그 안에 다시 `lang="ko"`를 두면 `keep-all`로 돌아옵니다. `:lang(ko)`만 쓰면 `lang="ja"` 자식이 한국어 부모의 계산값을 상속하므로 되돌리는 규칙이 필요합니다.
@@ -58,7 +58,7 @@
 
 ## 소비 앱 영향
 
-- `@sharpning/shadcn`의 모달 제목 · 설명, `Empty`, `UserCard`, `MediaImage`, `Typography` `doc`는 이제 `@sharpning/css/reset`의 규칙에 기대어 어절 단위로 줄을 바꿉니다. `docs/adapters/nextjs-shadcn.md`의 설치 절차대로 `reset`을 불러오지 않거나 `<html lang="ko">`가 없는 앱에서는 음절 단위 줄바꿈으로 돌아갑니다. `CHANGELOG.md` `[Unreleased]` '변경'에 마이그레이션과 함께 기록했습니다.
+- `@sharpening/shadcn`의 모달 제목 · 설명, `Empty`, `UserCard`, `MediaImage`, `Typography` `doc`는 이제 `@sharpening/css/reset`의 규칙에 기대어 어절 단위로 줄을 바꿉니다. `docs/adapters/nextjs-shadcn.md`의 설치 절차대로 `reset`을 불러오지 않거나 `<html lang="ko">`가 없는 앱에서는 음절 단위 줄바꿈으로 돌아갑니다. `CHANGELOG.md` `[Unreleased]` '변경'에 마이그레이션과 함께 기록했습니다.
 
 ## 적용 시점
 

@@ -60,12 +60,12 @@
 ## 3. 배포
 
 1. **레지스트리 방식의 `scrollbar-toc` 아이템 설치**
-    - 재현 조건: `bunx shadcn@latest add @sharpning/scrollbar-toc`.
-    - 생략 이유: `@sharpning/scrollbar-toc`가 npm에 없어(404) 의존성 설치가 실패합니다. 레지스트리 소비자 처리는 사용자 결정 대기입니다.
+    - 재현 조건: `bunx shadcn@latest add @sharpening/scrollbar-toc`.
+    - 생략 이유: `@sharpening/scrollbar-toc`가 npm에 없어(404) 의존성 설치가 실패합니다. 레지스트리 소비자 처리는 사용자 결정 대기입니다.
     - 남은 위험: 레지스트리 방식으로는 `ScrollbarToc`를 설치할 수 없습니다.
     - 필요 시점: 배포 이름 · npm 게시 · 레지스트리 처리 결정 뒤.
 2. **pnpm · npm으로 tarball 4개 설치**
     - 재현 조건: `pnpm add <tarball 4개>`, `npm install <tarball 4개>`.
     - 생략 이유: 소비자 검증은 bun만 실행합니다.
-    - 남은 위험: 필수 peer `@sharpning/scrollbar-toc`를 파일 tarball로 줄 때 `unmet peer` 경고 외의 차이가 있을 수 있습니다.
+    - 남은 위험: 필수 peer `@sharpening/scrollbar-toc`를 파일 tarball로 줄 때 `unmet peer` 경고 외의 차이가 있을 수 있습니다.
     - 필요 시점: 설치 문서를 다른 패키지 매니저 기준으로 넓힐 때.

@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, type FC, type RefObject } from 'react'
-import { isHeadingLevel } from '@sharpning/scrollbar-toc/core/heading-levels'
-import { createScrollbarToc } from '@sharpning/scrollbar-toc/dom'
+import { isHeadingLevel } from '@sharpening/scrollbar-toc/core/heading-levels'
+import { createScrollbarToc } from '@sharpening/scrollbar-toc/dom'
 
 const LEVEL_SEPARATOR = ','
 

@@ -195,7 +195,7 @@ const buildShadcnTheme = (semantic: SemanticTokens, typography: TypographyTokens
     ]
 
     return [
-        "@import '@sharpning/css/tokens.css';",
+        "@import '@sharpening/css/tokens.css';",
         '',
         "@source './components';",
         "@source './internal';",
@@ -346,13 +346,13 @@ const buildNativeTokens = (palette: PaletteTokens, semantic: SemanticTokens, typ
 
     return [
         '/**',
-        ' * Platform-neutral Sharpning design tokens for React Native and Expo.',
+        ' * Platform-neutral Sharpening design tokens for React Native and Expo.',
         ' * Generated automatically by scripts/build-tokens.ts.',
         ' */',
-        `export const SHARPNING_NATIVE_TOKENS = ${JSON.stringify(nativeObject, null, 4)} as const`,
+        `export const SHARPENING_NATIVE_TOKENS = ${JSON.stringify(nativeObject, null, 4)} as const`,
         '',
-        'export type SharpningNativeThemeKey = keyof typeof SHARPNING_NATIVE_TOKENS.themes',
-        'export type SharpningNativeTokens = typeof SHARPNING_NATIVE_TOKENS',
+        'export type SharpeningNativeThemeKey = keyof typeof SHARPENING_NATIVE_TOKENS.themes',
+        'export type SharpeningNativeTokens = typeof SHARPENING_NATIVE_TOKENS',
         '',
     ].join('\n')
 }
@@ -376,7 +376,7 @@ const buildDocsTokenCatalog = (palette: PaletteTokens, semantic: SemanticTokens,
 
     return JSON.stringify(
         {
-            system: 'sharpning',
+            system: 'sharpening',
             version: '0.1.0',
             defaultPreset: {
                 palette: 'neutral',

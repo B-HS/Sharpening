@@ -1,5 +1,5 @@
 {
-    "name": "@sharpning/showcase",
+    "name": "@sharpening/showcase",
     "version": "0.1.0",
     "private": true,
     "scripts": {
@@ -21,9 +21,9 @@
     ],
     "dependencies": {
         "@hookform/resolvers": "^5.9.1",
-        "@sharpning/css": "workspace:*",
-        "@sharpning/scrollbar-toc": "workspace:*",
-        "@sharpning/shadcn": "workspace:*",
+        "@sharpening/css": "workspace:*",
+        "@sharpening/scrollbar-toc": "workspace:*",
+        "@sharpening/shadcn": "workspace:*",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "lucide-react": "^1.84.0",

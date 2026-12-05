@@ -20,7 +20,7 @@
       - link "ACME 워크스페이스"
     - listitem
     - listitem:
-      - link "sharpning-console"
+      - link "sharpening-console"
 ```
 
 ## 원인

@@ -8,9 +8,9 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegen
 import { Input } from '@shared/ui/input'
 import { Textarea } from '@shared/ui/textarea'
 
-const DEFAULT_WORKSPACE_NAME = 'Sharpning Core'
+const DEFAULT_WORKSPACE_NAME = 'Sharpening Core'
 
-const DEFAULT_SLUG = 'sharpning_core'
+const DEFAULT_SLUG = 'sharpening_core'
 
 const NAME_MIN_LENGTH = 2
 

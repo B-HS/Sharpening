@@ -1,11 +1,11 @@
-import { SHARPNING_NATIVE_TOKENS } from '@sharpning/native/tokens'
-import { Badge } from '@sharpning/shadcn/components/badge'
-import { Button } from '@sharpning/shadcn/components/button'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@sharpning/shadcn/components/card'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@sharpning/shadcn/components/dialog'
-import { ScrollbarToc } from '@sharpning/shadcn/components/scrollbar-toc'
+import { SHARPENING_NATIVE_TOKENS } from '@sharpening/native/tokens'
+import { Badge } from '@sharpening/shadcn/components/badge'
+import { Button } from '@sharpening/shadcn/components/button'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@sharpening/shadcn/components/card'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@sharpening/shadcn/components/dialog'
+import { ScrollbarToc } from '@sharpening/shadcn/components/scrollbar-toc'
 
-const NATIVE_THEME = SHARPNING_NATIVE_TOKENS.themes.neutralDark
+const NATIVE_THEME = SHARPENING_NATIVE_TOKENS.themes.neutralDark
 
 const ARTICLE_SECTIONS = [
     { id: 'install', title: '설치', body: 'tarball 네 개를 한 명령으로 함께 설치합니다.' },

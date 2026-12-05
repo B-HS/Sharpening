@@ -64,7 +64,7 @@ export const ComponentDocShell: FC<ComponentDocShellProps> = ({ groups, children
                             <BreadcrumbList className='min-w-0 flex-nowrap whitespace-nowrap'>
                                 <BreadcrumbItem className='hidden sm:inline-flex'>
                                     <BreadcrumbLink asChild>
-                                        <Link href='/'>Sharpning</Link>
+                                        <Link href='/'>Sharpening</Link>
                                     </BreadcrumbLink>
                                 </BreadcrumbItem>
                                 <BreadcrumbSeparator className='hidden sm:inline-flex' />

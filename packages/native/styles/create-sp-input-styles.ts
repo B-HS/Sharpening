@@ -1,11 +1,11 @@
 import type { TextStyle, ViewStyle } from 'react-native'
-import { SHARPNING_NATIVE_TOKENS } from '../tokens'
+import { SHARPENING_NATIVE_TOKENS } from '../tokens'
 import type { SpTheme } from '../theme/create-sp-theme'
 import { createSpTextStyle } from './create-sp-text-style'
 import { getSpTouchSlop } from './get-sp-touch-slop'
 import { SP_DISABLED_OPACITY } from './sp-disabled-opacity'
 
-const { dimensions, spacing } = SHARPNING_NATIVE_TOKENS
+const { dimensions, spacing } = SHARPENING_NATIVE_TOKENS
 
 const INPUT_HEIGHT = dimensions['control-md']
 const INPUT_TOUCH_SLOP = getSpTouchSlop(INPUT_HEIGHT)

@@ -1,10 +1,10 @@
 import type { ViewStyle } from 'react-native'
-import { SHARPNING_NATIVE_TOKENS } from '../tokens'
+import { SHARPENING_NATIVE_TOKENS } from '../tokens'
 import type { SpTheme } from '../theme/create-sp-theme'
 import { createSpTextStyle } from './create-sp-text-style'
 import { resolveSpNumericColor } from './resolve-sp-numeric-color'
 
-const { dimensions, spacing } = SHARPNING_NATIVE_TOKENS
+const { dimensions, spacing } = SHARPENING_NATIVE_TOKENS
 
 const ROW_GAP = spacing.inset
 const ROW_PADDING_Y = spacing.unit * 2

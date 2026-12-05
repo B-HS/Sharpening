@@ -81,7 +81,7 @@ export const SheetDemo: FC = () => {
                         </SheetTrigger>
                         <SheetContent side='left' hasCloseButton={false}>
                             <div className='flex h-10 shrink-0 items-stretch border-b border-border'>
-                                <SheetTitle className='min-w-0 flex-1 self-center truncate px-4 leading-normal'>sharpning-console</SheetTitle>
+                                <SheetTitle className='min-w-0 flex-1 self-center truncate px-4 leading-normal'>sharpening-console</SheetTitle>
                                 <SheetClose asChild>
                                     <Button variant='ghost' size='bar-icon' className='border-s border-border' aria-label='닫기'>
                                         <X />

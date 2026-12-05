@@ -10,9 +10,9 @@ const SIZES = [
 ] as const
 
 const MEMBERS = [
-    { initials: 'KS', name: '김서연', email: 'seoyeon@sharpning.dev', role: 'OWNER', variant: 'signal' },
-    { initials: 'PJ', name: '박지훈', email: 'jihun@sharpning.dev', role: 'DEPLOY', variant: 'secondary' },
-    { initials: 'LH', name: '이하늘', email: 'haneul@sharpning.dev', role: 'MEMBER', variant: 'outline' },
+    { initials: 'KS', name: '김서연', email: 'seoyeon@sharpening.dev', role: 'OWNER', variant: 'signal' },
+    { initials: 'PJ', name: '박지훈', email: 'jihun@sharpening.dev', role: 'DEPLOY', variant: 'secondary' },
+    { initials: 'LH', name: '이하늘', email: 'haneul@sharpening.dev', role: 'MEMBER', variant: 'outline' },
 ] as const
 
 const HIDDEN_MEMBER_COUNT = 5

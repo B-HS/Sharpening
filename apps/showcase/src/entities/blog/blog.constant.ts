@@ -5,7 +5,7 @@ import type { LogFeedEntry } from '@shared/ui/log-feed'
 import type { BlogPostRecord, BlogSeriesCard } from '@entities/blog/blog.type'
 
 const createSvgPreviewDataUri = (title: string, subtitle: string, accent: string) => {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><rect width="800" height="450" fill="#141416"/><rect x="24" y="24" width="752" height="402" fill="none" stroke="#2c2c30" stroke-width="2"/><rect x="24" y="24" width="120" height="4" fill="${accent}"/><text x="48" y="190" fill="#f4f4f5" font-family="monospace" font-size="28" font-weight="600">${title}</text><text x="48" y="232" fill="#a1a1aa" font-family="monospace" font-size="16">${subtitle}</text><text x="48" y="396" fill="#71717a" font-family="monospace" font-size="12">SHARPNING · 0PX STRUCTURE · 1PX HAIRLINE</text></svg>`
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><rect width="800" height="450" fill="#141416"/><rect x="24" y="24" width="752" height="402" fill="none" stroke="#2c2c30" stroke-width="2"/><rect x="24" y="24" width="120" height="4" fill="${accent}"/><text x="48" y="190" fill="#f4f4f5" font-family="monospace" font-size="28" font-weight="600">${title}</text><text x="48" y="232" fill="#a1a1aa" font-family="monospace" font-size="16">${subtitle}</text><text x="48" y="396" fill="#71717a" font-family="monospace" font-size="12">SHARPENING · 0PX STRUCTURE · 1PX HAIRLINE</text></svg>`
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
 }
 
@@ -39,7 +39,7 @@ export const BLOG_SERIES_CARDS: readonly BlogSeriesCard[] = [
 export const BLOG_POSTS: readonly BlogPostRecord[] = [
     {
         id: 'post-01',
-        title: 'bblog · scrollbar-toc 컴포넌트를 Sharpning 1px 헤어라인 시스템으로 통합한 기록',
+        title: 'bblog · scrollbar-toc 컴포넌트를 Sharpening 1px 헤어라인 시스템으로 통합한 기록',
         categoryId: 'design-system',
         categoryLabel: '디자인 시스템',
         updatedAt: '2026-12-03',
@@ -120,9 +120,9 @@ export const BLOG_POSTS: readonly BlogPostRecord[] = [
     },
 ] as const
 
-export const INITIAL_ARTICLE_MARKDOWN = `# Sharpning 에디토리얼 · 스크롤 아키텍처
+export const INITIAL_ARTICLE_MARKDOWN = `# Sharpening 에디토리얼 · 스크롤 아키텍처
 
-Sharpning v0.2는 **R-BMS**, **image-crop-scanner**, **bblog**, **scrollbar-toc** 네 가지 원본 프로젝트의 검증된 패턴을 단일 토큰과 \`1px\` 헤어라인 격자 위에 통합했습니다.
+Sharpening v0.2는 **R-BMS**, **image-crop-scanner**, **bblog**, **scrollbar-toc** 네 가지 원본 프로젝트의 검증된 패턴을 단일 토큰과 \`1px\` 헤어라인 격자 위에 통합했습니다.
 
 > [!IMPORTANT]
 > 2단 헤더 구조에서 좌측에 \`Sidebar\`가 존재할 때는 좌측 사이드바 헤더와 우측 보조 헤더 모두 \`h-sub-bar\`(40px)를 사용해 수평·수직 경계선이 단차 없는 직교 십자(+)를 이루어야 합니다.
@@ -148,7 +148,7 @@ export const stepInertiaFrame = (
 
 ### 1.1 핵심 최적화 지표
 
-| 항목 | 기존 구현 | Sharpning 고도화 | 비고 |
+| 항목 | 기존 구현 | Sharpening 고도화 | 비고 |
 | :--- | :--- | ---: | :--- |
 | 스크롤 중 React 리렌더 | 프레임당 1회 | 0회 | DOM Ref transform 직접 갱신 |
 | 가로 마우스 스와이프 | 미지원 | 60/120fps 관성 | 4px 데드존 및 클릭 오작동 차단 |
@@ -218,6 +218,6 @@ export const INITIAL_LOG_FEED_ENTRIES: readonly LogFeedEntry[] = [
         id: 'log-2',
         authorName: 'Hyunseok Byun',
         createdAtLabel: '2026. 12. 03 19:30:04',
-        body: 'bblog의 Editor, Markdown, Paginator, UserCard, LinkGroup, LogInfoList, CommentThread, LogFeed, ImageLightbox 15종을 Sharpning 81종 체계에 통합 완료했습니다.',
+        body: 'bblog의 Editor, Markdown, Paginator, UserCard, LinkGroup, LogInfoList, CommentThread, LogFeed, ImageLightbox 15종을 Sharpening 81종 체계에 통합 완료했습니다.',
     },
 ] as const

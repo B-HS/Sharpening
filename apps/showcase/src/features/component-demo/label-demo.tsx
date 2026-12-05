@@ -4,7 +4,7 @@ import { Checkbox } from '@shared/ui/checkbox'
 import { Input } from '@shared/ui/input'
 import { Label } from '@shared/ui/label'
 
-const WORKSPACE_NAME = 'Sharpning Core'
+const WORKSPACE_NAME = 'Sharpening Core'
 
 export const LabelDemo: FC = () => (
     <div className='grid max-w-4xl gap-5 lg:grid-cols-2'>

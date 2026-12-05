@@ -14,7 +14,7 @@ export type SpSectionRowProps = Omit<PressableProps, 'style' | 'children'> & {
 }
 
 /**
- * Sharpning native settings/list row. Becomes a pressable button only when `onPress` is given; the last row drops its divider.
+ * Sharpening native settings/list row. Becomes a pressable button only when `onPress` is given; the last row drops its divider.
  */
 export const SpSectionRow: FC<SpSectionRowProps> = ({
     title,

@@ -4,13 +4,13 @@ import { Button } from '@shared/ui/button'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@shared/ui/field'
 import { Input } from '@shared/ui/input'
 
-const PROJECT_NAME = 'sharpning-console'
+const PROJECT_NAME = 'sharpening-console'
 
 const CONCURRENT_BUILD_COUNT = 4
 
 const REGION = 'ap-northeast-2 (서울)'
 
-const INVALID_DOMAIN = 'console_sharpning'
+const INVALID_DOMAIN = 'console_sharpening'
 
 const PROJECT_ID = 'prj_7f3k2m9q'
 

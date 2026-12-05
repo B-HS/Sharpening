@@ -30,7 +30,7 @@ import { waitForAnimationsFinished } from '../support/overlay'
 import { applyViewport } from '../support/viewport'
 
 const NOT_FOUND_STATUS = 404
-const NOT_FOUND_TITLE = '페이지를 찾을 수 없음 | Sharpning'
+const NOT_FOUND_TITLE = '페이지를 찾을 수 없음 | Sharpening'
 const NOT_FOUND_HEADING = '페이지를 찾을 수 없습니다'
 const NOT_FOUND_DESCRIPTION = '주소가 바뀌었거나 없는 페이지입니다. 메인이나 컴포넌트 개요에서 다시 찾아보세요.'
 const NOT_FOUND_LINKS = [

@@ -1,11 +1,11 @@
 ---
-name: sharpning-design
-description: Sharpning 디자인 시스템 규칙에 따라 화면 · 위젯 UI 를 새로 만들거나 이미 있는 화면의 모양 · 배치를 고치는 절차를 안내합니다. 읽을 docs 문서, 코드를 쓰기 전에 내릴 결정(블루프린트, Server Component 경계, shadcn 컴포넌트 선택, 격자, 헤더 구조), 만드는 순서를 정합니다. 페이지 · 레이아웃 · 헤더 · 탭 바 · 폼 · 모달 · 대시보드를 만들어 달라거나 apps/showcase 화면의 모양 · 배치를 고쳐 달라는 요청에 씁니다. packages 아래 컴포넌트 소스를 더하거나 고치는 일과 토큰 값 변경은 sharpning-extend 가 맡고, 그 안에서 모양을 정할 때만 이 skill 을 함께 씁니다. 규칙 대조 점검과 어긋나 보인다는 제보의 원인 확인은 sharpning-review, 완료 전 검증은 sharpning-verify 가 맡습니다.
+name: sharpening-design
+description: Sharpening 디자인 시스템 규칙에 따라 화면 · 위젯 UI 를 새로 만들거나 이미 있는 화면의 모양 · 배치를 고치는 절차를 안내합니다. 읽을 docs 문서, 코드를 쓰기 전에 내릴 결정(블루프린트, Server Component 경계, shadcn 컴포넌트 선택, 격자, 헤더 구조), 만드는 순서를 정합니다. 페이지 · 레이아웃 · 헤더 · 탭 바 · 폼 · 모달 · 대시보드를 만들어 달라거나 apps/showcase 화면의 모양 · 배치를 고쳐 달라는 요청에 씁니다. packages 아래 컴포넌트 소스를 더하거나 고치는 일과 토큰 값 변경은 sharpening-extend 가 맡고, 그 안에서 모양을 정할 때만 이 skill 을 함께 씁니다. 규칙 대조 점검과 어긋나 보인다는 제보의 원인 확인은 sharpening-review, 완료 전 검증은 sharpening-verify 가 맡습니다.
 ---
 
-# sharpning-design
+# sharpening-design
 
-화면 · 위젯 UI 를 Sharpning 규칙대로 새로 만들거나 이미 있는 화면의 모양 · 배치를 고칠 때 따르는 절차입니다. `docs/ai/HARNESS-CONTRACT.md` 1절의 Read → Decide → Build → Verify 를 작업 순서로 풉니다.
+화면 · 위젯 UI 를 Sharpening 규칙대로 새로 만들거나 이미 있는 화면의 모양 · 배치를 고칠 때 따르는 절차입니다. `docs/ai/HARNESS-CONTRACT.md` 1절의 Read → Decide → Build → Verify 를 작업 순서로 풉니다.
 
 ## 1. 적용 범위와 전제
 
@@ -14,10 +14,10 @@ description: Sharpning 디자인 시스템 규칙에 따라 화면 · 위젯 UI 
 - `AGENTS.md`의 디자인 핵심 불변식은 이 문서에 다시 적지 않습니다. `AGENTS.md`가 대화에 로드돼 있지 않으면 먼저 읽습니다.
 - 이번 대화에서 이미 읽은 문서는 다시 읽지 않습니다.
 - 대상은 쇼케이스 화면(`apps/showcase/src`의 `app` · `widgets` · `features`)을 만들거나 고치는 일입니다.
-- 패키지 컴포넌트(`packages/shadcn`, `packages/css`, `packages/native`, `packages/scrollbar-toc`)의 소스를 고치는 일은 `sharpning-extend`에서 시작합니다. 그 skill 이 모양을 정하는 단계에서 이 문서의 2절 ~ 4절을 따르게 합니다.
-- 패키지에 새 컴포넌트를 더하는 일과 토큰 값을 바꾸는 일도 `sharpning-extend`가 맡습니다.
-- 이미 쓴 코드를 규칙에 대조하기만 하는 일과 화면이 어긋나 보인다는 제보의 원인 확인은 `sharpning-review`가 맡습니다.
-- 검증 명령을 실행해 완료를 확인하는 일은 `sharpning-verify`가 맡습니다.
+- 패키지 컴포넌트(`packages/shadcn`, `packages/css`, `packages/native`, `packages/scrollbar-toc`)의 소스를 고치는 일은 `sharpening-extend`에서 시작합니다. 그 skill 이 모양을 정하는 단계에서 이 문서의 2절 ~ 4절을 따르게 합니다.
+- 패키지에 새 컴포넌트를 더하는 일과 토큰 값을 바꾸는 일도 `sharpening-extend`가 맡습니다.
+- 이미 쓴 코드를 규칙에 대조하기만 하는 일과 화면이 어긋나 보인다는 제보의 원인 확인은 `sharpening-review`가 맡습니다.
+- 검증 명령을 실행해 완료를 확인하는 일은 `sharpening-verify`가 맡습니다.
 - 다른 skill 로 넘긴다는 말은 그 skill 의 절차를 이어서 따른다는 뜻입니다. 도구가 skill 을 이름으로 불러오지 못하면 `.claude/skills/<이름>/SKILL.md`를 읽습니다.
 
 ## 2. 읽기
@@ -59,7 +59,7 @@ description: Sharpning 디자인 시스템 규칙에 따라 화면 · 위젯 UI 
 1. 타깃 환경은 무엇입니까. 이 저장소의 쇼케이스(`apps/showcase`)는 Next.js 입니다(`AGENTS.md`). 그 밖의 타깃은 `docs/llms.txt`의 상황별 필독 라우팅에서 어댑터를 고릅니다. 근거: `docs/ai/HARNESS-CONTRACT.md` 1절 1번(어댑터는 하나만 읽음).
 2. 페이지 유형은 6종 블루프린트 중 무엇입니까. 근거: `docs/ai/DECISION-MATRIX.md` 1절, `docs/patterns/SHOWCASE-BLUEPRINTS.md`. 기준 시안의 실제 구현 파일 경로는 뒤 문서의 시안별 항목에 적혀 있습니다.
 3. Next.js 타깃이면 어디까지가 Server Component 이고 어느 리프가 클라이언트입니까. 근거: `docs/ai/DECISION-MATRIX.md` 2절, `docs/adapters/nextjs-shadcn.md` 3.2절 · 3.3절.
-4. 카탈로그에 있는 컴포넌트로 됩니까. 근거: `docs/components/CATALOG.md`, `docs/ai/DECISION-MATRIX.md` 3절 · 4절. 없으면 여기서 멈춥니다. 패키지에 새 컴포넌트를 더하는 일은 요청 범위를 넓히므로 사용자에게 먼저 확인한 뒤 `sharpning-extend`로 넘깁니다. 그 절차가 끝나면 5번부터 이어 갑니다.
+4. 카탈로그에 있는 컴포넌트로 됩니까. 근거: `docs/components/CATALOG.md`, `docs/ai/DECISION-MATRIX.md` 3절 · 4절. 없으면 여기서 멈춥니다. 패키지에 새 컴포넌트를 더하는 일은 요청 범위를 넓히므로 사용자에게 먼저 확인한 뒤 `sharpening-extend`로 넘깁니다. 그 절차가 끝나면 5번부터 이어 갑니다.
 5. 헤더는 몇 단이고 어느 바가 고정됩니까. 근거: `docs/ai/RULES.md` 5절, `docs/patterns/layouts-and-states.md` 2절 · 4절.
 6. 문서가 창 스크롤입니까, 높이가 고정된 분할 워크벤치입니까. 근거: `docs/ai/RULES.md` 5절, `docs/patterns/layouts-and-states.md` 2절(문서 끝 레일 포함).
 7. 격자가 구역 격자입니까, 카드 목록 격자입니까. 근거: `docs/ai/RULES.md` 6절.
@@ -73,7 +73,7 @@ description: Sharpning 디자인 시스템 규칙에 따라 화면 · 위젯 UI 
 쓰기 전에 아래를 읽습니다.
 
 - `docs/ai/PITFALLS.md` 1절에서 이번 작업에 해당하는 소절을 읽습니다. 아래 단계의 '함정' 줄이 그 소절 이름입니다.
-- 패키지 컴포넌트의 소스를 고치는 작업이면 `sharpning-extend`의 '기존 패키지 컴포넌트 수정' 절을 먼저 따릅니다. 그 절에 명세와 E2E 계약을 확인하는 단계가 있습니다.
+- 패키지 컴포넌트의 소스를 고치는 작업이면 `sharpening-extend`의 '기존 패키지 컴포넌트 수정' 절을 먼저 따릅니다. 그 절에 명세와 E2E 계약을 확인하는 단계가 있습니다.
 - 결함을 고치는 작업이면 `docs/ai/PITFALLS.md` 4절도 읽습니다(같은 결함을 가진 형제 컴포넌트, 안내 문구와 데모 코드의 일치, 유틸리티를 지운 뒤의 계산 스타일).
 - `docs/ai/HARNESS-CONTRACT.md` 2절 표에서 지금 쓰려는 모양이 왼쪽 열(금지)에 있는지 확인합니다.
 
@@ -117,20 +117,20 @@ description: Sharpning 디자인 시스템 규칙에 따라 화면 · 위젯 UI 
 
 ## 5. 확인
 
-`sharpning-extend`에서 넘어와 2절 ~ 4절을 따른 경우에는 이 절을 건너뛰고 그 skill 의 '마무리' 절로 돌아갑니다.
+`sharpening-extend`에서 넘어와 2절 ~ 4절을 따른 경우에는 이 절을 건너뛰고 그 skill 의 '마무리' 절로 돌아갑니다.
 
-1. `sharpning-review`의 '기계 검사 먼저' · '규칙 대조' · '함정 대조' 절로 바꾼 파일을 스스로 점검합니다. 보고는 만들지 않고, 위반이 나오면 4절의 해당 단계로 돌아가 고칩니다.
+1. `sharpening-review`의 '기계 검사 먼저' · '규칙 대조' · '함정 대조' 절로 바꾼 파일을 스스로 점검합니다. 보고는 만들지 않고, 위반이 나오면 4절의 해당 단계로 돌아가 고칩니다.
 2. 화면 · 떠 있는 표면 · 같은 행 컨트롤 묶음을 새로 뒀으면 `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 3.5절의 등록 지점을 확인합니다. 등록되지 않은 대상은 스펙이 검증하지 않습니다(`docs/ai/PITFALLS.md` 3절 E-06).
-3. `sharpning-verify`로 넘겨 `docs/ai/HARNESS-CONTRACT.md` 1절 4번의 검증 게이트를 실행합니다. 화면을 재야 아는 항목(이중 보더, 같은 행 높이, 넘침)은 이 게이트의 E2E 가 잽니다.
+3. `sharpening-verify`로 넘겨 `docs/ai/HARNESS-CONTRACT.md` 1절 4번의 검증 게이트를 실행합니다. 화면을 재야 아는 항목(이중 보더, 같은 행 높이, 넘침)은 이 게이트의 E2E 가 잽니다.
 4. 2파일 · 2스텝 이상인 작업이면 `docs/PROCESS.md`의 체크리스트를 갱신합니다.
 
 ## 6. 하지 않는 것
 
 - 생성 파일을 손으로 고치지 않습니다. 토큰 생성 파일과 컴포넌트 문서 생성물의 목록과 생성 명령은 `docs/ai/HARNESS-CONTRACT.md` 1절 3번에 있습니다.
 - 이 저장소 안에서 `shadcn add`를 실행하지 않습니다. 이유는 `docs/ai/EXTENDING-SHADCN.md`의 '`packages/shadcn/components.json`의 역할과 CLI 사용법' 절에 있습니다.
-- 토큰 값을 바꾸지 않습니다. 컴포넌트 코드에 색이나 치수 값을 직접 적어 토큰을 건너뛰지도 않습니다(`docs/ai/RULES.md` 3절, `docs/ai/HARNESS-CONTRACT.md` 1절 3번). 새 값이 필요하면 `sharpning-extend`로 넘깁니다.
+- 토큰 값을 바꾸지 않습니다. 컴포넌트 코드에 색이나 치수 값을 직접 적어 토큰을 건너뛰지도 않습니다(`docs/ai/RULES.md` 3절, `docs/ai/HARNESS-CONTRACT.md` 1절 3번). 새 값이 필요하면 `sharpening-extend`로 넘깁니다.
 - 결정 대기 영역을 임의로 바꾸지 않습니다. 목록은 `docs/ai/RULES.md` 4절의 '결정 대기(바꾸지 않음)' 항목과 두께 예외 항목, `docs/ai/PITFALLS.md` 5절에 있습니다.
 - 아무 동작도 하지 않는 필터 · 버튼 · 단축키 라벨을 두지 않습니다(`docs/ai/HARNESS-CONTRACT.md` 1절 3번).
 - E2E 전용 `data-*` 속성을 앱에 늘리지 않습니다(`docs/ai/RULES.md` 9절).
-- 실행하지 않은 검사를 통과했다고 쓰지 않습니다(`docs/ai/PITFALLS.md` 3절 E-14). 검증 결과는 `sharpning-verify`에서 보고합니다.
+- 실행하지 않은 검사를 통과했다고 쓰지 않습니다(`docs/ai/PITFALLS.md` 3절 E-14). 검증 결과는 `sharpening-verify`에서 보고합니다.
 - 여러 에이전트가 같은 작업 트리에서 일하면 `docs/ai/PITFALLS.md` 4절 D-11의 파일 소유권과 빌드 · Playwright 동시 실행 제한을 따릅니다.

@@ -12,7 +12,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     usageNotes: [
         '본문 컨테이너(카드 · 패널)는 바깥 패딩 없이 두고, `Markdown`을 담는 내부 영역에 패딩을 줍니다. 루트는 `sp-prose`와 블록 사이 `gap-3.5` 세로 흐름이며 기본 글자 크기는 `14px`(`text-sm`)입니다.',
         '한 페이지에 같은 헤딩을 가진 `Markdown`을 둘 이상 두면 `id`가 겹칩니다. 슬러그 중복은 한 번의 호출 안에서만 피합니다.',
-        '헤딩에는 자체 `scroll-margin`이 없고(`sp-prose` 헤딩 규칙에도 두지 않습니다), `@sharpning/css/reset`의 `html` `scroll-padding-block-start`가 해시 이동 위치를 고정 헤더 바로 아래로 맞춥니다. 값은 주 헤더 높이(모바일 `40px`, `md` 이상 `44px`)이고, `md` 이상에서 `data-sticky-chrome="sub-bar"`인 고정 보조 헤더가 문서에 있으면 보조 헤더 높이(`40px`)를 더한 `84px`입니다. 헤딩이나 사용처에 `scroll-mt-*`를 따로 더하지 않습니다.',
+        '헤딩에는 자체 `scroll-margin`이 없고(`sp-prose` 헤딩 규칙에도 두지 않습니다), `@sharpening/css/reset`의 `html` `scroll-padding-block-start`가 해시 이동 위치를 고정 헤더 바로 아래로 맞춥니다. 값은 주 헤더 높이(모바일 `40px`, `md` 이상 `44px`)이고, `md` 이상에서 `data-sticky-chrome="sub-bar"`인 고정 보조 헤더가 문서에 있으면 보조 헤더 높이(`40px`)를 더한 `84px`입니다. 헤딩이나 사용처에 `scroll-mt-*`를 따로 더하지 않습니다.',
         '목차는 `extractMarkdownToc`로 만들고 `#${id}` 링크로 연결합니다. 문서 가장자리 인디케이터가 필요하면 본문을 감싼 요소를 `ScrollbarToc`의 `containerRef`로 넘깁니다.',
         '입력 중 미리보기처럼 내용이 자주 바뀌는 곳에서도 그대로 쓸 수 있습니다. `Editor`의 분할 · 미리보기 모드가 이 컴포넌트를 씁니다.',
     ],

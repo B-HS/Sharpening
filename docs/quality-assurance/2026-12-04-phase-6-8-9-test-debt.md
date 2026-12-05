@@ -16,7 +16,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
 
 ## 1. 패키징 (Phase 6-1 ~ 6-3)
 
-### 1-1. `@sharpning/css`
+### 1-1. `@sharpening/css`
 
 1. **Bun 번들러 소비자의 `.`와 `./bundle` 출력 동일성**
     - 재현 조건: `Bun.build`로 두 경로를 번들해 공백을 제거하고 비교(원본 경로 주석 줄만 달라야 함).
@@ -39,19 +39,19 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 남은 위험: 어댑터 문서의 import 표가 실제와 다를 수 있습니다.
     - 필요 시점: Nuxt 또는 Svelte 소비자가 생길 때.
 
-### 1-2. `@sharpning/shadcn`
+### 1-2. `@sharpening/shadcn`
 
 1. **tarball 소비자의 실제 `next build`**(해소: bun 기준, 5절 참고)
     - 남은 부분: `bun run test:consumer`는 bun 설치와 `next build --webpack`만 자동으로 검증합니다. pnpm · npm 설치와 기본 Turbopack 빌드는 6-1절에 있습니다.
 2. **패키지 방식 설치 후 Tailwind 클래스 스캔과 CSS 해석**(해소: bun 기준, 5절 참고)
-    - 남은 부분: `theme.css`의 `@source` 스캔과 `@sharpning/css/tokens.css` 패키지 지정자 해석은 `test:consumer`가 bun 설치에서 증명합니다. pnpm에서 실제 경로가 `.pnpm/<shadcn>/node_modules/@sharpning/` 아래이고 `css`가 형제 심볼릭 링크인 구조는 리뷰 단계에서 한 번 손으로 확인했을 뿐 자동화되지 않았습니다(6-1절).
-3. **pnpm의 `unmet peer @sharpning/css` 경고**
+    - 남은 부분: `theme.css`의 `@source` 스캔과 `@sharpening/css/tokens.css` 패키지 지정자 해석은 `test:consumer`가 bun 설치에서 증명합니다. pnpm에서 실제 경로가 `.pnpm/<shadcn>/node_modules/@sharpening/` 아래이고 `css`가 형제 심볼릭 링크인 구조는 리뷰 단계에서 한 번 손으로 확인했을 뿐 자동화되지 않았습니다(6-1절).
+3. **pnpm의 `unmet peer @sharpening/css` 경고**
     - 재현 조건: pnpm이 `file:` tarball을 설치할 때(`pnpm add`).
     - 생략 이유: 경고뿐이고 설치와 Node import는 성공합니다. 레지스트리가 없어 semver 범위와 비교할 수 없는 데서 오는 경고입니다.
     - 남은 위험: 소비자가 경고를 오류로 오해할 수 있습니다.
     - 필요 시점: 공개 배포 정책을 정할 때(레지스트리 설치에서는 사라질 것으로 예상, 미검증).
 4. **`npm publish`가 `workspace:*`를 바꾸지 않는 문제와 pnpm strict 배치**
-    - 재현 조건: `npm publish` 또는 pnpm strict 레이아웃에서 `@sharpning/css` 형제 경로 해석.
+    - 재현 조건: `npm publish` 또는 pnpm strict 레이아웃에서 `@sharpening/css` 형제 경로 해석.
     - 생략 이유: publish는 구현하지 않았고 pnpm은 tarball 설치 스모크만 했습니다.
     - 남은 위험: 공개 시 의존성 필드가 `workspace:`로 남아 설치가 실패할 수 있습니다.
     - 필요 시점: 릴리스 트랙이 publish를 설정할 때.
@@ -66,10 +66,10 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 남은 위험: 다른 버전에서 import 변환이 달라질 수 있습니다.
     - 필요 시점: `shadcn` 주 버전이 바뀔 때.
 
-### 1-3. `@sharpning/native` 패키징
+### 1-3. `@sharpening/native` 패키징
 
 1. **Metro/Expo 실제 번들**
-    - 재현 조건: Expo 앱에 tarball을 설치하고 7종 프리미티브와 `@sharpning/native/tokens`를 렌더링.
+    - 재현 조건: Expo 앱에 tarball을 설치하고 7종 프리미티브와 `@sharpening/native/tokens`를 렌더링.
     - 생략 이유: Expo/Metro가 설치돼 있지 않습니다. exports 해석은 공식 문서, Bun의 조건 해석, 순수 Node import로만 확인했습니다.
     - 남은 위험: Metro가 `./components/*` 패턴 서브패스와 조건을 기대대로 해석하는지 모릅니다. `./tokens`는 이제 모든 조건에서 `dist/tokens.js` 하나라 조건 불일치로 모듈이 갈라질 위험은 줄었습니다.
     - 필요 시점: Expo 소비자 시뮬레이션 단계.
@@ -78,7 +78,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 생략 이유: `bundler`에서만 검증했습니다.
     - 남은 위험: `dist/*.d.ts`의 상대 import 보정(`.js`)이 `nodenext`에서 모두 해석되는지 `native`에서는 확인하지 못했습니다(`shadcn`은 두 모드 모두 통과).
     - 필요 시점: Node ESM 소비자가 생길 때.
-3. **쇼케이스가 `@sharpning/native/tokens`를 import하는 빌드**
+3. **쇼케이스가 `@sharpening/native/tokens`를 import하는 빌드**
     - 재현 조건: 쇼케이스 소스가 이 서브패스를 import하기 시작함.
     - 생략 이유: 현재 어디에서도 import하지 않습니다.
     - 남은 위험: `./tokens`가 `dist`만 가리키므로 `native` 빌드 없이는 쇼케이스가 이 경로를 해석하지 못합니다(`tsconfig` `paths` 항목이나 선행 빌드 필요).
@@ -107,7 +107,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 남은 위험: 오류 처리 회귀 미검출.
     - 필요 시점: 이 함수를 export하거나 `ROOT_DIR`을 주입 가능하게 바꿀 때.
 3. **`--pack`(`bun pm pack --dry-run --ignore-scripts`) 경로**
-    - 재현 조건: `bun run build:packages` 후 `bun run release patch --pack`, 그리고 `dist` 없이 실행한 경우(`dist/sharpning.css`가 `css` 파일 목록에서 빠질 수 있음).
+    - 재현 조건: `bun run build:packages` 후 `bun run release patch --pack`, 그리고 `dist` 없이 실행한 경우(`dist/sharpening.css`가 `css` 파일 목록에서 빠질 수 있음).
     - 생략 이유: 이번 수정이 이 경로를 바꾸지 않았고, 절차에서 먼저 `build:packages`를 돌리는 것으로 갈음했습니다. 지적 R3은 반증되었습니다.
     - 남은 위험: `dist`가 없을 때의 목록 불완전.
     - 필요 시점: 릴리스 절차를 처음 수행할 때.
@@ -324,7 +324,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 생략 이유: Git 저장소가 아니고 Actions를 돌릴 수 없습니다. 모든 로컬 실행은 웜 bun 캐시(설치 `0.3~1.2초`)였습니다.
     - 남은 위험: 콜드 설치 시간, `bunx playwright install --with-deps chromium`과 심볼릭 링크로 연결한 Playwright 러너가 Linux에서 동작하는지 모릅니다.
     - 필요 시점: 저장소를 Git으로 만든 직후 첫 CI 실행.
-2. **pnpm · npm 설치와 `@sharpning/css` 형제 심볼릭 링크 해석의 자동 검증**
+2. **pnpm · npm 설치와 `@sharpening/css` 형제 심볼릭 링크 해석의 자동 검증**
     - 재현 조건: `fixtures/consumer-next`를 pnpm · npm으로 설치하는 하니스 옵션을 만들어 실행.
     - 생략 이유: 하니스는 bun 전용입니다. 리뷰 단계에서 문서 절차대로 만든 소비자가 `pnpm 12.6.0`, `npm 11.20.0`에서 peer 자동 설치와 빌드를 통과하는 것을 손으로 한 번 확인했지만 재현 가능한 자동 검증이 아닙니다.
     - 남은 위험: 패키지 매니저별 해석 실패(특히 pnpm의 `theme.css` 토큰 import)가 회귀해도 자동으로는 잡히지 않습니다.
@@ -337,7 +337,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
 4. **패키지 하나를 설치하지 않은 음성 대조**
     - 재현 조건: tarball 3개 중 하나를 설치하지 않고 실행.
     - 생략 이유: 하니스는 항상 3개를 설치하고 bun은 누락 peer를 자동 설치합니다. 이 검사만을 위한 하니스 옵션은 테스트 전용 코드가 되어 넣지 않았습니다. 클래스 목록이 달라지는 경우는 `inspectBuiltCss` 단위 테스트가 덮습니다.
-    - 남은 위험: 낮음(`@sharpning/css` tarball만 설치하지 않은 변형이 설치 단계에서 실패함은 리뷰에서 확인, 나머지 조합은 미확인).
+    - 남은 위험: 낮음(`@sharpening/css` tarball만 설치하지 않은 변형이 설치 단계에서 실패함은 리뷰에서 확인, 나머지 조합은 미확인).
     - 필요 시점: 패키지 분리 방식을 바꿀 때.
 5. **peer가 범위 안 최신으로 풀림**
     - 재현 조건: `lucide-react`, `radix-ui`, `sonner` 등 peer의 새 호환 버전이 나온 뒤 CI의 소비자 단계 실행.
@@ -345,13 +345,13 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 남은 위험: 이 저장소 변경 없이 소비자 단계만 실패할 수 있습니다.
     - 필요 시점: CI에서 소비자 단계만 실패할 때 먼저 이 가능성을 봅니다.
 6. **`react-native`가 필수 peer라 웹 소비자에도 자동 설치됨**
-    - 재현 조건: `@sharpning/native/tokens`만 쓰는 웹 소비자에 tarball 설치.
+    - 재현 조건: `@sharpening/native/tokens`만 쓰는 웹 소비자에 tarball 설치.
     - 생략 이유: peer 계약이 바뀌는 정책 결정이라 사용자 확인 대기입니다(새 acknowledge 문서 11절 1번).
     - 남은 위험: 설치와 빌드는 성공하나 불필요한 의존 트리가 설치됩니다.
     - 필요 시점: 웹 토큰 소비를 지원 대상으로 정할 때.
 7. **Metro/Expo 번들**: 1-3절 1번과 같습니다. 소비자 검증은 웹 경로(RSC에서 토큰 읽기)만 덮습니다.
 8. **저장소 밖 잔여물**
-    - 재현 조건: 리뷰와 부정 대조 실행에서 만든 임시 폴더(`/var/folders/.../sharpning-consumer-*`, 스크래치 `verify-consumer` 약 `8.5GB`)가 권한 거부로 지워지지 않았습니다.
+    - 재현 조건: 리뷰와 부정 대조 실행에서 만든 임시 폴더(`/var/folders/.../sharpening-consumer-*`, 스크래치 `verify-consumer` 약 `8.5GB`)가 권한 거부로 지워지지 않았습니다.
     - 남은 위험: 디스크 사용뿐이며 저장소에는 영향이 없습니다.
     - 필요 시점: 사용자가 직접 삭제합니다.
 
@@ -390,4 +390,4 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
 ### 6-6. `components.json`
 
 1. **다른 패키지 매니저**: 스크래치에서 `bun.lock`만 두고 `bun`으로 `add`를 확인했습니다. `pnpm` · `npm`으로 쓰기 시작할 때 의존성 설치 동작을 확인해야 합니다.
-2. **`@sharpning` 네임스페이스 레지스트리 사용(`registries` 필드)**: 범위 밖이라 검증하지 않았습니다.
+2. **`@sharpening` 네임스페이스 레지스트리 사용(`registries` 필드)**: 범위 밖이라 검증하지 않았습니다.

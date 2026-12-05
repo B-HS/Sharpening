@@ -1,8 +1,8 @@
 import type { AuditLogEntry, WorkspaceMember } from '@entities/workspace/workspace.schema'
 
 export const INITIAL_WORKSPACE_MEMBERS: readonly WorkspaceMember[] = [
-    { id: 'mem-1', initials: 'HS', name: '변현석', email: 'owner@sharpning.dev', role: 'OWNER' },
-    { id: 'mem-2', initials: 'CI', name: 'CI Automation Bot', email: 'bot@sharpning.dev', role: 'DEPLOY' },
+    { id: 'mem-1', initials: 'HS', name: '변현석', email: 'owner@sharpening.dev', role: 'OWNER' },
+    { id: 'mem-2', initials: 'CI', name: 'CI Automation Bot', email: 'bot@sharpening.dev', role: 'DEPLOY' },
 ] as const
 
 export const AUDIT_LOG_ENTRIES: readonly AuditLogEntry[] = [

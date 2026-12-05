@@ -10,7 +10,7 @@
 
 1. 항목 클릭 목표가 렌더 시점 헤딩 위치로 고정돼, 레이아웃이 바뀐 뒤 누르면 엉뚱한 곳으로 갔습니다. 래퍼는 묶음의 캡처 단계 리스너에서 `stopPropagation`으로 가로채 클릭 시점 목표를 다시 계산했는데, 그 때문에 `document`의 버블 단계 클릭 리스너가 인디케이터 클릭을 받지 못했습니다.
 2. 헤딩 위치를 `offsetTop` 합(정수)으로 읽어 목표가 실제보다 최대 `1px` 아래가 되었습니다(래퍼가 `getBoundingClientRect`와 내림으로 다시 구현).
-3. 라이브러리가 만드는 DOM이 Sharpning 계약과 달랐습니다: 버튼에 `type`이 없어 `submit`, `data-bscroll-toc`가 버튼이 아닌 묶음 `div`에 붙음, `data-heading-level` 없음. 래퍼가 속성을 옮겨 붙이고 버튼과 헤딩을 `textContent` 일치로 대응시켰기 때문에, 같은 제목의 헤딩이 있고 화면 순서와 문서 순서가 다르면 다른 헤딩으로 이동했습니다.
+3. 라이브러리가 만드는 DOM이 Sharpening 계약과 달랐습니다: 버튼에 `type`이 없어 `submit`, `data-bscroll-toc`가 버튼이 아닌 묶음 `div`에 붙음, `data-heading-level` 없음. 래퍼가 속성을 옮겨 붙이고 버튼과 헤딩을 `textContent` 일치로 대응시켰기 때문에, 같은 제목의 헤딩이 있고 화면 순서와 문서 순서가 다르면 다른 헤딩으로 이동했습니다.
 4. 라이브러리와 래퍼 모두 `scrollTo`에 `behavior: 'smooth'`를 명시해 `prefers-reduced-motion: reduce`에서도 부드럽게 스크롤했습니다(`reset.css`의 `scroll-behavior: auto !important`를 명시값이 덮음).
 5. 기본값을 `||`로 처리해 `buttonHeight: 0`을 주면 `16`으로 바뀌었습니다.
 6. 묶음을 아래로만 밀어내 하한이 없어, 헤딩이 많은 긴 문서에서 묶음이 뷰포트 밖으로 밀려 보이지도 누르지도 못했습니다.

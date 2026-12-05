@@ -7,16 +7,16 @@ export type ThemeMode = (typeof THEME_MODES)[number]
 export const RADIUS_MODES = ['micro', 'sharp'] as const
 export type RadiusMode = (typeof RADIUS_MODES)[number]
 
-export type SharpningPreset = {
+export type SharpeningPreset = {
     palette: PaletteMode
     theme: ThemeMode
     radius: RadiusMode
 }
 
-export const DEFAULT_PRESET: SharpningPreset = {
+export const DEFAULT_PRESET: SharpeningPreset = {
     palette: 'neutral',
     theme: 'dark',
     radius: 'micro',
 }
 
-export const PRESET_STORAGE_KEY = 'sharpning-preset'
+export const PRESET_STORAGE_KEY = 'sharpening-preset'

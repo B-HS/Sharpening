@@ -49,7 +49,7 @@ describe('동기 SSR GFM Markdown 파서', () => {
     test('위험한 URL 스킴은 차단하고 u/kbd 인라인 태그 화이트리스트를 안전하게 파싱한다', () => {
         expect(sanitizeMarkdownUrl('javascript:alert(1)')).toBeNull()
         expect(sanitizeMarkdownUrl('data:text/html,<script>alert(1)</script>')).toBeNull()
-        expect(sanitizeMarkdownUrl('https://sharpning.dev')).toBe('https://sharpning.dev')
+        expect(sanitizeMarkdownUrl('https://sharpening.dev')).toBe('https://sharpening.dev')
         expect(sanitizeMarkdownUrl('/tech-blog')).toBe('/tech-blog')
 
         const nodes = parseMarkdownInline('**굵게** <u>밑줄</u> <kbd>Ctrl+B</kbd> [악성](javascript:void(0))')

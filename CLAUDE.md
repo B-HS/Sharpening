@@ -1,4 +1,4 @@
-# Sharpning Design System — Claude Code Entrypoint
+# Sharpening Design System — Claude Code Entrypoint
 
 @AGENTS.md
 

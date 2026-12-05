@@ -19,7 +19,7 @@
 
 ## 원인
 
-1. 스타일 대상 불일치: `scrollbar-toc@1.0.3`의 `renderButtons`는 `data-bscroll-toc='true'`를 버튼이 아니라 버튼들을 묶는 고정 위치 그룹 `div`에 붙입니다. 반면 Sharpning 스타일은 `[data-bscroll-toc='true']`를 항목 하나(폭 `12px`, 높이 `2px !important`, `overflow: hidden`, `data-heading-level`별 폭)로 정의했습니다. 그 결과 그룹이 `12x2px`로 잘리고 버튼은 스타일 없이 그 안에 갇혔으며, 라이브러리는 `data-heading-level`을 붙이지 않아 수준별 규칙이 한 번도 적용되지 않았습니다.
+1. 스타일 대상 불일치: `scrollbar-toc@1.0.3`의 `renderButtons`는 `data-bscroll-toc='true'`를 버튼이 아니라 버튼들을 묶는 고정 위치 그룹 `div`에 붙입니다. 반면 Sharpening 스타일은 `[data-bscroll-toc='true']`를 항목 하나(폭 `12px`, 높이 `2px !important`, `overflow: hidden`, `data-heading-level`별 폭)로 정의했습니다. 그 결과 그룹이 `12x2px`로 잘리고 버튼은 스타일 없이 그 안에 갇혔으며, 라이브러리는 `data-heading-level`을 붙이지 않아 수준별 규칙이 한 번도 적용되지 않았습니다.
 2. 오프셋 부호: 라이브러리는 클릭 시 `window.scrollTo({ top: 헤딩 offsetTop + scrollOffset })`로 이동하므로 헤더 높이만큼 띄우려면 음수를 넘겨야 합니다(라이브러리 README 예시 `scrollOffset: -100`, 원본 `bblog`의 `scrollOffset: -60`). 래퍼는 "헤더 오프셋" 의미의 양수 기본값 `88`을 그대로 넘겨 헤딩보다 `88px` 아래로 스크롤했습니다.
 
 ## 해결
@@ -38,4 +38,4 @@
 
 ## 적용 시점
 
-- 서드파티 DOM 을 Sharpning 스타일로 꾸밀 때는 라이브러리가 실제로 어떤 요소에 속성을 붙이는지 렌더링 결과로 확인합니다. 라이브러리 옵션의 부호와 단위는 README 예시와 원본 사용처로 확인합니다.
+- 서드파티 DOM 을 Sharpening 스타일로 꾸밀 때는 라이브러리가 실제로 어떤 요소에 속성을 붙이는지 렌더링 결과로 확인합니다. 라이브러리 옵션의 부호와 단위는 README 예시와 원본 사용처로 확인합니다.

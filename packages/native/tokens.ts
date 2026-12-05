@@ -1,8 +1,8 @@
 /**
- * Platform-neutral Sharpning design tokens for React Native and Expo.
+ * Platform-neutral Sharpening design tokens for React Native and Expo.
  * Generated automatically by scripts/build-tokens.ts.
  */
-export const SHARPNING_NATIVE_TOKENS = {
+export const SHARPENING_NATIVE_TOKENS = {
     themes: {
         neutralDark: {
             colorScheme: 'dark',
@@ -264,5 +264,5 @@ export const SHARPNING_NATIVE_TOKENS = {
     },
 } as const
 
-export type SharpningNativeThemeKey = keyof typeof SHARPNING_NATIVE_TOKENS.themes
-export type SharpningNativeTokens = typeof SHARPNING_NATIVE_TOKENS
+export type SharpeningNativeThemeKey = keyof typeof SHARPENING_NATIVE_TOKENS.themes
+export type SharpeningNativeTokens = typeof SHARPENING_NATIVE_TOKENS

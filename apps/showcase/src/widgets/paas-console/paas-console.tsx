@@ -22,7 +22,7 @@ export const PaasConsole: FC = () => (
                     <BreadcrumbList>
                         <BreadcrumbItem>
                             <BreadcrumbLink asChild>
-                                <Link href='/'>Sharpning</Link>
+                                <Link href='/'>Sharpening</Link>
                             </BreadcrumbLink>
                         </BreadcrumbItem>
                         <BreadcrumbSeparator />

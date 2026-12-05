@@ -1,6 +1,6 @@
 # 향후 신규 shadcn/ui 컴포넌트 편입 프로토콜 (EXTENDING-SHADCN)
 
-향후 `shadcn/ui`에 새로운 컴포넌트(예: `timeline`, `stepper`, `tree-view`, `split-button` 등)가 공식 추가되었을 때, AI 에이전트가 수동 가이드 없이도 100% 일관되게 Sharpning에 편입하기 위한 10단계 결정론적 절차입니다.
+향후 `shadcn/ui`에 새로운 컴포넌트(예: `timeline`, `stepper`, `tree-view`, `split-button` 등)가 공식 추가되었을 때, AI 에이전트가 수동 가이드 없이도 100% 일관되게 Sharpening에 편입하기 위한 10단계 결정론적 절차입니다.
 
 ## `packages/shadcn/components.json`의 역할과 CLI 사용법
 
@@ -22,7 +22,7 @@
 
 `add`를 이 저장소 안에서 실행하지 않습니다.
 
-- `-o`(`--overwrite`)를 주면 같은 이름의 Sharpning 컴포넌트를 업스트림 원본으로 덮어씁니다. `-o` 없이는 기존 파일을 건너뛰지만 새 파일, `package.json` 의존성(`cn`, `next-themes` 등), `theme.css` 서식이 함께 바뀝니다.
+- `-o`(`--overwrite`)를 주면 같은 이름의 Sharpening 컴포넌트를 업스트림 원본으로 덮어씁니다. `-o` 없이는 기존 파일을 건너뛰지만 새 파일, `package.json` 의존성(`cn`, `next-themes` 등), `theme.css` 서식이 함께 바뀝니다.
 - 생성물은 업스트림 형태(`function`, `"` 따옴표, `rounded-lg`, 상대 경로 대신 alias import)이므로 아래 10단계로 변환해야 합니다. 특히 2·9단계의 상대 import(`./button`, `../lib/cn`)로 바꿔야 레지스트리 빌드가 통과합니다.
 - 업스트림 `radix-nova` 항목은 `cn`을 `lib/utils`가 아닌 npm 패키지 `cn`에서 import합니다(`dependencies: ["cn"]`). 변환할 때 `../lib/cn`으로 되돌립니다.
 - 변환 결과만 필요하면 `view`로 원본을 읽고 직접 변환하거나, 저장소 밖 사본에서 `add`를 실행한 뒤 필요한 파일만 가져옵니다.
@@ -63,7 +63,7 @@
     - `useCallback`, `useMemo`, 중첩 삼항 연산자, 코드 내 주석(`//`, `/*`, `{/*`) 제거
 9. **레지스트리 및 Non-shadcn CSS 동기화**:
     - `packages/shadcn/registry.json`의 `items` 배열에 `{ "name": "<kebab-name>", "type": "registry:ui", "files": ["components/<kebab-name>.tsx"] }` 추가 (아이템 1개 = 컴포넌트 파일 1개)
-    - 패키지 내부 import는 상대 경로(`./button`, `../lib/cn`, `../internal/<name>`)로만 작성합니다. 레지스트리 빌드가 이 상대 경로를 `@/registry/sharpning/...` 형태로 바꿔 shadcn CLI가 소비자 alias로 다시 쓰게 하므로, `@shared/*` 같은 앱 alias를 패키지 소스에 쓰면 설치가 깨집니다.
+    - 패키지 내부 import는 상대 경로(`./button`, `../lib/cn`, `../internal/<name>`)로만 작성합니다. 레지스트리 빌드가 이 상대 경로를 `@/registry/sharpening/...` 형태로 바꿔 shadcn CLI가 소비자 alias로 다시 쓰게 하므로, `@shared/*` 같은 앱 alias를 패키지 소스에 쓰면 설치가 깨집니다.
     - 새 npm import는 `packages/shadcn/package.json`의 `peerDependencies`(와 개발용 `devDependencies`)에 먼저 등록합니다. 누락되면 레지스트리 빌드가 실패합니다.
     - 새 내부 모듈(`internal/*`, `lib/*`)은 따로 등록하지 않아도 컴포넌트 import 추적으로 `internal-<name>`, `lib-<name>` 아이템이 자동 생성됩니다.
     - Non-shadcn 환경에서도 필요하면 `packages/css/components.css`의 `@layer components` 블록 안에 `.sp-<kebab-name>` 클래스 추가
@@ -72,10 +72,10 @@
     - **카탈로그** `docs/components/CATALOG.md` 표에 행을 더합니다. `컴포넌트` 열이 문서 제목이 되고, `시안 경로` 열에는 `/examples/<id>`, `/`, `apps/showcase/src/shared/providers`(공용 프로바이더), `ThemeBar`(상단 헤더)만 인라인 코드로 적습니다. 다른 값(예전 경로 `/<id>`, 오타)은 생성기가 거부합니다. 이 열이 문서의 `쓰인 페이지 예시`, 전역 배치 안내, `/examples` 사용 매트릭스가 됩니다.
     - **실제 배치**: 표에 적은 페이지 예시(`apps/showcase/src/widgets/<id>/`, `apps/showcase/src/features/<id>/`)에서 `@shared/ui/<slug>`로 import해 실제 동작 형태로 둡니다. `bun run verify`는 쇼케이스 소스(데모 파일 포함) 어디에서도 import되지 않은 컴포넌트와 `CATALOG.md`에 없는 컴포넌트를 거부합니다. `CATALOG.md`에 적은 예시 화면에 실제로 배치했는지는 자동 검사하지 않으므로 직접 확인합니다.
     - **내용 파일** `apps/showcase/src/entities/component-doc/content/<slug>.ts`: `export const COMPONENT_DOC_CONTENT: ComponentDocContent` 하나만 둡니다. `summary`(한 문장), `description`, `usageNotes`(비어 있지 않은 문자열 배열), `accessibility`(없으면 `[]`), `props`(컴포넌트 export 이름 -> prop 이름 -> 설명)를 채우고, 생성기가 소스에서 읽은 자체 · variant · override prop은 하나도 빠짐없이 설명합니다. 소스에 없는 prop을 설명하거나 페이지 예시를 예전 경로(`/<id>`)로 적으면 위반입니다. 예시 화면은 `/examples/<id>`로 적습니다.
-    - **데모 파일** `apps/showcase/src/features/component-demo/<slug>-demo.tsx`(Server Component, 훅 · 함수 prop 없음) 또는 `<slug>-demo.client.tsx`(첫 줄 `'use client'`) 중 하나만 둡니다. export는 `export const <PascalSlug>Demo: FC = () => ...` 하나(props 없음)이고, import는 `@shared/ui/*`, `@shared/lib/cn`, `react`, `react-dom`, `next`, `packages/shadcn/package.json`의 `peerDependencies`(`@sharpning/css` · `@sharpning/scrollbar-toc` 제외, 후자는 `@shared/ui/scrollbar-toc` 래퍼로 씀)만 씁니다. 코드 탭은 이 소스를 `@sharpning/shadcn/components/*` 경로로 바꿔 보여 주므로 소비자가 그대로 복사할 수 있어야 합니다. 데모 안의 제목은 `h3`부터 씁니다(문서의 `h1`은 컴포넌트 이름, `h2`는 섹션 제목).
-    - **변경 이력** `CHANGELOG.md` `[Unreleased]`의 `### 추가`에 ``- `@sharpning/shadcn` 컴포넌트 `<slug>` ``처럼 `` `@sharpning/shadcn` 컴포넌트 ``로 시작하고 새 slug만 인라인 코드로 적은 도입 항목을 둡니다. 생성기는 slug를 적은 가장 오래된 도입 항목을 그 컴포넌트의 도입 항목으로 보고, 릴리스되면 문서의 `SINCE`가 그 버전이 됩니다(`[Unreleased]`에 있는 동안은 `Unreleased`). slug를 적은 도입 항목이 없는 컴포넌트는 가장 오래된 릴리스 도입 항목(`0.1.0`의 81종 항목)에 묶이므로 새 컴포넌트는 반드시 이 항목을 둡니다. 기존 컴포넌트의 기능 추가는 이 형식으로 쓰지 않습니다.
+    - **데모 파일** `apps/showcase/src/features/component-demo/<slug>-demo.tsx`(Server Component, 훅 · 함수 prop 없음) 또는 `<slug>-demo.client.tsx`(첫 줄 `'use client'`) 중 하나만 둡니다. export는 `export const <PascalSlug>Demo: FC = () => ...` 하나(props 없음)이고, import는 `@shared/ui/*`, `@shared/lib/cn`, `react`, `react-dom`, `next`, `packages/shadcn/package.json`의 `peerDependencies`(`@sharpening/css` · `@sharpening/scrollbar-toc` 제외, 후자는 `@shared/ui/scrollbar-toc` 래퍼로 씀)만 씁니다. 코드 탭은 이 소스를 `@sharpening/shadcn/components/*` 경로로 바꿔 보여 주므로 소비자가 그대로 복사할 수 있어야 합니다. 데모 안의 제목은 `h3`부터 씁니다(문서의 `h1`은 컴포넌트 이름, `h2`는 섹션 제목).
+    - **변경 이력** `CHANGELOG.md` `[Unreleased]`의 `### 추가`에 ``- `@sharpening/shadcn` 컴포넌트 `<slug>` ``처럼 `` `@sharpening/shadcn` 컴포넌트 ``로 시작하고 새 slug만 인라인 코드로 적은 도입 항목을 둡니다. 생성기는 slug를 적은 가장 오래된 도입 항목을 그 컴포넌트의 도입 항목으로 보고, 릴리스되면 문서의 `SINCE`가 그 버전이 됩니다(`[Unreleased]`에 있는 동안은 `Unreleased`). slug를 적은 도입 항목이 없는 컴포넌트는 가장 오래된 릴리스 도입 항목(`0.1.0`의 81종 항목)에 묶이므로 새 컴포넌트는 반드시 이 항목을 둡니다. 기존 컴포넌트의 기능 추가는 이 형식으로 쓰지 않습니다.
     - **생성과 계약 확인**: `bun run components:build -- --check <slug>`로 계약 위반을 먼저 보고, `bun run components:build -- --strict`로 생성합니다. 기본 생성(`--strict` 없이)은 내용 · 데모 파일이 없는 컴포넌트를 `문서 준비 중`으로 넘기므로 편입 완료 전에는 `--strict`로 확인합니다. 생성물 `apps/showcase/src/entities/component-doc/component-doc.generated.ts`, `apps/showcase/src/widgets/component-doc/component-server-demo-loaders.generated.ts`, `apps/showcase/src/features/component-doc/component-client-demo.generated.client.tsx`는 손으로 고치지 않습니다. `scripts/build-component-docs.test.ts`는 디스크의 생성물이 현재 원천으로 만든 결과와 다르면 실패합니다.
-    - **레지스트리·라이브러리 빌드**: `bun run --filter @sharpning/shadcn build` (`build:registry` -> `packages/shadcn/dist/r/<name>.json` 생성, `build:lib` -> `tsc -p tsconfig.build.json` 후 상대 import `.js` 보정과 `'use client'` 보존 확인)
+    - **레지스트리·라이브러리 빌드**: `bun run --filter @sharpening/shadcn build` (`build:registry` -> `packages/shadcn/dist/r/<name>.json` 생성, `build:lib` -> `tsc -p tsconfig.build.json` 후 상대 import `.js` 보정과 `'use client'` 보존 확인)
     - **고정된 컴포넌트 수**: 아래 테스트는 컴포넌트 수(현재 `81`)를 의도적으로 고정하므로 함께 올립니다. `scripts/build-registry.test.ts`(`COMPONENT_COUNT`), `scripts/verify-system.test.ts`(`totalComponents`), `scripts/build-component-docs.test.ts`(문서 수 · 카테고리별 수), `apps/showcase/e2e/support/component-docs.ts`(`COMPONENT_DOC_COUNT`). 화면 문구(`apps/showcase/src/widgets/tech-blog/tech-blog.tsx`, `apps/showcase/src/entities/showcase/showcase.constant.ts`, `apps/showcase/src/entities/blog/blog.constant.ts`), 문서(`AGENTS.md`, `docs/llms.txt`, `CATALOG.md` 제목, 카테고리 명세 제목의 수), E2E 테스트 제목에 적힌 `81`도 함께 올립니다(`grep -rn '81종'`으로 확인).
     - **E2E**: 문서 페이지 스펙(`apps/showcase/e2e/interaction/component-doc-pages.e2e.ts`, `apps/showcase/e2e/interaction/component-doc-navigation.e2e.ts`)과 데모 무대 시각 회귀(`apps/showcase/e2e/visual/component-docs.e2e.ts`)는 생성 데이터에서 대상을 읽으므로 새 문서가 자동으로 들어옵니다. 새 데모 무대의 기준 이미지(`components/<slug>/stage--*.png`)만 `--update-snapshots=missing`으로 만든 뒤 직접 열어 봅니다(`docs/quality-assurance/phase-8-playwright-visual-geometry.md` 3.5절). `bun run test:e2e:update`는 달라진 기준 이미지를 모두 다시 쓰므로 새 무대만 만들 때는 쓰지 않습니다. 화면을 바꿨다면 `docs/ai/HARNESS-CONTRACT.md` 1절 4번의 E2E 항목을 따릅니다.
     - **최종 게이트**: `docs/ai/HARNESS-CONTRACT.md` 1절 4번(Verify)의 검증 게이트 전체 통과 확인

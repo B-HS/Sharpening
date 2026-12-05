@@ -1,9 +1,9 @@
 ---
-name: sharpning-verify
-description: Sharpning 작업을 끝내기 전에 바꾼 대상에 맞는 검증 게이트를 고르고 실행하며 실패를 진단하는 절차를 안내합니다. 게이트 정본(docs/ai/HARNESS-CONTRACT.md 1절 4번)에서 묶음 고르기, bun run verify · bun test · bun run build · bun run test:e2e:ci 실행 순서와 포트 3288 주의, Playwright E2E 실패 분석, 시각 스냅샷 기준 이미지 갱신, Linux CI 실패 재현을 다룹니다. 검증해 달라거나 bun run verify · 테스트 · E2E · CI 실패의 원인을 봐 달라거나 스냅샷을 갱신해 달라는 요청과 커밋 전에 씁니다. 규칙 대조 점검은 sharpning-review, 화면 만들기는 sharpning-design, 패키지 컴포넌트 · 토큰 변경은 sharpning-extend 가 맡습니다.
+name: sharpening-verify
+description: Sharpening 작업을 끝내기 전에 바꾼 대상에 맞는 검증 게이트를 고르고 실행하며 실패를 진단하는 절차를 안내합니다. 게이트 정본(docs/ai/HARNESS-CONTRACT.md 1절 4번)에서 묶음 고르기, bun run verify · bun test · bun run build · bun run test:e2e:ci 실행 순서와 포트 3288 주의, Playwright E2E 실패 분석, 시각 스냅샷 기준 이미지 갱신, Linux CI 실패 재현을 다룹니다. 검증해 달라거나 bun run verify · 테스트 · E2E · CI 실패의 원인을 봐 달라거나 스냅샷을 갱신해 달라는 요청과 커밋 전에 씁니다. 규칙 대조 점검은 sharpening-review, 화면 만들기는 sharpening-design, 패키지 컴포넌트 · 토큰 변경은 sharpening-extend 가 맡습니다.
 ---
 
-# sharpning-verify
+# sharpening-verify
 
 작업을 끝내기 전에 검증 게이트를 고르고 실행하며, 실패를 진단하고 결과를 보고하는 절차입니다.
 
@@ -15,9 +15,9 @@ description: Sharpning 작업을 끝내기 전에 바꾼 대상에 맞는 검증
 - 아래에서 'QA 문서'는 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`입니다.
 - `AGENTS.md`가 대화에 로드돼 있지 않으면 먼저 읽습니다.
 - 이번 대화에서 이미 읽은 문서는 다시 읽지 않습니다.
-- 코드를 읽어 규칙에 대조하는 점검은 `sharpning-review`가 맡습니다.
-- 화면과 UI 를 만들거나 고치는 일은 `sharpning-design`이 맡습니다.
-- 패키지 컴포넌트 · 토큰 · 컴포넌트 문서를 바꾸는 절차는 `sharpning-extend`가 맡습니다. 검증 중 드러난 패키지 결함을 고칠 때도 그 skill 의 결함 수정 순서를 따릅니다.
+- 코드를 읽어 규칙에 대조하는 점검은 `sharpening-review`가 맡습니다.
+- 화면과 UI 를 만들거나 고치는 일은 `sharpening-design`이 맡습니다.
+- 패키지 컴포넌트 · 토큰 · 컴포넌트 문서를 바꾸는 절차는 `sharpening-extend`가 맡습니다. 검증 중 드러난 패키지 결함을 고칠 때도 그 skill 의 결함 수정 순서를 따릅니다.
 - 다른 skill 로 넘긴다는 말은 그 skill 의 절차를 이어서 따른다는 뜻입니다. 도구가 skill 을 이름으로 불러오지 못하면 `.claude/skills/<이름>/SKILL.md`를 읽습니다.
 - 쓰는 때는 네 가지이고 시작하는 절이 다릅니다.
     - 변경을 마치고 커밋하기 전: 2절부터 순서대로 따릅니다.
@@ -58,7 +58,7 @@ description: Sharpning 작업을 끝내기 전에 바꾼 대상에 맞는 검증
 1. 생성 명령을 먼저 실행합니다. 정본은 토큰 생성을 먼저 실행하라고 적고, 컴포넌트 문서 생성물이 낡으면 `bun test`가 실패한다고 적습니다.
 2. 나머지 묶음은 CI `verify` 잡의 단계 순서로 실행합니다(`.github/workflows/ci.yml`). 정본은 게이트가 CI 와 같은 명령이라고 적습니다. 해당하지 않는 묶음의 단계는 건너뜁니다.
 3. E2E 묶음은 쇼케이스 빌드 게이트가 끝난 뒤에 실행합니다. 실행 전에 아래 주의를 확인합니다.
-4. `docs/ai/CHECKLIST.md`의 17번과 18번을 확인합니다. 1번 ~ 16번은 `sharpning-review`의 '규칙 대조' 절로 이미 대조했으면 다시 보지 않고, 대조하지 않은 변경이면 이 단계에서 봅니다.
+4. `docs/ai/CHECKLIST.md`의 17번과 18번을 확인합니다. 1번 ~ 16번은 `sharpening-review`의 '규칙 대조' 절로 이미 대조했으면 다시 보지 않고, 대조하지 않은 변경이면 이 단계에서 봅니다.
 5. 끝나면 포트 `3288`을 비웁니다. 포트 `3000`의 서버는 건드리지 않습니다(`docs/HANDOFF.md` 3절의 '주의' 항목).
 
 E2E 를 실행하기 전에 확인할 것입니다.

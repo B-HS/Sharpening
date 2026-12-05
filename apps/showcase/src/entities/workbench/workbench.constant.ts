@@ -13,7 +13,7 @@ export const INITIAL_ATTACHMENTS: readonly WorkbenchAttachment[] = [
     { id: 'att-2', name: 'nextjs-shadcn.md', sizeLabel: '6 KB', mime: 'text/markdown' },
 ] as const
 
-export const SAMPLE_INVARIANT_CODE = `export const sharpningRule = {
+export const SAMPLE_INVARIANT_CODE = `export const sharpeningRule = {
     radiusStructure: '0px',
     radiusControl: '2px',
     maxWeight: 600,

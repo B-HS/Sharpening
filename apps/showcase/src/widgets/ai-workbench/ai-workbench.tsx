@@ -21,13 +21,13 @@ export const AiWorkbench: FC = () => (
         initialMessagesSlot={
             <>
                 <Message author='System' timestamp='02:01:04' roleVariant='system'>
-                    Sharpning 불변식 로드 완료 · maxWeight=600 · structureRadius=0px · controlRadius=2px
+                    Sharpening 불변식 로드 완료 · maxWeight=600 · structureRadius=0px · controlRadius=2px
                 </Message>
                 <Message author='Operator' timestamp='02:01:12' roleVariant='user'>
                     PaaS 콘솔용 2단 AppShell과 헤어라인 격자를 생성하고, 금지 클래스 및 RSC 경계 위반 여부를 스팬으로 추적해 줘.
                 </Message>
                 <Message
-                    author='Sharpning Agent'
+                    author='Sharpening Agent'
                     timestamp='02:01:15'
                     roleVariant='assistant'
                     footer={
@@ -40,7 +40,7 @@ export const AiWorkbench: FC = () => (
                                     </button>
                                 </HoverCardTrigger>
                                 <HoverCardContent className='p-3'>
-                                    <p className='text-xs font-semibold'>sharpning-driver-v1</p>
+                                    <p className='text-xs font-semibold'>sharpening-driver-v1</p>
                                     <p className='mt-1 text-2xs text-muted-foreground'>토큰 스키마 v0.1.0 · 66종 레지스트리 참조</p>
                                 </HoverCardContent>
                             </HoverCard>
@@ -48,7 +48,7 @@ export const AiWorkbench: FC = () => (
                     }>
                     <div className='flex flex-col gap-2'>
                         <p>서버 컴포넌트 골격과 최소 클라이언트 리프 분리 계약을 적용해 코드 블록을 생성했습니다.</p>
-                        <CodeBlock code={SAMPLE_INVARIANT_CODE} language='ts' filename='sharpning-rule.ts' />
+                        <CodeBlock code={SAMPLE_INVARIANT_CODE} language='ts' filename='sharpening-rule.ts' />
                     </div>
                 </Message>
             </>

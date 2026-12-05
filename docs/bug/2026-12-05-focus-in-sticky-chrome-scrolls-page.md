@@ -41,7 +41,7 @@
 
 ## 후속 수정 (2026-12-05) — 순수 CSS 고정 헤더
 
-- 증상: `@sharpning/css/layout`의 `.sp-page-header`(`position: sticky; top: 0`, 높이 `--sp-dim-header-height-mobile` · `768px` 이상 `--sp-dim-header-height`)는 스크롤 패딩 띠와 정확히 같은 자리에 있는데 예외 선택자가 `[data-sticky-chrome=...]`뿐이었습니다. `768px` 미만에서 `.sp-shell`은 문서를 스크롤하므로, 순수 CSS 소비자의 헤더 안 컨트롤에 포커스가 돌아오면 위 원인 그대로 문서가 반 화면가량 튑니다. `.sp-sub-header`도 `768px` 이상에서 `top: var(--sp-dim-header-height)`에 고정되므로 문서를 스크롤하는 배치에서는 같은 띠 문제를 갖습니다.
+- 증상: `@sharpening/css/layout`의 `.sp-page-header`(`position: sticky; top: 0`, 높이 `--sp-dim-header-height-mobile` · `768px` 이상 `--sp-dim-header-height`)는 스크롤 패딩 띠와 정확히 같은 자리에 있는데 예외 선택자가 `[data-sticky-chrome=...]`뿐이었습니다. `768px` 미만에서 `.sp-shell`은 문서를 스크롤하므로, 순수 CSS 소비자의 헤더 안 컨트롤에 포커스가 돌아오면 위 원인 그대로 문서가 반 화면가량 튑니다. `.sp-sub-header`도 `768px` 이상에서 `top: var(--sp-dim-header-height)`에 고정되므로 문서를 스크롤하는 배치에서는 같은 띠 문제를 갖습니다.
 - 해결: 예외 선택자에 `.sp-page-header`와 그 자손(모든 폭), `.sp-sub-header`와 그 자손(`768px` 이상, `[data-sticky-chrome='sub-bar']`와 같은 조건)을 더했습니다. `.sp-sub-header`의 스크롤 패딩 가산은 `docs/bug/2026-12-05-scroll-offset-mismatch-with-sticky-chrome.md`의 후속 수정에 적었습니다.
 - `.sp-shell`은 `768px` 이상에서 문서를 스크롤하지 않고 `.sp-page`(`overflow: hidden`)도 넘치는 내용이 없어, 그 폭에서는 예외가 스크롤을 일으키거나 막을 대상이 없습니다(최대 스크롤 `0`).
 - 쇼케이스에는 `.sp-page-header` · `.sp-sub-header`를 쓰는 화면이 없어 쇼케이스 화면은 바뀌지 않습니다.
@@ -56,5 +56,5 @@
 ## 적용 시점
 
 - 고정되는 크롬(주 헤더, 고정 보조 헤더)에는 반드시 `data-sticky-chrome`을 붙입니다. 스크롤 패딩과 이 예외는 한 쌍입니다.
-- `@sharpning/css`에 고정 크롬 클래스를 새로 만들면 `reset.css`의 예외 선택자와 스크롤 패딩 규칙에 함께 넣습니다(`.sp-page-header`, `.sp-sub-header`와 같은 방식).
+- `@sharpening/css`에 고정 크롬 클래스를 새로 만들면 `reset.css`의 예외 선택자와 스크롤 패딩 규칙에 함께 넣습니다(`.sp-page-header`, `.sp-sub-header`와 같은 방식).
 - 포커스 복귀를 검증할 때는 문서를 내린 상태(`scrollY > 0`)에서 `window.scrollY`가 그대로인지도 함께 봅니다.

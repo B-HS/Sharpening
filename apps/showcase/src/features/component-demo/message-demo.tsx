@@ -14,7 +14,7 @@ export const MessageDemo: FC = () => (
                 <Message author='김서연' timestamp='09:41:15' roleVariant='user'>
                     스테이징에 올라간 최신 빌드의 변경 사항을 요약해 줘.
                 </Message>
-                <Message author='Sharpning Agent' timestamp='09:41:18'>
+                <Message author='Sharpening Agent' timestamp='09:41:18'>
                     최신 빌드는 결제 모듈의 재시도 정책과 대시보드 로딩 상태를 수정했습니다. 마이그레이션은 포함되어 있지 않습니다.
                 </Message>
             </div>
@@ -22,7 +22,7 @@ export const MessageDemo: FC = () => (
         <section className='flex min-w-0 flex-col gap-2'>
             <p className='text-2xs font-medium text-muted-foreground'>footer · 상태 요약과 보조 동작</p>
             <Message
-                author='Sharpning Agent'
+                author='Sharpening Agent'
                 timestamp='09:42:07'
                 footer={
                     <>

@@ -12,7 +12,7 @@ const IMPORT_LINE_MAX_LENGTH = 96
 const IMPORT_INDENT = '    '
 const REGISTRY_ADD_COMMAND = 'bunx shadcn@latest add'
 const REGISTRY_NOTE =
-    '레지스트리 방식은 소비 프로젝트 `components.json`의 `registries`에 `@sharpning` 네임스페이스를 등록한 뒤 실행합니다. 함께 설치되는 컴포넌트와 내부 모듈은 CLI가 같이 받고, 테마는 `@sharpning/theme` 아이템으로 한 번만 추가합니다.'
+    '레지스트리 방식은 소비 프로젝트 `components.json`의 `registries`에 `@sharpening` 네임스페이스를 등록한 뒤 실행합니다. 함께 설치되는 컴포넌트와 내부 모듈은 CLI가 같이 받고, 테마는 `@sharpening/theme` 아이템으로 한 번만 추가합니다.'
 const DEPENDENCY_ROW_CLASS = 'flex flex-col gap-2 border-b border-border px-4 py-3 last:border-b-0'
 const DEPENDENCY_EMPTY_CLASS = 'text-xs text-muted-foreground'
 

@@ -30,4 +30,4 @@
 
 ## 적용 시점
 
-- 컴포넌트 문구에 개별 `break-keep`을 두지 않습니다. 어절 단위 줄바꿈은 `@sharpning/css/reset`이 정합니다.
+- 컴포넌트 문구에 개별 `break-keep`을 두지 않습니다. 어절 단위 줄바꿈은 `@sharpening/css/reset`이 정합니다.

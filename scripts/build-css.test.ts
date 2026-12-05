@@ -58,10 +58,10 @@ describe('번들 이어붙이기 (concatenateBundle)', () => {
     })
 })
 
-describe('@sharpning/css 번들 산출물', () => {
+describe('@sharpening/css 번들 산출물', () => {
     test('번들에 @import 가 없고 원본 4개 파일 내용이 순서대로 들어 있다', async () => {
         await buildCss()
-        const bundle = await readFile(path.join(CSS_PACKAGE_DIR, 'dist', 'sharpning.css'), 'utf8')
+        const bundle = await readFile(path.join(CSS_PACKAGE_DIR, 'dist', 'sharpening.css'), 'utf8')
         const { entry } = await readCssSources()
 
         expect(parseImports(entry)).toEqual(EXPECTED_ORDER)
@@ -78,7 +78,7 @@ describe('@sharpning/css 번들 산출물', () => {
 
     test('@layer, oklch 색, 커스텀 프로퍼티 선언이 원본과 동일한 순서로 보존된다', async () => {
         await buildCss()
-        const bundle = await readFile(path.join(CSS_PACKAGE_DIR, 'dist', 'sharpning.css'), 'utf8')
+        const bundle = await readFile(path.join(CSS_PACKAGE_DIR, 'dist', 'sharpening.css'), 'utf8')
         const originals = (await Promise.all(EXPECTED_ORDER.map((name) => readFile(path.join(CSS_PACKAGE_DIR, name), 'utf8')))).join('\n')
 
         const bundleLayers: string[] = bundle.match(LAYER_PATTERN) ?? []
@@ -92,7 +92,7 @@ describe('@sharpning/css 번들 산출물', () => {
     })
 })
 
-describe('@sharpning/css package.json', () => {
+describe('@sharpening/css package.json', () => {
     test('exports 의 모든 대상 파일이 존재하고 files 화이트리스트에 포함된다', async () => {
         await buildCss()
         const { exports, files } = await readPackageJson()
@@ -117,7 +117,7 @@ describe('@sharpning/css package.json', () => {
 
         const legacy = [
             '.',
-            './sharpning.css',
+            './sharpening.css',
             './tokens',
             './tokens.css',
             './reset',
@@ -129,9 +129,9 @@ describe('@sharpning/css package.json', () => {
         ]
         legacy.forEach((subpath) => expect(exports[subpath]).toBeDefined())
 
-        expect(exports['./bundle']).toBe('./dist/sharpning.css')
-        expect(exports['./bundle.css']).toBe('./dist/sharpning.css')
-        expect(exports['./dist/sharpning.css']).toBe('./dist/sharpning.css')
+        expect(exports['./bundle']).toBe('./dist/sharpening.css')
+        expect(exports['./bundle.css']).toBe('./dist/sharpening.css')
+        expect(exports['./dist/sharpening.css']).toBe('./dist/sharpening.css')
     })
 
     test('private 과 sideEffects 가 유지되고 build 스크립트가 선언돼 있다', async () => {

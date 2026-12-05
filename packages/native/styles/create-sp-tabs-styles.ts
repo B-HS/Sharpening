@@ -1,5 +1,5 @@
 import type { TextStyle, ViewStyle } from 'react-native'
-import { SHARPNING_NATIVE_TOKENS } from '../tokens'
+import { SHARPENING_NATIVE_TOKENS } from '../tokens'
 import type { SpTheme } from '../theme/create-sp-theme'
 import { createSpTextStyle } from './create-sp-text-style'
 import { getSpTouchSlop } from './get-sp-touch-slop'
@@ -9,7 +9,7 @@ export const SP_TABS_VARIANTS = ['bar', 'fitted'] as const
 
 export type SpTabsVariant = (typeof SP_TABS_VARIANTS)[number]
 
-const { dimensions, spacing } = SHARPNING_NATIVE_TOKENS
+const { dimensions, spacing } = SHARPENING_NATIVE_TOKENS
 
 const TABS_HEIGHT = dimensions['nav-item-height']
 const TRIGGER_PADDING_X = spacing.unit * 3.5

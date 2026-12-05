@@ -45,7 +45,7 @@
 ## 열린 표면 안 확인 (2026-12-05 공통 다듬기)
 
 - 위 전수 확인은 처음 화면에 보이는 요소만 쟀고, 닫혀 있다가 열리는 표면(포털로 그리는 `Sheet` · `HoverCard` 등)의 내용은 재지 않았습니다. 소스에서 `truncate`와 `leading-none`을 함께 쓴 곳을 다시 찾아 열린 상태로 쟀습니다.
-- `features/component-demo/sheet-demo.client.tsx`: `탐색 메뉴` 시트의 바 제목 `sharpning-console`(`SheetTitle`, `self-center truncate leading-none`)이 글자 아래 끝 `27.13`, 상자 아래 `26.50`으로 `0.63px` 잘렸습니다(`scrollHeight 15 > clientHeight 14`). -> `leading-normal`. 바(`h-10 items-stretch`) 안에서 `self-center`라 세로 위치는 그대로입니다.
+- `features/component-demo/sheet-demo.client.tsx`: `탐색 메뉴` 시트의 바 제목 `sharpening-console`(`SheetTitle`, `self-center truncate leading-none`)이 글자 아래 끝 `27.13`, 상자 아래 `26.50`으로 `0.63px` 잘렸습니다(`scrollHeight 15 > clientHeight 14`). -> `leading-normal`. 바(`h-10 items-stretch`) 안에서 `self-center`라 세로 위치는 그대로입니다.
 - `features/component-demo/hover-card-demo.tsx`: 구성원 미리보기의 이름 · 소속(`truncate leading-none`) 두 줄이 줄 상자를 `1px` 넘쳤습니다(`13 > 12`, `12 > 11`, 한글이라 글자 자체는 잘리지 않음). -> `leading-normal`로 바꾸고, 늘어난 줄 높이만큼 두 줄 사이 `gap-1`을 지웠습니다.
 - 같은 조합이 남은 쇼케이스 바 셀 3곳(`app/page.tsx` 구역 바 제목, `app/examples/page.tsx` 카드 푸터 문구, `card-demo.tsx` 푸터 문구)은 `items-stretch` 바 높이(`36px`)로 늘어난 상자라 줄 상자보다 커서 잘리지 않습니다(전수 확인 스캔 `0`건).
 - 회귀 테스트: `apps/showcase/e2e/interaction/component-defect-regressions.e2e.ts`의 `오버레이 데모의 말줄임 문구(HoverCard 구성원 이름 · 소속, Sheet 바 제목)는 글자 아래가 잘리지 않는다`. 두 표면을 열고 말줄임 요소가 있는지 먼저 확인한 뒤 `readVerticallyClippedEllipsisTexts`가 빈 목록인지 봅니다. 수정 전 빌드에서 실패했습니다.

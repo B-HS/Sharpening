@@ -1,4 +1,4 @@
-# Sharpning Design System — llms.txt
+# Sharpening Design System — llms.txt
 
 > 초저반경(구조 0px / 컨트롤 2px), 무그림자 표면, OKLCH 3단 깊이, 고밀도 `1px` 헤어라인 격자 디자인 시스템 (81종 컴포넌트 · 6종 실전 시안 · 패키지 `.tgz` 4종 · Playwright E2E 스위트).
 > 기본 프리셋: `data-palette='neutral'`, `data-theme='dark'`, `data-radius='micro'` (1급 프리셋: `warm`, `light`, `sharp`).
@@ -6,20 +6,20 @@
 ## 상황별 필독 라우팅
 
 - 처음 진입하는 모든 AI 하네스 · 새 세션: `AGENTS.md` -> `docs/PROCESS.md` -> `docs/HANDOFF.md` -> 이 문서(필요한 범위만) -> `docs/ai/HARNESS-CONTRACT.md` -> `docs/ai/RULES.md` -> `docs/ai/DECISION-MATRIX.md`(정본은 `docs/ai/HARNESS-CONTRACT.md` 1절)
-- 화면을 만들거나 점검하거나 시스템을 바꾸거나 검증할 때(skills, 실제 파일은 `.claude/skills/<이름>/SKILL.md`이고 `.agents/skills`는 그곳으로 가는 링크): 화면 · 위젯 만들기와 화면의 모양 · 배치 고치기 `sharpning-design`, 규칙 대조 점검과 어긋나 보인다는 제보의 원인 확인 `sharpning-review`, 패키지 컴포넌트 추가 · 수정과 토큰 변경 `sharpning-extend`, 완료 전 검증과 검사 실패 진단 `sharpning-verify`. skills 는 절차와 읽을 문서의 위치만 담고 규칙 본문은 `docs/`가 정본입니다 -> 쓰는 때의 요약과 도구별 연결은 `docs/ai/HARNESS-CONTRACT.md` 3절 -> 결정은 `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`
+- 화면을 만들거나 점검하거나 시스템을 바꾸거나 검증할 때(skills, 실제 파일은 `.claude/skills/<이름>/SKILL.md`이고 `.agents/skills`는 그곳으로 가는 링크): 화면 · 위젯 만들기와 화면의 모양 · 배치 고치기 `sharpening-design`, 규칙 대조 점검과 어긋나 보인다는 제보의 원인 확인 `sharpening-review`, 패키지 컴포넌트 추가 · 수정과 토큰 변경 `sharpening-extend`, 완료 전 검증과 검사 실패 진단 `sharpening-verify`. skills 는 절차와 읽을 문서의 위치만 담고 규칙 본문은 `docs/`가 정본입니다 -> 쓰는 때의 요약과 도구별 연결은 `docs/ai/HARNESS-CONTRACT.md` 3절 -> 결정은 `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`
 - 다음 단계 계획 · 후속 과제 확인: `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`(미결 사항 11절) -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`(미결 사항 6절) -> `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`(미결 절: 배포 이름 · 라이선스 · npm 게시 · 레지스트리 소비자 처리)
 - 토큰 값 추가 · 변경: `docs/foundations/design-tokens.md` -> `tokens/*.json` -> `bun run tokens:build`(`scripts/build-tokens.ts`, 생성 파일 `packages/css/tokens.css` · `packages/shadcn/theme.css` · `packages/native/tokens.ts` · `docs/tokens.json`은 손으로 고치지 않음)
 - 설계 근거·출처 확인: `docs/foundations/PROVENANCE.md` -> `docs/tokens.json`
 - 새 페이지 설계 시: `docs/ai/DECISION-MATRIX.md` -> `docs/patterns/SHOWCASE-BLUEPRINTS.md`
 - Next.js App Router + shadcn/ui 프로젝트 (SSR/CSR 경계 필독): `docs/adapters/nextjs-shadcn.md` -> `docs/components/CATALOG.md`
 - 에디토리얼·마크다운·2D 물리 스크롤·TOC 컴포넌트: `docs/components/editorial-and-scroll.md`
-- Non-shadcn 웹(HTML/Nuxt/Svelte): `docs/adapters/nuxt.md` 또는 `docs/adapters/svelte.md` -> `packages/css/sharpning.css`
-- React Native / Expo 프로젝트: `docs/adapters/react-native-expo.md` -> `packages/native/tokens.ts`(소비는 `@sharpning/native/tokens`, 빌드 산출물 `dist/tokens.js`)
-- 패키지 빌드 · tarball 설치 · 릴리스: `docs/adapters/nextjs-shadcn.md`(shadcn 레지스트리 · 패키지 설치), `docs/adapters/react-native-expo.md` 1-1절(`@sharpning/native` 패키징) -> `bun run build:packages` -> `scripts/release.ts`(`bun run release`) -> `CHANGELOG.md` -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 2~3절
+- Non-shadcn 웹(HTML/Nuxt/Svelte): `docs/adapters/nuxt.md` 또는 `docs/adapters/svelte.md` -> `packages/css/sharpening.css`
+- React Native / Expo 프로젝트: `docs/adapters/react-native-expo.md` -> `packages/native/tokens.ts`(소비는 `@sharpening/native/tokens`, 빌드 산출물 `dist/tokens.js`)
+- 패키지 빌드 · tarball 설치 · 릴리스: `docs/adapters/nextjs-shadcn.md`(shadcn 레지스트리 · 패키지 설치), `docs/adapters/react-native-expo.md` 1-1절(`@sharpening/native` 패키징) -> `bun run build:packages` -> `scripts/release.ts`(`bun run release`) -> `CHANGELOG.md` -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 2~3절
 - 패키지 묶음(`.tgz`) · 외부 소비자 설치 검증: `bun run pack:packages`(`scripts/pack-packages.ts`, 산출물 `dist/packages/*.tgz`) -> `bun run test:consumer`(`scripts/consumer-smoke.ts`, 템플릿 `fixtures/consumer-next`) -> `docs/adapters/nextjs-shadcn.md` 패키지 방식 검증 절 -> 실패 원인은 `docs/bug/2026-12-04-consumer-fixture-masks-missing-peers.md`, 남은 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-1절
 - E2E(Playwright 스냅샷·기하·인터랙션) 검증 · 실패 분석: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` -> `bun run test:e2e:ci` / `bun run test:e2e` -> 관련 `docs/bug/*.md` -> 테스트 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`, `docs/quality-assurance/2026-12-05-rtl-logical-direction-test-debt.md`
 - Linux CI(`ubuntu-latest`) E2E 재현 · 한국어 글꼴 전제: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 7.1절 -> `docs/acknowledge/2026-12-05-linux-ci-korean-font.md` -> `.github/workflows/ci.yml`
-- `@sharpning/scrollbar-toc` 패키지(`packages/scrollbar-toc`, 코어 `core` + DOM 컨트롤러 `dom`) 작업 · `ScrollbarToc` 래퍼 수정: `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md` -> `docs/components/editorial-and-scroll.md` -> `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`
+- `@sharpening/scrollbar-toc` 패키지(`packages/scrollbar-toc`, 코어 `core` + DOM 컨트롤러 `dom`) 작업 · `ScrollbarToc` 래퍼 수정: `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md` -> `docs/components/editorial-and-scroll.md` -> `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`
 - 컴포넌트 문서(`/components/<slug>`) 생성기 · 새 컴포넌트 편입: `docs/ai/EXTENDING-SHADCN.md` 10단계 -> `bun run components:build -- --check` / `--strict`(`scripts/build-component-docs.ts`) -> `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 3.7절. 기존 컴포넌트 소스 · `docs/components/*.md` · `CHANGELOG.md` · 내용 · 데모 파일을 고쳐도 `bun run components:build`로 생성물을 갱신합니다(`docs/ai/HARNESS-CONTRACT.md` 1절 4번)
 - 향후 새 shadcn/ui 컴포넌트를 추가할 때: `docs/ai/EXTENDING-SHADCN.md`(이 저장소 안에서 `shadcn add`를 실행하지 않는 이유는 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 9절)
 - 구현 완료 전 자가 점검: `docs/ai/CHECKLIST.md` + `docs/ai/HARNESS-CONTRACT.md` 1절 4번(검증 게이트 정본) + `scripts/verify-system.ts`
@@ -69,7 +69,8 @@
 - `docs/acknowledge/2026-12-05-linux-ci-korean-font.md`: 첫 CI e2e 실패 11건의 원인 3가지와 Linux CI 한국어 글꼴 전제(글꼴을 번들하지 않고 CI 에 `fonts-noto-cjk` 설치) 결정 기록
 - `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`: `scrollbar-toc` 원본 소스를 워크스페이스 패키지 `packages/scrollbar-toc`로 이전하고 코어 · DOM 컨트롤러로 나눈 결정과 원본 결함 수정 기록
 - `docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`: RTL 에서 한쪽 여백 · 상태색 강조선 · 표면 안 배치 · 쇼케이스 구분선을 논리 방향으로 쓰는 정책과 `ScrollbarToc` 가 트랙에 넘칠 때 이웃 항목을 포개는 정책
-- `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`: Sharpning skills 4개(`sharpning-design` · `sharpning-review` · `sharpning-extend` · `sharpning-verify`)와 도구별 연결, 교훈 정제 문서(`docs/ai/PITFALLS.md`), `SpBadge` `0` 표시 예외 · 카드 목록 격자 · `font-mono` 허용 목록 결정 기록과 미결
+- `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`: Sharpening skills 4개(`sharpening-design` · `sharpening-review` · `sharpening-extend` · `sharpening-verify`)와 도구별 연결, 교훈 정제 문서(`docs/ai/PITFALLS.md`), `SpBadge` `0` 표시 예외 · 카드 목록 격자 · `font-mono` 허용 목록 결정 기록과 미결
+- `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`: 이름을 GitHub 저장소 이름(Sharpening)으로 바꾸고 npm 공개 레지스트리에 `@sharpening` 스코프 · MIT 로 올리기로 한 결정, npm 이름 조회 결과, 미결(조직 생성과 첫 게시, skills 배포)
 - `docs/quality-assurance/phase-8-playwright-visual-geometry.md`: Phase 8 Playwright 스냅샷·기하·인터랙션 E2E 구성, 실행 명령, 기준 이미지 갱신 절차, 테스트 부채
 - `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`: Phase 6 · 8 · 9와 후속 라운드(E2E 범위 확장 · 소비자 검증)의 검증하지 못한 항목의 재현 조건·생략 이유·남은 위험·필요 시점, 해소된 부채
 - `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`: `packages/scrollbar-toc` 이전 · 고도화의 기준선과 검증하지 못한 항목의 재현 조건 · 생략 이유 · 남은 위험 · 필요 시점
@@ -82,7 +83,7 @@
 - `docs/bug/2026-12-04-collapsed-sidebar-footer-keycap-overflow.md`: 접힌 `Sidebar` 푸터의 `Ctrl+B` 글자가 `Kbd` 테두리 밖으로 나가던 문제 기록
 - `docs/bug/2026-12-04-command-item-row-height.md`: `Command` 팔레트에서 단축키가 있는 행이 `32px`로 다른 메뉴 행(`28px`)과 다르던 문제 기록
 - `docs/bug/2026-12-04-command-palette-escape-skips-query-clear.md`: `Command` 팔레트가 검색어가 있어도 `Escape` 한 번에 닫히던 문제 기록
-- `docs/bug/2026-12-04-consumer-fixture-masks-missing-peers.md`: 소비자 검증 템플릿이 `@sharpning/shadcn`의 peer 누락을 가리던 문제 기록
+- `docs/bug/2026-12-04-consumer-fixture-masks-missing-peers.md`: 소비자 검증 템플릿이 `@sharpening/shadcn`의 peer 누락을 가리던 문제 기록
 - `docs/bug/2026-12-04-controlled-overlay-focus-not-restored.md`: `Trigger` 없이 여는 모달을 닫은 뒤 포커스가 연 요소로 돌아오지 않던 문제 기록
 - `docs/bug/2026-12-04-developer-portal-mobile-horizontal-overflow.md`: `/examples/developer-portal` 모바일(380px) 문서 가로 오버플로 110px 기록
 - `docs/bug/2026-12-04-developer-portal-sub-bar-nav-label-wraps-on-mobile.md`: `/examples/developer-portal` 모바일 보조 바의 내비게이션 라벨이 두 줄로 접히는 문제 기록
@@ -129,6 +130,6 @@
 - `docs/feedback/2026-12-03-sticky-header-and-mobile-height-budget.md`: 최상단 `sticky` 헤더 및 모바일 높이·중첩 예산 피드백
 - `docs/feedback/2026-12-03-context-aware-tab-edge-and-double-border.md`: 장소별 탭 말단 `border-r` 기준 및 이중 보더 방지 피드백
 - `docs/feedback/2026-12-03-two-tier-sidebar-header-parity-and-scroll-precision.md`: 2단 헤더-사이드바 헤더 높이 일치, `1px` 상단 스크롤 제거 및 `data-scroll-behavior` 교정 피드백
-- `docs/feedback/2026-12-04-sharpning-is-the-goal-not-source-product-update.md`: 현재 목적은 Sharpning 자체이며 원본 프로덕트 역이식(Phase 7)은 범위 밖이라는 피드백
+- `docs/feedback/2026-12-04-sharpening-is-the-goal-not-source-product-update.md`: 현재 목적은 Sharpening 자체이며 원본 프로덕트 역이식(Phase 7)은 범위 밖이라는 피드백
 - `docs/feedback/2026-12-04-decision-docs-record-instruction-not-wording.md`: 결정 문서에는 확정된 지시만 적고 표현 해석 과정은 적지 않는다는 피드백
 - `docs/feedback/2026-12-05-commit-at-each-verified-stage.md`: 검증이 끝난 단계마다 커밋하고 끝에서 한꺼번에 미루지 않는다는 피드백

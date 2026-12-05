@@ -25,8 +25,8 @@ export const ComponentDocOverview: FC = () => (
                     <Typography variant='eyebrow'>COMPONENT DOCUMENTATION · LIVE PREVIEW / USAGE / PROPS / HISTORY</Typography>
                     <Typography variant='h1'>컴포넌트</Typography>
                     <p className='max-w-3xl text-sm leading-6 text-muted-foreground'>
-                        Sharpning의 모든 컴포넌트를 카테고리별로 모았습니다. 각 문서에서 실제 동작 미리보기와 사용법 코드, 설치와 import, props와 변형
-                        옵션, data-slot과 순수 CSS 대응, 버전 히스토리를 확인할 수 있습니다.
+                        Sharpening의 모든 컴포넌트를 카테고리별로 모았습니다. 각 문서에서 실제 동작 미리보기와 사용법 코드, 설치와 import, props와
+                        변형 옵션, data-slot과 순수 CSS 대응, 버전 히스토리를 확인할 수 있습니다.
                     </p>
                 </div>
                 <nav aria-label='카테고리 바로가기' className='flex flex-wrap items-center gap-x-3 gap-y-1.5'>

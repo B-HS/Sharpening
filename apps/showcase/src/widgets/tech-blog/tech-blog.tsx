@@ -26,8 +26,8 @@ import { UserCard } from '@shared/ui/user-card'
 const AUTHOR_LINKS = [
     { id: 'github', label: 'GitHub 저장소', href: 'https://github.com', icon: <GitBranch /> },
     { id: 'portal', label: '개발자 포털', href: '/examples/developer-portal', icon: <Code2 />, isExternal: false },
-    { id: 'web', label: 'Sharpning 홈', href: '/', icon: <Globe />, isExternal: false },
-    { id: 'mail', label: '이메일 문의', href: 'mailto:ops@sharpning.local', icon: <Mail />, isExternal: true },
+    { id: 'web', label: 'Sharpening 홈', href: '/', icon: <Globe />, isExternal: false },
+    { id: 'mail', label: '이메일 문의', href: 'mailto:ops@sharpening.local', icon: <Mail />, isExternal: true },
 ] as const
 
 const BLOG_META_ITEMS = [
@@ -50,7 +50,7 @@ export const TechBlog: FC = () => (
                         <BreadcrumbList>
                             <BreadcrumbItem>
                                 <BreadcrumbLink asChild>
-                                    <Link href='/'>Sharpning</Link>
+                                    <Link href='/'>Sharpening</Link>
                                 </BreadcrumbLink>
                             </BreadcrumbItem>
                             <BreadcrumbSeparator />
@@ -72,7 +72,7 @@ export const TechBlog: FC = () => (
                 className='flex shrink-0 flex-col border-b border-border bg-sidebar lg:w-rail lg:border-e lg:border-b-0'>
                 <UserCard
                     name='Hyunseok Byun'
-                    handle='@sharpning-author'
+                    handle='@sharpening-author'
                     roleLabel='MAINTAINER'
                     bio='초저반경·무그림자 에지 디자인 시스템과 고성능 웹 인터랙션을 설계합니다.'
                     stats={[

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { SHARPNING_NATIVE_TOKENS } from '../tokens'
+import { SHARPENING_NATIVE_TOKENS } from '../tokens'
 import { createSpTheme, SP_RADIUS_MODES, SP_THEME_KEYS, type SpTheme } from '../theme/create-sp-theme'
 import { createSpBadgeStyles, SP_BADGE_VARIANTS } from '../styles/create-sp-badge-styles'
 import { createSpButtonStyles, SP_BUTTON_SIZES, SP_BUTTON_VARIANTS } from '../styles/create-sp-button-styles'
@@ -18,7 +18,7 @@ const COUNT_SAMPLES = [0, 3, undefined] as const
 const TABULAR_NUMS = 'tabular-nums'
 const MIN_TEXT_CONTRAST = 4.5
 const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i
-const { dimensions } = SHARPNING_NATIVE_TOKENS
+const { dimensions } = SHARPENING_NATIVE_TOKENS
 
 const THEMES = SP_THEME_KEYS.flatMap((themeKey) =>
     SP_RADIUS_MODES.map((radiusMode) => createSpTheme({ themeKey, radiusMode, hairlineWidth: TEST_HAIRLINE_WIDTH })),
@@ -76,7 +76,7 @@ const collectStyleValues = (value: unknown, key: string): unknown[] => {
 
 describe('테마 해석', () => {
     test('테마 키 목록이 생성 토큰의 테마 4종과 일치한다', () => {
-        expect(new Set(Object.keys(SHARPNING_NATIVE_TOKENS.themes))).toEqual(new Set<string>(SP_THEME_KEYS))
+        expect(new Set(Object.keys(SHARPENING_NATIVE_TOKENS.themes))).toEqual(new Set<string>(SP_THEME_KEYS))
     })
 
     test('구조 반경은 0 이고 컨트롤 반경은 micro 2, sharp 0 이다', () => {
@@ -90,7 +90,7 @@ describe('테마 해석', () => {
     test('테마 키에 해당하는 토큰 색 묶음을 그대로 쓴다', () => {
         SP_THEME_KEYS.forEach((themeKey) => {
             const theme = createSpTheme({ themeKey, radiusMode: 'micro', hairlineWidth: TEST_HAIRLINE_WIDTH })
-            expect(theme.colors).toBe(SHARPNING_NATIVE_TOKENS.themes[themeKey])
+            expect(theme.colors).toBe(SHARPENING_NATIVE_TOKENS.themes[themeKey])
         })
     })
 })
@@ -210,9 +210,9 @@ describe('SpCard', () => {
 
         expect(styles.container.padding).toBe(0)
         expect(styles.container.borderRadius).toBe(0)
-        expect(styles.header.padding).toBe(SHARPNING_NATIVE_TOKENS.spacing.inset)
-        expect(styles.content.padding).toBe(SHARPNING_NATIVE_TOKENS.spacing.inset)
-        expect(styles.footer.padding).toBe(SHARPNING_NATIVE_TOKENS.spacing.inset)
+        expect(styles.header.padding).toBe(SHARPENING_NATIVE_TOKENS.spacing.inset)
+        expect(styles.content.padding).toBe(SHARPENING_NATIVE_TOKENS.spacing.inset)
+        expect(styles.footer.padding).toBe(SHARPENING_NATIVE_TOKENS.spacing.inset)
     })
 
     test('본문 없이 헤더와 푸터만 있으면 구분선을 푸터 하나만 소유해 이중선이 생기지 않는다', () => {

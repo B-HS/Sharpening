@@ -106,7 +106,7 @@ describe('서버 렌더링 HTML 검사', () => {
 
     test('네이티브 토큰 값이 다르면 보고한다', () => {
         expect(inspectRenderedHtml(createHtml(REQUIRED_DATA_SLOTS, '#123456'))).toEqual([
-            `@sharpning/native/tokens 값 ${EXPECTED_NATIVE_BACKGROUND} 이 서버 렌더링되지 않았습니다.`,
+            `@sharpening/native/tokens 값 ${EXPECTED_NATIVE_BACKGROUND} 이 서버 렌더링되지 않았습니다.`,
         ])
     })
 
@@ -152,7 +152,7 @@ describe('소비자 템플릿 계약', () => {
             ...TARBALL_PACKAGE_DIRS.map((packageDir) => readManifestDependencies(path.join(ROOT_DIR, 'packages', packageDir, 'package.json'))),
         ])
         const autoInstalledPeers = [...new Set(packages.flatMap(({ peers }) => Object.keys(peers)))].filter(
-            (name) => !name.startsWith('@sharpning/') && !APP_DECLARED_PEERS.has(name),
+            (name) => !name.startsWith('@sharpening/') && !APP_DECLARED_PEERS.has(name),
         )
 
         expect(autoInstalledPeers).toContain('tailwind-merge')
@@ -166,7 +166,7 @@ describe('소비자 템플릿 계약', () => {
         const sources = await Promise.all(files.map(async (filePath) => ({ filePath, content: await readFile(filePath, 'utf8') })))
 
         expect(Object.entries(fixture.all).filter(([, spec]) => LOCAL_SPEC_PATTERN.test(spec))).toEqual([])
-        expect(Object.keys(fixture.all).filter((name) => name.startsWith('@sharpning/'))).toEqual([])
+        expect(Object.keys(fixture.all).filter((name) => name.startsWith('@sharpening/'))).toEqual([])
         expect(sources.filter(({ content }) => /transpilePackages|"paths"|\.\.\/\.\.\//.test(content)).map(({ filePath }) => filePath)).toEqual([])
     })
 

@@ -124,7 +124,7 @@ export const tokenizeCodeLine = (line: string, language?: string): readonly High
 }
 
 /**
- * Renders syntax-highlighted tokens for a code line using Sharpning semantic colors.
+ * Renders syntax-highlighted tokens for a code line using Sharpening semantic colors.
  */
 export const renderHighlightedLine = (line: string, language?: string): ReactNode => {
     if (line.length === 0) {

@@ -8,16 +8,16 @@ import { isRecord } from '../../../scripts/lib/is-record'
 import { isStringArray, isStringRecord } from '../../../scripts/lib/json-guards'
 import { collectModuleSpecifiers, isRelativeSpecifier } from '../../../scripts/lib/module-specifiers'
 import { compileNativeDist } from '../scripts/build-dist'
-import { SHARPNING_NATIVE_TOKENS } from '../tokens'
+import { SHARPENING_NATIVE_TOKENS } from '../tokens'
 
 const PACKAGE_DIR = path.resolve(import.meta.dirname, '..')
 const BUILD_TIMEOUT_MS = 120_000
 const WILDCARD = '*'
 const DIST_PREFIX = './dist/'
-const PACKAGE_NAME = '@sharpning/native'
+const PACKAGE_NAME = '@sharpening/native'
 const TARBALL_ROOT = 'package/'
 const SOURCE_DIRECTORIES = { './components/*': ['components', '.tsx'], './theme/*': ['theme', '.ts'], './styles/*': ['styles', '.ts'] } as const
-const NODE_TOKENS_IMPORT_SCRIPT = `const { SHARPNING_NATIVE_TOKENS } = await import('${PACKAGE_NAME}/tokens'); process.stdout.write(JSON.stringify(SHARPNING_NATIVE_TOKENS))`
+const NODE_TOKENS_IMPORT_SCRIPT = `const { SHARPENING_NATIVE_TOKENS } = await import('${PACKAGE_NAME}/tokens'); process.stdout.write(JSON.stringify(SHARPENING_NATIVE_TOKENS))`
 
 const isExportTarget = (value: unknown) => typeof value === 'string' || isStringRecord(value)
 
@@ -77,7 +77,7 @@ afterAll(async () => {
     if (workDir) await rm(workDir, { recursive: true, force: true })
 })
 
-describe('@sharpning/native package.json', () => {
+describe('@sharpening/native package.json', () => {
     test('비공개이며 ESM이고 부수 효과가 없다고 선언한다', async () => {
         const packageJson = await readPackageJson()
         expect(packageJson.isPrivate).toBe(true)
@@ -113,7 +113,7 @@ describe('@sharpning/native package.json', () => {
     })
 })
 
-describe('@sharpning/native dist 빌드', () => {
+describe('@sharpening/native dist 빌드', () => {
     test('exports 의 모든 서브패스 대상 파일(.js 와 .d.ts)이 소스마다 존재한다', async () => {
         const packageJson = await readPackageJson()
         const missing: string[] = []
@@ -173,7 +173,7 @@ describe('@sharpning/native dist 빌드', () => {
 
     test('dist 의 tokens 모듈을 Bun 으로 import 하면 소스 토큰과 같다', async () => {
         const built: typeof import('../tokens') = await import(path.join(distDir, 'tokens.js'))
-        expect(built.SHARPNING_NATIVE_TOKENS).toEqual(SHARPNING_NATIVE_TOKENS)
+        expect(built.SHARPENING_NATIVE_TOKENS).toEqual(SHARPENING_NATIVE_TOKENS)
     })
 
     test('dist 의 테마와 스타일 빌더가 react-native 없이 동작한다', async () => {
@@ -183,11 +183,11 @@ describe('@sharpning/native dist 빌드', () => {
         )
         const theme = createSpTheme({ themeKey: 'neutralDark', radiusMode: 'micro', hairlineWidth: 1 })
         const styles = createSpButtonStyles(theme, { variant: 'default', size: 'default', isDisabled: false })
-        expect(styles.container.height).toBe(SHARPNING_NATIVE_TOKENS.dimensions['control-md'])
+        expect(styles.container.height).toBe(SHARPENING_NATIVE_TOKENS.dimensions['control-md'])
     })
 })
 
-describe('@sharpning/native tarball', () => {
+describe('@sharpening/native tarball', () => {
     let tarballEntries: string[] = []
     let consumerDir = ''
 
@@ -216,11 +216,11 @@ describe('@sharpning/native tarball', () => {
         expect(outsideDist).toEqual([])
     })
 
-    test('순수 Node 에서 react-native 조건 없이 @sharpning/native/tokens 를 import 하면 소스 토큰과 같다', async () => {
+    test('순수 Node 에서 react-native 조건 없이 @sharpening/native/tokens 를 import 하면 소스 토큰과 같다', async () => {
         const nodePath = Bun.which('node')
         if (!nodePath) throw new Error('node 실행 파일을 찾지 못했습니다')
         const stdout = await runCommand([nodePath, '--input-type=module', '-e', NODE_TOKENS_IMPORT_SCRIPT], consumerDir)
         const imported: unknown = JSON.parse(stdout)
-        expect(imported).toEqual(JSON.parse(JSON.stringify(SHARPNING_NATIVE_TOKENS)))
+        expect(imported).toEqual(JSON.parse(JSON.stringify(SHARPENING_NATIVE_TOKENS)))
     })
 })

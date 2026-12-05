@@ -11,7 +11,7 @@ const TOC_ITEM_SELECTOR = '[data-bscroll-toc="true"]'
 const TOC_TARGET_INDEX = 2
 const ACTIVE_ARIA_CURRENT = 'location'
 
-test.describe('패키지 방식으로 설치한 Sharpning 소비자 페이지', () => {
+test.describe('패키지 방식으로 설치한 Sharpening 소비자 페이지', () => {
     test('컨트롤 크기와 반경, 토큰 색, sharp 반경 전환, 하이드레이션이 문서대로 동작한다', async ({ page }) => {
         const consoleErrors: string[] = []
         page.on('console', (message) => {

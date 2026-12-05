@@ -53,7 +53,7 @@ const HomePage = () => (
         <section className='grid gap-px border-b border-border bg-border xl:grid-cols-12'>
             <div className='flex flex-col justify-between bg-card p-4 sm:p-6 xl:col-span-7'>
                 <div>
-                    <Typography variant='eyebrow'>SHARPNING DESIGN SYSTEM · 0PX STRUCTURE / 2PX CONTROL / 1PX HAIRLINE</Typography>
+                    <Typography variant='eyebrow'>SHARPENING DESIGN SYSTEM · 0PX STRUCTURE / 2PX CONTROL / 1PX HAIRLINE</Typography>
                     <Typography variant='display' className='mt-2'>
                         초저반경 · 무그림자 · 고밀도 헤어라인 디자인 시스템
                     </Typography>

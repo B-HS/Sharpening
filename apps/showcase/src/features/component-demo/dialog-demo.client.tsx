@@ -6,7 +6,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 import { Field, FieldDescription, FieldLabel } from '@shared/ui/field'
 import { Input } from '@shared/ui/input'
 
-const DEFAULT_PROJECT_NAME = 'sharpning-console'
+const DEFAULT_PROJECT_NAME = 'sharpening-console'
 
 export const DialogDemo: FC = () => {
     const [isOpen, setIsOpen] = useState(false)

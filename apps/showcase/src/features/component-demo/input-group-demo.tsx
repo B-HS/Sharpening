@@ -24,7 +24,7 @@ export const InputGroupDemo: FC = () => (
                 <InputGroup>
                     <InputGroupAddon>https://</InputGroupAddon>
                     <Input id='input-group-demo-subdomain' defaultValue={SUBDOMAIN} autoComplete='off' />
-                    <InputGroupAddon>.sharpning.app</InputGroupAddon>
+                    <InputGroupAddon>.sharpening.app</InputGroupAddon>
                 </InputGroup>
             </Field>
         </section>

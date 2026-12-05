@@ -6,8 +6,8 @@ import { Button } from '@shared/ui/button'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@shared/ui/card'
 
 const MEMBERS = [
-    { initials: 'KS', name: '김서연', email: 'seoyeon@sharpning.dev', role: 'OWNER', variant: 'signal' },
-    { initials: 'PJ', name: '박지훈', email: 'jihun@sharpning.dev', role: 'DEPLOY', variant: 'secondary' },
+    { initials: 'KS', name: '김서연', email: 'seoyeon@sharpening.dev', role: 'OWNER', variant: 'signal' },
+    { initials: 'PJ', name: '박지훈', email: 'jihun@sharpening.dev', role: 'DEPLOY', variant: 'secondary' },
 ] as const
 
 const STATS = [

@@ -127,9 +127,9 @@ const packPackage = async (packageDir: string, outputDir: string) => {
 }
 
 /**
- * Builds and packs `@sharpning/css`, `@sharpning/scrollbar-toc`, `@sharpning/shadcn` and `@sharpning/native` into `outputDir` after deleting its previous tarballs.
+ * Builds and packs `@sharpening/css`, `@sharpening/scrollbar-toc`, `@sharpening/shadcn` and `@sharpening/native` into `outputDir` after deleting its previous tarballs.
  * Each package's `prepack` runs its `build` first, so packages are packed in dependency stages ({@link toPackStages}): a package whose build reads
- * another package's `dist` (such as `@sharpning/shadcn` type-checking against `@sharpning/scrollbar-toc`) starts only after that package's build finished.
+ * another package's `dist` (such as `@sharpening/shadcn` type-checking against `@sharpening/scrollbar-toc`) starts only after that package's build finished.
  * Packages of one stage are packed in parallel; their builds write only inside their own package directory.
  */
 export const packPackages = async (outputDir = PACK_OUTPUT_DIR) => {

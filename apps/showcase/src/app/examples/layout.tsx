@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 export const metadata: Metadata = {
     title: {
-        template: '%s · 페이지 예시 | Sharpning',
+        template: '%s · 페이지 예시 | Sharpening',
         default: '페이지 예시',
     },
 }

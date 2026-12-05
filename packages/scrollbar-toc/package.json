@@ -1,5 +1,5 @@
 {
-    "name": "@sharpning/scrollbar-toc",
+    "name": "@sharpening/scrollbar-toc",
     "version": "0.1.0",
     "private": true,
     "description": "Scrollbar-style table of contents indicator for any web framework",

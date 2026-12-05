@@ -1,4 +1,4 @@
-import { DEFAULT_PRESET, PALETTE_MODES, THEME_MODES, type SharpningPreset } from '../../src/shared/constants/preset'
+import { DEFAULT_PRESET, PALETTE_MODES, THEME_MODES, type SharpeningPreset } from '../../src/shared/constants/preset'
 
 export const E2E_PORT = 3288
 export const E2E_BASE_URL = `http://localhost:${E2E_PORT}`
@@ -79,7 +79,7 @@ export const PRESETS = PALETTE_MODES.flatMap((palette) =>
 
 export const NEUTRAL_PRESETS = PRESETS.filter(({ preset }) => preset.palette === DEFAULT_PRESET.palette)
 
-export const SHARP_PRESET = { ...DEFAULT_PRESET, radius: 'sharp' } as const satisfies SharpningPreset
+export const SHARP_PRESET = { ...DEFAULT_PRESET, radius: 'sharp' } as const satisfies SharpeningPreset
 export const SHARP_PRESET_ID = `${SHARP_PRESET.palette}-${SHARP_PRESET.theme}-${SHARP_PRESET.radius}`
 
 export const HEADER_HEIGHT_MOBILE_PX = 40

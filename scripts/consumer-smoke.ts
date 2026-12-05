@@ -1,7 +1,7 @@
 import { cp, mkdir, mkdtemp, readFile, realpath, rm, symlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { SHARPNING_NATIVE_TOKENS } from '../packages/native/tokens'
+import { SHARPENING_NATIVE_TOKENS } from '../packages/native/tokens'
 import { collectFiles } from './lib/collect-files'
 import { packPackages } from './pack-packages'
 
@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(import.meta.dir, '..')
 const DEFAULT_TEMPLATE_DIR = path.join(ROOT_DIR, 'fixtures', 'consumer-next')
 const SHOWCASE_PLAYWRIGHT_DIR = path.join(ROOT_DIR, 'apps', 'showcase', 'node_modules', '@playwright', 'test')
 const TEMPLATE_FLAG_PREFIX = '--template='
-const TEMP_DIR_PREFIX = 'sharpning-consumer-'
+const TEMP_DIR_PREFIX = 'sharpening-consumer-'
 const COPY_EXCLUDED_NAMES = new Set(['node_modules', '.next', 'next-env.d.ts', 'bun.lock', 'tsconfig.tsbuildinfo', 'test-results'])
 const OUTPUT_TAIL_LINES = 60
 const SERVER_READY_TIMEOUT_MS = 30_000
@@ -19,7 +19,7 @@ const HTTP_OK = 200
 const BASE_ENV = { ...process.env, NEXT_TELEMETRY_DISABLED: '1' }
 
 /**
- * Tailwind utilities that appear only inside `@sharpning/shadcn` sources (`components/` and `internal/`), never in the consumer template.
+ * Tailwind utilities that appear only inside `@sharpening/shadcn` sources (`components/` and `internal/`), never in the consumer template.
  * Their presence in the consumer's built CSS proves that the theme's `@source` directives scanned the package inside `node_modules`.
  */
 export const PACKAGE_ONLY_CLASSES = [
@@ -29,7 +29,7 @@ export const PACKAGE_ONLY_CLASSES = [
 ] as const
 
 /**
- * Custom properties the built CSS must define, coming from `@sharpning/css/tokens.css` through the shadcn theme.
+ * Custom properties the built CSS must define, coming from `@sharpening/css/tokens.css` through the shadcn theme.
  */
 export const REQUIRED_TOKEN_PROPERTIES = ['--sp-background', '--sp-primary', '--sp-radius-control'] as const
 
@@ -39,9 +39,9 @@ export const REQUIRED_TOKEN_PROPERTIES = ['--sp-background', '--sp-primary', '--
 export const REQUIRED_DATA_SLOTS = ['card', 'card-title', 'badge', 'button', 'dialog-trigger'] as const
 
 /**
- * Native token value the consumer page renders on the server from `@sharpning/native/tokens`.
+ * Native token value the consumer page renders on the server from `@sharpening/native/tokens`.
  */
-export const EXPECTED_NATIVE_BACKGROUND = SHARPNING_NATIVE_TOKENS.themes.neutralDark.background
+export const EXPECTED_NATIVE_BACKGROUND = SHARPENING_NATIVE_TOKENS.themes.neutralDark.background
 
 const SHARP_RADIUS_RULE_PATTERN = /\[data-radius=(['"]?)sharp\1\]/
 const STYLESHEET_HREF_PATTERN = /href="(\/_next\/static\/[^"]+\.css)"/g
@@ -82,7 +82,7 @@ export const inspectRenderedHtml = (html: string, expectedNativeBackground: stri
     ...REQUIRED_DATA_SLOTS.filter((slot) => !html.includes(`data-slot="${slot}"`)).map((slot) => `data-slot="${slot}" 마크업이 없습니다.`),
     ...(html.includes(`data-native-token="background">${expectedNativeBackground}<`)
         ? []
-        : [`@sharpning/native/tokens 값 ${expectedNativeBackground} 이 서버 렌더링되지 않았습니다.`]),
+        : [`@sharpening/native/tokens 값 ${expectedNativeBackground} 이 서버 렌더링되지 않았습니다.`]),
 ]
 
 /**

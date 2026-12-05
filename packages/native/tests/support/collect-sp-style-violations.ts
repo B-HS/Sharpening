@@ -1,9 +1,9 @@
-import { SHARPNING_NATIVE_TOKENS } from '../../tokens'
+import { SHARPENING_NATIVE_TOKENS } from '../../tokens'
 import type { SpTheme } from '../../theme/create-sp-theme'
 
 export const TEST_HAIRLINE_WIDTH = 0.333
 
-const ALLOWED_FONT_WEIGHTS: readonly unknown[] = Object.values(SHARPNING_NATIVE_TOKENS.fontWeight)
+const ALLOWED_FONT_WEIGHTS: readonly unknown[] = Object.values(SHARPENING_NATIVE_TOKENS.fontWeight)
 const BORDER_WIDTH_KEY = /^border(?:Top|Right|Bottom|Left|Start|End|Horizontal|Vertical)?Width$/
 const RADIUS_KEY = /Radius$/
 const COLOR_KEY = /[cC]olor$/
@@ -59,7 +59,7 @@ const checkStyleRecord = (theme: SpTheme, { tokenColors, allowedRadii }: StyleAl
 }
 
 /**
- * Walks every nested style object of a builder result and lists Sharpning invariant violations.
+ * Walks every nested style object of a builder result and lists Sharpening invariant violations.
  */
 export const collectSpStyleViolations = (theme: SpTheme, styles: unknown, rootPath: string) => {
     const allowList = {

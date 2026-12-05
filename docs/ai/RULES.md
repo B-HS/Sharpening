@@ -1,6 +1,6 @@
-# Sharpning AI 절대 규칙 (RULES)
+# Sharpening AI 절대 규칙 (RULES)
 
-AI 에이전트가 Sharpning 기반 UI를 생성하거나 수정할 때 예외 없이 지켜야 하는 불변식입니다.
+AI 에이전트가 Sharpening 기반 UI를 생성하거나 수정할 때 예외 없이 지켜야 하는 불변식입니다.
 
 ## 1. 반경 (Radius)
 
@@ -24,7 +24,7 @@ AI 에이전트가 Sharpning 기반 UI를 생성하거나 수정할 때 예외 �
     - 시스템 표식: `Bubble` `system` 변형 본문, 영문 대문자 형식 라벨(`Markdown` 콜아웃의 `NOTE` · `TIP` 등, `Editor` 상태 줄의 `MARKDOWN · GFM`), `AvatarFallback` 이니셜, `Questionnaire` 선택지의 `hint`.
     - 사용처가 켜는 통로: `LogInfoList` 항목의 `isMono`와 순수 CSS `.sp-mono`는 값이 위 쓰임새일 때만 켭니다.
     - 값과 한글 안내 문구가 번갈아 들어가는 트리거는 `font-mono`를 값 요소에만 줍니다. `DatePicker`는 날짜 `span`에만 `font-mono tabular-nums`를 주고 선택 전 문구는 본문 글꼴의 `text-muted-foreground`로 둡니다. 트리거 전체에 주면 한글 문구가 고정폭 대체 글꼴로 넓게 벌어집니다(`docs/bug/2026-12-04-date-picker-combobox-trigger-name-disabled.md`).
-- 한글 줄바꿈은 `@sharpning/css/reset`이 맡습니다. `lang`이 한국어인 요소(`<html lang='ko'>`)에 `word-break: keep-all`, 한국어가 아닌 `lang` 요소에 `normal`, `html`에 `overflow-wrap: break-word`를 줍니다. 컴포넌트에 `break-keep` · `break-words`를 두지 않고, 한국어 화면 안의 중국어 · 일본어 영역에는 `lang`을 붙입니다(`keep-all`은 CJK 글자 사이 줄바꿈을 모두 막음, `docs/bug/2026-12-05-hangul-midword-line-break.md`).
+- 한글 줄바꿈은 `@sharpening/css/reset`이 맡습니다. `lang`이 한국어인 요소(`<html lang='ko'>`)에 `word-break: keep-all`, 한국어가 아닌 `lang` 요소에 `normal`, `html`에 `overflow-wrap: break-word`를 줍니다. 컴포넌트에 `break-keep` · `break-words`를 두지 않고, 한국어 화면 안의 중국어 · 일본어 영역에는 `lang`을 붙입니다(`keep-all`은 CJK 글자 사이 줄바꿈을 모두 막음, `docs/bug/2026-12-05-hangul-midword-line-break.md`).
 
 ## 3. 색상과 3단 깊이
 
@@ -67,7 +67,7 @@ AI 에이전트가 Sharpning 기반 UI를 생성하거나 수정할 때 예외 �
     - Next.js App Router에서 `html { scroll-behavior: smooth; }`를 사용할 때는 `<html data-scroll-behavior='smooth'>`를 반드시 선언해 라우트 전환 경고를 제거합니다.
     - 모바일(`< 768px`)에서는 작은 뷰포트에서 본문이 충분히 보이도록 주 헤더 높이를 `40px`(`h-header-mobile` / `--sp-dim-header-height-mobile`)로 낮추고(데스크톱 `md:h-header` `44px`), **모바일에서는 최상단 주 헤더 1개만 `sticky`로 유지**합니다. 줄바꿈될 수 있는 필터 바·서브 툴바·탭 바는 모바일에서 `static`으로 두어 `sticky` 과중첩을 방지합니다.
     - 데스크톱(`>= 768px`)에서 서브 바까지 `sticky`를 중첩할 때는 최대 2단(주 헤더 + 단일 행 서브 바 `h-sub-bar` `40px`, 합산 `84px` 이하)만 허용하며, 서브 바는 `md:top-header` 오프셋과 `border-t-0`을 사용해 주 헤더 하단 보더와 겹치지 않게 합니다.
-    - 해시 · 포커스 · `ScrollbarToc` 이동 위치는 `@sharpning/css/reset`의 `html` `scroll-padding-block-start` 하나가 정합니다(모바일 `40px`, `768px` 이상 `44px`, 고정 서브 바(`data-sticky-chrome='sub-bar'`, `40px`)가 있으면 `84px`, 순수 CSS `.sp-sub-header`(`24px`)가 있으면 `68px`). 고정 주 헤더에는 `data-sticky-chrome='header'`, `768px` 이상에서 고정되는 서브 바에는 `data-sticky-chrome='sub-bar'`를 붙이고, 섹션 · 헤딩에 `scroll-mt-*`를 두지 않습니다(더하면 오프셋이 두 번 들어감). 같은 표시가 고정 크롬 안 컨트롤에 `scroll-margin-block-end: 100vh`를 줘 포커스 복귀 때 문서가 튀지 않게 합니다. 순수 CSS의 `.sp-page-header` · `.sp-sub-header`는 표시 없이 같은 포커스 규칙을 받고, 스크롤 패딩은 위 괄호의 값을 받습니다(`docs/bug/2026-12-05-scroll-offset-mismatch-with-sticky-chrome.md`, `docs/bug/2026-12-05-focus-in-sticky-chrome-scrolls-page.md`).
+    - 해시 · 포커스 · `ScrollbarToc` 이동 위치는 `@sharpening/css/reset`의 `html` `scroll-padding-block-start` 하나가 정합니다(모바일 `40px`, `768px` 이상 `44px`, 고정 서브 바(`data-sticky-chrome='sub-bar'`, `40px`)가 있으면 `84px`, 순수 CSS `.sp-sub-header`(`24px`)가 있으면 `68px`). 고정 주 헤더에는 `data-sticky-chrome='header'`, `768px` 이상에서 고정되는 서브 바에는 `data-sticky-chrome='sub-bar'`를 붙이고, 섹션 · 헤딩에 `scroll-mt-*`를 두지 않습니다(더하면 오프셋이 두 번 들어감). 같은 표시가 고정 크롬 안 컨트롤에 `scroll-margin-block-end: 100vh`를 줘 포커스 복귀 때 문서가 튀지 않게 합니다. 순수 CSS의 `.sp-page-header` · `.sp-sub-header`는 표시 없이 같은 포커스 규칙을 받고, 스크롤 패딩은 위 괄호의 값을 받습니다(`docs/bug/2026-12-05-scroll-offset-mismatch-with-sticky-chrome.md`, `docs/bug/2026-12-05-focus-in-sticky-chrome-scrolls-page.md`).
 - **단일 헤더 우선, `1자` 수직선 정렬 및 2단 헤더 <-> 좌측 사이드바 헤더 높이 일치**:
     - 화면 상단 헤더는 원칙적으로 **단 1개**만 배치합니다.
     - 부득이하게 2단 헤더를 구성할 때는 좌측 스파인(`md:w-rail` = `256px`), 기본 셀 폭(`xl:w-bar-cell` = `232px`), 우측 유틸리티 폭(`w-20` = `80px`) 등 동일한 열 트랙을 공유해 수직 `1px` 선이 뒤틀림 없이 **1자 직선**으로 이어져야 합니다.

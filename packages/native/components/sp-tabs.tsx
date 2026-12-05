@@ -19,7 +19,7 @@ export type SpTabsProps = Omit<ViewProps, 'style' | 'children'> & {
 }
 
 /**
- * Sharpning native controlled tab strip. `bar` scrolls horizontally and keeps the last divider; `fitted` fills the width and drops it.
+ * Sharpening native controlled tab strip. `bar` scrolls horizontally and keeps the last divider; `fitted` fills the width and drops it.
  */
 export const SpTabs: FC<SpTabsProps> = ({ items, value, onValueChange, variant = 'bar', ...props }) => {
     const theme = useSpTheme()

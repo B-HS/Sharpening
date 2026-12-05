@@ -1,9 +1,9 @@
 import type { TextStyle, ViewStyle } from 'react-native'
-import { SHARPNING_NATIVE_TOKENS } from '../tokens'
+import { SHARPENING_NATIVE_TOKENS } from '../tokens'
 import type { SpTheme } from '../theme/create-sp-theme'
 import { createSpTextStyle } from './create-sp-text-style'
 
-const { spacing } = SHARPNING_NATIVE_TOKENS
+const { spacing } = SHARPENING_NATIVE_TOKENS
 
 const EMPTY_MIN_HEIGHT = spacing.unit * 44
 const EMPTY_PADDING = spacing.unit * 6

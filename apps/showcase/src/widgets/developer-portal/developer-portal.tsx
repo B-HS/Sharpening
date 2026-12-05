@@ -20,13 +20,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@shared/ui/tabs'
 import { Typography } from '@shared/ui/typography'
 
 const NEXT_SHADCN_SNIPPET = `@import 'tailwindcss';
-@import '@sharpning/shadcn/theme';
+@import '@sharpening/shadcn/theme';
 
 export const DeployAction = () => (
     <Button variant='signal' size='default'>배포 실행</Button>
 )`
 
-const CSS_ONLY_SNIPPET = `<link rel="stylesheet" href="@sharpning/css/sharpning.css" />
+const CSS_ONLY_SNIPPET = `<link rel="stylesheet" href="@sharpening/css/sharpening.css" />
 <button class="sp-btn" data-variant="signal">배포 실행</button>`
 
 const GLOBAL_USAGE_LABEL = '전역'
@@ -85,7 +85,7 @@ export const DeveloperPortal: FC = () => (
                         <BreadcrumbList>
                             <BreadcrumbItem>
                                 <BreadcrumbLink asChild>
-                                    <Link href='/'>Sharpning</Link>
+                                    <Link href='/'>Sharpening</Link>
                                 </BreadcrumbLink>
                             </BreadcrumbItem>
                             <BreadcrumbSeparator />
@@ -98,8 +98,8 @@ export const DeveloperPortal: FC = () => (
                     <Typography variant='eyebrow'>EDITORIAL DOCUMENTATION & COMPONENT HUB</Typography>
                     <Typography variant='h1'>AI-Driven 멀티프레임워크 디자인 시스템</Typography>
                     <Typography variant='doc'>
-                        Sharpning은 Next.js App Router + shadcn/ui 네이티브 계층, 프레임워크 무관 순수 CSS(.sp-*), React Native(Expo) 토큰 모듈을 단일
-                        JSON 진실 소스에서 생성합니다.
+                        Sharpening은 Next.js App Router + shadcn/ui 네이티브 계층, 프레임워크 무관 순수 CSS(.sp-*), React Native(Expo) 토큰 모듈을
+                        단일 JSON 진실 소스에서 생성합니다.
                     </Typography>
                 </div>
 
@@ -141,15 +141,15 @@ export const DeveloperPortal: FC = () => (
                         <AccordionItem value='q2'>
                             <AccordionTrigger>Nuxt나 Svelte 프로젝트에서는 어떻게 적용하나요?</AccordionTrigger>
                             <AccordionContent>
-                                @sharpning/css(또는 @sharpning/css/sharpning.css)를 전역 임포트해 .sp-* 클래스를 바로 쓰거나, @import
-                                &apos;tailwindcss&apos; 뒤에 @import &apos;@sharpning/shadcn/theme&apos;을 불러와 shadcn-vue / shadcn-svelte에
+                                @sharpening/css(또는 @sharpening/css/sharpening.css)를 전역 임포트해 .sp-* 클래스를 바로 쓰거나, @import
+                                &apos;tailwindcss&apos; 뒤에 @import &apos;@sharpening/shadcn/theme&apos;을 불러와 shadcn-vue / shadcn-svelte에
                                 연결합니다.
                             </AccordionContent>
                         </AccordionItem>
                         <AccordionItem value='q3'>
                             <AccordionTrigger>React Native(Expo)에서는 무엇을 참조하나요?</AccordionTrigger>
                             <AccordionContent>
-                                @sharpning/native/tokens의 SHARPNING_NATIVE_TOKENS와 docs/adapters/react-native-expo.md의 hairlineWidth·tabular-nums
+                                @sharpening/native/tokens의 SHARPENING_NATIVE_TOKENS와 docs/adapters/react-native-expo.md의 hairlineWidth·tabular-nums
                                 규칙을 함께 사용합니다.
                             </AccordionContent>
                         </AccordionItem>

@@ -1,11 +1,11 @@
 ---
-name: sharpning-review
-description: 화면 · 컴포넌트 코드를 Sharpning 디자인 시스템 규칙에 대조해 위반을 파일과 줄, 근거 문서와 절, 고치는 방법으로 보고합니다. 기계 검사, docs/ai 의 CHECKLIST.md · RULES.md 규칙 대조, PITFALLS.md 함정 대조, 이중 보더 · 행 높이 · 넘침 · 터치 영역 · RTL 처럼 화면을 재야 아는 항목 순으로 봅니다. diff, PR, 파일, apps/showcase 화면, shadcn 컴포넌트를 리뷰 · 점검해 달라는 요청과 고쳐 달라는 말 없이 화면이 어긋나 보이거나 이상하다는 제보의 원인 확인에 씁니다. 기본은 읽기 전용이고 요청이 있을 때만 고칩니다. 화면을 만들거나 고치는 일은 sharpning-design, 패키지 컴포넌트 · 토큰 변경은 sharpning-extend, 검증 게이트 실행과 실패 진단은 sharpning-verify 가 맡습니다.
+name: sharpening-review
+description: 화면 · 컴포넌트 코드를 Sharpening 디자인 시스템 규칙에 대조해 위반을 파일과 줄, 근거 문서와 절, 고치는 방법으로 보고합니다. 기계 검사, docs/ai 의 CHECKLIST.md · RULES.md 규칙 대조, PITFALLS.md 함정 대조, 이중 보더 · 행 높이 · 넘침 · 터치 영역 · RTL 처럼 화면을 재야 아는 항목 순으로 봅니다. diff, PR, 파일, apps/showcase 화면, shadcn 컴포넌트를 리뷰 · 점검해 달라는 요청과 고쳐 달라는 말 없이 화면이 어긋나 보이거나 이상하다는 제보의 원인 확인에 씁니다. 기본은 읽기 전용이고 요청이 있을 때만 고칩니다. 화면을 만들거나 고치는 일은 sharpening-design, 패키지 컴포넌트 · 토큰 변경은 sharpening-extend, 검증 게이트 실행과 실패 진단은 sharpening-verify 가 맡습니다.
 ---
 
-# sharpning-review
+# sharpening-review
 
-화면 · 컴포넌트 코드가 Sharpning 규칙에 맞는지 대조해 위반을 보고하는 절차입니다.
+화면 · 컴포넌트 코드가 Sharpening 규칙에 맞는지 대조해 위반을 보고하는 절차입니다.
 
 ## 1. 적용 범위와 전제
 
@@ -16,9 +16,9 @@ description: 화면 · 컴포넌트 코드를 Sharpning 디자인 시스템 규�
 - `AGENTS.md`의 디자인 핵심 불변식은 이 문서에 다시 적지 않습니다. `AGENTS.md`가 대화에 로드돼 있지 않으면 먼저 읽습니다.
 - 이번 대화에서 이미 읽은 문서는 다시 읽지 않습니다.
 - 고쳐 달라는 말 없이 화면이 어긋나 보인다는 제보를 받으면 이 절차로 원인을 확인해 보고합니다.
-- 화면을 새로 만들거나 고치는 일은 `sharpning-design`이 맡습니다.
-- 패키지 컴포넌트를 더하거나 고치는 일과 토큰 변경은 `sharpning-extend`가 맡습니다.
-- 검증 게이트 실행과 검사 실패 진단은 `sharpning-verify`가 맡습니다.
+- 화면을 새로 만들거나 고치는 일은 `sharpening-design`이 맡습니다.
+- 패키지 컴포넌트를 더하거나 고치는 일과 토큰 변경은 `sharpening-extend`가 맡습니다.
+- 검증 게이트 실행과 검사 실패 진단은 `sharpening-verify`가 맡습니다.
 - 다른 skill 로 넘긴다는 말은 그 skill 의 절차를 이어서 따른다는 뜻입니다. 도구가 skill 을 이름으로 불러오지 못하면 `.claude/skills/<이름>/SKILL.md`를 읽습니다.
 
 ## 2. 범위 정하기와 읽기
@@ -53,11 +53,11 @@ description: 화면 · 컴포넌트 코드를 Sharpning 디자인 시스템 규�
 - 특정 파일에만 거는 검사가 다루지 않는 새 화면과 새 컴포넌트.
 - 검사 범위 밖의 파일.
 
-`typecheck`, `lint`, `bun test`, 빌드, E2E 게이트 전체는 이 절차에서 실행하지 않고 `sharpning-verify`에 맡깁니다.
+`typecheck`, `lint`, `bun test`, 빌드, E2E 게이트 전체는 이 절차에서 실행하지 않고 `sharpening-verify`에 맡깁니다.
 
 ## 4. 규칙 대조
 
-1. `docs/ai/CHECKLIST.md`의 1번부터 16번까지를 순서대로 대상 코드에 대조합니다. 17번과 18번은 검증 게이트라 `sharpning-verify` 범위입니다.
+1. `docs/ai/CHECKLIST.md`의 1번부터 16번까지를 순서대로 대상 코드에 대조합니다. 17번과 18번은 검증 게이트라 `sharpening-verify` 범위입니다.
 2. 위반마다 근거 절을 답니다. 체크리스트 번호와 근거 절은 아래처럼 대응합니다.
 
 | `docs/ai/CHECKLIST.md` 항목 | 근거                                                          |
@@ -137,11 +137,11 @@ E2E 가 덮지 않는 범위는 QA 문서 8절과 `docs/quality-assurance/2026-1
 ## 8. 고쳐 달라는 요청이 있을 때
 
 1. 7절의 보고를 먼저 만듭니다.
-2. 쇼케이스 화면의 위반은 `sharpning-design`의 '만들기' 절과 '하지 않는 것' 절을 따라 고칩니다.
-3. 패키지 컴포넌트의 소스를 고쳐야 하는 위반은 `sharpning-extend`의 '기존 패키지 컴포넌트 수정' 절을 따라 고칩니다. 그 절에 E2E 계약, 결함 기록, 문서 원천, 생성물 갱신 순서가 있습니다.
+2. 쇼케이스 화면의 위반은 `sharpening-design`의 '만들기' 절과 '하지 않는 것' 절을 따라 고칩니다.
+3. 패키지 컴포넌트의 소스를 고쳐야 하는 위반은 `sharpening-extend`의 '기존 패키지 컴포넌트 수정' 절을 따라 고칩니다. 그 절에 E2E 계약, 결함 기록, 문서 원천, 생성물 갱신 순서가 있습니다.
 4. 같은 결함을 만드는 클래스 조합을 `packages` 전체에서 검색해 함께 고칩니다(`docs/ai/PITFALLS.md` 4절 D-07).
 5. 3절부터 6절까지 다시 점검하고 남은 항목을 다시 보고합니다.
-6. 완료 전 검증은 `sharpning-verify`로 넘깁니다.
+6. 완료 전 검증은 `sharpening-verify`로 넘깁니다.
 
 ## 9. 하지 않는 것
 

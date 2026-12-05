@@ -12,7 +12,7 @@ Claude Code, Codex, Gemini, Cursor, OpenCode, Pi 등 어떤 AI 코딩 하네스�
     - 페이지 유형을 6종 블루프린트(`docs/patterns/SHOWCASE-BLUEPRINTS.md`) 중 하나에 매핑합니다.
     - Next.js 환경이면 먼저 **Server Component 영역(`app/`, `widgets/`)과 최소 `'use client'` 리프 영역(`features/*/*.client.tsx`, 1파일 1컴포넌트)** 을 분리하고, 감싸는 상태 컨테이너에는 `children`/슬롯 인터리빙을 설계합니다.
 3. **Build (단일 진실 소스 및 실동작 준수)**
-    - 색·반경·굵기·치수·그림자는 반드시 `tokens/*.json`에서 생성된 토큰(`--sp-*` 또는 Tailwind 매핑 클래스, RN은 `SHARPNING_NATIVE_TOKENS`)만 사용합니다.
+    - 색·반경·굵기·치수·그림자는 반드시 `tokens/*.json`에서 생성된 토큰(`--sp-*` 또는 Tailwind 매핑 클래스, RN은 `SHARPENING_NATIVE_TOKENS`)만 사용합니다.
     - 토큰 값은 `tokens/*.json`만 고치고 `bun run tokens:build`로 생성합니다. 생성 파일 4개(`packages/css/tokens.css`, `packages/shadcn/theme.css`, `packages/native/tokens.ts`, `docs/tokens.json`)는 손으로 고치지 않습니다(CI 가 `tokens:build` 결과와 커밋이 다르면 실패합니다). 명세는 `docs/foundations/design-tokens.md`입니다.
     - 컴포넌트 문서 생성물 3개(`apps/showcase/src/entities/component-doc/component-doc.generated.ts`, `apps/showcase/src/widgets/component-doc/component-server-demo-loaders.generated.ts`, `apps/showcase/src/features/component-doc/component-client-demo.generated.client.tsx`)도 손으로 고치지 않고 `bun run components:build`로 만듭니다.
     - 아무 동작도 하지 않는 가짜(Placebo) 필터·버튼·단축키 라벨을 만들지 않고 실제 상태·검증·키보드 핸들러를 연결합니다.
@@ -27,7 +27,7 @@ Claude Code, Codex, Gemini, Cursor, OpenCode, Pi 등 어떤 AI 코딩 하네스�
 
 ## 2. 하네스 간 드리프트 방지 — 대표 금지 패턴과 정답
 
-| 흔한 AI 드리프트 (금지)                                                        | Sharpning 정답                                                                                                                   | 위반 근거                                |
+| 흔한 AI 드리프트 (금지)                                                        | Sharpening 정답                                                                                                                  | 위반 근거                                |
 | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | 카드에 `rounded-xl shadow-sm p-6` 부여                                         | `rounded-none shadow-none border border-border bg-card p-0` + 내부 영역별 패딩                                                   | `docs/ai/RULES.md` §1·§4                 |
 | 외곽 카드·패널에 `p-4`를 줘서 내부 구분선 좌우가 떨어짐                        | 외곽 컨테이너 `p-0` + 하위 영역별 `p-3`/`p-4`로 구분선(`border-t`, `Separator`) 좌우 `100%` 밀착                                 | `docs/ai/RULES.md` §4                    |
@@ -52,7 +52,7 @@ Claude Code, Codex, Gemini, Cursor, OpenCode, Pi 등 어떤 AI 코딩 하네스�
 | 제목에 `font-bold` 남발                                                        | 굵기 상한 `font-semibold`(600), 시맨틱 `h1`/`h2` 태그 유지                                                                       | `docs/ai/RULES.md` §2                    |
 | 위젯 대신 `features/*-client.tsx` 한 파일에 페이지 전체 몰아넣기               | `widgets/*`에서 정적 구조를 서버 렌더링하고 상호작용 리프만 `features/*/*.client.tsx` 1파일 1컴포넌트로 분리                     | `docs/adapters/nextjs-shadcn.md` §3      |
 | `'use client'`에서 `export const X = RadixY.Root` 직접 재export                | 명시적 arrow `FC`로 감싸고 `data-slot` 부여                                                                                      | `docs/adapters/nextjs-shadcn.md` §3.5    |
-| Tailwind v4에서 비계층 reset CSS 임포트 또는 `@source` 누락                    | `@import 'tailwindcss'` 선행 후 `@sharpning/shadcn/theme`(`@source` 포함) + `@layer base/components` 사용                        | `docs/adapters/nextjs-shadcn.md` §1      |
+| Tailwind v4에서 비계층 reset CSS 임포트 또는 `@source` 누락                    | `@import 'tailwindcss'` 선행 후 `@sharpening/shadcn/theme`(`@source` 포함) + `@layer base/components` 사용                       | `docs/adapters/nextjs-shadcn.md` §1      |
 | 목록을 마진 있는 카드 스택(`space-y-4`)으로 나열                               | 풀폭 `Item`/`Table` 행(`border-b border-border`) 또는 `grid gap-px bg-border`                                                    | `docs/ai/DECISION-MATRIX.md` §3          |
 | 컴포넌트 내부에 `#e4572e` 등 hex 직접 기입                                     | `bg-signal`, `text-signal`, `border-border`, `var(--sp-signal)` 사용                                                             | `docs/ai/RULES.md` §3                    |
 | 로딩을 중앙 스피너 1개로 대체                                                  | 실제 레이아웃과 같은 높이·열의 `Skeleton` 사용 (`State Triad`)                                                                   | `docs/patterns/layouts-and-states.md` §3 |
@@ -66,15 +66,15 @@ Claude Code, Codex, Gemini, Cursor, OpenCode, Pi 등 어떤 AI 코딩 하네스�
 
 skills 는 4개입니다. 실제 파일은 `.claude/skills/<이름>/SKILL.md`에 있습니다.
 
-| skill              | 쓰는 때                                                                                            |
-| ------------------ | -------------------------------------------------------------------------------------------------- |
-| `sharpning-design` | 화면 · 위젯을 만들거나 이미 있는 화면의 모양 · 배치를 고칠 때                                      |
-| `sharpning-review` | 코드를 규칙과 대조해 점검할 때, 고쳐 달라는 말 없이 화면이 어긋나 보인다는 제보의 원인을 확인할 때 |
-| `sharpning-extend` | 패키지에 컴포넌트를 더하거나 패키지 컴포넌트 · 토큰 · 컴포넌트 문서를 바꿀 때                      |
-| `sharpning-verify` | 작업을 끝내기 전에 검증할 때, 검사 실패를 진단하거나 기준 이미지를 갱신할 때                       |
+| skill               | 쓰는 때                                                                                            |
+| ------------------- | -------------------------------------------------------------------------------------------------- |
+| `sharpening-design` | 화면 · 위젯을 만들거나 이미 있는 화면의 모양 · 배치를 고칠 때                                      |
+| `sharpening-review` | 코드를 규칙과 대조해 점검할 때, 고쳐 달라는 말 없이 화면이 어긋나 보인다는 제보의 원인을 확인할 때 |
+| `sharpening-extend` | 패키지에 컴포넌트를 더하거나 패키지 컴포넌트 · 토큰 · 컴포넌트 문서를 바꿀 때                      |
+| `sharpening-verify` | 작업을 끝내기 전에 검증할 때, 검사 실패를 진단하거나 기준 이미지를 갱신할 때                       |
 
 - 도구는 각 `SKILL.md`의 `description`으로 skill 을 고릅니다. 위 표는 그 문장의 요약이고, `description`의 쓰는 때를 고치면 표도 함께 고칩니다.
-- 패키지 컴포넌트(`packages/*` 소스)를 고치는 요청은 `sharpning-extend`에서 시작하고, 모양을 정하는 단계에서 `sharpning-design`을 함께 씁니다.
+- 패키지 컴포넌트(`packages/*` 소스)를 고치는 요청은 `sharpening-extend`에서 시작하고, 모양을 정하는 단계에서 `sharpening-design`을 함께 씁니다.
 - 규칙의 정본은 `docs/`입니다. skills 는 절차와 읽을 문서의 위치만 담습니다.
 - skills 는 `docs/`의 경로를 직접 가리킵니다. 규칙 본문을 skill 폴더에 복사하지 않습니다.
 - 규칙을 바꿀 때는 `docs/`의 정본을 고칩니다.

@@ -82,10 +82,10 @@ const JSON_INDENT = 4
 
 const REGISTRY_SCHEMA_URL = 'https://ui.shadcn.com/schema/registry.json'
 const REGISTRY_ITEM_SCHEMA_URL = 'https://ui.shadcn.com/schema/registry-item.json'
-const REGISTRY_NAMESPACE = '@sharpning'
-const REGISTRY_STYLE = 'sharpning'
+const REGISTRY_NAMESPACE = '@sharpening'
+const REGISTRY_STYLE = 'sharpening'
 const REGISTRY_IMPORT_PREFIX = `@/registry/${REGISTRY_STYLE}`
-const LIB_TARGET_DIRECTORY = 'sharpning'
+const LIB_TARGET_DIRECTORY = 'sharpening'
 const SOURCE_DIRECTORY_TARGETS = {
     [COMPONENT_DIRECTORY]: { importPrefix: `${REGISTRY_IMPORT_PREFIX}/ui`, installPrefix: '@ui' },
     internal: {
@@ -203,7 +203,7 @@ export const analyzeModuleImports = (filePath: string, source: string) => {
 }
 
 /**
- * Builds a registry dependency reference: `@sharpning/<item>` by default, or `<baseUrl>/<item>.json` when a base URL or absolute directory is given.
+ * Builds a registry dependency reference: `@sharpening/<item>` by default, or `<baseUrl>/<item>.json` when a base URL or absolute directory is given.
  */
 export const toRegistryDependency = (moduleId: string, baseUrl?: string) => {
     const itemName = isComponentModule(moduleId) ? splitModuleId(moduleId).rest : toSupportItemName(moduleId)
@@ -243,7 +243,7 @@ const createModuleItem = (
         name,
         type,
         title: toTitle(name),
-        description: `Sharpning ${toTitle(name)} ${kind}.`,
+        description: `Sharpening ${toTitle(name)} ${kind}.`,
         dependencies: packages
             .filter((packageName) => !FRAMEWORK_PACKAGES.has(packageName))
             .map((packageName) => toVersionedDependency(packageName, peerDependencies)),
@@ -420,14 +420,14 @@ const createThemeItem = (tokensCss: string, themeCss: string): RegistryItem => {
         $schema: REGISTRY_ITEM_SCHEMA_URL,
         name: THEME_ITEM_NAME,
         type: 'registry:theme',
-        title: 'Sharpning Theme',
-        description: 'Sharpning OKLCH tokens, Tailwind v4 theme mapping, base layer and motion keyframes.',
+        title: 'Sharpening Theme',
+        description: 'Sharpening OKLCH tokens, Tailwind v4 theme mapping, base layer and motion keyframes.',
         dependencies: [],
         registryDependencies: [],
         files: [],
         cssVars: { theme },
         css,
-        docs: 'Sharpning theme installed. Runtime presets switch with data-palette, data-theme and data-radius on <html>.',
+        docs: 'Sharpening theme installed. Runtime presets switch with data-palette, data-theme and data-radius on <html>.',
     }
 }
 

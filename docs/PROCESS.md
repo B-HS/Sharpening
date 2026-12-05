@@ -1,8 +1,17 @@
 # PROCESS
 
-## 작업: docs 최종 검증과 Sharpning skills 작성 (완료)
+## 작업: 이름 변경(Sharpening)과 npm 공개 준비 (진행 중)
 
-사용자 지시(2026-12-05): `docs/` 를 마지막으로 검증한 뒤, `docs/` 를 기준으로 Sharpning skills(디자인 하니스)를 만든다. 주 대상은 Claude, 보조는 OpenCode, 예비는 Gemini 다. 배포 방식 논의는 skills 가 끝난 뒤에 한다.
+사용자 결정(2026-12-06): `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`. 이름은 GitHub 저장소 이름을 따르고, 패키지는 npm 공개 레지스트리에 `@sharpening` 스코프와 MIT 라이선스로 올린다. shadcn 레지스트리 JSON 은 npm 패키지에 함께 넣고, 쇼케이스 사이트는 지금 배포하지 않는다.
+
+- [ ] 1. 이름 변경 — 표기 3종(`sharpning` · `Sharpning` · `SHARPNING`)을 `sharpening` 으로 일괄 변경(추적 파일 161개, 1360곳), 파일 이름 6개 변경, 의존성 재설치와 생성물 재생성, 문서의 로컬 절대 경로 정리. 컴포넌트 문서 머리의 레지스트리 이름이 슬래시 뒤에서 접히게 수정. 기준 이미지 335장 갱신
+- [ ] 2. npm 공개 준비 — 패키지 메타데이터(`private` 해제, MIT, `repository`, `publishConfig`), `LICENSE` 와 `README`, 레지스트리 주소(npm CDN), 게시 스크립트와 절차 문서
+- [ ] 3. 검증(게시 예행, 소비자 검증, 레지스트리 방식 확인), 커밋 · 푸시 · CI
+- [ ] 4. 사용자 작업 안내(npm 조직 생성, 로그인, 첫 게시)와 skills 배포 논의
+
+## 작업: docs 최종 검증과 Sharpening skills 작성 (완료)
+
+사용자 지시(2026-12-05): `docs/` 를 마지막으로 검증한 뒤, `docs/` 를 기준으로 Sharpening skills(디자인 하니스)를 만든다. 주 대상은 Claude, 보조는 OpenCode, 예비는 Gemini 다. 배포 방식 논의는 skills 가 끝난 뒤에 한다.
 
 - [x] 1. docs 최종 검증 — AI 진입 문서(`AGENTS.md`, `docs/ai/*`, `docs/llms.txt`), 컴포넌트 · 토대 · 패턴 문서, 어댑터 · 변경 이력 · QA 문서, 문서 간 일관성과 경로를 코드와 대조하고 확인된 지적을 고친다 — 4관점 지적 90건을 코드와 다시 대조해 87건 수정(사실이 아닌 지적 0건), 3건은 넘김: `Tooltip` 루트 · 트리거의 `data-slot` 없음(코드 유지, 명세에 적힌 동작), 네이티브 `SpBadge` `0` 예외의 상위 규칙 채택(사용자 결정 대기), 이 문서의 옛 경로(아래 완료 절에 현재 경로 병기). 진입 순서와 검증 게이트의 정본을 `docs/ai/HARNESS-CONTRACT.md` 1절로 모음. `CATALOG.md` · `CHANGELOG.md` 수정으로 `component-doc.generated.ts` 재생성
 - [x] 2. 도구별 skills 형식 조사 — Claude Code(주), OpenCode(보조), Gemini CLI(예비)의 공식 문서 기준 — Claude Code 2.1.337 · OpenCode 2.4.3 은 로컬 CLI 로 확인, Gemini CLI 0.72.0 은 문서와 소스로 확인(미설치). 세 도구 모두 Agent Skills 형식(`<이름>/SKILL.md`)을 읽음: Claude 는 `.claude/skills`, OpenCode 는 `.claude/skills` · `.agents/skills` · `.opencode/skills`, Gemini 는 `.agents/skills` · `.gemini/skills`. Claude Code 는 `CLAUDE.md` 가 있으면 `AGENTS.md` 를 자동으로 읽지 않음(`@AGENTS.md` import 필요), Gemini 는 기본이 `GEMINI.md`
@@ -10,7 +19,7 @@
     - [x] 3-1. 교훈 정제 초안 — 기록 152개에서 교훈 318건을 뽑아 208건으로 합침(규칙 문서에 있음 92 · 일부만 69 · 없음 47). 보완 제안 76건을 두 관점으로 다시 확인(그대로 통과 35, 범위를 좁힘 35, 결정과 어긋남 3, 제외 3)
     - [x] 3-2. 사용자 결정 6건(skills 가 `docs/` 를 직접 가리킴, skills 4개, 네이티브 `SpBadge` `0` 예외 확정, 교훈은 `docs/ai/PITFALLS.md` 에, 카드 목록 격자는 늘리지 않고 구역 격자는 `flex-1` 유지, `font-mono` 허용 목록을 코드에 맞춤)
     - [x] 3-3. `docs/ai/PITFALLS.md` 작성과 규칙 문서 결정 반영(`flex-1`, `font-mono`, `SpBadge`) — 함정 목록 80개 항목(화면 36 · 패키지 컴포넌트 20 · 테스트 12 · 작업 절차 8 · 결정 대기 4), `RULES.md` 2절 `font-mono` 쓰임새 목록(패키지 사용처 38곳 · 순수 CSS 4곳 모두 포함)과 6절 구역 격자 · 카드 목록 격자 경계, 미결 기록 2곳에 해소 표시. 독립 검토로 6건 수정. 드러난 코드 차이: `/components` 개요 카드 격자가 `3840x2160` 에서 행을 늘림(3-4 에서 수정), 함정 목록과 다른 현행 코드 4건(기록만)
-    - [x] 3-4. skills 4개(`.claude/skills/sharpning-design` · `-review` · `-extend` · `-verify`), 도구별 연결(`CLAUDE.md` 의 `@AGENTS.md`, `GEMINI.md`, `.agents/skills` 링크), 색인 문서 갱신 — skill 본문 131 ~ 160줄, frontmatter 는 `name` · `description` 만. `docs/ai/HARNESS-CONTRACT.md` 3절(도구별 연결과 skills), 검사 테스트 `scripts/skills.test.ts` 28건. 독립 검토 두 관점(정확성, 처음 읽는 에이전트)의 지적 34건 중 33건 반영(1건은 정본과 일치해 유지). skill 경계는 고치는 위치로 나눔(`packages` 소스는 `sharpning-extend` 에서 시작)
+    - [x] 3-4. skills 4개(`.claude/skills/sharpening-design` · `-review` · `-extend` · `-verify`), 도구별 연결(`CLAUDE.md` 의 `@AGENTS.md`, `GEMINI.md`, `.agents/skills` 링크), 색인 문서 갱신 — skill 본문 131 ~ 160줄, frontmatter 는 `name` · `description` 만. `docs/ai/HARNESS-CONTRACT.md` 3절(도구별 연결과 skills), 검사 테스트 `scripts/skills.test.ts` 28건. 독립 검토 두 관점(정확성, 처음 읽는 에이전트)의 지적 34건 중 33건 반영(1건은 정본과 일치해 유지). skill 경계는 고치는 위치로 나눔(`packages` 소스는 `sharpening-extend` 에서 시작)
     - [x] 3-5. 규칙 결정과 달랐던 코드 정리 — `/components` 개요 카드 격자가 `3840x2160` 에서 행을 늘리던 문제 수정(`a73c571`, 회귀 단언 5건, 기준 이미지 4장, `docs/bug/2026-12-05-components-overview-cards-stretch-on-uhd.md`). 함정 목록과 다른 현행 코드 4건은 기록만(`docs/quality-assurance/2026-12-05-pitfalls-code-gaps.md`). 정본 문장 3곳 정리(`components:build -- --check` 는 계약 위반만 확인, darwin 은 `test:e2e` 하나, 새 무대 기준 이미지는 `--update-snapshots=missing`)
 - [x] 4. skills 검증(독립 리뷰, 실제 도구에서 인식 확인), 커밋 · 푸시 — 포맷 · 타입 · 린트 · verify · 단위 테스트 358건, macOS 전체 E2E 2553건 통과. Claude Code 는 skill 목록 4개와 `@AGENTS.md` import 로 `AGENTS.md` 가 로드되는 것을 새 세션에서 확인, OpenCode 2.4.3 은 격리 환경에서 `OPENCODE_DISABLE_PROJECT_CONFIG` 를 풀고 `GET /api/skill` 에 4개가 나오는 것을 확인, Gemini CLI 는 미설치라 미확인. 커밋 `a73c571` · `65156c7` · `baf2381`, CI(`baf2381`) verify · e2e 통과
 
@@ -49,14 +58,14 @@
 - [x] 6-1. 공통 다듬기 — 스크롤 오프셋, 고정 크롬 포커스, 말줄임 하강부 잘림, RTL 물리 방향 잔재, 떠 있는 표면 여백(`collisionPadding` 기본 `8`), `HoverCard` 기본 패딩, `Pagination` 터치 영역, `GoToTopRail`, `ScrollbarToc` 데모 조건부 마운트. 결정 3건: browserslist `firefox 113`(Next.js 기본값 `firefox 111`로는 oklch 가 lab 으로 낮춰짐), 전역 `keep-all` + `overflow-wrap: break-word`(`anywhere`는 최소 내용 폭을 줄여 영문 · 숫자 단어 중간 줄바꿈 120건 → 1077건), 넓은 화면 카드는 늘리지 않고 열 수와 정보 밀도로 채움. 전체 2491건이 2회 연속 통과(@visual 제외 2003건), 의도한 기준 이미지 192장 갱신
 - [x] 6-2. Linux CI 재현(Docker) — 첫 CI(`7560c24`) e2e 실패 11건의 원인 3가지(Linux 헤드리스의 합성 터치 제스처가 패닝을 시작하지 않음, 한글 대체 글꼴 WenQuanYi Zen Hei 로 380 헤더 6px 넘침, NavigationMenu 호버 열림과 Enter 토글 경합)를 aarch64 컨테이너에서 재현. 글꼴은 번들하지 않고 CI 에 `fonts-noto-cjk` 를 설치한다(사용자 결정, `docs/acknowledge/2026-12-05-linux-ci-korean-font.md`)
 - [x] 7. 독립 리뷰(패키지 · 쇼케이스 앱 · E2E와 기준 이미지 3관점) 및 지적 사항 반영 — 지적 14건(중요 1건: `SidebarNavItem` 이 radix-ui 1.5.0 미만에서 라벨 · asChild 를 잃음) 모두 사실 확인 뒤 수정, Linux 3건 수정, 통합 검증 중 Editor 툴팁 경합 1건 추가 수정. macOS 2491건 2회 연속 · Linux(Docker, CI 조건) 2003건 통과, 기준 이미지 59장 갱신. 커밋 `00afa85` · `1a5f1f5` · `d89be06` · `5b784d5`
-- [x] 7-2. `scrollbar-toc` 통합과 고도화 — `vendor/scrollbar-toc`의 빌드 산출물(v1.0.3) 대신 원본 소스(`https://github.com/B-HS/scrollbar-toc`)를 워크스페이스 패키지 `packages/scrollbar-toc`(작업용 이름 `@sharpning/scrollbar-toc`, 사용자 결정)로 옮겨 tsc ESM 으로 빌드한다. 순수 계산(`core`)과 DOM 컨트롤러(`createScrollbarToc`)로 나누고 래퍼 기능을 코어로 옮겼으며, 원본 결함 14건과 독립 리뷰 지적 3건을 고쳤다. 1024px 이상 굵은 포인터 기기에서는 숨긴다(사용자 결정). 결정 기록 `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`. macOS 2501건 2회 연속 · Linux 2013건 · 소비자 검증(tarball 4개) 통과, 기준 이미지 변경 0. 커밋 `3714a13` · `c1938c9` · `34c578a`. 배포 이름 · 라이선스 · npm 게시는 배포 논의에서 정한다
+- [x] 7-2. `scrollbar-toc` 통합과 고도화 — `vendor/scrollbar-toc`의 빌드 산출물(v1.0.3) 대신 원본 소스(`https://github.com/B-HS/scrollbar-toc`)를 워크스페이스 패키지 `packages/scrollbar-toc`(작업용 이름 `@sharpening/scrollbar-toc`, 사용자 결정)로 옮겨 tsc ESM 으로 빌드한다. 순수 계산(`core`)과 DOM 컨트롤러(`createScrollbarToc`)로 나누고 래퍼 기능을 코어로 옮겼으며, 원본 결함 14건과 독립 리뷰 지적 3건을 고쳤다. 1024px 이상 굵은 포인터 기기에서는 숨긴다(사용자 결정). 결정 기록 `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`. macOS 2501건 2회 연속 · Linux 2013건 · 소비자 검증(tarball 4개) 통과, 기준 이미지 변경 0. 커밋 `3714a13` · `c1938c9` · `34c578a`. 배포 이름 · 라이선스 · npm 게시는 배포 논의에서 정한다
 - [x] 7-3. 폴더 및 파일 정리 — 전수 조사(코드 · 문서 · 저장소 구조)로 만든 정리안 15묶음 중 사용자가 고른 10묶음을 실행했다(동작 변화 없는 정리만, 묶음 하나가 커밋 하나: `8185e70` ~ `e245d05`). 보류: E2E 반복 상수 승격, 파일 안에서만 쓰는 export 정리, docs/bug 색인(skills 작업 때 정함). 마무리 검증: 전체 게이트, macOS 전체 E2E 2501건(기준 이미지 변경 0), 소비자 검증, 패키지 묶음 4개 통과
     - [x] 1. 쓰이지 않는 타입 · 함수 · 설정 제거
     - [x] 2. shadcn 내부 모듈 단위 테스트를 `packages/shadcn/tests/` 로 이동, native 테스트 보조 모듈 위치 맞춤
     - [x] 3. 컴포넌트 카탈로그 상수를 `entities/component-doc` 으로 이동
     - [x] 4. E2E 스펙의 support 중복 재선언 제거
     - [x] 5. native · scrollbar-toc 빌드 스크립트와 scripts 헬퍼 공통화
-    - [x] 6. 쇼케이스의 쓰이지 않는 `@sharpning/native` 의존 제거
+    - [x] 6. 쇼케이스의 쓰이지 않는 `@sharpening/native` 의존 제거
     - [x] 7. `.gitignore` · `.prettierignore` 정리
     - [x] 8. 현행 문서의 낡은 사실 수정(예전 예시 경로, 이름, 수치)
     - [x] 9. `llms.txt` 색인과 진행 기록 동기화, 해소된 결정 표시
@@ -77,43 +86,43 @@
 - [x] 5. E2E 범위 확장(`data-radius='sharp'`) — 라우트 7 x 뷰포트 5 스냅샷과 반경 기하 단언. `sharp`가 기본 팔레트에서 무시되던 토큰 명시도 결함을 `scripts/build-tokens.ts`에서 수정(반경 기본값을 `:root` 단독 규칙으로 분리)
 - [x] 6. 독립 리뷰 및 지적 사항 반영 — 제품 코드·테스트 2개 관점 지적 7건 중 6건 수정(`ScrollbarToc` 문서 끝 헤딩 활성, 숨은 토스트 닫기 탭, `MessageScroller`·첨부 칩 터치 영역 겹침, `HoverCard` 공허한 테스트, 누락된 툴팁 대상), 1건은 문서 정리로 7번에서 처리. 이어서 결정 대기로 남았던 일관성 결함 3건(포커스 표시 한 줄, `NavigationMenu` 드롭다운 왼쪽 정렬·28px, `Command` 항목 28px) 수정과 키보드 포커스 E2E 131건 추가
 - [x] 7. 통합 — `ROADMAP.md`·`HANDOFF.md`·`llms.txt`·`AGENTS.md`·`CHANGELOG.md`·`docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`·테스트 부채 문서 동기화. 최종 통과: `tokens:build`(생성물 변화 없음), `format:check`, `typecheck`, `lint`, `verify`(컴포넌트 81종 · TS/TSX 207개 · 문서 84개 위반 0건), `bun test` 173 pass, `build:packages`, `test:e2e` 1560 pass(프로덕션 빌드 포함), `test:e2e:ci` 1265 pass
-- [x] 8. 최종 패키지 묶음 — `bun run pack:packages`가 `dist/packages/`에 `.tgz` 3개 생성(`sharpning-css-0.1.0.tgz` 12,180바이트, `sharpning-shadcn-0.1.0.tgz` 204,810바이트, `sharpning-native-0.1.0.tgz` 14,331바이트). `bun run test:consumer`가 `fixtures/consumer-next` 템플릿을 임시 디렉터리에 복사해 `.tgz` 설치 → 타입체크 → `next build --webpack` → 산출물 검사 → `next start` HTTP 확인 → Playwright 계산 스타일 확인까지 통과(전 게이트 통과 뒤 마지막에 실행)
+- [x] 8. 최종 패키지 묶음 — `bun run pack:packages`가 `dist/packages/`에 `.tgz` 3개 생성(`sharpening-css-0.1.0.tgz` 12,180바이트, `sharpening-shadcn-0.1.0.tgz` 204,810바이트, `sharpening-native-0.1.0.tgz` 14,331바이트). `bun run test:consumer`가 `fixtures/consumer-next` 템플릿을 임시 디렉터리에 복사해 `.tgz` 설치 → 타입체크 → `next build --webpack` → 산출물 검사 → `next start` HTTP 확인 → Playwright 계산 스타일 확인까지 통과(전 게이트 통과 뒤 마지막에 실행)
 
-남은 결정(사용자 확인 필요): `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 11절(예: `@sharpning/native`의 `react-native` peer를 선택 사항으로 둘지, 오류 필드의 포커스 표시 정책), 공개 배포 여부와 라이선스. Git 저장소화는 해소됨(초기 커밋 `715ba60`, 원격 `B-HS/Sharpening`, 첫 CI `7560c24`, 기준 이미지는 LFS 없이 일반 추적). 저장소 밖 스크래치 디렉터리에 임시 프로젝트 약 15GB가 남아 있으며 삭제 명령이 권한에서 거부돼 지우지 못했다.
+남은 결정(사용자 확인 필요): `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 11절(예: `@sharpening/native`의 `react-native` peer를 선택 사항으로 둘지, 오류 필드의 포커스 표시 정책), 공개 배포 여부와 라이선스. Git 저장소화는 해소됨(초기 커밋 `715ba60`, 원격 `B-HS/Sharpening`, 첫 CI `7560c24`, 기준 이미지는 LFS 없이 일반 추적). 저장소 밖 스크래치 디렉터리에 임시 프로젝트 약 15GB가 남아 있으며 삭제 명령이 권한에서 거부돼 지우지 못했다.
 
 ## 작업: ROADMAP Phase 6 · 8 · 9 병렬 진행 (완료)
 
-`docs/ROADMAP.md`(현재 `docs/history/2026-12-04-roadmap-phase-6-8-9.md`)의 Phase 6(패키지 빌드·배포 파이프라인), Phase 8(Playwright 시각 회귀·기하 E2E), Phase 9(React Native 프리미티브)를 워크플로 병렬 트랙으로 진행한다. Phase 7(원본 3개 프로덕트 역이식)은 `bblog`(`vercel`)·`image-crop-scanner`(`prod`)·`R-BMS`(`dev`) 배포 브랜치를 수정하는 작업이라 이번 실행에서 제외했다. 작업을 마친 뒤 사용자가 현재 목적은 Sharpning 자체이며 원본 프로덕트 갱신이 아니라고 확정해 Phase 7은 범위 밖으로 보류한다(`docs/feedback/2026-12-04-sharpning-is-the-goal-not-source-product-update.md`).
+`docs/ROADMAP.md`(현재 `docs/history/2026-12-04-roadmap-phase-6-8-9.md`)의 Phase 6(패키지 빌드·배포 파이프라인), Phase 8(Playwright 시각 회귀·기하 E2E), Phase 9(React Native 프리미티브)를 워크플로 병렬 트랙으로 진행한다. Phase 7(원본 3개 프로덕트 역이식)은 `bblog`(`vercel`)·`image-crop-scanner`(`prod`)·`R-BMS`(`dev`) 배포 브랜치를 수정하는 작업이라 이번 실행에서 제외했다. 작업을 마친 뒤 사용자가 현재 목적은 Sharpening 자체이며 원본 프로덕트 갱신이 아니라고 확정해 Phase 7은 범위 밖으로 보류한다(`docs/feedback/2026-12-04-sharpening-is-the-goal-not-source-product-update.md`).
 
 트랙별 파일 소유권: 루트 `package.json`·`tsconfig.json`·`bun.lock`·`scripts/verify-system.ts`·공유 문서(`llms.txt`, `HANDOFF.md`, `ROADMAP.md`, `AGENTS.md`)는 메인 세션(통합 단계)만 수정한다.
 
 - [x] 0. 사전 조사 및 계획 등록 — 로드맵·핸드오프·검증 게이트 확인, 트랙 분해와 파일 소유권 확정
 - [x] 1. 의존성 사전 설치 — `@playwright/test@1.65.2` + Chromium(`apps/showcase`), `react-native@0.88.1`·`react@19.3.0`·`@types/react`(`packages/native`), 기준선 게이트(`verify` 81종 위반 0건, `bun test` 12 pass, `format:check`, 루트 `tsc`) 통과 확인
-- [x] 2. Phase 6-1 `@sharpning/css` 단일 번들·레이어 배포 검증 및 `exports`/`files` 확정 — `scripts/build-css.ts` 결정적 연결 번들(`dist/sharpning.css`), 번들 서브패스 3종 추가, tarball 14개 서브패스 해석 확인
-- [x] 3. Phase 6-2 `@sharpning/shadcn` 레지스트리 JSON 빌드(`scripts/build-registry.ts`) 및 `tsc` ESM·타입 빌드 — 컴포넌트 81 + 지원 모듈 7 + 테마 1 아이템, 스크래치 소비자에서 `shadcn add`(로컬 파일·URL) 전 아이템 설치 및 `tsc` 통과 확인
-- [x] 4. Phase 9 `@sharpning/native` 프리미티브 7종(`SpButton`, `SpCard`, `SpInput`, `SpBadge`, `SpSectionRow`, `SpTabs`, `SpEmpty`) 및 일관성 테스트 — `SpThemeProvider`/`useSpTheme`, 순수 스타일 빌더, 불변식 테스트 50건
-- [x] 5. Phase 6-3 `@sharpning/native` ESM + `.d.ts` 패키징 및 `exports` 검증 — `tsc` 빌드와 상대 import `.js` 보정, 서브패스 exports, 패키징 테스트 13건
+- [x] 2. Phase 6-1 `@sharpening/css` 단일 번들·레이어 배포 검증 및 `exports`/`files` 확정 — `scripts/build-css.ts` 결정적 연결 번들(`dist/sharpening.css`), 번들 서브패스 3종 추가, tarball 14개 서브패스 해석 확인
+- [x] 3. Phase 6-2 `@sharpening/shadcn` 레지스트리 JSON 빌드(`scripts/build-registry.ts`) 및 `tsc` ESM·타입 빌드 — 컴포넌트 81 + 지원 모듈 7 + 테마 1 아이템, 스크래치 소비자에서 `shadcn add`(로컬 파일·URL) 전 아이템 설치 및 `tsc` 통과 확인
+- [x] 4. Phase 9 `@sharpening/native` 프리미티브 7종(`SpButton`, `SpCard`, `SpInput`, `SpBadge`, `SpSectionRow`, `SpTabs`, `SpEmpty`) 및 일관성 테스트 — `SpThemeProvider`/`useSpTheme`, 순수 스타일 빌더, 불변식 테스트 50건
+- [x] 5. Phase 6-3 `@sharpening/native` ESM + `.d.ts` 패키징 및 `exports` 검증 — `tsc` 빌드와 상대 import `.js` 보정, 서브패스 exports, 패키징 테스트 13건
 - [x] 6. Phase 6-4 SemVer 릴리스 스크립트 및 CI 워크플로 — `scripts/release.ts`(기본 dry-run, publish 미구현), `CHANGELOG.md`, `.github/workflows/ci.yml`(verify + e2e 잡)
 - [x] 7. Phase 8 Playwright 인프라, DOM 기하 단언, 뷰포트×프리셋 스냅샷, 인터랙션 E2E — 스냅샷 140·기하 144·하이드레이션 1·인터랙션 42건, 실제 결함 6건 수정(`docs/bug/2026-12-04-*`)
 - [x] 8. 통합 — 루트 스크립트·`tsconfig`·`.prettierignore` 연결, `verify-system.ts` 검사 대상에 `packages/native`·`apps/showcase/e2e` 추가, `scripts/editor-history.test.ts`(현재 `packages/shadcn/tests/editor-history.test.ts`) 추가, 전 게이트 통과(`verify` 180개 파일 위반 0건, `bun test` 124 pass, `test:e2e` 327 pass)
 - [x] 9. 독립 리뷰 및 지적 사항 반영 — 5개 관점 리뷰와 반증 검증으로 지적 40건 중 확인 34 · 개연성 4 · 반증 2건 판정, 반증 2건을 뺀 38건과 사전 인지 2건(ArticleFilter 접근성 이름, fitted 탭 줄바꿈) 수정. 통합 단계에서 `theme.css` 토큰 import를 패키지 지정자로 변경(pkg-3), `.gitignore` vendor dist 예외(R1), `/developer-portal` 보조 바 내비게이션 라벨 줄바꿈 수정, `scripts/lib/is-record.ts` 공용화 처리
 - [x] 10. 문서 동기화 및 최종 게이트 — `ROADMAP.md`, `HANDOFF.md`, `llms.txt`, `AGENTS.md`, `CHANGELOG.md`, 컴포넌트 명세·`RULES.md`·`CHECKLIST.md`, `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`, `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/bug/2026-12-04-*` 14건 정리. 최종 통과: `tokens:build`(생성물 변화 없음), `format:check`, `typecheck`, `lint`, `verify`(컴포넌트 81종 · TS/TSX 186개 · CSS 8개 · 문서 61개 위반 0건), `bun test` 145 pass, `build:packages`, `test:e2e` 396 pass(프로덕션 빌드 포함), `test:e2e:ci` 256 pass
 
-남은 결정(사용자 확인 필요): 공개 배포 여부와 라이선스. Git 저장소화(기준 이미지 보관 방식 포함)는 해소됨(초기 커밋 `715ba60`, 원격 `B-HS/Sharpening`, 첫 CI `7560c24`, 기준 이미지는 LFS 없이 일반 추적). Phase 7은 범위 밖으로 보류했고 다음 작업은 acknowledge 문서들의 미결 절 중 Sharpning 안에서 끝나는 일에서 고른다. 근거는 `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`와 `docs/history/2026-12-04-roadmap-phase-6-8-9.md` 후속 과제 절에 있다.
+남은 결정(사용자 확인 필요): 공개 배포 여부와 라이선스. Git 저장소화(기준 이미지 보관 방식 포함)는 해소됨(초기 커밋 `715ba60`, 원격 `B-HS/Sharpening`, 첫 CI `7560c24`, 기준 이미지는 LFS 없이 일반 추적). Phase 7은 범위 밖으로 보류했고 다음 작업은 acknowledge 문서들의 미결 절 중 Sharpening 안에서 끝나는 일에서 고른다. 근거는 `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`와 `docs/history/2026-12-04-roadmap-phase-6-8-9.md` 후속 과제 절에 있다.
 
-## 작업: Sharpning 전체 감사 교정 및 표준화 페이즈 진행 (완료)
+## 작업: Sharpening 전체 감사 교정 및 표준화 페이즈 진행 (완료)
 
-`R-BMS`와 `image-crop-scanner`의 웹페이지·디자인 언어를 통합하는 `sharpning` 저장소의 빌드·CSS·Next.js(SSR/CSR)·shadcn 66종 컴포넌트·FSD 구조·AI 문서 결함을 전수 교정하고, 실동작 쇼케이스와 검증 파이프라인을 완성한다.
+`R-BMS`와 `image-crop-scanner`의 웹페이지·디자인 언어를 통합하는 `sharpening` 저장소의 빌드·CSS·Next.js(SSR/CSR)·shadcn 66종 컴포넌트·FSD 구조·AI 문서 결함을 전수 교정하고, 실동작 쇼케이스와 검증 파이프라인을 완성한다.
 
-- [x] 1. 전체 감사 진단 및 작업 기준 수립 — `R-BMS`, `image-crop-scanner`, `sharpning`, `llm-rules` 대조 완료 및 6대 구조 결함 식별 (`docs/PROCESS.md`)
-- [x] 2. 워크스페이스 · 토큰 파이프라인 · CSS 캐스케이드 계층 교정 — `@sharpning/*` 워크스페이스 연결, `theme.css`의 `@source './components'` 추가 및 중복 `@import 'tailwindcss'` 제거, `packages/css` `@layer base/components` 분리, `.sp-reticle` 4코너 복원, 전 워크스페이스 `typecheck` 통과
+- [x] 1. 전체 감사 진단 및 작업 기준 수립 — `R-BMS`, `image-crop-scanner`, `sharpening`, `llm-rules` 대조 완료 및 6대 구조 결함 식별 (`docs/PROCESS.md`)
+- [x] 2. 워크스페이스 · 토큰 파이프라인 · CSS 캐스케이드 계층 교정 — `@sharpening/*` 워크스페이스 연결, `theme.css`의 `@source './components'` 추가 및 중복 `@import 'tailwindcss'` 제거, `packages/css` `@layer base/components` 분리, `.sp-reticle` 4코너 복원, 전 워크스페이스 `typecheck` 통과
 - [x] 3. `packages/shadcn` 66종 컴포넌트 SSR/CSR 경계 · 프리미티브 · 접근성 교정 — 원시 `Radix*.Root` 재export 0건 달성, `CodeBlock` 서버 컴포넌트 전환(`CodeBlockCopy` 리프 분리), `Pagination` 합성 서버 컴포넌트화, `Label`/`Attachment` 클라이언트 경계 보정, `Typography` 시맨틱 태그 매핑, `InputOtp`·`DataTable`·`Calendar`·`Command`·`Combobox`·`ResizableSplit`·`Sidebar`·`Breadcrumb`·`Drawer` 버그 및 WAI-ARIA 수정 완료
 - [x] 4. `apps/showcase` FSD · Next.js App Router(RSC/CSR) 정석 재설계 및 실동작 고도화 — 거대 클라이언트 모놀리스 및 다중 export 해체, 13개 `*.client.tsx` 최소 리프 분리, 반응형·영속 `ThemeSwitcher`, `react-hook-form`+`zodResolver` 설정·초대 폼, 드래그앤드롭·다중 탭 보정 스튜디오 구현 및 전수 `typecheck` 통과
 - [x] 5. AI-Driven `docs/` 전면 정정 및 표준화 — `nextjs-shadcn.md` SSR/CSR 가이드 재작성, `PROVENANCE.md`·`SHOWCASE-BLUEPRINTS.md`·`RULES.md`·`DECISION-MATRIX.md`·`EXTENDING-SHADCN.md`·어댑터·컴포넌트 명세·`llms.txt` 동기화 완료
 - [x] 6. 자동 검증 게이트(`scripts/verify-system.ts`) 및 `bun:test` 고도화 — 문자열 리터럴 제외 렉서 주석 검사, 원시 Radix 재export·`*.client.tsx`·SFC 다중 export·`@layer`/`@source` 게이트 추가 및 테스트 5건 통과
 - [x] 7. 통합 검증 및 마무리 — `tokens:build`, `format:check`, 루트·패키지·쇼케이스 `typecheck`, `eslint`, `bun test`(5 pass), `bun run verify`(컴포넌트 66종·TS/TSX 109개·CSS 7개·문서 26개 위반 0건), `next build --webpack` 프로덕션 정적/서버 빌드 및 Tailwind v4 CSS 번들 생성 확인 완료
 
-기준 문서: `AGENTS.md`, `docs/llms.txt`, `R-BMS/docs/acknowledge/design.md`, `R-BMS/docs/web/2026-10-14-design-direction.md`, `image-crop-scanner/docs/memory/edge-design.md`, `/Users/hyunseokbyun/development/llm-rules/docs/claudecode/rules/{core,common,frontend,fsd,comments}.md`
+기준 문서: `AGENTS.md`, `docs/llms.txt`, `R-BMS/docs/acknowledge/design.md`, `R-BMS/docs/web/2026-10-14-design-direction.md`, `image-crop-scanner/docs/memory/edge-design.md`, `llm-rules/docs/claudecode/rules/{core,common,frontend,fsd,comments}.md`
 
 ## 작업: 시각 정밀도 · 바(Bar) 크롬 · 정렬 · 패딩 9개 항목 표준화 (완료)
 
@@ -150,7 +159,7 @@
 
 ## 작업: bblog · scrollbar-toc 통합 고도화, 2D 물리 VirtualScroll, 마이크로 애니메이션, 스크롤/2단 헤더 정밀화 및 Handoff 문서화 (완료)
 
-`bblog` 및 `scrollbar-toc` 컴포넌트 15종을 Sharpning 디자인 시스템 규격으로 이식·고도화하고, 2D 관성 물리 `VirtualScroll`, 전사 마이크로 모션, `data-scroll-behavior="smooth"`, `1px` 상단 스크롤 제거, 2단 헤더-사이드바 헤더 높이 일치 및 차기 페이즈/핸드오프 문서를 완결한다.
+`bblog` 및 `scrollbar-toc` 컴포넌트 15종을 Sharpening 디자인 시스템 규격으로 이식·고도화하고, 2D 관성 물리 `VirtualScroll`, 전사 마이크로 모션, `data-scroll-behavior="smooth"`, `1px` 상단 스크롤 제거, 2단 헤더-사이드바 헤더 높이 일치 및 차기 페이즈/핸드오프 문서를 완결한다.
 
 - [x] 1. `scrollbar-toc` 로컬 벤더 의존성 연결 및 워크스페이스 구성
 - [x] 2. 토큰 확장(`sub-bar-height`, 마이크로 모션), 전사 애니메이션, `data-scroll-behavior="smooth"`, `1px` 상단 스크롤 제거 및 2단 헤더-사이드바 높이 일치

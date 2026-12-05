@@ -5,7 +5,7 @@ import { ComponentDocShell } from '@features/component-doc/component-doc-shell.c
 
 export const metadata: Metadata = {
     title: {
-        template: '%s · 컴포넌트 | Sharpning',
+        template: '%s · 컴포넌트 | Sharpening',
         default: '컴포넌트',
     },
 }

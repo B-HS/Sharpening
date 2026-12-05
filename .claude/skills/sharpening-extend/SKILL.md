@@ -1,9 +1,9 @@
 ---
-name: sharpning-extend
-description: Sharpning 디자인 시스템 자체를 바꾸는 절차를 안내하며 packages/shadcn · css · native · scrollbar-toc 소스를 고치는 요청의 시작점입니다. 새 컴포넌트 추가(shadcn/ui 편입은 docs/ai/EXTENDING-SHADCN.md)와 기존 컴포넌트 수정, tokens/*.json 토큰 값 변경, 컴포넌트 문서, tokens:build · components:build 생성물, peer 의존성을 다룹니다. 컴포넌트를 추가해 달라거나 Button 같은 패키지 컴포넌트의 버그 · 변형 · size · 모양을 고쳐 달라거나 색 · 반경 같은 토큰 값을 바꿔 달라는 요청에 씁니다. 모양을 정할 때는 sharpning-design 을 함께 쓰고, apps/showcase 화면 만들기는 sharpning-design, 규칙 대조 점검은 sharpning-review, 완료 전 검증은 sharpning-verify 가 맡습니다.
+name: sharpening-extend
+description: Sharpening 디자인 시스템 자체를 바꾸는 절차를 안내하며 packages/shadcn · css · native · scrollbar-toc 소스를 고치는 요청의 시작점입니다. 새 컴포넌트 추가(shadcn/ui 편입은 docs/ai/EXTENDING-SHADCN.md)와 기존 컴포넌트 수정, tokens/*.json 토큰 값 변경, 컴포넌트 문서, tokens:build · components:build 생성물, peer 의존성을 다룹니다. 컴포넌트를 추가해 달라거나 Button 같은 패키지 컴포넌트의 버그 · 변형 · size · 모양을 고쳐 달라거나 색 · 반경 같은 토큰 값을 바꿔 달라는 요청에 씁니다. 모양을 정할 때는 sharpening-design 을 함께 쓰고, apps/showcase 화면 만들기는 sharpening-design, 규칙 대조 점검은 sharpening-review, 완료 전 검증은 sharpening-verify 가 맡습니다.
 ---
 
-# sharpning-extend
+# sharpening-extend
 
 디자인 시스템 자체(패키지 컴포넌트, 토큰, 컴포넌트 문서)를 바꿀 때 무엇을 읽고 어떤 순서로 결정 · 실행 · 확인하는지를 정한 절차입니다.
 
@@ -16,10 +16,10 @@ description: Sharpning 디자인 시스템 자체를 바꾸는 절차를 안내�
 - 이번 대화에서 이미 읽은 문서는 다시 읽지 않습니다.
 - 대상은 네 가지입니다. 패키지에 새 컴포넌트 추가(3절), 기존 패키지 컴포넌트 수정(4절), 토큰 값 추가 · 변경(5절), 컴포넌트 문서 · 데모 추가와 생성물 갱신(6절)입니다.
 - 패키지 컴포넌트는 `packages/shadcn`, `packages/css`, `packages/native`, `packages/scrollbar-toc`의 소스를 말합니다. 이 소스를 고치는 요청(결함 수정, props · 변형 추가, 모양 수정)은 이 절차에서 시작합니다.
-- 모양을 정하는 단계에서는 `sharpning-design`의 '읽기' · '결정' · '만들기' 절을 함께 따릅니다. 이 절차는 그 변경에 따르는 명세 확인, E2E 계약, 결함 기록, 문서 원천, 생성물, 패키지 경계를 맡습니다.
-- 이미 있는 컴포넌트로 화면(`apps/showcase/src`의 `app` · `widgets` · `features`)을 만드는 일은 `sharpning-design`이 맡습니다.
-- 이미 쓴 코드를 규칙에 대조하는 일은 `sharpning-review`가 맡습니다.
-- 검증 게이트 실행과 실패 진단은 `sharpning-verify`가 맡습니다.
+- 모양을 정하는 단계에서는 `sharpening-design`의 '읽기' · '결정' · '만들기' 절을 함께 따릅니다. 이 절차는 그 변경에 따르는 명세 확인, E2E 계약, 결함 기록, 문서 원천, 생성물, 패키지 경계를 맡습니다.
+- 이미 있는 컴포넌트로 화면(`apps/showcase/src`의 `app` · `widgets` · `features`)을 만드는 일은 `sharpening-design`이 맡습니다.
+- 이미 쓴 코드를 규칙에 대조하는 일은 `sharpening-review`가 맡습니다.
+- 검증 게이트 실행과 실패 진단은 `sharpening-verify`가 맡습니다.
 - 다른 skill 로 넘긴다는 말은 그 skill 의 절차를 이어서 따른다는 뜻입니다. 도구가 skill 을 이름으로 불러오지 못하면 `.claude/skills/<이름>/SKILL.md`를 읽습니다.
 
 ## 2. 시작하기 전에
@@ -45,7 +45,7 @@ description: Sharpning 디자인 시스템 자체를 바꾸는 절차를 안내�
 3. 원본이 없으면 진행하지 않고 사용자에게 묻습니다. 업스트림에 원본이 없는 컴포넌트를 어느 단계부터 시작할지는 문서에 정해져 있지 않습니다.
 4. 같은 문서의 '10단계 자동 변환 절차'를 1단계부터 순서대로 따릅니다. 단계를 건너뛰지 않습니다.
 5. 단계를 마칠 때마다 그 단계의 항목을 하나씩 대조합니다. 7단계와 10단계는 굵은 소제목마다 확인합니다.
-6. 컴포넌트의 모양을 정할 때와 예시 화면에 배치할 때(10단계의 '실제 배치')는 `sharpning-design`의 '읽기' · '결정' · '만들기' 절을 함께 따릅니다. 확인과 검증은 이 문서 8절에서 한 번에 합니다.
+6. 컴포넌트의 모양을 정할 때와 예시 화면에 배치할 때(10단계의 '실제 배치')는 `sharpening-design`의 '읽기' · '결정' · '만들기' 절을 함께 따릅니다. 확인과 검증은 이 문서 8절에서 한 번에 합니다.
 7. 문서 원천과 생성물은 6절의 순서로 마무리합니다.
 
 `docs/ai/EXTENDING-SHADCN.md`에 없어 따로 확인할 것입니다. 내용의 정본은 각 줄 끝의 위치입니다.
@@ -53,7 +53,7 @@ description: Sharpning 디자인 시스템 자체를 바꾸는 절차를 안내�
 - **Radix 상태 값**: 프리미티브가 붙이는 상태 값마다 스타일이 있는지 확인합니다. 정본: `docs/ai/PITFALLS.md` 2절 ST-02.
 - **`asChild`**: 선언했다면 실제로 `asChild`로 렌더링하는 사용처나 테스트를 둡니다. 정본: `docs/ai/PITFALLS.md` 2절 A-10.
 - **E2E 등록 지점**: 예시 화면에 모달, 떠 있는 표면, 작은 아이콘 버튼, 같은 행 컨트롤 묶음을 더했으면 등록합니다. 등록되지 않은 대상은 스펙이 검증하지 않습니다. 정본: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 3.5절, `docs/ai/PITFALLS.md` 3절 E-06.
-- **새 무대 기준 이미지**: 새 컴포넌트의 데모 무대는 시각 회귀 대상에 자동으로 들어옵니다. 기준 이미지는 `sharpning-verify`의 시각 스냅샷 절차로 만듭니다. 정본: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 3.5절.
+- **새 무대 기준 이미지**: 새 컴포넌트의 데모 무대는 시각 회귀 대상에 자동으로 들어옵니다. 기준 이미지는 `sharpening-verify`의 시각 스냅샷 절차로 만듭니다. 정본: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 3.5절.
 
 ## 4. 기존 패키지 컴포넌트 수정
 
@@ -69,7 +69,7 @@ description: Sharpning 디자인 시스템 자체를 바꾸는 절차를 안내�
 4. `docs/ai/RULES.md` 9절을 읽고, 바꾸려는 `data-slot` · 상태 속성 · 접근성 이름이 E2E 가 기대는 계약인지 확인합니다.
 5. 계약을 바꿔야 하면 같은 절이 가리키는 E2E 지원 모듈과 스펙을 같은 변경에서 함께 고칩니다.
 6. 2절 3번에서 읽은 함정 가운데 이번 수정에 해당하는 항목을 확인합니다.
-7. 수정합니다. 모양이나 배치가 바뀌는 수정이면 이 단계에서 `sharpning-design`의 '읽기' · '결정' · '만들기' 절을 따릅니다.
+7. 수정합니다. 모양이나 배치가 바뀌는 수정이면 이 단계에서 `sharpening-design`의 '읽기' · '결정' · '만들기' 절을 따릅니다.
 8. 같은 결함을 만드는 클래스 조합을 `packages` 전체에서 검색하고, 같은 불변식을 가진 형제 컴포넌트를 같은 변경에서 맞춥니다(`docs/ai/PITFALLS.md` 4절 D-07).
 9. 유틸리티를 지우거나 바꿨으면 재빌드한 화면에서 그 속성의 계산 스타일을 확인합니다(`docs/ai/PITFALLS.md` 4절 D-12).
 10. props · 변형 · 동작 · 안내하는 클래스가 바뀌었으면 6절의 순서로 문서 원천을 함께 고칩니다. 안내 문구와 데모 코드는 같은 클래스로 맞춥니다(`docs/ai/PITFALLS.md` 4절 D-06).
@@ -138,8 +138,8 @@ description: Sharpning 디자인 시스템 자체를 바꾸는 절차를 안내�
 ## 8. 마무리
 
 1. 바꾼 대상을 종류별로 정리합니다. 종류는 토큰 값, 컴포넌트 소스, 문서 원천, `packages/*` 소스나 빌드 스크립트, 화면 모양이나 상호작용입니다.
-2. `sharpning-review`의 '기계 검사 먼저' · '규칙 대조' · '함정 대조' 절로 바꾼 파일을 스스로 점검합니다. 보고는 만들지 않고, 위반이 나오면 해당 절로 돌아가 고칩니다.
-3. `sharpning-verify`로 넘겨 `docs/ai/HARNESS-CONTRACT.md` 1절 4번의 검증 게이트를 고르고 실행합니다.
+2. `sharpening-review`의 '기계 검사 먼저' · '규칙 대조' · '함정 대조' 절로 바꾼 파일을 스스로 점검합니다. 보고는 만들지 않고, 위반이 나오면 해당 절로 돌아가 고칩니다.
+3. `sharpening-verify`로 넘겨 `docs/ai/HARNESS-CONTRACT.md` 1절 4번의 검증 게이트를 고르고 실행합니다.
 4. 2파일 · 2스텝 이상인 작업이면 `docs/PROCESS.md`의 체크리스트를 갱신합니다.
 
 ## 9. 하지 않는 것
@@ -148,6 +148,6 @@ description: Sharpning 디자인 시스템 자체를 바꾸는 절차를 안내�
 - 생성 파일을 손으로 고치지 않습니다. 토큰 생성 파일과 컴포넌트 문서 생성물의 목록과 생성 명령은 `docs/ai/HARNESS-CONTRACT.md` 1절 3번에 있습니다.
 - 결정 대기 영역을 임의로 바꾸지 않습니다. 목록의 위치는 2절 4번에 있습니다.
 - E2E 가 기대는 속성과 접근성 이름을 지우지 않습니다. E2E 전용 `data-*` 속성을 앱에 늘리지도 않습니다(`docs/ai/RULES.md` 9절).
-- 검사를 통과시키려고 단언, 허용 오차, 기준 이미지를 바꾸지 않습니다. 실패는 `sharpning-verify`의 절차로 다룹니다.
+- 검사를 통과시키려고 단언, 허용 오차, 기준 이미지를 바꾸지 않습니다. 실패는 `sharpening-verify`의 절차로 다룹니다.
 - 규칙이 바뀌는 변경이면 `docs/`의 정본을 고칩니다. skill 문서에 규칙을 옮겨 적지 않습니다(`docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`의 적용 시점 절).
 - 여러 에이전트가 같은 작업 트리에서 일하면 `docs/ai/PITFALLS.md` 4절 D-11 의 파일 소유권과 빌드 · Playwright 동시 실행 제한을 따릅니다.

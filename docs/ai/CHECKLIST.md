@@ -1,4 +1,4 @@
-# Sharpning AI 자가 검증 체크리스트 (CHECKLIST)
+# Sharpening AI 자가 검증 체크리스트 (CHECKLIST)
 
 UI 코드를 생성하거나 수정한 뒤 응답하기 전에 아래 항목을 순서대로 확인합니다.
 

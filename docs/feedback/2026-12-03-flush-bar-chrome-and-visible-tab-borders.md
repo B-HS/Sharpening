@@ -23,4 +23,4 @@
 
 ## 규칙 승격 후보
 
-- 후보 대상: `docs/ai/RULES.md` §4·§5 및 `docs/patterns/layouts-and-states.md` §4 반영 완료(Sharpning 고유 정체성 핵심 규칙).
+- 후보 대상: `docs/ai/RULES.md` §4·§5 및 `docs/patterns/layouts-and-states.md` §4 반영 완료(Sharpening 고유 정체성 핵심 규칙).

@@ -23,7 +23,7 @@ export const BreadcrumbDemo: FC = () => (
                 <BreadcrumbList>
                     <BreadcrumbItem>
                         <BreadcrumbLink asChild>
-                            <Link href='/'>Sharpning</Link>
+                            <Link href='/'>Sharpening</Link>
                         </BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator />
@@ -62,7 +62,7 @@ export const BreadcrumbDemo: FC = () => (
                         <Slash />
                     </BreadcrumbSeparator>
                     <BreadcrumbItem>
-                        <BreadcrumbLink href='/examples/paas-console'>sharpning-console</BreadcrumbLink>
+                        <BreadcrumbLink href='/examples/paas-console'>sharpening-console</BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator>
                         <Slash />

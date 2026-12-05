@@ -4,7 +4,7 @@ import type { FC } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@shared/ui/button'
 
-const DEPLOYMENT_NAME = 'sharpning-console'
+const DEPLOYMENT_NAME = 'sharpening-console'
 
 const DEPLOYMENT_REGION = 'ap-northeast-2'
 

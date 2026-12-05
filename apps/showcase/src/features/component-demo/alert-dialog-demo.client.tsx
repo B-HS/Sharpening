@@ -20,7 +20,7 @@ import { Input } from '@shared/ui/input'
 
 const BRANCH_NAME = 'preview/billing-v2'
 
-const WORKSPACE_NAME = 'sharpning-console'
+const WORKSPACE_NAME = 'sharpening-console'
 
 export const AlertDialogDemo: FC = () => {
     const deleteBranchButtonRef = useRef<HTMLButtonElement>(null)

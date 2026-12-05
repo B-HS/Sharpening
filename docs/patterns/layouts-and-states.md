@@ -16,7 +16,7 @@
 - **2D 물리 `VirtualScroll`**: 전역 세로 인디케이터(`mode='window'`)와 컨테이너 가로·세로·양방향(`orientation='horizontal' | 'vertical' | 'both'`)을 지원합니다. 모바일 터치는 네이티브 패스스루, 마우스 환경은 휠 가로 변환(양끝 경계에서는 문서 세로 스크롤 통과) 및 `4px` 데드존 + RAF 관성 감쇠 드래그 스와이프를 제공하며, `alwaysVisible` prop으로 스크롤바 상시 표시 여부를 제어합니다.
 - **모바일 (`< 768px`)**: 문서 전체 네이티브 스크롤을 사용하며 **주 헤더 1개만 `sticky`**로 고정합니다. 줄바꿈될 수 있는 필터 바·서브 메뉴바·탭 바는 `static`으로 흘려 작은 화면의 본문 가시 영역을 보호합니다.
 - **데스크톱 (`>= 768px`)**: 단일 행 서브 바(`Menubar`, `NavigationMenu` 바)에 한해 `md:sticky md:top-header md:z-20`으로 2단까지 중첩할 수 있으며 합산 높이는 `84px`(주 헤더 `44px` + `h-sub-bar` `40px`) 이하로 제한합니다. 고정되는 서브 바에는 `data-sticky-chrome='sub-bar'`를 붙입니다. 서브 바는 상단 보더 없이 `border-b`만 소유해 주 헤더 하단 보더와 겹치지 않게 합니다.
-- **앵커 오프셋**: 해시 · 포커스 · `ScrollbarToc` 이동 위치는 `@sharpning/css/reset`의 `html` `scroll-padding-block-start` 하나가 정합니다(모바일 `40px`, `768px` 이상 `44px`, 고정 서브 바 `[data-sticky-chrome='sub-bar']`가 있으면 `84px`, `.sp-sub-header`면 `68px`). 고정 주 헤더에 `data-sticky-chrome='header'`, `768px` 이상에서 고정되는 서브 바에 `data-sticky-chrome='sub-bar'`를 붙이고 섹션 · 헤딩에 `scroll-mt-*`를 두지 않습니다(더하면 오프셋이 두 번 들어감, `docs/ai/RULES.md` 5절).
+- **앵커 오프셋**: 해시 · 포커스 · `ScrollbarToc` 이동 위치는 `@sharpening/css/reset`의 `html` `scroll-padding-block-start` 하나가 정합니다(모바일 `40px`, `768px` 이상 `44px`, 고정 서브 바 `[data-sticky-chrome='sub-bar']`가 있으면 `84px`, `.sp-sub-header`면 `68px`). 고정 주 헤더에 `data-sticky-chrome='header'`, `768px` 이상에서 고정되는 서브 바에 `data-sticky-chrome='sub-bar'`를 붙이고 섹션 · 헤딩에 `scroll-mt-*`를 두지 않습니다(더하면 오프셋이 두 번 들어감, `docs/ai/RULES.md` 5절).
 - **문서 끝 레일**: 문서가 창 스크롤되는 페이지는 스크롤 내용의 끝에 `GoToTopRail`을 둬 전역 `GoToTop` 버튼이 마지막 내용을 가리지 않게 합니다. 고정 `Sidebar`가 있으면 본문 열 안 끝에, 데스크톱 높이가 고정된 워크벤치는 `lg:hidden`으로 둡니다(`docs/bug/2026-12-05-go-to-top-covers-end-of-document.md`).
 
 ## 3. 상태 렌더링 순서

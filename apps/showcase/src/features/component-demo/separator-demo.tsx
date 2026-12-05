@@ -2,7 +2,7 @@ import type { FC } from 'react'
 import { Separator } from '@shared/ui/separator'
 
 const SECTIONS = [
-    { title: '프로젝트 이름', value: 'sharpning-console' },
+    { title: '프로젝트 이름', value: 'sharpening-console' },
     { title: '기본 리전', value: 'ap-northeast-2' },
     { title: '빌드 명령', value: 'bun run build' },
 ] as const

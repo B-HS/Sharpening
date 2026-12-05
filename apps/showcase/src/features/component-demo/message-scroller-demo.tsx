@@ -7,7 +7,7 @@ const LONG_CONVERSATION = [
     { id: 'long-2', author: '김서연', timestamp: '14:00:09', roleVariant: 'user', text: '오늘 오전 배포의 에러율이 올라간 구간을 알려 줘.' },
     {
         id: 'long-3',
-        author: 'Sharpning Agent',
+        author: 'Sharpening Agent',
         timestamp: '14:00:12',
         roleVariant: 'assistant',
         text: '10:20 부터 10:35 사이 5xx 응답이 평소의 4배로 늘었습니다.',
@@ -15,7 +15,7 @@ const LONG_CONVERSATION = [
     { id: 'long-4', author: '김서연', timestamp: '14:00:31', roleVariant: 'user', text: '그 시간대에 변경된 설정이 있었는지도 확인해 줘.' },
     {
         id: 'long-5',
-        author: 'Sharpning Agent',
+        author: 'Sharpening Agent',
         timestamp: '14:00:36',
         roleVariant: 'assistant',
         text: '10:18 에 결제 서비스의 연결 풀 크기가 20 에서 8 로 줄었습니다.',
@@ -23,7 +23,7 @@ const LONG_CONVERSATION = [
     { id: 'long-6', author: '김서연', timestamp: '14:01:02', roleVariant: 'user', text: '이전 값으로 되돌리는 변경 요청을 만들어 줘.' },
     {
         id: 'long-7',
-        author: 'Sharpning Agent',
+        author: 'Sharpening Agent',
         timestamp: '14:01:08',
         roleVariant: 'assistant',
         text: '연결 풀 크기를 20 으로 복구하는 변경 요청을 만들었습니다. 승인 후 바로 반영됩니다.',
@@ -32,7 +32,7 @@ const LONG_CONVERSATION = [
 
 const SHORT_CONVERSATION = [
     { id: 'short-1', author: '김서연', timestamp: '15:12:40', roleVariant: 'user', text: '새 문서를 만들어 줘.' },
-    { id: 'short-2', author: 'Sharpning Agent', timestamp: '15:12:43', roleVariant: 'assistant', text: '제목을 알려 주세요.' },
+    { id: 'short-2', author: 'Sharpening Agent', timestamp: '15:12:43', roleVariant: 'assistant', text: '제목을 알려 주세요.' },
 ] as const
 
 export const MessageScrollerDemo: FC = () => (

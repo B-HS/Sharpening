@@ -1,9 +1,9 @@
 import type { ViewStyle } from 'react-native'
-import { SHARPNING_NATIVE_TOKENS } from '../tokens'
+import { SHARPENING_NATIVE_TOKENS } from '../tokens'
 import type { SpTheme } from '../theme/create-sp-theme'
 import { createSpTextStyle } from './create-sp-text-style'
 
-const { spacing } = SHARPNING_NATIVE_TOKENS
+const { spacing } = SHARPENING_NATIVE_TOKENS
 
 const HEADER_GAP = spacing.unit * 2
 const HEADER_TEXT_GAP = spacing.unit

@@ -71,7 +71,7 @@ export const ComponentDocReference: FC<ComponentDocReferenceProps> = ({ doc }) =
             )}
             <ComponentDocSection section='slots' className={hasVariants ? HALF_ROW_CELL_CLASS : 'xl:col-span-12'}>
                 <div className='flex flex-col gap-1.5 border-b border-border px-4 py-3'>
-                    <p className='sp-micro-label'>순수 CSS 대응 · @sharpning/css</p>
+                    <p className='sp-micro-label'>순수 CSS 대응 · @sharpening/css</p>
                     <p className='text-xs leading-relaxed text-foreground'>
                         <ComponentDocRichText text={doc.cssEquivalent} />
                     </p>

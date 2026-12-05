@@ -16,41 +16,41 @@ ROADMAP Phase 6(패키지 빌드 · 배포 파이프라인), Phase 8(Playwright 
 1. 병렬 작업은 파일 소유권 분리로 진행했습니다. 루트 `package.json` · `tsconfig.json` · `bun.lock` · `.gitignore` · `.prettierignore` · `scripts/verify-system.ts` · `scripts/build-tokens.ts` · `docs/PROCESS.md`는 메인 세션만 통합했습니다. 생성 파일(`packages/css/tokens.css`, `packages/shadcn/theme.css`, `packages/native/tokens.ts`, `docs/tokens.json`)은 손으로 고치지 않습니다.
 2. 이 저장소는 아직 Git 저장소가 아닙니다. 따라서 `git init`, 커밋, 푸시와 `bun publish`는 실행하지 않았습니다.
 3. `scripts/verify-system.ts`의 검사 대상에 `packages/native`와 `apps/showcase/e2e`를 추가했습니다.
-4. Phase 7(원본 3개 프로덕트 역이식)은 진행하지 않습니다. 2026-12-04에 사용자가 현재 목적은 Sharpning 자체이지 원본 프로덕트 갱신이 아니라고 확정했습니다. 처음에는 `bblog`(`vercel`), `image-crop-scanner`(`prod`), `R-BMS`(`dev`) 배포 브랜치를 수정하는 위험만을 이유로 "확인 대기"로 분류했는데, 이는 저장소의 목적을 잘못 읽은 분류였습니다(`docs/feedback/2026-12-04-sharpning-is-the-goal-not-source-product-update.md`).
+4. Phase 7(원본 3개 프로덕트 역이식)은 진행하지 않습니다. 2026-12-04에 사용자가 현재 목적은 Sharpening 자체이지 원본 프로덕트 갱신이 아니라고 확정했습니다. 처음에는 `bblog`(`vercel`), `image-crop-scanner`(`prod`), `R-BMS`(`dev`) 배포 브랜치를 수정하는 위험만을 이유로 "확인 대기"로 분류했는데, 이는 저장소의 목적을 잘못 읽은 분류였습니다(`docs/feedback/2026-12-04-sharpening-is-the-goal-not-source-product-update.md`).
 5. 형제 저장소(`../bblog` 등)와 `vendor/`는 읽기 전용으로 다뤘습니다.
 
 ## 2. 패키징 결정 (Phase 6-1 ~ 6-3)
 
-### 2-1. `@sharpning/css`
+### 2-1. `@sharpening/css`
 
-1. **결정적 연결 번들**: Bun CSS 번들러와 압축은 쓰지 않고 4개 원본(`tokens`, `reset`, `layout`, `components`)을 `@import` 선언 순서대로 이어 붙입니다(`scripts/build-css.ts`, 산출물 `packages/css/dist/sharpning.css`). 근거는 `Bun.build` 출력이 파일별 원본 경로 주석을 삽입해 `verify-system`의 주석 금지 규칙과 충돌하고, 최소화 시 `oklch()` 변환 위험이 있기 때문입니다. 연결 결과는 원본과의 동일성(전체 내용, `@layer` 선언 순서, `oklch()` 목록, 커스텀 프로퍼티 선언 순서)을 테스트로 증명합니다.
+1. **결정적 연결 번들**: Bun CSS 번들러와 압축은 쓰지 않고 4개 원본(`tokens`, `reset`, `layout`, `components`)을 `@import` 선언 순서대로 이어 붙입니다(`scripts/build-css.ts`, 산출물 `packages/css/dist/sharpening.css`). 근거는 `Bun.build` 출력이 파일별 원본 경로 주석을 삽입해 `verify-system`의 주석 금지 규칙과 충돌하고, 최소화 시 `oklch()` 변환 위험이 있기 때문입니다. 연결 결과는 원본과의 동일성(전체 내용, `@layer` 선언 순서, `oklch()` 목록, 커스텀 프로퍼티 선언 순서)을 테스트로 증명합니다.
 2. **`@import` 파서 제한**: 따옴표 문자열 + 세미콜론 한 줄 형식의 상대 `.css` 경로만 허용하고, 미디어쿼리 · `layer()` 절 · 중첩 `@import` · 비상대 경로는 예외로 거부합니다. 번들 의미가 바뀌는 경우를 조용히 통과시키지 않기 위함입니다.
-3. **exports 이중 구조**: `.`와 기존 서브패스는 소스 css를 그대로 가리킵니다(워크스페이스와 쇼케이스가 dist 빌드 없이 소비해야 함). 번들러 없는 소비는 신규 서브패스 `./bundle`, `./bundle.css`, `./dist/sharpning.css`(모두 `dist/sharpning.css`)를 씁니다. `./package.json`도 노출합니다.
-4. **files 화이트리스트**: `dist/sharpning.css`와 소스 css 5개(`sharpning`, `tokens`, `reset`, `layout`, `components`)만 포함합니다. `.`와 개별 레이어 서브패스가 해석되려면 소스 css가 tarball에 있어야 하기 때문입니다.
+3. **exports 이중 구조**: `.`와 기존 서브패스는 소스 css를 그대로 가리킵니다(워크스페이스와 쇼케이스가 dist 빌드 없이 소비해야 함). 번들러 없는 소비는 신규 서브패스 `./bundle`, `./bundle.css`, `./dist/sharpening.css`(모두 `dist/sharpening.css`)를 씁니다. `./package.json`도 노출합니다.
+4. **files 화이트리스트**: `dist/sharpening.css`와 소스 css 5개(`sharpening`, `tokens`, `reset`, `layout`, `components`)만 포함합니다. `.`와 개별 레이어 서브패스가 해석되려면 소스 css가 tarball에 있어야 하기 때문입니다.
 5. **prepack**: `scripts.prepack = bun run build`로 pack 시점에 항상 최신 dist를 만듭니다.
 
-### 2-2. `@sharpning/shadcn`
+### 2-2. `@sharpening/shadcn`
 
 1. **라이브러리 빌드는 `tsc`**: `tsc -p tsconfig.build.json`이 소스 파일마다 ESM `.js`와 `.d.ts`를 하나씩 내보내므로 파일별 `'use client'` 지시어가 첫 줄에 남습니다. 후처리가 지시어 유실 시 빌드를 실패시킵니다. `tsdown`은 추가하지 않았습니다.
 2. **상대 import `.js` 보정**: 확장자 없는 상대 import는 번들러에서는 동작하지만 Node ESM과 `moduleResolution: nodenext`에서는 해석되지 않습니다. 후처리가 `dist`의 `.js`와 `.d.ts`(`import("./x")` 타입 노드 포함)에 `.js`를 붙이고, 대응 출력 파일이 없으면 빌드를 실패시킵니다. 구현은 정규식이 아니라 TypeScript AST이며 shadcn과 native가 `scripts/lib/module-specifiers.ts`를 공유합니다(`export * from`과 `import()` 타입까지 처리).
-3. **레지스트리 import 재작성**: shadcn 지침에 따라 `@/registry/sharpning/...` 경로로 쓰고, CLI(4.24.0)가 소비자의 별칭(`@/components/ui/*`, `@/lib/sharpning/*`)으로 변환합니다. 컴포넌트는 `@ui/<file>`, `lib/cn`과 내부 모듈은 `@lib/sharpning/`로 설치해 소비자의 `lib/utils.ts`와 충돌하지 않게 했습니다.
+3. **레지스트리 import 재작성**: shadcn 지침에 따라 `@/registry/sharpening/...` 경로로 쓰고, CLI(4.24.0)가 소비자의 별칭(`@/components/ui/*`, `@/lib/sharpening/*`)으로 변환합니다. 컴포넌트는 `@ui/<file>`, `lib/cn`과 내부 모듈은 `@lib/sharpening/`로 설치해 소비자의 `lib/utils.ts`와 충돌하지 않게 했습니다.
 4. **지원 모듈 아이템**: `registry.json`은 81종 원본으로 유지하고(`verify-system`이 `items[].name`을 검사) `lib-cn`과 `internal-<name>` 8개는 import를 따라가 `dist/r`에만 생성합니다. 산출물은 컴포넌트 81 + 지원 모듈 9 + 테마 1 + 인덱스 `registry.json` = 92개 파일입니다(처음 구현 때는 지원 모듈 7개 · 90개였고 `internal-touch-target`, `internal-use-opener-focus`가 더해졌습니다).
-5. **registryDependencies 형식**: 기본은 `@sharpning/<name>` 네임스페이스이며 소비자가 `components.json`의 `registries`에 등록해야 합니다. CLI 네임스페이스 템플릿은 URL만 받으므로 로컬 파일 설치용으로 `--base-url <디렉터리 또는 URL>`이 의존성을 절대 경로로 씁니다.
+5. **registryDependencies 형식**: 기본은 `@sharpening/<name>` 네임스페이스이며 소비자가 `components.json`의 `registries`에 등록해야 합니다. CLI 네임스페이스 템플릿은 URL만 받으므로 로컬 파일 설치용으로 `--base-url <디렉터리 또는 URL>`이 의존성을 절대 경로로 씁니다.
 6. **npm 의존성 범위**: 컴포넌트가 import하는 패키지는 `peerDependencies` 범위로 기록해(예: `lucide-react@^1.0.0`) 소비자가 다른 주 버전을 받지 않게 합니다. `react`와 `react-dom`은 제외하고, `peerDependencies`에 없는 import가 있으면 빌드가 실패합니다.
-7. **테마 아이템**: 레지스트리 `css` 필드는 at-rule 안의 선언을 직접 담을 수 없어(CLI가 `--color-x`를 선택자로 읽음) `@theme inline` 선언은 `cssVars.theme`에, `tokens.css` 선택자 · `@custom-variant dark` · `@layer base` · `@keyframes`는 `css`에 넣습니다. `@import`와 `@source`는 버립니다. `registry:theme`이라 CLI가 `overwriteCssVars=true`로 처리하며, 중복된 `@custom-variant dark`는 Tailwind 4.3.5가 나중 규칙을 쓰므로 Sharpning 쪽이 이깁니다.
+7. **테마 아이템**: 레지스트리 `css` 필드는 at-rule 안의 선언을 직접 담을 수 없어(CLI가 `--color-x`를 선택자로 읽음) `@theme inline` 선언은 `cssVars.theme`에, `tokens.css` 선택자 · `@custom-variant dark` · `@layer base` · `@keyframes`는 `css`에 넣습니다. `@import`와 `@source`는 버립니다. `registry:theme`이라 CLI가 `overwriteCssVars=true`로 처리하며, 중복된 `@custom-variant dark`는 Tailwind 4.3.5가 나중 규칙을 쓰므로 Sharpening 쪽이 이깁니다.
 8. **package.json exports**: `./theme`, `./theme.css`, `./registry`는 유지하고 `./components/*`, `./lib/*`는 `dist`만 가리킵니다(쇼케이스는 tsconfig paths로 소스를 소비하고 이 서브패스를 import하지 않습니다). `internal`은 비공개입니다. `files`는 `dist`, `components`, `internal`, `lib`, `theme.css`, `registry.json`이며 Tailwind `@source` 스캔을 위해 소스도 함께 배포합니다.
-9. **`@sharpning/css`는 peerDependency (지적 pkg-1)**: 처음에는 `dependencies`의 `workspace:*`였으나 `bun pm pack`이 정확한 버전으로 고정해 bun과 pnpm이 레지스트리에서 찾다가 404로 실패했습니다. 저장소에서는 `peerDependencies`에 `workspace:^`, `devDependencies`에 `workspace:*`로 두며, pack 후 peer 범위는 `^0.1.0`이 됩니다. `release.ts`는 `version` 필드만 바꾸므로 lockstep 릴리스를 자동으로 따라갑니다. bun · pnpm · npm 세 도구가 스크래치 프로젝트에서 css · shadcn · native tarball을 함께 설치하고, 순수 Node가 `@sharpning/shadcn/lib/cn`을 import하는 것까지 확인했습니다.
+9. **`@sharpening/css`는 peerDependency (지적 pkg-1)**: 처음에는 `dependencies`의 `workspace:*`였으나 `bun pm pack`이 정확한 버전으로 고정해 bun과 pnpm이 레지스트리에서 찾다가 404로 실패했습니다. 저장소에서는 `peerDependencies`에 `workspace:^`, `devDependencies`에 `workspace:*`로 두며, pack 후 peer 범위는 `^0.1.0`이 됩니다. `release.ts`는 `version` 필드만 바꾸므로 lockstep 릴리스를 자동으로 따라갑니다. bun · pnpm · npm 세 도구가 스크래치 프로젝트에서 css · shadcn · native tarball을 함께 설치하고, 순수 Node가 `@sharpening/shadcn/lib/cn`을 import하는 것까지 확인했습니다.
 10. **prepack 추가 (지적 pkg-4)**: shadcn과 native에도 `prepack: bun run build`를 두어 오래된 dist가 tarball에 들어가지 않게 했습니다.
 11. **`--out-dir`은 디렉터리를 비우지 않음 (지적 pkg-7)**: 사용자가 지정한 디렉터리에는 다른 내용이 있을 수 있으므로 `buildRegistry`는 `--out-dir`일 때 `mkdir` 후 JSON만 쓰고, 인자 없이 실행할 때만 `packages/shadcn/dist`를 비웁니다. `--out-dir`에 남은 이전 아이템 JSON은 수동으로 정리합니다(문서화).
 
-### 2-3. `@sharpning/native`
+### 2-3. `@sharpening/native`
 
 1. **tsc 빌드 + 서브패스 exports**: `tsconfig.build.json`(tests와 scripts 제외)으로 `dist`에 ESM과 `.d.ts`를 내보냅니다. 배럴(index) 진입점은 두지 않고 `./tokens`, `./components/*`, `./theme/*`, `./styles/*`, `./package.json` 서브패스만 노출합니다(저장소 규칙이 배럴 지양, 서브패스 직접 import가 트리 셰이킹에 유리).
-2. **`./tokens`는 모든 조건에서 `dist`만 가리킴 (지적 pkg-2)**: 처음에는 `react-native` 조건만 `dist`, 그 외는 소스 `tokens.ts`였으나 `node_modules` 아래의 TypeScript 소스는 Node가 로드하지 못합니다(`ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`). 이제 `{ types: ./dist/tokens.d.ts, default: ./dist/tokens.js }`이고 `files`는 `["dist"]`뿐입니다. 저장소 어디에서도 `@sharpning/native/tokens`를 import하지 않으므로 쇼케이스에 영향이 없고, Metro와 Node가 같은 `dist/tokens.js`로 해석됩니다.
+2. **`./tokens`는 모든 조건에서 `dist`만 가리킴 (지적 pkg-2)**: 처음에는 `react-native` 조건만 `dist`, 그 외는 소스 `tokens.ts`였으나 `node_modules` 아래의 TypeScript 소스는 Node가 로드하지 못합니다(`ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`). 이제 `{ types: ./dist/tokens.d.ts, default: ./dist/tokens.js }`이고 `files`는 `["dist"]`뿐입니다. 저장소 어디에서도 `@sharpening/native/tokens`를 import하지 않으므로 쇼케이스에 영향이 없고, Metro와 Node가 같은 `dist/tokens.js`로 해석됩니다.
 3. **`dist` 정리와 Bun 스크립트**: `packages/native/scripts/build-dist.ts`가 `fs.rm`으로 `dist`를 비운 뒤 `tsc`를 실행하고 `.js` 보정을 합니다(셸 `rm` 대신 Bun/Node 스크립트). `compileNativeDist(outDir)`를 export해 테스트가 임시 디렉터리에 빌드합니다.
 4. **sideEffects: false**: `dist` 모듈에는 로드 시 외부에 영향을 주는 부수 효과가 없습니다(최상위 호출은 `createContext`와 순수 상수 계산뿐, CSS 파일 없음).
 5. **peerDependencies**: `react ^19.0.0`, `react-native >=0.79.0`. RN 0.79(Metro 0.82)부터 package exports가 기본 활성화됩니다. 실제 검증은 `react-native` `0.88.1` 한 버전뿐입니다.
-6. **tarball 검증 테스트**: `package-build.test.ts`가 빌드 결과를 임시 디렉터리로 복사해 `bun pm pack --ignore-scripts`를 실행하고, tarball이 `package.json`과 `dist`만 담는지 확인한 뒤 소비자 `node_modules`에 풀어 순수 Node로 `@sharpning/native/tokens`를 import해 소스 토큰과 비교합니다. 이 테스트는 `PATH`에 `node`가 있어야 합니다.
+6. **tarball 검증 테스트**: `package-build.test.ts`가 빌드 결과를 임시 디렉터리로 복사해 `bun pm pack --ignore-scripts`를 실행하고, tarball이 `package.json`과 `dist`만 담는지 확인한 뒤 소비자 `node_modules`에 풀어 순수 Node로 `@sharpening/native/tokens`를 import해 소스 토큰과 비교합니다. 이 테스트는 `PATH`에 `node`가 있어야 합니다.
 
 ### 2-4. 공통 스크립트 정리 (지적 CONV-05, 06, 08)
 
@@ -72,7 +72,7 @@ ROADMAP Phase 6(패키지 빌드 · 배포 파이프라인), Phase 8(Playwright 
 9. **ReleaseOptions와 ReleasePlan**: 수기 타입 대신 `ReturnType`으로 유도합니다. 저장소가 `noUncheckedIndexedAccess`를 켜지 않아 `[0]?.slice`는 추론 타입을 `string`으로 좁히므로 `dateFlags.at(0)?.slice(...)`를 씁니다.
 10. **CI(`.github/workflows/ci.yml`)**: `verify` 잡과 `e2e` 잡으로 나눕니다. `verify`는 `setup-bun`(1.4.5 고정) → `bun install --frozen-lockfile` → `tokens:build` 후 생성 4개 파일 차이 없음 확인 → `format:check` → `typecheck` → `lint` → `verify` → `test` → `build:packages` → `build` 순서입니다. `e2e`는 Playwright Chromium 설치 → `test:e2e:ci`입니다. 시각 스냅샷은 darwin 기준 이미지라 `--grep-invert @visual`로 제외합니다. 권한은 `contents: read`이고 시크릿은 없으며, 같은 ref의 이전 실행은 `concurrency`로 취소합니다. 액션은 `actions/checkout@v7`, `oven-sh/setup-bun@v2`, `actions/upload-artifact@v7`입니다.
 11. **`.gitignore` 예외**: 루트 `dist` 규칙이 `vendor/scrollbar-toc/dist`(2026-12-05 삭제, 현재 `packages/scrollbar-toc`)까지 무시해 깨끗한 CI 체크아웃에서 벤더 빌드 산출물이 빠지므로 `!vendor/scrollbar-toc/dist` 예외를 추가했습니다(지적 R1).
-12. **`theme.css`의 토큰 import (지적 pkg-3)**: `@import '../css/tokens.css'`는 디렉터리 배치에 의존해 npm이 `@sharpning/css`를 중첩 설치하면 깨질 수 있습니다. 패키지 지정자 `@sharpning/css/tokens.css`로 바꾸기로 했고, 생성 파일이므로 `scripts/build-tokens.ts`에서 처리합니다(반영 완료: `scripts/build-tokens.ts`가 `@import '@sharpning/css/tokens.css'`를 생성하며, 변경 뒤 프로덕션 빌드와 E2E 전체 통과로 쇼케이스에서의 해석을 확인했습니다).
+12. **`theme.css`의 토큰 import (지적 pkg-3)**: `@import '../css/tokens.css'`는 디렉터리 배치에 의존해 npm이 `@sharpening/css`를 중첩 설치하면 깨질 수 있습니다. 패키지 지정자 `@sharpening/css/tokens.css`로 바꾸기로 했고, 생성 파일이므로 `scripts/build-tokens.ts`에서 처리합니다(반영 완료: `scripts/build-tokens.ts`가 `@import '@sharpening/css/tokens.css'`를 생성하며, 변경 뒤 프로덕션 빌드와 E2E 전체 통과로 쇼케이스에서의 해석을 확인했습니다).
 
 ## 4. 네이티브 프리미티브 결정 (Phase 9)
 
@@ -139,8 +139,8 @@ ROADMAP Phase 6(패키지 빌드 · 배포 파이프라인), Phase 8(Playwright 
 
 아래는 코드 변경 없이 사용자가 정해야 하는 항목입니다. 정해질 때까지 현재 상태(`private: true`, publish 미구현)를 유지합니다.
 
-1. **공개 배포 여부와 라이선스**: 세 패키지 모두 `private: true`입니다. 공개한다면 `LICENSE`, `README`, `repository`/`publishConfig`, 버전 정책이 필요하고, `@sharpning/native`는 `dist` 단일 제공 구조를 유지할지도 함께 정합니다. `bun pm pack`은 `workspace:*`를 정확한 버전으로 바꾸지만 `npm publish`는 바꾸지 않으므로 공개 시 `bun publish`를 쓰거나 필드를 먼저 바꿔야 합니다.
-2. **레지스트리 호스팅 URL**: `homepage`가 `https://sharpning.local`입니다. 원격 `shadcn add` 소비 경로가 정해지지 않았습니다.
+1. **공개 배포 여부와 라이선스**: 세 패키지 모두 `private: true`입니다. 공개한다면 `LICENSE`, `README`, `repository`/`publishConfig`, 버전 정책이 필요하고, `@sharpening/native`는 `dist` 단일 제공 구조를 유지할지도 함께 정합니다. `bun pm pack`은 `workspace:*`를 정확한 버전으로 바꾸지만 `npm publish`는 바꾸지 않으므로 공개 시 `bun publish`를 쓰거나 필드를 먼저 바꿔야 합니다.
+2. **레지스트리 호스팅 URL**: `homepage`가 `https://sharpening.local`입니다. 원격 `shadcn add` 소비 경로가 정해지지 않았습니다.
 3. **`CHANGELOG.md`의 `0.1.0` 날짜(2026-12-03)**: 기준선 작업 완료일이지 실제 배포일이 아닙니다. 확정이 필요합니다.
 4. **Git 저장소화와 원격(해소됨)**: 초기 커밋 `715ba60`, 원격 `https://github.com/B-HS/Sharpening`, 첫 CI `7560c24`로 저장소와 CI 실행이 확인됐고 기준 이미지는 LFS 없이 일반 추적합니다. 아래는 해소 전 기록입니다. `ci.yml`은 YAML 구문만 확인했고 실제 실행기에서 돌려 보지 못했습니다. 첫 push에서 tokens 차이 확인 단계, 소비자 검증 단계(Chromium 설치 + `bun run test:consumer`, 새 문서 10절 7번), `bun` 1.4.5 설치, Playwright 의존성 설치(`--with-deps`)가 통과하는지 확인해야 합니다. Git으로 만들 때 기준 이미지 약 26.4MiB(현재 295장 약 33.54MiB)를 일반 커밋으로 둘지 Git LFS로 둘지도 정합니다. Git 저장소가 되고 공개 배포가 확정되면 Changesets를 재검토합니다.
 5. **CI의 시각 회귀 게이트(일부 결정)**: 글꼴 번들 여부는 번들하지 않고 CI 에 `fonts-noto-cjk` 를 설치하기로 결정됐습니다(`docs/acknowledge/2026-12-05-linux-ci-korean-font.md`). Linux 기준 이미지 게이트는 미결로 남아 있습니다. 아래는 결정 전 기록입니다. 현재 CI는 `@visual`(현재 295건)을 제외합니다. 게이트로 쓰려면 Linux 기준 이미지(고정 컨테이너)가 필요하고, `Pretendard`와 `JetBrains Mono`를 앱에 번들해 폰트 의존을 없앨지 정해야 합니다(기준 이미지는 darwin 전용이며 `.SF NS` / `Apple SD Gothic Neo` / `Menlo`로 렌더링됨).

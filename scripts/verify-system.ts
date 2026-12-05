@@ -113,7 +113,7 @@ const countExportedValues = (content: string) => Array.from(stripQuotedLiterals(
 /**
  * Audits tokens, CSS layers, shadcn components, Next.js RSC/FSD invariants, and documentation links.
  */
-export const verifySharpningSystem = async () => {
+export const verifySharpeningSystem = async () => {
     const registryRaw = await readFile(path.join(ROOT_DIR, 'packages', 'shadcn', 'registry.json'), 'utf8')
     const registryParsed: unknown = JSON.parse(registryRaw)
     const registryItems = isRecord(registryParsed) && Array.isArray(registryParsed.items) ? registryParsed.items : []
@@ -365,7 +365,7 @@ export const verifySharpningSystem = async () => {
 }
 
 if (import.meta.main) {
-    const summary = await verifySharpningSystem()
+    const summary = await verifySharpeningSystem()
 
     if (summary.errors.length > 0) {
         console.error(summary.errors.join('\n'))
@@ -373,6 +373,6 @@ if (import.meta.main) {
     }
 
     console.log(
-        `Sharpning 검증 통과: 컴포넌트 ${summary.totalComponents}종, TS/TSX ${summary.checkedTsFiles}개, CSS ${summary.checkedCssFiles}개, 문서 ${summary.checkedDocFiles}개, 위반 0건`,
+        `Sharpening 검증 통과: 컴포넌트 ${summary.totalComponents}종, TS/TSX ${summary.checkedTsFiles}개, CSS ${summary.checkedCssFiles}개, 문서 ${summary.checkedDocFiles}개, 위반 0건`,
     )
 }

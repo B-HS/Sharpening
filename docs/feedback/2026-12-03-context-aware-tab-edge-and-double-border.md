@@ -22,4 +22,4 @@
 
 ## 규칙 승격 후보
 
-- 후보 대상: 이중 보더 금지(단일 경계 소유)는 보더 기반 UI 전반의 보편 규칙으로 전역 `frontend.md` 승격 후보입니다. 장소별 말단 보더 판별표는 Sharpning 고유 규칙(`docs/patterns/layouts-and-states.md` §4)으로 유지합니다.
+- 후보 대상: 이중 보더 금지(단일 경계 소유)는 보더 기반 UI 전반의 보편 규칙으로 전역 `frontend.md` 승격 후보입니다. 장소별 말단 보더 판별표는 Sharpening 고유 규칙(`docs/patterns/layouts-and-states.md` §4)으로 유지합니다.

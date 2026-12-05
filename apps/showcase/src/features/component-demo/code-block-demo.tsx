@@ -9,7 +9,7 @@ export const redeploy = async (projectId: string) => {
     return result.status === 'ready'
 }`
 
-const INSTALL_COMMAND_CODE = `bun add @sharpning/shadcn
+const INSTALL_COMMAND_CODE = `bun add @sharpening/shadcn
 bun run build`
 
 const LONG_LINE_CODE = `export const ALLOWED_REGIONS = ['icn1', 'hnd1', 'sin1', 'iad1', 'sfo1', 'fra1', 'cdg1', 'syd1', 'bom1', 'gru1'] as const`

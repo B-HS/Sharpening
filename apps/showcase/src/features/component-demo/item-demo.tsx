@@ -14,9 +14,9 @@ const DEPLOY_EVENTS: readonly DeployEvent[] = [
 ]
 
 const MEMBERS = [
-    { id: 'member-1', name: '김서연', email: 'seoyeon@sharpning.dev', initials: 'KS', role: 'Owner', variant: 'default' },
-    { id: 'member-2', name: '박지호', email: 'jiho@sharpning.dev', initials: 'PJ', role: 'Admin', variant: 'secondary' },
-    { id: 'member-3', name: '이도윤', email: 'doyoon@sharpning.dev', initials: 'LD', role: 'Viewer', variant: 'outline' },
+    { id: 'member-1', name: '김서연', email: 'seoyeon@sharpening.dev', initials: 'KS', role: 'Owner', variant: 'default' },
+    { id: 'member-2', name: '박지호', email: 'jiho@sharpening.dev', initials: 'PJ', role: 'Admin', variant: 'secondary' },
+    { id: 'member-3', name: '이도윤', email: 'doyoon@sharpening.dev', initials: 'LD', role: 'Viewer', variant: 'outline' },
 ] as const
 
 const INBOX_COUNT = 12

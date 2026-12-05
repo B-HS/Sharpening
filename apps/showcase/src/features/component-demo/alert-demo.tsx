@@ -20,7 +20,7 @@ const ALERT_SAMPLES = [
         variant: 'success',
         icon: CircleCheck,
         title: '도메인 연결 완료',
-        description: 'console.sharpning.dev 의 SSL 인증서를 발급했습니다.',
+        description: 'console.sharpening.dev 의 SSL 인증서를 발급했습니다.',
     },
     {
         variant: 'warning',

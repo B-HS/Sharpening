@@ -1,5 +1,5 @@
 import type { TextStyle, ViewStyle } from 'react-native'
-import { SHARPNING_NATIVE_TOKENS } from '../tokens'
+import { SHARPENING_NATIVE_TOKENS } from '../tokens'
 import type { SpTheme } from '../theme/create-sp-theme'
 import { createSpTextStyle, type SpTextSize } from './create-sp-text-style'
 import { getSpTouchSlop } from './get-sp-touch-slop'
@@ -14,7 +14,7 @@ export type SpButtonVariant = (typeof SP_BUTTON_VARIANTS)[number]
 
 export type SpButtonSize = (typeof SP_BUTTON_SIZES)[number]
 
-const { dimensions, spacing } = SHARPNING_NATIVE_TOKENS
+const { dimensions, spacing } = SHARPENING_NATIVE_TOKENS
 
 const PRESSED_OPACITY = 0.9
 const PRESSED_OFFSET_Y = 1

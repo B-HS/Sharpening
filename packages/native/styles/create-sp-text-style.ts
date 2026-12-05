@@ -1,9 +1,9 @@
 import type { TextStyle } from 'react-native'
-import { SHARPNING_NATIVE_TOKENS } from '../tokens'
+import { SHARPENING_NATIVE_TOKENS } from '../tokens'
 
-export type SpTextSize = keyof typeof SHARPNING_NATIVE_TOKENS.fontSize
+export type SpTextSize = keyof typeof SHARPENING_NATIVE_TOKENS.fontSize
 
-export type SpTextWeight = keyof typeof SHARPNING_NATIVE_TOKENS.fontWeight
+export type SpTextWeight = keyof typeof SHARPENING_NATIVE_TOKENS.fontWeight
 
 type SpTextStyleOptions = {
     size: SpTextSize
@@ -12,12 +12,12 @@ type SpTextStyleOptions = {
 }
 
 /**
- * Builds a text style from typography tokens. Every Sharpning text uses tabular numerals.
+ * Builds a text style from typography tokens. Every Sharpening text uses tabular numerals.
  */
 export const createSpTextStyle = ({ size, weight, color }: SpTextStyleOptions) =>
     ({
-        ...SHARPNING_NATIVE_TOKENS.fontSize[size],
-        fontWeight: SHARPNING_NATIVE_TOKENS.fontWeight[weight],
+        ...SHARPENING_NATIVE_TOKENS.fontSize[size],
+        fontWeight: SHARPENING_NATIVE_TOKENS.fontWeight[weight],
         color,
-        ...SHARPNING_NATIVE_TOKENS.tabularNumsStyle,
+        ...SHARPENING_NATIVE_TOKENS.tabularNumsStyle,
     }) satisfies TextStyle

@@ -12,7 +12,7 @@ const ExamplesPage = () => (
             <Typography variant='eyebrow'>PAGE EXAMPLES · SAAS / PAAS / AI / EDITORIAL</Typography>
             <Typography variant='h1'>페이지 예시</Typography>
             <p className='max-w-3xl text-xs leading-relaxed text-muted-foreground'>
-                Sharpning 컴포넌트만으로 조립한 실전 화면입니다. 각 예시는 서버 컴포넌트 본문과 최소 클라이언트 리프로 나뉘며 380px부터 3840px까지 빈
+                Sharpening 컴포넌트만으로 조립한 실전 화면입니다. 각 예시는 서버 컴포넌트 본문과 최소 클라이언트 리프로 나뉘며 380px부터 3840px까지 빈
                 사분면 없이 확장됩니다. 상단 헤더의 페이지 예시 메뉴에서 언제든 다른 예시로 전환할 수 있습니다.
             </p>
             <div className='flex flex-wrap items-center gap-2'>

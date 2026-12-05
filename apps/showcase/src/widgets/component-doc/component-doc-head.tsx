@@ -15,6 +15,7 @@ export const ComponentDocHead: FC<ComponentDocHeadProps> = ({ doc }) => {
     const firstRelease = doc.history.findLast((change) => change.match === 'release')
     const componentExportCount = doc.exports.filter((entry) => entry.kind === 'component').length
     const sourceSegments = doc.sourcePath.split('/')
+    const [registryScope, registryItem] = doc.registryItemName.split('/')
     const facts = [
         {
             label: 'RENDER BOUNDARY',
@@ -28,7 +29,16 @@ export const ComponentDocHead: FC<ComponentDocHeadProps> = ({ doc }) => {
             detail: `컴포넌트 ${componentExportCount} · 그 밖 ${doc.exports.length - componentExportCount}`,
         },
         { label: 'DOCS', value: doc.isDocumented ? '작성 완료' : '준비 중', detail: doc.demo ? '실제 동작 데모 포함' : '데모 준비 중' },
-        { label: 'REGISTRY ITEM', value: doc.registryItemName, detail: 'shadcn CLI 레지스트리' },
+        {
+            label: 'REGISTRY ITEM',
+            value: (
+                <>
+                    {registryScope}/<wbr />
+                    {registryItem}
+                </>
+            ),
+            detail: 'shadcn CLI 레지스트리',
+        },
         { label: 'SOURCE', value: sourceSegments.at(-1) ?? doc.sourcePath, detail: sourceSegments.slice(0, -1).join('/') },
     ]
     const sectionLinks = [

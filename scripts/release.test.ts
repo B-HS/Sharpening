@@ -33,7 +33,7 @@ const SAMPLE_CHANGELOG = [
     '',
 ].join('\n')
 
-const SAMPLE_MANIFEST = ['{', '    "name": "@sharpning/css",', '    "version": "0.1.0",', '    "private": true', '}', ''].join('\n')
+const SAMPLE_MANIFEST = ['{', '    "name": "@sharpening/css",', '    "version": "0.1.0",', '    "private": true', '}', ''].join('\n')
 
 const createPackage = (name: string, version: string) => ({
     manifestPath: `/repo/${name}/package.json`,
@@ -239,7 +239,7 @@ describe('package.json 버전 교체', () => {
     })
 
     test('name 과 version 을 읽고 형식이 틀리면 거부한다', () => {
-        expect(readManifestIdentity(SAMPLE_MANIFEST)).toEqual({ name: '@sharpning/css', version: '0.1.0' })
+        expect(readManifestIdentity(SAMPLE_MANIFEST)).toEqual({ name: '@sharpening/css', version: '0.1.0' })
         expect(() => readManifestIdentity('{"name": "x"}')).toThrow('문자열 name 과 version')
         expect(() => readManifestIdentity('[]')).toThrow('문자열 name 과 version')
     })

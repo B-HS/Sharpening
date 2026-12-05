@@ -1,0 +1,40 @@
+# 이름 변경(Sharpening)과 npm 공개 배포
+
+## 배경
+
+skills 작성이 끝난 뒤 배포 방식을 정했습니다. 그동안 패키지와 문서는 `sharpning`이라는 표기를 썼고, GitHub 저장소 이름은 `Sharpening`이었습니다. 2026-12-06 사용자의 지시로 아래와 같이 정했습니다.
+
+## 사용자 결정
+
+1. 저장소는 GitHub 에 공개하고, 주 사용자는 사용자 본인입니다.
+2. 이름은 GitHub 저장소 이름을 따릅니다. 패키지, 문서, skills 의 `sharpning` 표기를 모두 `sharpening`으로 바꿉니다.
+3. 패키지는 npm 공개 레지스트리에 `@sharpening` 스코프로 올립니다: `@sharpening/css`, `@sharpening/shadcn`, `@sharpening/native`, `@sharpening/scrollbar-toc`.
+4. 패키지 4개의 라이선스는 MIT 입니다.
+5. shadcn 레지스트리 JSON 은 npm 패키지에 함께 넣고 npm CDN 주소로 씁니다. 따로 호스팅하지 않습니다.
+6. 쇼케이스 사이트는 지금은 인터넷에 배포하지 않습니다.
+
+## 조회 결과 (2026-12-06)
+
+- npm 레지스트리에 `sharpening` 패키지와 `@sharpening/css` · `shadcn` · `native` · `scrollbar-toc` 패키지가 없었습니다(HTTP 404). `@sharpening` 스코프로 공개된 패키지는 0개였습니다.
+- 조직 · 계정 이름 `sharpening`은 레지스트리 응답이 존재하지 않는 이름과 같았습니다(`Scope not found`). 스코프를 실제로 쓸 수 있는지는 npm 에서 조직을 만들 때 확정됩니다.
+
+## 메인 세션 결정
+
+- 표기는 세 가지를 일괄로 바꿨습니다: `sharpning` → `sharpening`, `Sharpning` → `Sharpening`, `SHARPNING` → `SHARPENING`. 대상은 추적 파일 161개의 1360곳이고, 기록 문서(`docs/bug`, `docs/feedback`, `docs/acknowledge`, `docs/history`) 안의 표기도 함께 바꿨습니다. 옛 표기는 이 문서에만 남깁니다.
+- 파일 이름도 바꿨습니다: `packages/css/sharpening.css`, `.claude/skills/sharpening-design` · `sharpening-review` · `sharpening-extend` · `sharpening-verify`, `docs/feedback/2026-12-04-sharpening-is-the-goal-not-source-product-update.md`.
+- 토큰과 클래스 접두사(`--sp-*`, `.sp-*`, `Sp*`)는 그대로 둡니다.
+- 문서에 있던 로컬 절대 경로(사용자 홈 디렉터리)는 저장소 루트 기준 표기로 바꿨습니다. 로컬 작업 폴더 이름은 저장소에서 다루지 않습니다.
+- 이름이 한 글자 늘면서 컴포넌트 문서 머리의 `REGISTRY ITEM` 칸에서 레지스트리 이름이 낱말 중간에서 접혔습니다(`@sharpening/butto` · `n`). 슬래시 뒤에 줄바꿈 기회(`<wbr />`)를 두어 스코프와 이름 사이에서 접히게 했습니다(`apps/showcase/src/widgets/component-doc/component-doc-head.tsx`).
+- 시각 기준 이미지 487장 중 335장이 바뀌었습니다(헤더 로고와 이름이 든 문구). 이전 이미지와 비교해 크기가 달라진 것은 1장(`components/select` 데모 무대, 높이 `701` → `700`)뿐입니다. `380px` 헤더는 macOS 와 Linux(`fonts-noto-cjk`)에서 넘치지 않습니다.
+- 원본 npm 패키지 `scrollbar-toc`는 그대로 둡니다. 새 패키지 `@sharpening/scrollbar-toc`와 이름이 겹치지 않습니다.
+
+## 미결
+
+- npm 조직 `sharpening` 생성, 로그인, 첫 게시는 사용자가 직접 합니다(로그인과 OTP 가 필요).
+- 다른 프로젝트에서 skills 를 쓰는 방법(문서 묶음, 배포 경로)은 패키지 게시 뒤에 정합니다.
+- 원본 GitHub 저장소 `scrollbar-toc`와 npm `scrollbar-toc`의 앞으로의 처리는 정하지 않았습니다.
+
+## 적용 시점
+
+- 새 코드와 문서는 `sharpening` 표기만 씁니다. 패키지를 가리킬 때는 `@sharpening/<이름>`을 씁니다.
+- 패키지 이름이나 경로처럼 화면에 그리는 식별자를 좁은 칸에 둘 때는 구분자(`/`) 뒤에 줄바꿈 기회를 둡니다.

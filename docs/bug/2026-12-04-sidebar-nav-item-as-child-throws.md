@@ -32,7 +32,7 @@
 
 ## 후속 수정 (2026-12-05) — 선언한 peer 범위에서 라벨이 사라지던 문제
 
-- 처음 해결은 `Slot.Slottable`의 렌더 함수 형태(`child` prop + 함수 자식)를 썼습니다. 이 API는 `@radix-ui/react-slot` 1.2.5(`radix-ui` 1.5.0)부터 있는데, `@sharpning/shadcn`의 `peerDependencies`는 `radix-ui: ^1.0.0`입니다.
+- 처음 해결은 `Slot.Slottable`의 렌더 함수 형태(`child` prop + 함수 자식)를 썼습니다. 이 API는 `@radix-ui/react-slot` 1.2.5(`radix-ui` 1.5.0)부터 있는데, `@sharpening/shadcn`의 `peerDependencies`는 `radix-ui: ^1.0.0`입니다.
 - 재현: npm 레지스트리의 `@radix-ui/react-slot` 1.1.1(`radix-ui` 1.1.0) · 1.2.3(`radix-ui` 1.4.3) 원본을 스크래치에 풀고, `radix-ui`의 `Slot`만 그 버전으로 바꾼 사본에서 `renderToStaticMarkup`으로 렌더링했습니다.
     - 일반 경로: 라벨 `span`이 빠진 `<a>`(아이콘만 남음)와 `Functions are not valid as a React child` 오류
     - `asChild` 경로: 빈 문자열(항목 전체가 그려지지 않음)

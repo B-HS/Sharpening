@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '@sharpning/shadcn/theme';
-@import '@sharpning/css/reset';
-@import '@sharpning/css/layout';
-@import '@sharpning/css/components';
+@import '@sharpening/shadcn/theme';
+@import '@sharpening/css/reset';
+@import '@sharpening/css/layout';
+@import '@sharpening/css/components';

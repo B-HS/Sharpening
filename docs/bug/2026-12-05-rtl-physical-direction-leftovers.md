@@ -18,7 +18,7 @@
     1. 보조 바 도구 묶음(`Ctrl+K`, 방향 전환)이 화면 왼쪽 끝에서 `14px` 떨어져 놓였습니다. 마지막 셀 왼쪽에 닫는 선이 없고 빈 띠가 남았으며, 반대쪽 제목은 화면 오른쪽 끝에 여백 없이 붙었습니다.
     2. `Bubble` `system` 변형의 `2px` 강조선이 글이 시작하는 오른쪽이 아니라 왼쪽에 남았습니다.
     3. `MessageScroller`의 `최신 메시지로 이동` 버튼이 오른쪽 아래에 그대로 있었습니다(아래 '남은 범위').
-- 선은 아니지만 같은 화면에서 `CodeBlock`의 코드가 양방향 재배열로 깨졌습니다(`} = export const sharpningRule`, `,'radiusStructure: '0px`).
+- 선은 아니지만 같은 화면에서 `CodeBlock`의 코드가 양방향 재배열로 깨졌습니다(`} = export const sharpeningRule`, `,'radiusStructure: '0px`).
 
 ## 원인
 
@@ -89,7 +89,7 @@
 - 무대(`[data-slot='component-doc-stage']`)에 `dir='rtl'`을 주고(무대 안 Radix 루트의 `dir`도 `rtl`로 바꿈) 세로선을 모아 LTR 거울상과 비교했습니다(`1440`). `link-group` · `user-card` · `navigation-menu` · `menubar` · `pagination` · `article-filter` · `sidebar`와 연 `ImageLightbox` 표면은 차이 `0`건, 맞닿은 평행선 `0`건입니다. 데모 코드를 맞춘 `button` · `select` · `toggle` · `combobox` · `date-picker` · `alert-dialog` 무대도 차이 `0`건, 맞닿은 평행선 `0`건입니다. `card` 무대는 맞닿은 평행선 `0`건이고, 차이는 `CardAction`의 `ml-auto` 때문에 버튼 위치가 달라진 `1`건뿐입니다(위 '그대로 둔 물리 방향').
 - 처음 측정에서 데모 조립 코드의 물리 방향 선 3곳이 RTL 이중 선을 만들었습니다: `link-group-demo.tsx`의 `flush` 바 래퍼 `border-l`, `editor-demo.client.tsx` 머리 바 버튼 2개의 `border-l`. `border-s`로 바꿔 차이와 맞닿은 평행선이 `0`건이 됐고, LTR 무대 기준 이미지는 바뀌지 않았습니다.
 - `editor`에 남는 차이는 정책상 예외입니다: 마크다운 인용의 상태색 강조선(`border-l-4`, 아래 '그대로 둔 물리 방향')과, RTL 문단 안 LTR 인라인 코드가 양방향 재배열로 놓이는 위치(구분선이 아님).
-- 순수 CSS(`packages/css/dist/sharpning.css`, 고정 HTML): `.sp-tabs[data-variant='fitted'] > .sp-tab`, `.sp-segmented`(기본 · `flush`), `.sp-btn-group > .sp-btn`의 LTR 계산값(선 · 바깥 여백 · 모서리 반경 · 위치)이 `7560c24` CSS와 같고, RTL은 그 거울상이며 맞닿은 평행선 `0`건입니다. RTL `.sp-btn-group`의 둥근 모서리는 오른쪽 끝 첫 버튼의 위 · 아래 오른쪽과 왼쪽 끝 마지막 버튼의 위 · 아래 왼쪽에만 있습니다.
+- 순수 CSS(`packages/css/dist/sharpening.css`, 고정 HTML): `.sp-tabs[data-variant='fitted'] > .sp-tab`, `.sp-segmented`(기본 · `flush`), `.sp-btn-group > .sp-btn`의 LTR 계산값(선 · 바깥 여백 · 모서리 반경 · 위치)이 `7560c24` CSS와 같고, RTL은 그 거울상이며 맞닿은 평행선 `0`건입니다. RTL `.sp-btn-group`의 둥근 모서리는 오른쪽 끝 첫 버튼의 위 · 아래 오른쪽과 왼쪽 끝 마지막 버튼의 위 · 아래 왼쪽에만 있습니다.
 - 측정 스크립트: `/private/tmp/claude-501/s/266993026106/scratchpad/fix5-integrate2/verify/checks.verify.ts`(임시 경로, 저장소 밖).
 
 ## 후속 수정 (2026-12-05) — 정책 결정 1 · 2 적용: 패키지의 한쪽 밀기 · 들여쓰기 · 강조선 · 표면 안 배치
@@ -160,7 +160,7 @@
 - 토스트(`html` `dir='rtl'`): `1440`에서 화면 오른쪽 아래 그대로, `4px` 막대는 오른쪽 변(종류 색), 닫기 버튼은 왼쪽 `8px` 세로 가운데, 패딩은 왼쪽 `40px` · 오른쪽 `12px`입니다.
 - 페이지 전체(`html` `dir='rtl'` 뒤 `resize`): 라우트 11개 x 폭 4개에서 맞닿은 평행선 `0`건입니다. 남는 차이는 뷰포트 고정 `GoToTop`, `VirtualScroll` 막대, `Trace` 타임라인, `Progress` 채움, `Slider` · `Switch` 손잡이(무대 `dir`만 바꾼 측정이라 Radix 컨텍스트가 `ltr`인 것 포함), GFM 표 정렬입니다. `ScrollbarToc` 인디케이터는 `resize` 뒤 왼쪽 끝으로 옮겨 가 레일(`border-s`)과 같은 쪽입니다.
 - `DirectionProvider` 실제 전환: `/examples/ai-workbench`(`380` · `768` · `1440`)의 차이는 `Trace` 타임라인 4건뿐이고, `MessageScroller` 이동 버튼이 왼쪽 `12px` · 아래 `12px`, `Attachment` 제거 버튼이 `margin-left: -2px`입니다. `/components/direction`의 `ltr` · `rtl` 두 묶음은 거울 차이 `0`건입니다.
-- 순수 CSS: `packages/css/dist/sharpning.css`의 LTR 계산값이 `c917406` 빌드와 같고, RTL `.sp-alert` · `.sp-toast`(변형 4종)는 오른쪽 `4px`(변형 색) · 왼쪽 `1px`, `.sp-table` 셀은 `text-align: start`입니다.
+- 순수 CSS: `packages/css/dist/sharpening.css`의 LTR 계산값이 `c917406` 빌드와 같고, RTL `.sp-alert` · `.sp-toast`(변형 4종)는 오른쪽 `4px`(변형 색) · 왼쪽 `1px`, `.sp-table` 셀은 `text-align: start`입니다.
 - 저장소 E2E `apps/showcase/e2e/geometry/rtl-logical-direction.e2e.ts` 42건으로 고정했습니다. 수정 전 빌드에서는 41건이 실패합니다(토스트 화면 쪽 유지 확인 1건은 원래 통과).
 - 측정 스크립트: `/private/tmp/claude-501/s/266993026106/scratchpad/rtl-integrate/verify/`(임시 경로, 저장소 밖).
 

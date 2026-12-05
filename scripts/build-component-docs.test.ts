@@ -178,7 +178,7 @@ describe('CHANGELOG 파싱과 버전 히스토리 연결', () => {
         '',
         '### 추가',
         '',
-        '- `@sharpning/shadcn` 컴포넌트 3종',
+        '- `@sharpening/shadcn` 컴포넌트 3종',
         '- `alert-dialog` 와 `card` 문서',
         '  이어지는 줄',
     ].join('\n')
@@ -187,7 +187,7 @@ describe('CHANGELOG 파싱과 버전 히스토리 연결', () => {
         expect(parseChangelog(SAMPLE)).toEqual([
             { index: 0, version: 'Unreleased', date: null, category: '변경', text: '`TabsTrigger`에 `whitespace-nowrap` 추가' },
             { index: 1, version: 'Unreleased', date: null, category: '변경', text: '`Dialog.Content` 원시 요소 설명' },
-            { index: 2, version: '0.1.0', date: '2026-12-03', category: '추가', text: '`@sharpning/shadcn` 컴포넌트 3종' },
+            { index: 2, version: '0.1.0', date: '2026-12-03', category: '추가', text: '`@sharpening/shadcn` 컴포넌트 3종' },
             { index: 3, version: '0.1.0', date: '2026-12-03', category: '추가', text: '`alert-dialog` 와 `card` 문서 이어지는 줄' },
         ])
     })
@@ -201,10 +201,10 @@ describe('CHANGELOG 파싱과 버전 히스토리 연결', () => {
         const release = findComponentIntroduction(entries, 'tabs')
 
         expect(release?.index).toBe(2)
-        expect(findComponentIntroduction(parseChangelog(SAMPLE.replace('`@sharpning/shadcn` 컴포넌트', '컴포넌트')), 'tabs')).toBeNull()
+        expect(findComponentIntroduction(parseChangelog(SAMPLE.replace('`@sharpening/shadcn` 컴포넌트', '컴포넌트')), 'tabs')).toBeNull()
         expect(linkComponentHistory(entries, toHistoryIdentifiers('tabs', ['Tabs', 'TabsTrigger']), release).map((change) => change.text)).toEqual([
             '`TabsTrigger`에 `whitespace-nowrap` 추가',
-            '`@sharpning/shadcn` 컴포넌트 3종',
+            '`@sharpening/shadcn` 컴포넌트 3종',
         ])
         expect(linkComponentHistory(entries, toHistoryIdentifiers('alert-dialog', ['AlertDialog']), null)).toHaveLength(1)
         expect(linkComponentHistory(entries, toHistoryIdentifiers('card', ['Card']), null)).toEqual([])
@@ -218,14 +218,14 @@ describe('CHANGELOG 파싱과 버전 히스토리 연결', () => {
                 '',
                 '### 추가',
                 '',
-                '- `@sharpning/shadcn` 컴포넌트 `chat-input`',
+                '- `@sharpening/shadcn` 컴포넌트 `chat-input`',
                 '- `ChatInput` 문서와 `Tabs` 키보드 안내',
                 '',
                 '## [0.2.0] - 2026-12-10',
                 '',
                 '### 추가',
                 '',
-                '- `@sharpning/shadcn` 컴포넌트 1종: `stepper`',
+                '- `@sharpening/shadcn` 컴포넌트 1종: `stepper`',
                 '',
                 SAMPLE.slice(SAMPLE.indexOf('## [0.1.0]')),
             ].join('\n'),
@@ -235,16 +235,16 @@ describe('CHANGELOG 파싱과 버전 히스토리 연결', () => {
                 .filter((change) => change.match === 'release')
                 .map((change) => `${change.version} ${change.text}`)
 
-        expect(toReleases('tabs', ['Tabs'])).toEqual(['0.1.0 `@sharpning/shadcn` 컴포넌트 3종'])
-        expect(toReleases('card', ['Card'])).toEqual(['0.1.0 `@sharpning/shadcn` 컴포넌트 3종'])
-        expect(toReleases('stepper', ['Stepper'])).toEqual(['0.2.0 `@sharpning/shadcn` 컴포넌트 1종: `stepper`'])
+        expect(toReleases('tabs', ['Tabs'])).toEqual(['0.1.0 `@sharpening/shadcn` 컴포넌트 3종'])
+        expect(toReleases('card', ['Card'])).toEqual(['0.1.0 `@sharpening/shadcn` 컴포넌트 3종'])
+        expect(toReleases('stepper', ['Stepper'])).toEqual(['0.2.0 `@sharpening/shadcn` 컴포넌트 1종: `stepper`'])
         expect(toReleases('chat-input', ['ChatInput'])).toEqual([])
         expect(
             linkComponentHistory(entries, toHistoryIdentifiers('chat-input', ['ChatInput']), findComponentIntroduction(entries, 'chat-input')).map(
                 (change) => [change.version, change.match, change.text],
             ),
         ).toEqual([
-            [UNRELEASED_VERSION, 'mention', '`@sharpning/shadcn` 컴포넌트 `chat-input`'],
+            [UNRELEASED_VERSION, 'mention', '`@sharpening/shadcn` 컴포넌트 `chat-input`'],
             [UNRELEASED_VERSION, 'mention', '`ChatInput` 문서와 `Tabs` 키보드 안내'],
         ])
     })
@@ -333,8 +333,8 @@ describe('문서 원천 파싱', () => {
         expect(build.docs.filter((doc) => doc.category.id === 'editorial-and-scroll')).toHaveLength(15)
         expect(build.docs.find((doc) => doc.slug === 'alert-dialog')).toMatchObject({
             name: 'Alert Dialog',
-            importPath: '@sharpning/shadcn/components/alert-dialog',
-            registryItemName: '@sharpning/alert-dialog',
+            importPath: '@sharpening/shadcn/components/alert-dialog',
+            registryItemName: '@sharpening/alert-dialog',
             isClientComponent: true,
         })
     })
@@ -390,15 +390,15 @@ describe('내용 · 데모 계약 검사', () => {
         ).toHaveLength(1)
     })
 
-    test('데모가 import 할 수 있는 패키지는 프레임워크와 shadcn peer 이고 컴포넌트가 감싸는 Sharpning 패키지는 빠진다', () => {
+    test('데모가 import 할 수 있는 패키지는 프레임워크와 shadcn peer 이고 컴포넌트가 감싸는 Sharpening 패키지는 빠진다', () => {
         const allowedPackages = resolveDemoAllowedPackages({
-            '@sharpning/css': 'workspace:^',
-            '@sharpning/scrollbar-toc': '^0.1.0',
+            '@sharpening/css': 'workspace:^',
+            '@sharpening/scrollbar-toc': '^0.1.0',
             'lucide-react': '^1.0.0',
             react: '^19.0.0',
         })
         const scrollbarTocDemo =
-            "'use client'\n\nimport type { FC } from 'react'\nimport { createScrollbarToc } from '@sharpning/scrollbar-toc/dom'\n\nexport const ScrollbarTocDemo: FC = () => null\n"
+            "'use client'\n\nimport type { FC } from 'react'\nimport { createScrollbarToc } from '@sharpening/scrollbar-toc/dom'\n\nexport const ScrollbarTocDemo: FC = () => null\n"
 
         expect([...allowedPackages].sort()).toEqual(['lucide-react', 'next', 'react', 'react-dom'])
         expect(
@@ -427,7 +427,7 @@ describe('내용 · 데모 계약 검사', () => {
         const source = "import { Button } from '@shared/ui/button'\nimport { cn } from '@shared/lib/cn'\nimport { X } from 'lucide-react'\n"
 
         expect(toDemoDisplaySource(source, 'x-demo.tsx')).toBe(
-            "import { Button } from '@sharpning/shadcn/components/button'\nimport { cn } from '@sharpning/shadcn/lib/cn'\nimport { X } from 'lucide-react'\n",
+            "import { Button } from '@sharpening/shadcn/components/button'\nimport { cn } from '@sharpening/shadcn/lib/cn'\nimport { X } from 'lucide-react'\n",
         )
     })
 
@@ -452,7 +452,7 @@ describe('내용 · 데모 계약 검사', () => {
         expect(baseline).toEqual([])
         expect(documented).toEqual(expect.arrayContaining(['button', 'dialog', 'tabs']))
         expect(build.docs.find((doc) => doc.slug === 'dialog')?.demo).toMatchObject({ fileName: 'dialog-demo.client.tsx', isClient: true })
-        expect(build.docs.find((doc) => doc.slug === 'button')?.demo?.source).toContain("from '@sharpning/shadcn/components/button'")
+        expect(build.docs.find((doc) => doc.slug === 'button')?.demo?.source).toContain("from '@sharpening/shadcn/components/button'")
     })
 })
 
