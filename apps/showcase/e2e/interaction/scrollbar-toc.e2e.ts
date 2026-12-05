@@ -66,6 +66,10 @@ const DUPLICATE_HEADING_TEXT = '같은 제목의 절'
 const DUPLICATE_SECTION_HEIGHT_PX = 1200
 const DUPLICATE_HEADING_COUNT = 2
 const FOCUS_RESTORE_ITEM_INDEX = 1
+const TOC_HEADING_COUNT_ATTRIBUTE = 'data-heading-count'
+const TOC_TRACK_INSET_PX = 8
+const TOC_TRACK_TOP_PX = TOC_SCROLL_OFFSET_PX + TOC_TRACK_INSET_PX
+const SHORTER_TRACK_VIEWPORT_HEIGHT_PX = 720
 
 const readArticleHeadings = (page: Page) =>
     page
@@ -842,34 +846,6 @@ test.describe('ScrollbarToc 이동과 헤딩 수집', () => {
             )
         })
 
-        test('헤딩이 많은 긴 문서에서도 모든 인디케이터 묶음이 뷰포트 안에서 시작한다', async ({ page }) => {
-            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
-            const headingCount = (await readArticleHeadings(page)).length
-
-            await page.locator(ARTICLE_SELECTOR).evaluate(
-                (article, { count, sectionHeight }) => {
-                    article.append(
-                        ...Array.from({ length: count }, (_, index) => {
-                            const section = document.createElement('section')
-                            const heading = document.createElement('h2')
-                            heading.textContent = `긴 문서 절 ${index + 1}`
-                            section.style.height = `${sectionHeight}px`
-                            section.append(heading)
-
-                            return section
-                        }),
-                    )
-                },
-                { count: LONG_DOCUMENT_HEADING_COUNT, sectionHeight: LONG_DOCUMENT_SECTION_HEIGHT_PX },
-            )
-
-            await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(headingCount + LONG_DOCUMENT_HEADING_COUNT)
-            await waitForLayoutFrames(page)
-            const groupRects = await readTocGroupRects(page)
-            expect(groupRects.length).toBeGreaterThan(1)
-            expect(groupRects.filter((rect) => rect.top < HEADER_HEIGHT_DESKTOP_PX || rect.top >= VIEWPORT.DESKTOP.height)).toEqual([])
-        })
-
         test('containerSelector 로 찾은 본문 요소가 교체되면 새 요소의 헤딩으로 다시 그리고 새 요소의 변화를 따른다', async ({ page }) => {
             await gotoStable(page, SELECTOR_CONTAINER_DOC.path)
             const readItemLabels = () => page.locator(TOC_ITEM_SELECTOR).evaluateAll((items) => items.map((item) => item.textContent))
@@ -905,6 +881,161 @@ test.describe('ScrollbarToc 이동과 헤딩 수집', () => {
             }, APPENDED_HEADING_LABEL)
 
             await expect.poll(readItemLabels).toEqual([...REPLACED_CONTAINER_LABELS, APPENDED_HEADING_LABEL])
+        })
+    })
+})
+
+const appendLongDocumentSections = (page: Page) =>
+    page.locator(ARTICLE_SELECTOR).evaluate(
+        (article, { count, sectionHeight }) => {
+            article.append(
+                ...Array.from({ length: count }, (_, index) => {
+                    const section = document.createElement('section')
+                    const heading = document.createElement('h2')
+                    heading.textContent = `긴 문서 절 ${index + 1}`
+                    section.style.height = `${sectionHeight}px`
+                    section.append(heading)
+
+                    return section
+                }),
+            )
+        },
+        { count: LONG_DOCUMENT_HEADING_COUNT, sectionHeight: LONG_DOCUMENT_SECTION_HEIGHT_PX },
+    )
+
+const readTocIndicatorRanges = (page: Page) =>
+    page.locator(TOC_ITEM_SELECTOR).evaluateAll(
+        (items, countAttribute) =>
+            items.reduce<{ label: string; start: number; count: number; end: number; hasCountAttribute: boolean; isFirstInGroup: boolean }[]>(
+                (ranges, item) => {
+                    const start = ranges.at(-1)?.end ?? 0
+                    const count = Number(item.getAttribute(countAttribute) ?? 1)
+
+                    return [
+                        ...ranges,
+                        {
+                            label: item.textContent ?? '',
+                            start,
+                            count,
+                            end: start + count,
+                            hasCountAttribute: item.hasAttribute(countAttribute),
+                            isFirstInGroup: item.previousElementSibling === null,
+                        },
+                    ]
+                },
+                [],
+            ),
+        TOC_HEADING_COUNT_ATTRIBUTE,
+    )
+
+const readTocItemBoxes = (page: Page) =>
+    page.locator(TOC_ITEM_SELECTOR).evaluateAll((items) =>
+        items.map((item) => {
+            const rect = item.getBoundingClientRect()
+
+            return {
+                top: rect.top,
+                bottom: rect.bottom,
+                isTopmostAtCenter: document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2) === item,
+            }
+        }),
+    )
+
+const appendLongDocumentAndWaitForFolding = async (page: Page) => {
+    await appendLongDocumentSections(page)
+    const headings = await readArticleHeadings(page)
+    await expect.poll(async () => (await readTocIndicatorRanges(page)).at(-1)?.end).toBe(headings.length)
+    await waitForLayoutFrames(page)
+
+    return headings
+}
+
+test.describe('ScrollbarToc 넘침 포개기', () => {
+    test.describe(`${VIEWPORT.DESKTOP.id} 긴 문서`, () => {
+        applyViewport(VIEWPORT.DESKTOP)
+
+        test('트랙에 다 들어가지 않는 긴 문서에서는 이웃 인디케이터를 포개어 모든 인디케이터가 트랙 안에서 겹치지 않고 누를 수 있다', async ({
+            page,
+        }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            const initialHeadingCount = (await readArticleHeadings(page)).length
+            const headings = await appendLongDocumentAndWaitForFolding(page)
+            expect(headings.length).toBe(initialHeadingCount + LONG_DOCUMENT_HEADING_COUNT)
+
+            const ranges = await readTocIndicatorRanges(page)
+            expect(ranges.length).toBeLessThan(headings.length)
+            expect(ranges.filter((range) => range.count > 1).length).toBeGreaterThan(0)
+            expect(ranges.filter((range) => range.hasCountAttribute === range.count < 2)).toEqual([])
+            expect(ranges.map((range) => range.label)).toEqual(ranges.map((range) => headings[range.start]?.text))
+            expect((await readTocGroupRects(page)).filter((rect) => rect.top < TOC_TRACK_TOP_PX || rect.top >= VIEWPORT.DESKTOP.height)).toEqual([])
+
+            await page.locator(TOC_ITEM_SELECTOR).first().hover()
+            await expect(page.locator(TOC_ITEM_SELECTOR).last()).toHaveCSS('height', TOC_EXPANDED_HEIGHT_PX)
+            const boxes = await readTocItemBoxes(page)
+            expect(boxes.length).toBe(ranges.length)
+            expect(boxes.filter((box) => box.top < TOC_TRACK_TOP_PX || box.bottom > VIEWPORT.DESKTOP.height)).toEqual([])
+            expect(boxes.slice(1).filter((box, index) => box.top < boxes[index].bottom)).toEqual([])
+            expect(boxes.filter((box) => !box.isTopmostAtCenter)).toEqual([])
+        })
+
+        test('포갠 인디케이터를 누르면 포갠 헤딩 중 문서에서 가장 앞선 헤딩으로 이동하고 포갠 헤딩 중 하나가 현재 위치이면 활성이다', async ({
+            page,
+        }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            await appendLongDocumentAndWaitForFolding(page)
+            const targets = await readHeadingScrollTargets(page)
+            const candidates = (await readTocIndicatorRanges(page)).flatMap((range, index) =>
+                range.count > 1 && range.isFirstInGroup && range.start > 0 && targets[range.end - 1].scrollY < targets[range.end - 1].maxScrollY
+                    ? [{ range, index }]
+                    : [],
+            )
+            expect(candidates.length).toBeGreaterThan(0)
+            const { range, index } = candidates[Math.floor(candidates.length / 2)]
+            const firstTarget = targets[range.start]
+            expect(range.label).toBe(firstTarget.text)
+
+            await scrollWindowTo(page, 0)
+            await page.locator(TOC_ITEM_SELECTOR).nth(index).click()
+            await expect.poll(async () => (await readWindowScroll(page)).scrollY).toBe(firstTarget.scrollY)
+            await expectActiveTocItem(page, index)
+
+            await scrollWindowTo(page, targets[range.end - 1].scrollY)
+            await expectActiveTocItem(page, index)
+            await scrollWindowTo(page, firstTarget.scrollY - 1)
+            await expectActiveTocItem(page, index - 1)
+        })
+
+        test('키보드 포커스가 포갠 인디케이터에 있는 채 트랙이 짧아져 다시 포개도 그 인디케이터가 대표하던 헤딩을 품은 인디케이터에 포커스가 남는다', async ({
+            page,
+        }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            const headings = await appendLongDocumentAndWaitForFolding(page)
+            const rangesBefore = await readTocIndicatorRanges(page)
+            const focusedIndex = rangesBefore.findIndex((range) => range.count > 1 && range.start > 0)
+            expect(focusedIndex).toBeGreaterThan(NO_ACTIVE_INDEX)
+            const focusedHeadingIndex = rangesBefore[focusedIndex].start
+            await page.keyboard.press('Tab')
+            await page.locator(TOC_ITEM_SELECTOR).nth(focusedIndex).focus()
+            await markTocItemsReplaced(page)
+
+            await page.setViewportSize({ width: VIEWPORT.DESKTOP.width, height: SHORTER_TRACK_VIEWPORT_HEIGHT_PX })
+
+            await expect(page.locator(`[${REPLACED_ITEM_MARKER_ATTRIBUTE}]`)).toHaveCount(0)
+            await waitForLayoutFrames(page)
+            const rangesAfter = await readTocIndicatorRanges(page)
+            expect(rangesAfter.at(-1)?.end).toBe(headings.length)
+            expect(rangesAfter.length).toBeLessThan(rangesBefore.length)
+            const containingRange = rangesAfter.find((range) => range.start <= focusedHeadingIndex && focusedHeadingIndex < range.end)
+            const focusedItem = await page.evaluate((selector) => {
+                const activeElement = document.activeElement
+
+                return {
+                    isTocItem: activeElement instanceof HTMLElement && activeElement.matches(selector),
+                    label: activeElement?.textContent ?? null,
+                    isFocusVisible: activeElement instanceof HTMLElement && activeElement.matches(':focus-visible'),
+                }
+            }, TOC_ITEM_SELECTOR)
+            expect(focusedItem).toEqual({ isTocItem: true, label: containingRange?.label ?? null, isFocusVisible: true })
         })
     })
 })

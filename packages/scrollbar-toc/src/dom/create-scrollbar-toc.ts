@@ -40,7 +40,8 @@ export type ScrollbarTocOptions = {
      */
     inlineEndOffset?: number
     /**
-     * Expanded item height in px. Items closer than this on the track share a group. Defaults to `16`.
+     * Expanded item height in px. Items closer than this on the track share a group, and the track holds as many expanded items as fit
+     * before neighbors fold. Defaults to `16`.
      */
     buttonHeight?: number
     /**
@@ -75,6 +76,8 @@ const readMaxScrollY = () => resolveMaxScrollY(document.documentElement.scrollHe
  * Draws a scrollbar-style table of contents for the headings inside `container`: short fixed bars at the inline end of the viewport,
  * placed where each heading sits in the document. Pressing a bar scrolls to its heading as measured at that moment, and the bar of the
  * heading under the scroll offset carries `data-active='true'` and `aria-current='location'`.
+ * When the expanded bars cannot fit on the track, neighboring bars fold into one bar that stands for its first heading in document order,
+ * carries `data-heading-count` with the number of folded headings and is active while any of them is.
  * The indicator follows size changes of the container, the root element and `body`, content changes of the container and window resizes,
  * redrawing once per animation frame. Pass a resolver as `container` when the container element can change while the indicator lives.
  * Call `destroy` when the indicator leaves the page. Browser only; importing the module has no side effects.

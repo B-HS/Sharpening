@@ -237,7 +237,7 @@ describe('@sharpning/scrollbar-toc tarball', () => {
         expect(imported).toEqual({
             hasDocument: false,
             createType: 'function',
-            groups: [{ top: 450, itemIndexes: [0] }],
+            groups: [{ top: 450, items: [[0]] }],
             target: 1156,
             selector: 'h2',
             active: 'a',

@@ -7,6 +7,10 @@ import { useDomEnvironment } from './support/dom-environment'
 useDomEnvironment()
 
 const LONG_LABEL_LENGTH = 1000
+const UNFOLDED_TITLE_GROUP_HTML =
+    '<div data-slot="scrollbar-toc-group" style="position: fixed; top: 57.6px; right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;"><button type="button" data-bscroll-toc="true" data-heading-level="1">Title</button></div>'
+const UNFOLDED_INSTALL_USAGE_GROUP_HTML =
+    '<div data-slot="scrollbar-toc-group" style="position: fixed; top: 260.1px; right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;"><button type="button" data-bscroll-toc="true" data-heading-level="2">Install</button><button type="button" data-bscroll-toc="true" data-heading-level="3">Usage</button></div>'
 
 const createHeading = (level: TocHeading['level'], label: string) => {
     const element = document.createElement(`h${level}`)
@@ -23,8 +27,8 @@ describe('인디케이터 DOM 계약', () => {
         const headings = [createHeading(2, 'Install'), createHeading(3, 'Usage'), createHeading(2, 'API')]
         const { groupElements, entries } = render(
             [
-                { top: 52, itemIndexes: [0, 1] },
-                { top: 300.5, itemIndexes: [2] },
+                { top: 52, items: [[0], [1]] },
+                { top: 300.5, items: [[2]] },
             ],
             headings,
         )
@@ -40,7 +44,7 @@ describe('인디케이터 DOM 계약', () => {
     })
 
     test('항목은 type=button 이고 data-bscroll-toc 와 data-heading-level 을 가진다', () => {
-        const { entries } = render([{ top: 52, itemIndexes: [0, 1] }], [createHeading(1, 'Title'), createHeading(6, 'Note')])
+        const { entries } = render([{ top: 52, items: [[0], [1]] }], [createHeading(1, 'Title'), createHeading(6, 'Note')])
 
         expect(
             entries.map(({ button }) => ({
@@ -56,7 +60,7 @@ describe('인디케이터 DOM 계약', () => {
     })
 
     test('묶음은 세로로 4px 간격을 두고 쌓이며 지정한 top 에 고정된다', () => {
-        const [group] = render([{ top: 300.5, itemIndexes: [0] }], [createHeading(2, 'API')]).groupElements
+        const [group] = render([{ top: 300.5, items: [[0]] }], [createHeading(2, 'API')]).groupElements
 
         expect({
             position: group?.style.position,
@@ -69,25 +73,22 @@ describe('인디케이터 DOM 계약', () => {
     })
 
     test('왼쪽에서 오른쪽으로 쓰는 문서에서는 오른쪽 끝에서 inlineEndOffset 만큼 띄운다', () => {
-        const [group] = render([{ top: 52, itemIndexes: [0] }], [createHeading(2, 'A')], { inlineEndOffset: 20 }).groupElements
-        const [negative] = render([{ top: 52, itemIndexes: [0] }], [createHeading(2, 'A')], { inlineEndOffset: -20 }).groupElements
+        const [group] = render([{ top: 52, items: [[0]] }], [createHeading(2, 'A')], { inlineEndOffset: 20 }).groupElements
+        const [negative] = render([{ top: 52, items: [[0]] }], [createHeading(2, 'A')], { inlineEndOffset: -20 }).groupElements
 
         expect({ right: group?.style.right, left: group?.style.left }).toEqual({ right: '20px', left: '' })
         expect(negative?.style.right).toBe('-20px')
     })
 
     test('오른쪽에서 왼쪽으로 쓰는 문서에서는 왼쪽 끝에서 띄운다', () => {
-        const [group] = render([{ top: 52, itemIndexes: [0] }], [createHeading(2, 'A')], { inlineEndOffset: 8, isRightToLeft: true }).groupElements
+        const [group] = render([{ top: 52, items: [[0]] }], [createHeading(2, 'A')], { inlineEndOffset: 8, isRightToLeft: true }).groupElements
 
         expect({ right: group?.style.right, left: group?.style.left }).toEqual({ right: '', left: '8px' })
     })
 
     test('라벨은 HTML 로 해석하지 않은 텍스트이고 길이를 자르지 않는다', () => {
         const longLabel = 'A'.repeat(LONG_LABEL_LENGTH)
-        const { entries } = render(
-            [{ top: 52, itemIndexes: [0, 1] }],
-            [createHeading(2, '<script>alert("xss")</script>'), createHeading(2, longLabel)],
-        )
+        const { entries } = render([{ top: 52, items: [[0], [1]] }], [createHeading(2, '<script>alert("xss")</script>'), createHeading(2, longLabel)])
 
         expect(entries.map(({ button }) => ({ text: button.textContent, childElementCount: button.childElementCount }))).toEqual([
             { text: '<script>alert("xss")</script>', childElementCount: 0 },
@@ -98,7 +99,7 @@ describe('인디케이터 DOM 계약', () => {
     test('항목을 누를 때마다 그 헤딩 요소로 onNavigate 를 부른다', () => {
         const onNavigate = mock((_heading: HTMLElement) => undefined)
         const headings = [createHeading(2, 'A'), createHeading(2, 'B')]
-        const { entries } = render([{ top: 52, itemIndexes: [0, 1] }], headings, { onNavigate })
+        const { entries } = render([{ top: 52, items: [[0], [1]] }], headings, { onNavigate })
 
         entries[1]?.button.click()
         entries[1]?.button.click()
@@ -109,5 +110,80 @@ describe('인디케이터 DOM 계약', () => {
 
     test('묶음이 없으면 요소와 항목을 만들지 않는다', () => {
         expect(render([], [createHeading(2, 'A')])).toEqual({ groupElements: [], entries: [] })
+    })
+
+    test('포개지 않은 항목의 DOM 은 포개기 도입 전과 같은 마크업이다', () => {
+        const { groupElements } = render(
+            [
+                { top: 57.6, items: [[0]] },
+                { top: 260.1, items: [[1], [2]] },
+            ],
+            [createHeading(1, 'Title'), createHeading(2, 'Install'), createHeading(3, 'Usage')],
+        )
+
+        expect(groupElements.map((group) => group.outerHTML)).toEqual([UNFOLDED_TITLE_GROUP_HTML, UNFOLDED_INSTALL_USAGE_GROUP_HTML])
+    })
+})
+
+describe('포갠 인디케이터', () => {
+    const createFoldedHeadings = () => [createHeading(2, 'Install'), createHeading(3, 'Usage'), createHeading(2, 'API'), createHeading(2, 'FAQ')]
+
+    test('포갠 항목은 버튼 하나이고 문서에서 가장 앞선 헤딩의 라벨 · 수준과 포갠 헤딩 수 data-heading-count 를 가진다', () => {
+        const { groupElements } = render(
+            [
+                { top: 52, items: [[0, 1, 2]] },
+                { top: 300, items: [[3]] },
+            ],
+            createFoldedHeadings(),
+        )
+
+        expect(
+            groupElements.map((group) =>
+                Array.from(group.children).map((item) => ({
+                    label: item.textContent,
+                    level: item.getAttribute('data-heading-level'),
+                    headingCount: item.getAttribute('data-heading-count'),
+                })),
+            ),
+        ).toEqual([[{ label: 'Install', level: '2', headingCount: '3' }], [{ label: 'FAQ', level: '2', headingCount: null }]])
+    })
+
+    test('포갠 항목의 대표는 트랙 순서가 아니라 문서 순서로 가장 앞선 헤딩이다', () => {
+        const { groupElements } = render([{ top: 52, items: [[1, 3]] }], createFoldedHeadings())
+
+        expect(groupElements[0]?.textContent).toBe('Usage')
+    })
+
+    test('포갠 헤딩마다 같은 버튼을 가리키는 항목을 문서 순서로 돌려준다', () => {
+        const { groupElements, entries } = render(
+            [
+                { top: 52, items: [[0, 2]] },
+                { top: 300, items: [[1], [3]] },
+            ],
+            createFoldedHeadings(),
+        )
+        const buttons = groupElements.flatMap((group) => Array.from(group.children))
+
+        expect(entries.map((entry) => ({ label: entry.heading.label, buttonIndex: buttons.indexOf(entry.button) }))).toEqual([
+            { label: 'Install', buttonIndex: 0 },
+            { label: 'Usage', buttonIndex: 1 },
+            { label: 'API', buttonIndex: 0 },
+            { label: 'FAQ', buttonIndex: 2 },
+        ])
+    })
+
+    test('포갠 버튼을 누르면 문서에서 가장 앞선 헤딩으로 onNavigate 를 부른다', () => {
+        const onNavigate = mock((_heading: HTMLElement) => undefined)
+        const headings = createFoldedHeadings()
+        const { groupElements } = render([{ top: 52, items: [[1, 2, 3]] }], headings, { onNavigate })
+        const [button] = Array.from(groupElements[0]?.children ?? [])
+
+        if (!(button instanceof HTMLButtonElement)) {
+            throw new Error('포갠 버튼이 없습니다')
+        }
+
+        button.click()
+
+        expect(onNavigate.mock.calls.map(([heading]) => heading)).toEqual([headings[1]?.element])
     })
 })

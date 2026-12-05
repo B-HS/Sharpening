@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { GROUP_ITEM_GAP_PX, layoutTrack, TRACK_INSET_PX, type TrackLayoutInput } from '../src/core/track-layout'
+import { GROUP_ITEM_GAP_PX, layoutTrack, TRACK_INSET_PX, type TrackGroup, type TrackLayoutInput } from '../src/core/track-layout'
 
 const VIEWPORT_HEIGHT = 900
 const TRACK_BOTTOM = VIEWPORT_HEIGHT - TRACK_INSET_PX
@@ -24,6 +24,11 @@ const layoutOnHalfScaleTrack = (trackTops: readonly number[], overrides: Partial
     })
 
 const readExtent = (itemCount: number, buttonHeight: number) => itemCount * (buttonHeight + GROUP_ITEM_GAP_PX) - GROUP_ITEM_GAP_PX
+
+const toOriginalShape = (groups: readonly TrackGroup[]) =>
+    groups.map(({ top, items }) => ({ top, itemIndexes: items.map((item) => (item.length === 1 ? item[0] : item)) }))
+
+const readItemHeadingIndexes = (groups: readonly TrackGroup[]) => groups.map((group) => group.items)
 
 const layoutWithOriginalAlgorithm = ({ documentTops, documentHeight, viewportHeight, scrollOffset, buttonHeight }: TrackLayoutInput) => {
     const fixedTops = documentTops.map((top) =>
@@ -67,7 +72,7 @@ describe('트랙 매핑', () => {
             buttonHeight: DEFAULT_BUTTON_HEIGHT,
         })
 
-        expect(groups).toEqual([{ top: 450, itemIndexes: [0] }])
+        expect(groups).toEqual([{ top: 450, items: [[0]] }])
     })
 
     test('항목은 scrollOffset + 8px 보다 위에 놓이지 않는다', () => {
@@ -78,13 +83,13 @@ describe('트랙 매핑', () => {
     })
 
     test('음수 scrollOffset 은 그대로 위치 계산에 쓴다', () => {
-        expect(layoutOnHalfScaleTrack([0], { scrollOffset: -100 })).toEqual([{ top: 50, itemIndexes: [0] }])
+        expect(layoutOnHalfScaleTrack([0], { scrollOffset: -100 })).toEqual([{ top: 50, items: [[0]] }])
     })
 
-    test('scrollOffset 이 뷰포트보다 커도 묶음은 트랙 아래 끝 위에서 시작한다', () => {
+    test('scrollOffset 이 뷰포트보다 커 트랙에 인디케이터 하나도 들어가지 않으면 모든 헤딩을 하나로 포개어 트랙 아래 끝에서 시작한다', () => {
         const groups = layoutOnHalfScaleTrack([0, 400], { scrollOffset: 10000 })
 
-        expect(groups.map((group) => group.top)).toEqual([HALF_SCALE_TRACK_BOTTOM])
+        expect(groups).toEqual([{ top: HALF_SCALE_TRACK_BOTTOM, items: [[0, 1]] }])
     })
 
     test('문서가 스크롤되지 않으면 묶음을 만들지 않는다', () => {
@@ -99,28 +104,28 @@ describe('트랙 매핑', () => {
 
 describe('묶음', () => {
     test('트랙 위치가 buttonHeight 보다 가까운 항목은 한 묶음에 문서 순서로 쌓인다', () => {
-        expect(layoutOnHalfScaleTrack([50, 55])).toEqual([{ top: 50, itemIndexes: [0, 1] }])
-        expect(layoutOnHalfScaleTrack([50, 55, 60])).toEqual([{ top: 50, itemIndexes: [0, 1, 2] }])
+        expect(layoutOnHalfScaleTrack([50, 55])).toEqual([{ top: 50, items: [[0], [1]] }])
+        expect(layoutOnHalfScaleTrack([50, 55, 60])).toEqual([{ top: 50, items: [[0], [1], [2]] }])
     })
 
     test('차이가 buttonHeight 보다 작으면 같은 묶음, 넘으면 다른 묶음이다', () => {
-        expect(layoutOnHalfScaleTrack([50, 65]).map((group) => group.itemIndexes)).toEqual([[0, 1]])
-        expect(layoutOnHalfScaleTrack([50, 80.1]).map((group) => group.itemIndexes)).toEqual([[0], [1]])
+        expect(readItemHeadingIndexes(layoutOnHalfScaleTrack([50, 65]))).toEqual([[[0], [1]]])
+        expect(readItemHeadingIndexes(layoutOnHalfScaleTrack([50, 80.1]))).toEqual([[[0]], [[1]]])
     })
 
     test('가까운 항목과 먼 항목이 섞이면 가까운 것끼리만 묶는다', () => {
-        expect(layoutOnHalfScaleTrack([50, 150, 155, 300]).map((group) => group.itemIndexes)).toEqual([[0], [1, 2], [3]])
+        expect(readItemHeadingIndexes(layoutOnHalfScaleTrack([50, 150, 155, 300]))).toEqual([[[0]], [[1], [2]], [[3]]])
     })
 
     test('buttonHeight 를 바꾸면 묶음 기준이 따라 바뀐다', () => {
-        expect(layoutOnHalfScaleTrack([50, 65], { buttonHeight: 20 }).map((group) => group.itemIndexes)).toEqual([[0, 1]])
-        expect(layoutOnHalfScaleTrack([50, 65], { buttonHeight: 10 }).map((group) => group.itemIndexes)).toEqual([[0], [1]])
+        expect(readItemHeadingIndexes(layoutOnHalfScaleTrack([50, 65], { buttonHeight: 20 }))).toEqual([[[0], [1]]])
+        expect(readItemHeadingIndexes(layoutOnHalfScaleTrack([50, 65], { buttonHeight: 10 }))).toEqual([[[0]], [[1]]])
     })
 
     test('buttonHeight 0 도 기본값으로 덮지 않고 그대로 쓴다', () => {
         expect(layoutOnHalfScaleTrack([50, 58], { buttonHeight: 0 })).toEqual([
-            { top: 50, itemIndexes: [0] },
-            { top: 58, itemIndexes: [1] },
+            { top: 50, items: [[0]] },
+            { top: 58, items: [[1]] },
         ])
     })
 
@@ -129,8 +134,8 @@ describe('묶음', () => {
         const groups = layoutOnHalfScaleTrack([100, 110, 135], { buttonHeight })
 
         expect(groups).toEqual([
-            { top: 100, itemIndexes: [0, 1] },
-            { top: 100 + readExtent(2, buttonHeight) + buttonHeight, itemIndexes: [2] },
+            { top: 100, items: [[0], [1]] },
+            { top: 100 + readExtent(2, buttonHeight) + buttonHeight, items: [[2]] },
         ])
         expect(layoutOnHalfScaleTrack([50, 100], { buttonHeight: 30 })[1]?.top).toBe(50 + readExtent(1, 30) + 30)
     })
@@ -138,7 +143,7 @@ describe('묶음', () => {
     test('모든 헤딩은 정확히 한 묶음에 들어간다', () => {
         const trackTops = Array.from({ length: 60 }, (_, index) => 20 + ((index * 37) % 800))
         const indexes = layoutOnHalfScaleTrack(trackTops, { buttonHeight: 22 })
-            .flatMap((group) => group.itemIndexes)
+            .flatMap((group) => group.items.flat())
             .sort((left, right) => left - right)
 
         expect(indexes).toEqual(trackTops.map((_, index) => index))
@@ -163,30 +168,18 @@ describe('트랙 상하한', () => {
         const groups = layoutOnHalfScaleTrack([600, 990, 1000])
 
         expect(groups).toEqual([
-            { top: 600, itemIndexes: [0] },
-            { top: HALF_SCALE_TRACK_BOTTOM - readExtent(2, DEFAULT_BUTTON_HEIGHT), itemIndexes: [1, 2] },
+            { top: 600, items: [[0]] },
+            { top: HALF_SCALE_TRACK_BOTTOM - readExtent(2, DEFAULT_BUTTON_HEIGHT), items: [[1], [2]] },
         ])
 
         const crowded = layoutOnHalfScaleTrack([950, 990, 1000])
         expect(crowded).toEqual([
             {
                 top: HALF_SCALE_TRACK_BOTTOM - readExtent(2, DEFAULT_BUTTON_HEIGHT) - DEFAULT_BUTTON_HEIGHT - readExtent(1, DEFAULT_BUTTON_HEIGHT),
-                itemIndexes: [0],
+                items: [[0]],
             },
-            { top: HALF_SCALE_TRACK_BOTTOM - readExtent(2, DEFAULT_BUTTON_HEIGHT), itemIndexes: [1, 2] },
+            { top: HALF_SCALE_TRACK_BOTTOM - readExtent(2, DEFAULT_BUTTON_HEIGHT), items: [[1], [2]] },
         ])
-    })
-
-    test('펼친 묶음이 트랙에 다 들어가지 않으면 위 끝이 이겨 앞 묶음들이 트랙 위 끝에 겹친다', () => {
-        const groups = layoutOnHalfScaleTrack(
-            Array.from({ length: 40 }, (_, index) => 100 + index * 20),
-            { buttonHeight: 22 },
-        )
-        const trackTop = TRACK_INSET_PX
-
-        expect(groups.filter((group) => group.top === trackTop).length).toBeGreaterThan(1)
-        expect(groups.filter((group) => group.top < trackTop || group.top > HALF_SCALE_TRACK_BOTTOM)).toEqual([])
-        expect(groups.map((group) => group.top)).toEqual([...groups.map((group) => group.top)].sort((left, right) => left - right))
     })
 
     test('마지막 묶음이 펼친 높이로 뷰포트 아래 끝 8px 안쪽에 걸쳐도 뷰포트 안에서 끝나면 당기지 않는다', () => {
@@ -197,7 +190,7 @@ describe('트랙 상하한', () => {
             scrollOffset: SCROLL_OFFSET,
             buttonHeight: 22,
         }
-        const lastGroup = layoutTrack(input).at(-1)
+        const lastGroup = toOriginalShape(layoutTrack(input)).at(-1)
 
         expect(lastGroup).toEqual(layoutWithOriginalAlgorithm(input).at(-1))
         expect(lastGroup?.top).toBe(((19500 - SCROLL_OFFSET) / 20000) * VIEWPORT_HEIGHT)
@@ -206,7 +199,7 @@ describe('트랙 상하한', () => {
     test('마지막 묶음이 펼친 높이로 뷰포트 아래 끝을 넘으면 아래 끝 8px 위에서 끝나게 당긴다', () => {
         const groups = layoutOnHalfScaleTrack([1009], { buttonHeight: 22 })
 
-        expect(groups).toEqual([{ top: HALF_SCALE_TRACK_BOTTOM - 22, itemIndexes: [0] }])
+        expect(groups).toEqual([{ top: HALF_SCALE_TRACK_BOTTOM - 22, items: [[0]] }])
     })
 
     test('뷰포트 안에 들어오는 배치는 원래 알고리즘과 같은 값을 낸다', () => {
@@ -235,6 +228,148 @@ describe('트랙 상하한', () => {
         })
 
         expect(fittingCases.length).toBeGreaterThan(REFERENCE_CASE_COUNT / 2)
-        expect(fittingCases.filter((input) => !Bun.deepEquals(layoutTrack(input), layoutWithOriginalAlgorithm(input)))).toEqual([])
+        expect(fittingCases.filter((input) => !Bun.deepEquals(toOriginalShape(layoutTrack(input)), layoutWithOriginalAlgorithm(input)))).toEqual([])
+    })
+})
+
+const SMALL_VIEWPORT_HEIGHT = 100
+const LONG_DOCUMENT_HEADING_COUNT = 200
+const LONG_DOCUMENT_FIRST_TOP = 444
+const LONG_DOCUMENT_SECTION_HEIGHT = 320
+const LONG_DOCUMENT_HEIGHT = 72000
+const LONG_DOCUMENT_BUTTON_HEIGHT = 22
+const OVERFLOW_CASE_COUNT = 300
+const OVERFLOW_SEED = 20261206
+const OVERFLOW_MIN_HEADING_COUNT = 30
+const OVERFLOW_MAX_EXTRA_HEADING_COUNT = 270
+const EVEN_DOCUMENT_HEADING_COUNT = 64
+const EVEN_DOCUMENT_FIRST_TOP = 3000
+const EVEN_DOCUMENT_TRAILING_HEIGHT = 900
+const EVEN_DOCUMENT_QUADRUPLE_ITEM_COUNT = 13
+const EVEN_DOCUMENT_DOUBLE_ITEM_COUNT = 6
+
+const layoutOnSmallTrack = (trackTops: readonly number[]) =>
+    layoutTrack({
+        documentTops: trackTops.map((top) => top * 2),
+        documentHeight: SMALL_VIEWPORT_HEIGHT * 2,
+        viewportHeight: SMALL_VIEWPORT_HEIGHT,
+        scrollOffset: 0,
+        buttonHeight: DEFAULT_BUTTON_HEIGHT,
+    })
+
+const readPlacementViolations = (groups: readonly TrackGroup[], { documentTops, viewportHeight, scrollOffset, buttonHeight }: TrackLayoutInput) => {
+    const trackTop = scrollOffset + TRACK_INSET_PX
+    const sortHeadingIndexes = (indexes: readonly number[]) => [...indexes].sort((left, right) => left - right)
+    const headingIndexes = sortHeadingIndexes(groups.flatMap((group) => group.items.flat()))
+    const hasEveryHeadingOnce = Bun.deepEquals(
+        headingIndexes,
+        documentTops.map((_, index) => index),
+    )
+    const unorderedItems = groups.flatMap((group) => group.items.filter((item) => !Bun.deepEquals(item, sortHeadingIndexes(item))))
+    const extents = groups.map((group) => ({ top: group.top, bottom: group.top + readExtent(group.items.length, buttonHeight) }))
+
+    return [
+        ...(hasEveryHeadingOnce ? [] : ['모든 헤딩이 정확히 한 항목에 들어가지 않음']),
+        ...unorderedItems.map((item) => `문서 순서가 아닌 항목 ${item.join(',')}`),
+        ...extents.filter((extent) => extent.top < trackTop).map((extent) => `트랙 위 끝을 넘는 묶음 top ${extent.top}`),
+        ...extents.filter((extent) => extent.bottom > viewportHeight).map((extent) => `뷰포트 아래 끝을 넘는 묶음 bottom ${extent.bottom}`),
+        ...extents.slice(1).flatMap((extent, index) => {
+            const previous = extents[index]
+
+            return previous !== undefined && extent.top < previous.bottom + buttonHeight
+                ? [`간격이 모자란 묶음 ${previous.bottom} -> ${extent.top}`]
+                : []
+        }),
+    ]
+}
+
+describe('트랙 넘침 포개기', () => {
+    test('펼친 묶음이 트랙에 다 들어가지 않으면 트랙 위에서 가장 가까운 이웃 두 항목을 하나로 포개고 다 들어가면 멈춘다', () => {
+        expect(layoutOnSmallTrack([10, 30, 40, 70])).toEqual([
+            { top: 10, items: [[0]] },
+            { top: 42, items: [[1, 2]] },
+            { top: 74, items: [[3]] },
+        ])
+    })
+
+    test('가장 가까운 이웃의 거리가 같으면 문서 앞쪽 쌍을 먼저 포갠다', () => {
+        expect(layoutOnSmallTrack([10, 30, 50, 70])).toEqual([
+            { top: 10, items: [[0, 1]] },
+            { top: 50, items: [[2]] },
+            { top: 82, items: [[3]] },
+        ])
+    })
+
+    test('다 들어갈 때까지 포개기를 반복하고 포갠 항목도 다시 이웃으로 포갠다', () => {
+        expect(layoutOnSmallTrack([10, 30, 40, 70, 90])).toEqual([
+            { top: 10, items: [[0, 1, 2]] },
+            { top: 44, items: [[3]] },
+            { top: 76, items: [[4]] },
+        ])
+    })
+
+    test('문서에서 같은 간격의 헤딩은 트랙 위치의 소수 계산 오차와 상관없이 문서 앞쪽부터 고르게 포갠다', () => {
+        const groups = layoutTrack({
+            documentTops: Array.from(
+                { length: EVEN_DOCUMENT_HEADING_COUNT },
+                (_, index) => EVEN_DOCUMENT_FIRST_TOP + index * LONG_DOCUMENT_SECTION_HEIGHT,
+            ),
+            documentHeight: EVEN_DOCUMENT_FIRST_TOP + EVEN_DOCUMENT_HEADING_COUNT * LONG_DOCUMENT_SECTION_HEIGHT + EVEN_DOCUMENT_TRAILING_HEIGHT,
+            viewportHeight: VIEWPORT_HEIGHT,
+            scrollOffset: SCROLL_OFFSET,
+            buttonHeight: LONG_DOCUMENT_BUTTON_HEIGHT,
+        })
+
+        expect(groups.flatMap((group) => group.items.map((item) => item.length))).toEqual([
+            ...Array.from({ length: EVEN_DOCUMENT_QUADRUPLE_ITEM_COUNT }, () => 4),
+            ...Array.from({ length: EVEN_DOCUMENT_DOUBLE_ITEM_COUNT }, () => 2),
+        ])
+    })
+
+    test('트랙 순서와 문서 순서가 다르면 거리가 같은 쌍 중 문서에서 더 앞선 헤딩을 품은 쌍을 포개고 포갠 항목은 그 헤딩 자리에 놓인다', () => {
+        expect(layoutOnSmallTrack([50, 10, 30, 70])).toEqual([
+            { top: 10, items: [[1]] },
+            { top: 50, items: [[0, 2]] },
+            { top: 82, items: [[3]] },
+        ])
+    })
+
+    test('뷰포트 900px 에 h2 200개인 긴 문서에서 포갠 묶음은 겹치지 않고 모두 트랙 안에 들어간다', () => {
+        const input = {
+            documentTops: Array.from(
+                { length: LONG_DOCUMENT_HEADING_COUNT },
+                (_, index) => LONG_DOCUMENT_FIRST_TOP + index * LONG_DOCUMENT_SECTION_HEIGHT,
+            ),
+            documentHeight: LONG_DOCUMENT_HEIGHT,
+            viewportHeight: VIEWPORT_HEIGHT,
+            scrollOffset: SCROLL_OFFSET,
+            buttonHeight: LONG_DOCUMENT_BUTTON_HEIGHT,
+        }
+        const groups = layoutTrack(input)
+        const items = groups.flatMap((group) => group.items)
+
+        expect(readPlacementViolations(groups, input)).toEqual([])
+        expect(items.some((item) => item.length > 1)).toBe(true)
+        expect(items.filter((item, index) => item[0] !== (items[index - 1]?.at(-1) ?? -1) + 1)).toEqual([])
+    })
+
+    test('무작위로 넘치는 문서에서도 모든 헤딩이 한 번씩 들어가고 묶음은 겹치지 않으며 트랙 안에 있다', () => {
+        const random = createSeededRandom(OVERFLOW_SEED)
+        const buttonHeights = [16, 22, 30]
+        const cases = Array.from({ length: OVERFLOW_CASE_COUNT }, () => {
+            const itemCount = OVERFLOW_MIN_HEADING_COUNT + Math.floor(random() * OVERFLOW_MAX_EXTRA_HEADING_COUNT)
+
+            return {
+                documentTops: Array.from({ length: itemCount }, () => Math.floor(random() * HALF_SCALE_VIEWPORT_HEIGHT) * 2),
+                documentHeight: HALF_SCALE_VIEWPORT_HEIGHT * 2,
+                viewportHeight: HALF_SCALE_VIEWPORT_HEIGHT,
+                scrollOffset: 0,
+                buttonHeight: buttonHeights[Math.floor(random() * buttonHeights.length)] ?? DEFAULT_BUTTON_HEIGHT,
+            }
+        })
+        const foldedCases = cases.filter((input) => layoutTrack(input).some((group) => group.items.some((item) => item.length > 1)))
+
+        expect(foldedCases.length).toBeGreaterThan(OVERFLOW_CASE_COUNT / 2)
+        expect(cases.flatMap((input) => readPlacementViolations(layoutTrack(input), input))).toEqual([])
     })
 })

@@ -27,6 +27,44 @@ const ARTICLE = [
     { tag: 'h2', text: 'Install', documentTop: 1200 },
     { tag: 'h3', text: 'Usage', documentTop: 2400 },
 ] as const
+const HEADING_COUNT_ATTRIBUTE = 'data-heading-count'
+const FOLDED_HEADING_COUNT = 60
+const FOLDED_FIRST_TOP_PX = 100
+const FOLDED_SECTION_HEIGHT_PX = 60
+const FOLDED_BUTTON_HEIGHT_PX = 22
+const FOLDED_ARTICLE = Array.from({ length: FOLDED_HEADING_COUNT }, (_, index) => ({
+    text: `Section ${index}`,
+    documentTop: FOLDED_FIRST_TOP_PX + index * FOLDED_SECTION_HEIGHT_PX,
+}))
+const FOCUSED_FOLD_HEADING_INDEX = 22
+const REFOLDED_DOCUMENT_HEIGHT_PX = 6000
+const FITTING_MARKUP_ARTICLE = [
+    { tag: 'h1', text: 'Title', documentTop: 300 },
+    { tag: 'h2', text: 'Install', documentTop: 1200 },
+    { tag: 'h3', text: 'Usage', documentTop: 1210 },
+    { tag: 'h2', text: 'API', documentTop: 2400 },
+]
+const FITTING_MARKUP_GROUPS_HTML = [
+    '<div data-slot="scrollbar-toc-group" style="position: fixed; top: 57.6px; right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;"><button type="button" data-bscroll-toc="true" data-heading-level="1">Title</button></div>',
+    '<div data-slot="scrollbar-toc-group" style="position: fixed; top: 260.1px; right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;"><button type="button" data-bscroll-toc="true" data-heading-level="2">Install</button><button type="button" data-bscroll-toc="true" data-heading-level="3">Usage</button></div>',
+    '<div data-slot="scrollbar-toc-group" style="position: fixed; top: 530.1px; right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;"><button type="button" data-bscroll-toc="true" data-heading-level="2">API</button></div>',
+]
+
+type IndicatorRange = {
+    item: HTMLElement
+    label: string
+    start: number
+    count: number
+    end: number
+}
+
+const readIndicatorRanges = () =>
+    Array.from(document.querySelectorAll<HTMLElement>(ITEM_SELECTOR)).reduce<IndicatorRange[]>((ranges, item) => {
+        const start = ranges.at(-1)?.end ?? 0
+        const count = Number(item.getAttribute(HEADING_COUNT_ATTRIBUTE) ?? 1)
+
+        return [...ranges, { item, label: item.textContent, start, count, end: start + count }]
+    }, [])
 
 const controllers: ScrollbarTocController[] = []
 
@@ -377,9 +415,123 @@ describe('배치', () => {
             buttonHeight: 22,
         })
         const tops = Array.from(document.querySelectorAll(GROUP_SELECTOR)).map(readGroupTop)
+        const ranges = readIndicatorRanges()
 
-        expect(document.querySelectorAll(ITEM_SELECTOR).length).toBe(200)
+        expect(ranges.length).toBeLessThan(200)
+        expect(ranges.reduce((headingCount, range) => headingCount + range.count, 0)).toBe(200)
         expect(tops.filter((top) => !(top >= SCROLL_OFFSET + TRACK_INSET_PX && top <= VIEWPORT_HEIGHT_PX - TRACK_INSET_PX))).toEqual([])
+    })
+
+    test('다 들어가는 문서의 인디케이터 마크업은 포개기 도입 전과 같다', () => {
+        setDocumentHeight(DOCUMENT_HEIGHT_PX)
+        create(mountArticle(FITTING_MARKUP_ARTICLE).article, { scrollOffset: SCROLL_OFFSET, inlineEndOffset: 8, buttonHeight: 22 })
+
+        expect(Array.from(document.querySelectorAll(GROUP_SELECTOR)).map((group) => group.outerHTML)).toEqual(FITTING_MARKUP_GROUPS_HTML)
+    })
+})
+
+describe('포갠 인디케이터', () => {
+    const mountFoldedArticle = () => {
+        setDocumentHeight(DOCUMENT_HEIGHT_PX)
+        const { article } = mountArticle(FOLDED_ARTICLE)
+
+        return create(article, { scrollOffset: SCROLL_OFFSET, buttonHeight: FOLDED_BUTTON_HEIGHT_PX })
+    }
+
+    const readUnclampedFoldedTarget = (headingIndex: number) => {
+        const heading = FOLDED_ARTICLE[headingIndex]
+
+        if (heading === undefined) {
+            throw new Error(`${headingIndex}번 헤딩이 없습니다`)
+        }
+
+        return Math.floor(heading.documentTop - SCROLL_OFFSET)
+    }
+
+    const readFoldedTarget = (headingIndex: number) => Math.min(readUnclampedFoldedTarget(headingIndex), MAX_SCROLL_Y)
+
+    const findFoldedRange = (isWanted: (range: IndicatorRange) => boolean) => {
+        const range = readIndicatorRanges().find((candidate) => candidate.count > 1 && isWanted(candidate))
+
+        if (range === undefined) {
+            throw new Error('조건에 맞는 포갠 인디케이터가 없습니다')
+        }
+
+        return range
+    }
+
+    test('트랙에 다 들어가지 않으면 이웃 헤딩을 포갠 버튼이 문서에서 가장 앞선 헤딩의 라벨을 갖고 data-heading-count 의 합이 헤딩 수다', () => {
+        mountFoldedArticle()
+        const ranges = readIndicatorRanges()
+
+        expect(ranges.length).toBeLessThan(FOLDED_ARTICLE.length)
+        expect(ranges.filter((range) => range.count > 1).length).toBeGreaterThan(0)
+        expect(ranges.filter((range) => range.item.hasAttribute(HEADING_COUNT_ATTRIBUTE) === range.count < 2)).toEqual([])
+        expect(ranges.map((range) => range.label)).toEqual(ranges.map((range) => FOLDED_ARTICLE[range.start]?.text))
+        expect(ranges.at(-1)?.end).toBe(FOLDED_ARTICLE.length)
+    })
+
+    test('포갠 버튼을 누르면 문서에서 가장 앞선 헤딩으로 이동하고 그 버튼이 활성이다', async () => {
+        mountFoldedArticle()
+        const range = findFoldedRange((candidate) => candidate.start > 0 && readFoldedTarget(candidate.end - 1) < MAX_SCROLL_Y)
+        const scrolls = recordWindowScrolls()
+        range.item.click()
+        scrolls.restore()
+        await scrollWindowTo(readFoldedTarget(range.start))
+
+        expect(scrolls.readOptions().map((options) => options.top)).toEqual([readFoldedTarget(range.start)])
+        expect(readActiveLabels()).toEqual([range.label])
+    })
+
+    test('포갠 헤딩 중 대표가 아닌 헤딩이 현재 위치여도 포갠 버튼이 활성이다', async () => {
+        mountFoldedArticle()
+        const range = findFoldedRange((candidate) => candidate.start > 0 && readFoldedTarget(candidate.end - 1) < MAX_SCROLL_Y)
+
+        await scrollWindowTo(readFoldedTarget(range.end - 1))
+        expect(readActiveLabels()).toEqual([range.label])
+        expect(document.querySelectorAll('[data-active], [aria-current]').length).toBe(1)
+
+        await scrollWindowTo(readFoldedTarget(range.start) - 1)
+        expect(readActiveLabels()).not.toContain(range.label)
+    })
+
+    test('닿지 못하는 헤딩이 대표인 포갠 버튼을 누르면 문서 끝에서 마지막 헤딩 대신 그 버튼이 활성이다', async () => {
+        mountFoldedArticle()
+        const range = findFoldedRange(
+            (candidate) => readUnclampedFoldedTarget(candidate.start) > MAX_SCROLL_Y && candidate.end < FOLDED_ARTICLE.length,
+        )
+        const lastRange = readIndicatorRanges().at(-1)
+
+        if (lastRange === undefined) {
+            throw new Error('인디케이터가 없습니다')
+        }
+
+        const scrolls = recordWindowScrolls()
+        range.item.click()
+        scrolls.restore()
+        await scrollWindowTo(MAX_SCROLL_Y)
+        expect(readActiveLabels()).toEqual([range.label])
+
+        await scrollWindowTo(MAX_SCROLL_Y - 1)
+        await scrollWindowTo(MAX_SCROLL_Y)
+        expect(readActiveLabels()).toEqual([lastRange.label])
+    })
+
+    test('포커스가 있던 포갠 버튼은 다시 그려 포갠 묶음이 바뀌어도 그 버튼이 대표하던 헤딩을 품은 새 버튼으로 포커스를 옮긴다', () => {
+        const controller = mountFoldedArticle()
+        const focusedRange = findFoldedRange((candidate) => candidate.start === FOCUSED_FOLD_HEADING_INDEX)
+        focusedRange.item.focus()
+        expect(document.activeElement).toBe(focusedRange.item)
+
+        setDocumentHeight(REFOLDED_DOCUMENT_HEIGHT_PX)
+        controller.refresh()
+        const containingRange = readIndicatorRanges().find(
+            (range) => range.start <= FOCUSED_FOLD_HEADING_INDEX && FOCUSED_FOLD_HEADING_INDEX < range.end,
+        )
+
+        expect(containingRange?.start).toBeLessThan(FOCUSED_FOLD_HEADING_INDEX)
+        expect(document.activeElement).not.toBe(focusedRange.item)
+        expect(document.activeElement).toBe(containingRange?.item ?? null)
     })
 })
 

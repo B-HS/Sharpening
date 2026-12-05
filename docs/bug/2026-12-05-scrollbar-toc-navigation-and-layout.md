@@ -38,7 +38,7 @@
 - `renderGroups`가 현행 DOM 계약을 직접 만듭니다: `div[data-slot='scrollbar-toc-group']` 안의 `button[type='button'][data-bscroll-toc='true'][data-heading-level]`. 쌓임 순서는 `packages/css/components.css`의 `[data-slot='scrollbar-toc-group']` 규칙으로 옮겼습니다.
 - 이동 방식 기본값은 클릭할 때마다 `matchMedia('(prefers-reduced-motion: reduce)')`가 맞으면 `'instant'`, 아니면 `'smooth'`입니다(옵션 `scrollBehavior`로 고정 가능).
 - 모든 기본값을 `??`로 바꿔 `buttonHeight: 0`을 그대로 씁니다.
-- `layoutTrack`이 아래로 민 뒤, 마지막 묶음의 펼친 아래 끝이 뷰포트 아래 끝을 넘으면 뷰포트 아래 끝 `8px` 위에서 끝나도록 당기고 앞 묶음은 간격이 모자랄 때만 따라 올립니다. 마지막으로 `scrollOffset + 8px` 하한을 다시 적용해 모든 묶음이 트랙 안에서 시작합니다. 펼친 묶음이 이미 뷰포트 안에서 끝나는 배치는 예전 계산과 같은 값이라(무작위 입력 2000건 단위 테스트로 비교) 시각 기준 이미지가 바뀌지 않았습니다. 처음에는 당기는 조건을 `뷰포트 높이 - 8px`로 잡아 뷰포트 안에서 끝나던 배치 일부(아래 끝이 `vh - 8` ~ `vh`)까지 바꿨고, 리뷰에서 고쳤습니다(`docs/bug/2026-12-05-scrollbar-toc-migration-review-regressions.md`). 펼친 묶음이 트랙에 다 들어가지 않으면 위 끝이 이겨 앞 묶음들이 겹칩니다(정책 미결).
+- `layoutTrack`이 아래로 민 뒤, 마지막 묶음의 펼친 아래 끝이 뷰포트 아래 끝을 넘으면 뷰포트 아래 끝 `8px` 위에서 끝나도록 당기고 앞 묶음은 간격이 모자랄 때만 따라 올립니다. 마지막으로 `scrollOffset + 8px` 하한을 다시 적용해 모든 묶음이 트랙 안에서 시작합니다. 펼친 묶음이 이미 뷰포트 안에서 끝나는 배치는 예전 계산과 같은 값이라(무작위 입력 2000건 단위 테스트로 비교) 시각 기준 이미지가 바뀌지 않았습니다. 처음에는 당기는 조건을 `뷰포트 높이 - 8px`로 잡아 뷰포트 안에서 끝나던 배치 일부(아래 끝이 `vh - 8` ~ `vh`)까지 바꿨고, 리뷰에서 고쳤습니다(`docs/bug/2026-12-05-scrollbar-toc-migration-review-regressions.md`). 펼친 묶음이 트랙에 다 들어가지 않으면 위 끝이 이겨 앞 묶음들이 겹쳤습니다(정책 미결). 2026-12-05 넘침 포개기로 해결했습니다(`docs/bug/2026-12-05-scrollbar-toc-overflow-overlapping-groups.md`).
 - 트랙 위치 계산의 헤딩 위치는 기준 이미지를 지키려고 예전과 같은 레이아웃 위치(`offsetTop` 합)를 씁니다. 소수 위치는 이동 목표와 활성 판정에 씁니다.
 
 ## 적용 시점

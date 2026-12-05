@@ -90,6 +90,7 @@
 - `ScrollbarToc` 표시 조건: 굵은 포인터(`pointer: coarse`) 기기에서는 폭과 상관없이 CSS로 숨습니다(DOM 유지). `2px` 막대에는 `44px` 터치 영역을 둘 수 없습니다
 - `ScrollbarToc` 문서 끝 기억은 휠 · 터치 · 스크롤 키(`ArrowUp` · `ArrowDown` · `PageUp` · `PageDown` · `Home` · `End` · `Space`) 입력이 오면 지웁니다
 - `ScrollbarToc` 인디케이터 묶음의 `z-index`를 인라인 스타일에서 `packages/css/components.css`의 `[data-slot='scrollbar-toc-group']` 규칙으로 옮겼습니다(값 `var(--sp-z-scroll-indicator)` 그대로)
+- `ScrollbarToc` 넘침 포개기: 펼친 인디케이터가 트랙(`scrollOffset + 8px` ~ 뷰포트 아래 끝)에 다 들어가지 않으면 앞 묶음들이 트랙 위 끝에 겹쳐 가려지던 것을, 트랙 위에서 서로 가장 가까운 이웃 두 항목을 인디케이터 하나로 포개기를 다 들어갈 때까지 반복하도록 바꿨습니다(거리가 같으면 문서 앞쪽 쌍부터). 포갠 인디케이터는 버튼 하나로, 라벨 · 접근성 이름 · `data-heading-level` · 클릭 이동 대상이 포갠 헤딩 중 문서에서 가장 앞선 헤딩의 것이고, 포갠 헤딩 수를 `data-heading-count`로 두며 그중 하나가 현재 위치이면 활성입니다. 다 들어가는 문서는 배치와 DOM이 그대로입니다. 패키지 `core/track-layout`의 `TrackGroup`은 `{ top, itemIndexes }`에서 `{ top, items }`(항목마다 헤딩 번호 목록)로 바뀌었습니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md` 결정 4, `docs/bug/2026-12-05-scrollbar-toc-overflow-overlapping-groups.md`)
 - `bun run pack:packages` · `bun run test:consumer`가 `.tgz` 4개(`@sharpning/scrollbar-toc` 포함)를 만들고 설치합니다. 루트 `typecheck`와 `scripts/verify-system.ts` 검사 대상에 `packages/scrollbar-toc`를 넣고, 컴포넌트 문서 데모의 허용 import 에서 `@sharpning/scrollbar-toc`를 뺐습니다(`resolveDemoAllowedPackages`)
 
 ### 제거
