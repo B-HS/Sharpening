@@ -1,11 +1,22 @@
 import { mkdir, readdir, readFile, rm, stat } from 'node:fs/promises'
 import path from 'node:path'
+import { isRecord } from './lib/is-record'
 import { readManifestIdentity } from './release'
 
 const ROOT_DIR = path.resolve(import.meta.dir, '..')
-const PACKAGE_DIRS = ['css', 'shadcn', 'native'] as const
+const PACKAGE_DIRS = ['css', 'scrollbar-toc', 'shadcn', 'native'] as const
+const DEPENDENCY_FIELDS = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'] as const
 const TARBALL_EXTENSION = '.tgz'
 const BYTES_PER_KIB = 1024
+
+/**
+ * Package to pack: its directory, manifest name and the names of every package it depends on in any dependency field.
+ */
+export type PackManifest = {
+    directory: string
+    name: string
+    dependencyNames: readonly string[]
+}
 
 /**
  * Default output directory of the packed tarballs (`dist/packages` under the repository root).
@@ -43,6 +54,56 @@ export const formatPackSummary = (tarballs: readonly Pick<PackedTarball, 'name' 
  */
 export const countTarballFiles = async (bytes: Uint8Array) => (await new Bun.Archive(bytes).files()).size
 
+/**
+ * Orders packages into stages so a package is packed only after the packed packages it depends on. Packages of one stage do not depend on each other
+ * and can be packed in parallel. Dependencies outside the given packages are ignored. Throws when the packages depend on each other in a cycle.
+ */
+export const toPackStages = <Manifest extends Pick<PackManifest, 'name' | 'dependencyNames'>>(manifests: readonly Manifest[]) => {
+    const packedNames = new Set(manifests.map((manifest) => manifest.name))
+
+    const buildStages = (remaining: readonly Manifest[], packed: ReadonlySet<string>): Manifest[][] => {
+        if (remaining.length === 0) {
+            return []
+        }
+
+        const ready = remaining.filter((manifest) =>
+            manifest.dependencyNames.every((name) => name === manifest.name || !packedNames.has(name) || packed.has(name)),
+        )
+
+        if (ready.length === 0) {
+            throw new Error(`패키지 의존이 순환합니다: ${remaining.map((manifest) => manifest.name).join(', ')}`)
+        }
+
+        return [
+            ready,
+            ...buildStages(
+                remaining.filter((manifest) => !ready.includes(manifest)),
+                new Set([...packed, ...ready.map((manifest) => manifest.name)]),
+            ),
+        ]
+    }
+
+    return buildStages(manifests, new Set())
+}
+
+/**
+ * Reads the manifests of the packed packages (`packages/css`, `scrollbar-toc`, `shadcn`, `native`).
+ */
+export const readPackManifests = async () =>
+    Promise.all(
+        PACKAGE_DIRS.map(async (packageDir) => {
+            const directory = path.join(ROOT_DIR, 'packages', packageDir)
+            const source = await readFile(path.join(directory, 'package.json'), 'utf8')
+            const parsed: unknown = JSON.parse(source)
+            const dependencyNames = DEPENDENCY_FIELDS.flatMap((field) => {
+                const dependencies = isRecord(parsed) ? parsed[field] : undefined
+                return isRecord(dependencies) ? Object.keys(dependencies) : []
+            })
+
+            return { directory, name: readManifestIdentity(source).name, dependencyNames }
+        }),
+    )
+
 const removeStaleTarballs = async (outputDir: string) => {
     const fileNames = selectTarballFileNames(await readdir(outputDir))
     await Promise.all(fileNames.map((fileName) => rm(path.join(outputDir, fileName), { force: true })))
@@ -66,8 +127,10 @@ const packPackage = async (packageDir: string, outputDir: string) => {
 }
 
 /**
- * Builds and packs `@sharpning/css`, `@sharpning/shadcn` and `@sharpning/native` in parallel into `outputDir` after deleting its previous tarballs.
- * Each package's `prepack` runs its `build` first; the builds write only inside their own package directory.
+ * Builds and packs `@sharpning/css`, `@sharpning/scrollbar-toc`, `@sharpning/shadcn` and `@sharpning/native` into `outputDir` after deleting its previous tarballs.
+ * Each package's `prepack` runs its `build` first, so packages are packed in dependency stages ({@link toPackStages}): a package whose build reads
+ * another package's `dist` (such as `@sharpning/shadcn` type-checking against `@sharpning/scrollbar-toc`) starts only after that package's build finished.
+ * Packages of one stage are packed in parallel; their builds write only inside their own package directory.
  */
 export const packPackages = async (outputDir = PACK_OUTPUT_DIR) => {
     await mkdir(outputDir, { recursive: true })
@@ -76,7 +139,11 @@ export const packPackages = async (outputDir = PACK_OUTPUT_DIR) => {
         console.log(`이전 tarball ${removed.length}개 삭제: ${removed.join(', ')}`)
     }
 
-    const tarballs = await Promise.all(PACKAGE_DIRS.map((packageDir) => packPackage(path.join(ROOT_DIR, 'packages', packageDir), outputDir)))
+    const stages = toPackStages(await readPackManifests())
+    const tarballs = await stages.reduce<Promise<PackedTarball[]>>(
+        async (packed, stage) => [...(await packed), ...(await Promise.all(stage.map((manifest) => packPackage(manifest.directory, outputDir))))],
+        Promise.resolve([]),
+    )
     formatPackSummary(tarballs).forEach((line) => console.log(line))
 
     return tarballs

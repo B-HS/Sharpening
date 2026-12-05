@@ -1,9 +1,10 @@
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { collectFiles } from './lib/collect-files'
 import { isRecord } from './lib/is-record'
 import { collectModuleSpecifiers, fixDistImports, isRelativeSpecifier, rewriteModuleSpecifiers } from './lib/module-specifiers'
+import { readManifestIdentity } from './release'
 
 type SourceRegistryItem = {
     name: string
@@ -67,7 +68,8 @@ export type RegistryBuildOptions = {
 }
 
 const ROOT_DIR = path.resolve(import.meta.dir, '..')
-const PACKAGE_DIR = path.join(ROOT_DIR, 'packages', 'shadcn')
+const PACKAGES_DIR = path.join(ROOT_DIR, 'packages')
+const PACKAGE_DIR = path.join(PACKAGES_DIR, 'shadcn')
 const DIST_DIR = path.join(PACKAGE_DIR, 'dist')
 const REGISTRY_OUTPUT_DIR = path.join(DIST_DIR, 'r')
 const TOKENS_CSS_PATH = path.join(ROOT_DIR, 'packages', 'css', 'tokens.css')
@@ -95,6 +97,8 @@ const FRAMEWORK_PACKAGES = new Set(['react', 'react-dom'])
 const THEME_INLINE_AT_RULE = '@theme inline'
 const THEME_EXCLUDED_AT_RULES = ['@import', '@source'] as const
 const USE_CLIENT_PATTERN = /^\s*['"]use client['"]/
+const WORKSPACE_PROTOCOL = 'workspace:'
+const WORKSPACE_VERSION_PREFIXES = { '*': '', '^': '^', '~': '~' } as const
 
 const toPosix = (filePath: string) => filePath.split(path.sep).join('/')
 
@@ -504,8 +508,60 @@ const parsePeerDependencies = (raw: string) => {
     return Object.fromEntries(Object.entries(peers).filter((entry): entry is [string, string] => typeof entry[1] === 'string'))
 }
 
+const isWorkspaceVersionShorthand = (value: string): value is keyof typeof WORKSPACE_VERSION_PREFIXES =>
+    Object.hasOwn(WORKSPACE_VERSION_PREFIXES, value)
+
 /**
- * Reads the shadcn package sources, registry, peer ranges and generated CSS from disk.
+ * Converts a `workspace:` range into the range a published manifest carries, the way `bun pm pack` does:
+ * `workspace:*` becomes the exact version, `workspace:^` and `workspace:~` prefix the version, and `workspace:<range>` keeps `<range>`.
+ * Other ranges are returned unchanged.
+ */
+export const resolveWorkspaceRange = (range: string, version: string) => {
+    if (!range.startsWith(WORKSPACE_PROTOCOL)) {
+        return range
+    }
+
+    const workspaceRange = range.slice(WORKSPACE_PROTOCOL.length)
+
+    return isWorkspaceVersionShorthand(workspaceRange) ? `${WORKSPACE_VERSION_PREFIXES[workspaceRange]}${version}` : workspaceRange
+}
+
+/**
+ * Replaces the `workspace:` peer ranges with the published ranges of the matching workspace packages so registry consumers can install them from npm.
+ */
+export const resolvePublishedPeerDependencies = (
+    peerDependencies: Readonly<Record<string, string>>,
+    workspaceVersions: ReadonlyMap<string, string>,
+) =>
+    Object.fromEntries(
+        Object.entries(peerDependencies).map(([packageName, range]) => {
+            if (!range.startsWith(WORKSPACE_PROTOCOL)) {
+                return [packageName, range]
+            }
+
+            const version = workspaceVersions.get(packageName)
+
+            if (version === undefined) {
+                throw new Error(`Peer ${packageName}@${range} does not match any workspace package under packages/`)
+            }
+
+            return [packageName, resolveWorkspaceRange(range, version)]
+        }),
+    )
+
+const readWorkspaceVersions = async () => {
+    const entries = await readdir(PACKAGES_DIR, { withFileTypes: true })
+    const identities = await Promise.all(
+        entries
+            .filter((entry) => entry.isDirectory())
+            .map(async (entry) => readManifestIdentity(await readFile(path.join(PACKAGES_DIR, entry.name, 'package.json'), 'utf8'))),
+    )
+
+    return new Map(identities.map(({ name, version }) => [name, version]))
+}
+
+/**
+ * Reads the shadcn package sources, registry, published peer ranges (`workspace:` ranges resolved to the workspace versions) and generated CSS from disk.
  */
 export const readRegistryBuildInput = async (): Promise<RegistryBuildInput> => {
     const sourceFiles = (await Promise.all(SOURCE_DIRECTORIES.map((directory) => collectFiles(path.join(PACKAGE_DIR, directory)))))
@@ -514,17 +570,18 @@ export const readRegistryBuildInput = async (): Promise<RegistryBuildInput> => {
     const sourceEntries = await Promise.all(
         sourceFiles.map(async (filePath) => [toPosix(path.relative(PACKAGE_DIR, filePath)), await readFile(filePath, 'utf8')] as const),
     )
-    const [registryRaw, packageRaw, tokensCss, themeCss] = await Promise.all([
+    const [registryRaw, packageRaw, tokensCss, themeCss, workspaceVersions] = await Promise.all([
         readFile(path.join(PACKAGE_DIR, 'registry.json'), 'utf8'),
         readFile(path.join(PACKAGE_DIR, 'package.json'), 'utf8'),
         readFile(TOKENS_CSS_PATH, 'utf8'),
         readFile(path.join(PACKAGE_DIR, 'theme.css'), 'utf8'),
+        readWorkspaceVersions(),
     ])
 
     return {
         registry: parseSourceRegistry(registryRaw),
         sources: new Map(sourceEntries),
-        peerDependencies: parsePeerDependencies(packageRaw),
+        peerDependencies: resolvePublishedPeerDependencies(parsePeerDependencies(packageRaw), workspaceVersions),
         tokensCss,
         themeCss,
     }

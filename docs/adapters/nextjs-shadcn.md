@@ -27,7 +27,7 @@ Sharpning의 네이티브 기준 구현 환경입니다. Next.js 16 App Router, 
 
 ## 1-1. 외부 프로젝트 설치 방법
 
-모노레포 내부 앱(`apps/showcase`)은 빌드 산출물 없이 `tsconfig` paths로 소스를 직접 소비합니다. 모노레포 밖의 Next.js 프로젝트는 아래 두 방식 중 하나를 고릅니다. 레지스트리 방식은 먼저 `bun run --filter @sharpning/shadcn build`로 `packages/shadcn/dist/`를 생성하고, 패키지 방식은 `bun pm pack`의 `prepack`이 각 패키지의 `build`를 자동으로 실행합니다.
+모노레포 내부 앱(`apps/showcase`)은 빌드 산출물 없이 `tsconfig` paths로 소스를 직접 소비합니다. 예외로 `ScrollbarToc`가 쓰는 `@sharpning/scrollbar-toc`는 `node_modules`를 거쳐 `dist/`로 해석되며, 이 `dist/`는 `bun install` 때 패키지의 `prepare`가 만듭니다(소스를 고친 뒤에는 `bun run --filter @sharpning/scrollbar-toc build`로 다시 만듭니다). 모노레포 밖의 Next.js 프로젝트는 아래 두 방식 중 하나를 고릅니다. 레지스트리 방식은 먼저 `bun run --filter @sharpning/shadcn build`로 `packages/shadcn/dist/`를 생성하고, 패키지 방식은 `bun pm pack`의 `prepack`이 각 패키지의 `build`를 자동으로 실행합니다.
 
 | 방식       | 소스 소유                               | 갱신 방법                | 적합한 경우                        |
 | ---------- | --------------------------------------- | ------------------------ | ---------------------------------- |
@@ -59,28 +59,31 @@ bunx shadcn@latest add /abs/path/r/theme.json /abs/path/r/button.json
 ```
 
 - `--out-dir`로 지정한 디렉터리는 비우지 않습니다. 아이템 JSON과 `registry.json`만 새로 쓰거나 덮어쓰므로 컴포넌트를 삭제하거나 이름을 바꿨다면 남은 이전 JSON은 직접 지웁니다. `--out-dir` 없이 실행하면 `packages/shadcn/dist/`를 비운 뒤 `dist/r/`에 씁니다.
-- 설치 위치: 컴포넌트는 `aliases.ui`(예: `@/components/ui/button.tsx`), 내부 모듈은 `aliases.lib` 아래 `sharpning/cn.ts`, `sharpning/internal/*`에 놓이며 import는 소비자 alias(`@/components/ui/*`, `@/lib/sharpning/*`)로 자동 변환됩니다. npm 의존성(`radix-ui`, `lucide-react` 등)은 `peerDependencies` 범위로 함께 설치됩니다.
+- 설치 위치: 컴포넌트는 `aliases.ui`(예: `@/components/ui/button.tsx`), 내부 모듈은 `aliases.lib` 아래 `sharpning/cn.ts`, `sharpning/internal/*`에 놓이며 import는 소비자 alias(`@/components/ui/*`, `@/lib/sharpning/*`)로 자동 변환됩니다. npm 의존성(`radix-ui`, `lucide-react` 등)은 `peerDependencies` 범위로 함께 설치됩니다. 워크스페이스 패키지 peer(`workspace:^`)는 그 패키지 버전의 범위로 바뀌어 기록됩니다(`scrollbar-toc` 아이템: `@sharpning/scrollbar-toc@^<현재 버전>`).
+- `@sharpning/scrollbar-toc`는 아직 npm에 게시되지 않았으므로 레지스트리 방식으로 `scrollbar-toc` 아이템을 설치하면 이 의존성을 받지 못합니다. 레지스트리 소비자 처리는 미정입니다(`docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`). 그때까지 `ScrollbarToc`가 필요하면 아래 패키지 방식의 tarball로 `@sharpning/scrollbar-toc`를 함께 설치합니다.
 - `theme` 아이템은 소비자 Tailwind CSS 파일에 `@theme inline` 매핑(덮어쓰기), `--sp-*` 토큰 선택자(`data-palette`/`data-theme`/`data-radius`), `@custom-variant dark`, `@layer base`, 모션 `@keyframes`를 병합합니다. 소스가 프로젝트 안에 있으므로 `@source` 지정은 필요 없습니다.
 
 ### 패키지 방식 (`@sharpning/shadcn`)
 
-- 저장소 루트에서 두 패키지의 tarball을 만듭니다. `prepack`이 `build`를 먼저 실행하므로 `dist/`는 항상 현재 소스로 다시 생성됩니다.
+- 저장소 루트에서 네 패키지의 tarball을 만듭니다. `bun run pack:packages`가 의존 순서대로 묶어 `dist/packages/`에 `.tgz` 4개를 만듭니다(아래 검증 절). 직접 묶을 때는 `@sharpning/shadcn`의 빌드가 `@sharpning/scrollbar-toc`의 `dist/`를 읽으므로 `scrollbar-toc`를 먼저 묶습니다. `prepack`이 `build`를 먼저 실행하므로 `dist/`는 항상 현재 소스로 다시 생성됩니다.
 
 ```bash
 bun pm pack --cwd packages/css --destination /abs/path/tarballs
+bun pm pack --cwd packages/scrollbar-toc --destination /abs/path/tarballs
 bun pm pack --cwd packages/shadcn --destination /abs/path/tarballs
+bun pm pack --cwd packages/native --destination /abs/path/tarballs
 ```
 
-- 소비 프로젝트에서 두 tarball을 한 명령으로 함께 설치합니다. `@sharpning/css`는 `@sharpning/shadcn`의 peer 의존성(저장소에서는 `workspace:^`, pack 결과에서는 `^<현재 버전>`)이므로 반드시 같이 설치합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `scrollbar-toc`, `sonner`, `tailwind-merge`)은 bun, pnpm, npm이 npm 레지스트리에서 자동으로 설치합니다.
+- 소비 프로젝트에서 tarball 4개를 한 명령으로 함께 설치합니다. `@sharpning/css`와 `@sharpning/scrollbar-toc`는 `@sharpning/shadcn`의 필수 peer 의존성(저장소에서는 `workspace:^`, pack 결과에서는 `^<현재 버전>`)이고 아직 npm에 없으므로 반드시 tarball로 같이 설치합니다. 빠뜨리면 `bun add`가 npm 레지스트리에서 찾지 못해 실패합니다. `@sharpning/native`는 네이티브 토큰을 쓰는 경우에 필요하며, 소비자 검증은 4개를 함께 설치한 상태를 확인합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `sonner`, `tailwind-merge`, `react-native`)은 bun, pnpm, npm이 npm 레지스트리에서 자동으로 설치합니다.
 
 ```bash
-bun add /abs/path/tarballs/sharpning-css-0.1.0.tgz /abs/path/tarballs/sharpning-shadcn-0.1.0.tgz
+bun add /abs/path/tarballs/sharpning-css-0.1.0.tgz /abs/path/tarballs/sharpning-scrollbar-toc-0.1.0.tgz /abs/path/tarballs/sharpning-shadcn-0.1.0.tgz /abs/path/tarballs/sharpning-native-0.1.0.tgz
 ```
 
-- pnpm(`pnpm add <두 tarball>`)과 npm(`npm install <두 tarball>`)도 같은 인자로 설치됩니다. pnpm은 파일 tarball로 설치한 `@sharpning/css`를 semver 범위와 비교하지 못해 `unmet peer @sharpning/css` 경고를 출력하지만 설치와 모듈 해석은 정상입니다.
+- pnpm(`pnpm add <tarball 4개>`)과 npm(`npm install <tarball 4개>`)도 같은 인자로 설치됩니다. pnpm은 파일 tarball로 설치한 `@sharpning/css` · `@sharpning/scrollbar-toc`를 semver 범위와 비교하지 못해 `unmet peer` 경고를 출력하지만 설치와 모듈 해석은 정상입니다.
 - `globals.css`는 위 1절과 같이 `@sharpning/shadcn/theme`을 불러옵니다. 테마는 토큰을 패키지 지정자 `@import '@sharpning/css/tokens.css'`로 불러오므로 peer로 설치된 `@sharpning/css`에서 해석되고, `@source './components'`, `@source './internal'`은 tarball에 포함된 소스를 스캔합니다.
 - 컴포넌트는 `@sharpning/shadcn/components/<name>`, 유틸은 `@sharpning/shadcn/lib/cn`으로 import합니다. `dist/`의 파일 단위 ESM(`.js`, 상대 import `.js` 확장자 포함)과 `.d.ts`로 해석되며 `'use client'` 디렉티브가 파일 첫 줄에 보존됩니다. `moduleResolution`은 `bundler`, `nodenext` 모두 지원합니다.
-- 소비 프로젝트에는 `transpilePackages`, `tsconfig` paths, 별도 `@source` 지정이 필요 없습니다. 서버 컴포넌트 페이지에서 `Card`, `Badge`, `Button` 같은 서버 렌더링 컴포넌트와 `Dialog` 같은 `'use client'` 컴포넌트를 그대로 import해 렌더링할 수 있습니다.
+- 소비 프로젝트에는 `transpilePackages`, `tsconfig` paths, 별도 `@source` 지정이 필요 없습니다. 서버 컴포넌트 페이지에서 `Card`, `Badge`, `Button` 같은 서버 렌더링 컴포넌트와 `Dialog` · `ScrollbarToc` 같은 `'use client'` 컴포넌트를 그대로 import해 렌더링할 수 있습니다. `ScrollbarToc`는 `@sharpning/scrollbar-toc/dom`을 import하며, 이 모듈은 import 시점 부작용이 없어 서버 렌더링 중에도 안전합니다.
 
 #### 패키지 방식 검증 (`bun run test:consumer`)
 
@@ -91,15 +94,15 @@ bun run pack:packages
 bun run test:consumer
 ```
 
-- `bun run pack:packages`(`scripts/pack-packages.ts`)는 `@sharpning/css`, `@sharpning/shadcn`, `@sharpning/native`를 `prepack`(빌드 포함)과 함께 묶어 저장소 루트 `dist/packages/`에 `.tgz` 3개를 만듭니다. 실행할 때마다 이전 `.tgz`를 지우고 경로, 크기, 포함 파일 수를 출력합니다.
-- `bun run test:consumer`(`scripts/consumer-smoke.ts`)는 위 묶음을 만든 뒤 `fixtures/consumer-next` 템플릿을 OS 임시 디렉터리에 복사해 이 절의 안내대로 `bun add <tarball 3개>`로 설치하고 아래 단계를 차례로 실행합니다. 실패하면 단계 이름과 원인을 출력하고 0이 아닌 코드로 끝나며 임시 디렉터리를 남깁니다. 성공하면 임시 디렉터리를 지웁니다.
+- `bun run pack:packages`(`scripts/pack-packages.ts`)는 `@sharpning/css`, `@sharpning/scrollbar-toc`, `@sharpning/shadcn`, `@sharpning/native`를 `prepack`(빌드 포함)과 함께 묶어 저장소 루트 `dist/packages/`에 `.tgz` 4개를 만듭니다. 각 `package.json`의 의존을 읽어 의존하는 패키지가 먼저 묶이도록 단계를 나누고, 한 단계 안의 패키지는 병렬로 묶습니다(`@sharpning/shadcn`은 `@sharpning/css` · `@sharpning/scrollbar-toc` 다음 단계). `@sharpning/scrollbar-toc`의 빌드는 시작할 때 `dist/`를 지우므로, 같은 단계에서 `@sharpning/shadcn`을 함께 묶으면 타입 검사가 `TS2307`로 실패할 수 있기 때문입니다. 실행할 때마다 이전 `.tgz`를 지우고 경로, 크기, 포함 파일 수를 출력합니다.
+- `bun run test:consumer`(`scripts/consumer-smoke.ts`)는 위 묶음을 만든 뒤 `fixtures/consumer-next` 템플릿을 OS 임시 디렉터리에 복사해 이 절의 안내대로 `bun add <tarball 4개>`로 설치하고 아래 단계를 차례로 실행합니다. 실패하면 단계 이름과 원인을 출력하고 0이 아닌 코드로 끝나며 임시 디렉터리를 남깁니다. 성공하면 임시 디렉터리를 지웁니다.
     1. `next typegen` + `tsc --noEmit` 타입체크
     2. `next build --webpack`
     3. 빌드 산출물 검사: 패키지 컴포넌트 안에서만 쓰는 유틸리티(`rounded-[var(--sp-radius-control)]`, `max-h-[calc(100dvh-2rem)]`, `internal/`의 `pointer-coarse:after:size-(--sp-dim-touch-min)`)가 CSS에 생성됐는지(`node_modules` 안 `@source` 스캔), `--sp-*` 토큰 정의와 `data-radius='sharp'` 규칙, 서버 렌더링 HTML의 `data-slot` 마크업과 `@sharpning/native/tokens` 값
     4. `next start` 후 HTTP 200, 마크업, 링크된 CSS 응답 확인
-    5. 템플릿의 Playwright 스펙(`fixtures/consumer-next/e2e/consumer.e2e.ts`): `Button`과 `.sp-btn` 높이 `32px` · 반경 `2px`, `--sp-primary` 색 적용, `data-radius='sharp'` 전환 시 반경 `0px`, `Dialog` 하이드레이션과 열림, 콘솔 오류 0건
+    5. 템플릿의 Playwright 스펙(`fixtures/consumer-next/e2e/consumer.e2e.ts`): `Button`과 `.sp-btn` 높이 `32px` · 반경 `2px`, `--sp-primary` 색 적용, `data-radius='sharp'` 전환 시 반경 `0px`, `Dialog` 하이드레이션과 열림, `ScrollbarToc` 인디케이터가 본문 헤딩마다 같은 라벨로 그려지고 항목을 누르면 그 헤딩이 `html`의 `scroll-padding-top` 바로 아래로 이동해 `aria-current='location'`을 받는지, 콘솔 오류 0건
 - 브라우저 단계는 새 의존성을 받지 않고 저장소에 설치된 `@playwright/test`(`apps/showcase`)를 임시 프로젝트의 `node_modules/@playwright/test`에 심볼릭 링크로 연결해 씁니다. 처음 실행하는 환경에서는 `apps/showcase`에서 `bunx playwright install chromium`을 먼저 실행합니다. CI `verify` 잡은 `build:packages` 다음에 Chromium 설치와 이 검증을 실행합니다.
-- 템플릿 `package.json`은 `next`, `react`, `react-dom`과 Tailwind·TypeScript 도구만 선언합니다. 세 패키지의 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `scrollbar-toc`, `sonner`, `tailwind-merge`, `react-native`)은 실제 소비자와 같이 `bun add <tarball>`의 peer 자동 설치로 받으므로, 패키지의 `peerDependencies`에서 빠진 의존성은 `next build`의 `Module not found`로 드러납니다. `scripts/consumer-smoke.test.ts`가 템플릿이 이 peer들을 직접 선언하지 않는지 확인합니다.
+- 템플릿 `package.json`은 `next`, `react`, `react-dom`과 Tailwind·TypeScript 도구만 선언합니다. 네 패키지의 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `sonner`, `tailwind-merge`, `react-native`)은 실제 소비자와 같이 `bun add <tarball>`의 peer 자동 설치로 받으므로, 패키지의 `peerDependencies`에서 빠진 의존성은 `next build`의 `Module not found`로 드러납니다. `scripts/consumer-smoke.test.ts`가 템플릿이 이 peer들을 직접 선언하지 않는지 확인합니다.
 - 다른 템플릿으로 검증하려면 `bun run scripts/consumer-smoke.ts --template=<디렉터리>`를 씁니다.
 - `@sharpning/native`는 `react-native`를 peer 의존성으로 선언하므로 bun은 토큰만 읽는 웹 소비자에도 `react-native`를 자동 설치합니다. 설치와 빌드는 정상입니다.
 

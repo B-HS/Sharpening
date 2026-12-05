@@ -1,6 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 import path from 'node:path'
-import { countTarballFiles, formatByteSize, formatPackSummary, PACK_OUTPUT_DIR, selectTarballFileNames, toTarballFileName } from './pack-packages'
+import {
+    countTarballFiles,
+    formatByteSize,
+    formatPackSummary,
+    PACK_OUTPUT_DIR,
+    readPackManifests,
+    selectTarballFileNames,
+    toPackStages,
+    toTarballFileName,
+} from './pack-packages'
 
 const ROOT_DIR = path.resolve(import.meta.dir, '..')
 
@@ -56,5 +65,52 @@ describe('tarball 파일 수', () => {
         )
 
         expect(await countTarballFiles(await archive.bytes())).toBe(3)
+    })
+})
+
+describe('묶음 순서', () => {
+    const readStageNames = (stages: ReturnType<typeof toPackStages<{ name: string; dependencyNames: readonly string[] }>>) =>
+        stages.map((stage) => stage.map((manifest) => manifest.name))
+
+    test('의존하는 패키지가 먼저 묶인 뒤에 묶고 서로 의존하지 않는 패키지는 같은 단계에 둔다', () => {
+        const stages = toPackStages([
+            { name: '@sharpning/css', dependencyNames: [] },
+            { name: '@sharpning/scrollbar-toc', dependencyNames: ['@happy-dom/global-registrator'] },
+            { name: '@sharpning/shadcn', dependencyNames: ['@sharpning/css', '@sharpning/scrollbar-toc', 'react', '@sharpning/css'] },
+            { name: '@sharpning/native', dependencyNames: ['react'] },
+        ])
+
+        expect(readStageNames(stages)).toEqual([['@sharpning/css', '@sharpning/scrollbar-toc', '@sharpning/native'], ['@sharpning/shadcn']])
+    })
+
+    test('의존이 이어지면 단계도 이어진다', () => {
+        const stages = toPackStages([
+            { name: 'c', dependencyNames: ['b'] },
+            { name: 'b', dependencyNames: ['a'] },
+            { name: 'a', dependencyNames: [] },
+        ])
+
+        expect(readStageNames(stages)).toEqual([['a'], ['b'], ['c']])
+    })
+
+    test('서로 의존하는 패키지는 예외를 던진다', () => {
+        expect(() =>
+            toPackStages([
+                { name: 'a', dependencyNames: ['b'] },
+                { name: 'b', dependencyNames: ['a'] },
+            ]),
+        ).toThrow('패키지 의존이 순환합니다: a, b')
+    })
+
+    test('저장소의 네 패키지를 모두 묶고 @sharpning/shadcn 은 @sharpning/css 와 @sharpning/scrollbar-toc 다음 단계에 묶는다', async () => {
+        const stageIndexByName = new Map(
+            toPackStages(await readPackManifests()).flatMap((stage, stageIndex) => stage.map((manifest) => [manifest.name, stageIndex] as const)),
+        )
+
+        expect([...stageIndexByName.keys()].sort()).toEqual(['@sharpning/css', '@sharpning/native', '@sharpning/scrollbar-toc', '@sharpning/shadcn'])
+        expect(stageIndexByName.get('@sharpning/shadcn')).toBeGreaterThan(
+            stageIndexByName.get('@sharpning/scrollbar-toc') ?? Number.POSITIVE_INFINITY,
+        )
+        expect(stageIndexByName.get('@sharpning/shadcn')).toBeGreaterThan(stageIndexByName.get('@sharpning/css') ?? Number.POSITIVE_INFINITY)
     })
 })

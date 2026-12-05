@@ -238,7 +238,7 @@ const serveAndCheck = async (consumerDir: string) => {
 }
 
 /**
- * Packs the three packages, installs the tarballs into a copy of the consumer template in the OS temp directory, then type-checks,
+ * Packs the four packages, installs the tarballs into a copy of the consumer template in the OS temp directory, then type-checks,
  * builds, inspects the build output, serves the app and runs the template's Playwright spec against it with the repository's Playwright.
  * The temp directory is removed only on success.
  */

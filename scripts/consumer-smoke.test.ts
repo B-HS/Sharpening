@@ -18,7 +18,7 @@ import { isStringRecord } from './lib/json-guards'
 const ROOT_DIR = path.resolve(import.meta.dir, '..')
 const FIXTURE_DIR = path.join(ROOT_DIR, 'fixtures', 'consumer-next')
 const SHOWCASE_PINNED_DEPENDENCIES = ['next', 'react', 'react-dom', 'tailwindcss', '@tailwindcss/postcss', 'typescript'] as const
-const TARBALL_PACKAGE_DIRS = ['css', 'shadcn', 'native'] as const
+const TARBALL_PACKAGE_DIRS = ['css', 'scrollbar-toc', 'shadcn', 'native'] as const
 const APP_DECLARED_PEERS = new Set(['react'])
 const LOCAL_SPEC_PATTERN = /^(?:workspace|file|link|portal):/
 const ADAPTER_CSS_BLOCK_PATTERN = /```css\n([\s\S]*?)```/

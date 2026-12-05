@@ -10,6 +10,8 @@ import {
     hasUseClientDirective,
     parseCssTree,
     readRegistryBuildInput,
+    resolvePublishedPeerDependencies,
+    resolveWorkspaceRange,
     toInstallTarget,
     toPackageName,
     toRegistryDependency,
@@ -28,7 +30,10 @@ const KEBAB_CASE_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const IMPORT_SPECIFIER_PATTERN = /^(?:(?:import|export)[^'"\n]*\sfrom|\}\s*from|import)\s*['"]([^'"]+)['"]/gm
 const RELATIVE_SPECIFIER_IN_CONTENT = /(?:from|import)\s*['"]\.\.?\//
 const SHADCN_PACKAGE_JSON_PATH = path.resolve(import.meta.dir, '..', 'packages', 'shadcn', 'package.json')
+const SCROLLBAR_TOC_PACKAGE_JSON_PATH = path.resolve(import.meta.dir, '..', 'packages', 'scrollbar-toc', 'package.json')
 const CSS_PACKAGE_NAME = '@sharpning/css'
+const SCROLLBAR_TOC_PACKAGE_NAME = '@sharpning/scrollbar-toc'
+const WORKSPACE_PROTOCOL = 'workspace:'
 
 const input = await readRegistryBuildInput()
 const items = createRegistryItems(input)
@@ -88,6 +93,15 @@ describe('shadcn 레지스트리 빌드', () => {
 
                 expect({ name: item.name, dependencies: item.dependencies }).toEqual({ name: item.name, dependencies: expected })
             })
+    })
+
+    test('워크스페이스 패키지 의존은 workspace: 범위 대신 그 패키지 버전의 ^ 범위로 내보낸다', async () => {
+        const scrollbarToc: unknown = JSON.parse(await readFile(SCROLLBAR_TOC_PACKAGE_JSON_PATH, 'utf8'))
+        const version = isRecord(scrollbarToc) && typeof scrollbarToc.version === 'string' ? scrollbarToc.version : ''
+
+        expect(version).not.toBe('')
+        expect(itemByName.get('scrollbar-toc')?.dependencies).toEqual([`${SCROLLBAR_TOC_PACKAGE_NAME}@^${version}`])
+        expect(items.filter((item) => JSON.stringify(item).includes(WORKSPACE_PROTOCOL)).map((item) => item.name)).toEqual([])
     })
 
     test('각 아이템의 registryDependencies 가 소스의 상대 import 와 정확히 일치하고 모두 생성된 아이템을 가리킨다', () => {
@@ -225,6 +239,24 @@ describe('레지스트리 빌드 순수 함수', () => {
         expect(() => toInstallTarget('hooks/use-x.ts')).toThrow()
     })
 
+    test('workspace: 범위는 bun pm pack 처럼 게시 범위로 바꾸고 다른 범위는 그대로 둔다', () => {
+        expect(resolveWorkspaceRange('workspace:*', '0.1.0')).toBe('0.1.0')
+        expect(resolveWorkspaceRange('workspace:^', '0.1.0')).toBe('^0.1.0')
+        expect(resolveWorkspaceRange('workspace:~', '0.1.0')).toBe('~0.1.0')
+        expect(resolveWorkspaceRange('workspace:^1.2.0', '0.1.0')).toBe('^1.2.0')
+        expect(resolveWorkspaceRange('^19.0.0', '0.1.0')).toBe('^19.0.0')
+    })
+
+    test('peer 의 workspace: 범위는 같은 이름 워크스페이스의 버전으로 풀고 없는 워크스페이스는 예외를 던진다', () => {
+        const versions = new Map([[SCROLLBAR_TOC_PACKAGE_NAME, '0.2.0']])
+
+        expect(resolvePublishedPeerDependencies({ [SCROLLBAR_TOC_PACKAGE_NAME]: 'workspace:^', react: '^19.0.0' }, versions)).toEqual({
+            [SCROLLBAR_TOC_PACKAGE_NAME]: '^0.2.0',
+            react: '^19.0.0',
+        })
+        expect(() => resolvePublishedPeerDependencies({ '@sharpning/missing': 'workspace:^' }, versions)).toThrow()
+    })
+
     test('use client 디렉티브 판별은 첫 문장만 본다', () => {
         expect(hasUseClientDirective("'use client'\nimport a from 'a'")).toBe(true)
         expect(hasUseClientDirective('"use client";')).toBe(true)
@@ -287,7 +319,7 @@ describe('레지스트리 빌드 파일 출력', () => {
 })
 
 describe('@sharpning/shadcn package.json', () => {
-    test('@sharpning/css 는 dependencies 가 아니라 peerDependencies 와 워크스페이스 devDependencies 로만 둔다', async () => {
+    test('@sharpning/css 와 @sharpning/scrollbar-toc 는 dependencies 가 아니라 peerDependencies 와 워크스페이스 devDependencies 로만 둔다', async () => {
         const parsed: unknown = JSON.parse(await readFile(SHADCN_PACKAGE_JSON_PATH, 'utf8'))
 
         if (
@@ -302,6 +334,9 @@ describe('@sharpning/shadcn package.json', () => {
         expect(parsed.dependencies).toBeUndefined()
         expect(parsed.peerDependencies[CSS_PACKAGE_NAME]).toBe('workspace:^')
         expect(parsed.devDependencies[CSS_PACKAGE_NAME]).toBe('workspace:*')
+        expect(parsed.peerDependencies[SCROLLBAR_TOC_PACKAGE_NAME]).toBe('workspace:^')
+        expect(parsed.devDependencies[SCROLLBAR_TOC_PACKAGE_NAME]).toBe('workspace:*')
+        expect(parsed.peerDependenciesMeta).toBeUndefined()
         expect(parsed.scripts.prepack).toBe('bun run build')
     })
 })
