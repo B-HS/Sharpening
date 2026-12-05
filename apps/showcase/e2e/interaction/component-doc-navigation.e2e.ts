@@ -367,7 +367,8 @@ for (const viewport of NOT_FOUND_VIEWPORTS) {
                 await expect(page).toHaveTitle(NOT_FOUND_TITLE)
 
                 const main = page.locator('main')
-                await expect(main.getByText(NOT_FOUND_HEADING, { exact: true })).toBeVisible()
+                await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+                await expect(main.getByRole('heading', { level: 1, name: NOT_FOUND_HEADING, exact: true })).toBeVisible()
                 await expect(main.getByText(NOT_FOUND_DESCRIPTION, { exact: true })).toBeVisible()
                 await expect(main.locator(COMPONENT_DOC_SLOT.SHELL)).toHaveCount(0)
                 await expect(main.getByRole('link')).toHaveCount(NOT_FOUND_LINKS.length)
