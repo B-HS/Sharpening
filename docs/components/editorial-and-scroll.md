@@ -21,23 +21,24 @@
 ### ScrollbarToc (`@shared/ui/scrollbar-toc`, `'use client'`)
 
 - **의존성**: `scrollbar-toc@1.0.3`(`vendor/scrollbar-toc`)의 하위 API(`parseHeading`, `calculateHeadingPositions`, `renderButtons`). `setScrollToc`는 쓰지 않고 래퍼가 직접 조립합니다. 래퍼는 `null`을 렌더링하며 인디케이터는 `document.body`에 직접 추가됩니다.
-- **주요 Props**: `containerSelector?: string` (기본 `'article'`), `containerRef`, `scrollOffset?: number` (기본 `88`), `rightOffset?: number` (기본 `8`), `buttonHeight?: number` (기본 `22`), `exceptLevel?: number[]`, `contentKey?: string | number`.
-- **`scrollOffset`의 의미와 부호**: 항상 **양수 px = 인디케이터 클릭 시 헤딩 위에 남길 여백**(sticky 헤더 높이 + 여유, 기본 `88`)입니다. 클릭 목표는 `헤딩 문서 offsetTop - scrollOffset`이며, 라이브러리에는 `-scrollOffset`이 전달됩니다. 라이브러리 원래 관례(음수 전달)를 따라 음수를 넘기면 반대로 동작합니다.
+- **주요 Props**: `containerSelector?: string` (기본 `'article'`), `containerRef`, `scrollOffset?: number` (기본: `html`의 `scroll-padding-block-start` 계산값), `rightOffset?: number` (기본 `8`), `buttonHeight?: number` (기본 `22`), `exceptLevel?: number[]`, `contentKey?: string | number`.
+- **`scrollOffset`의 의미와 부호**: 항상 **양수 px = 인디케이터 클릭 시 헤딩 위에 남길 여백**입니다. 넘기지 않으면 인디케이터를 조립할 때마다 `html`의 `scroll-padding-block-start` 계산값을 읽어 쓰므로, 클릭 이동 위치가 해시 이동 · 키보드 포커스 이동과 같은 기준(고정 크롬 바로 아래)에 놓입니다. `@sharpning/css/reset`은 이 값을 고정 크롬 높이(`40` · `44` · `84px`, `docs/bug/2026-12-05-scroll-offset-mismatch-with-sticky-chrome.md`)로 두고, `reset`을 쓰지 않는 앱에서는 `0`입니다. 클릭 목표는 `floor(헤딩 문서 top - scrollOffset)`(문서 top = `getBoundingClientRect().top + scrollY`)이며, 라이브러리에는 `-scrollOffset`이 전달됩니다. 라이브러리 원래 관례(음수 전달)를 따라 음수를 넘기면 반대로 동작합니다.
+- **인디케이터 위치 하한과 표시 조건**: 인디케이터는 `scrollOffset + 8px`보다 위에 놓이지 않아 고정 헤더 · 보조 헤더 셀을 덮지 않습니다(`docs/bug/2026-12-04-scrollbar-toc-indicator-over-sticky-bars.md`). 문서가 스크롤되지 않으면(최대 스크롤 `0`) 인디케이터를 그리지 않습니다.
 - **라이브러리 옵션 범위**: `scrollbar-toc@1.0.3`의 `ButtonOptions` 타입에는 `buttonTopOffset`이 있지만 `dist/index.js`, `dist/index.cjs` 어디에서도 읽지 않아 효과가 없으므로 래퍼 prop에서 제거했습니다. 래퍼가 라이브러리에 넘기는 옵션은 `scrollOffset`, `rightOffset`, `buttonHeight`(`renderButtons`)와 `exceptLevel`(`parseHeading`)입니다.
 - **DOM 계약**:
     - 인디케이터 묶음은 `div[data-slot='scrollbar-toc-group']`(`position: fixed`, `z-index: var(--sp-z-scroll-indicator)`)이며 `data-bscroll-toc`는 이 묶음에서 제거됩니다. 가까운 인디케이터가 한 묶음으로 모입니다.
     - 항목은 묶음 안의 `button[type='button'][data-bscroll-toc='true'][data-heading-level='1'..'6']`이며 텍스트는 헤딩 텍스트입니다. 스타일은 `packages/css/components.css`의 `[data-bscroll-toc='true']`에서 Sharpning 토큰으로 정의됩니다(접힌 높이 `2px`, 폭은 `h1` `18px`, `h2` `14px`, `h3` `10px`, 그 외 `12px`, 호버 시 모든 항목이 `168x22px` 라벨로 펼쳐짐).
 - **표시 폭 조건**: 뷰포트 폭 `1023px` 이하(`lg` 미만)에서는 CSS(`display: none !important`)로 항목이 숨습니다. DOM에는 계속 렌더링됩니다.
-- **클릭 이동 방식**: 각 묶음에 캡처 단계 `click` 리스너를 달아, 눌린 항목에 대응된 헤딩의 **클릭 시점** `offsetTop` 합에서 `scrollOffset`을 뺀 위치(최대 스크롤로 제한)로 `window.scrollTo({ behavior: 'smooth' })` 하고 전파를 멈춥니다. 라이브러리가 항목에 단 낡은 값 기반 핸들러는 실행되지 않으며, 인디케이터 클릭은 `document`에 버블 단계로 붙인 클릭 리스너에 전달되지 않습니다. 헤딩과 대응되지 않은 항목은 가로채지 않습니다.
+- **클릭 이동 방식**: 각 묶음에 캡처 단계 `click` 리스너를 달아, 눌린 항목에 대응된 헤딩의 **클릭 시점** 문서 top에서 `scrollOffset`을 빼고 내린 위치(최대 스크롤로 제한)로 `window.scrollTo({ behavior: 'smooth' })` 하고 전파를 멈춥니다. 라이브러리가 항목에 단 낡은 값 기반 핸들러는 실행되지 않으며, 인디케이터 클릭은 `document`에 버블 단계로 붙인 클릭 리스너에 전달되지 않습니다. 헤딩과 대응되지 않은 항목은 가로채지 않습니다.
 - **재계산**: `ResizeObserver`가 컨테이너, `document.documentElement`, `document.body`를 관찰하고 `MutationObserver`가 컨테이너 내용을 관찰하며 창 `resize`에도 반응해, 다음 프레임에 인디케이터를 다시 그립니다. 문서 높이가 그대로인 채 본문만 밀리는 변화는 관찰자가 감지하지 못하지만 클릭 이동은 클릭 시점 계산이라 정확합니다. `contentKey`를 바꾸면 강제로 다시 조립합니다.
 - **활성(현재 위치) 항목**:
-    - 정의: 화면 상단에서 `scrollOffset`만큼 내려온 기준선을 지난 **마지막 헤딩**입니다. 각 헤딩의 목표는 `min(헤딩 문서 offsetTop - scrollOffset, 최대 스크롤)`이고(최대 스크롤 = `document.documentElement.scrollHeight - window.innerHeight`), 판정식은 `목표 <= window.scrollY`입니다. 클릭 이동도 같은 목표로 스크롤합니다. 첫 헤딩이 기준선에 닿기 전에는 활성 항목이 없습니다.
-    - 문서 끝: 짧은 마지막 절처럼 목표가 최대 스크롤보다 큰 헤딩은 목표가 문서 끝으로 제한되므로, 끝까지 스크롤하면 **마지막 헤딩**이 활성입니다(`/tech-blog` `3840x2160`은 최대 스크롤 `156px`로 다섯 헤딩 모두 해당).
+    - 정의: 화면 상단에서 `scrollOffset`만큼 내려온 기준선을 지난 **마지막 헤딩**입니다. 각 헤딩의 목표는 `min(floor(헤딩 문서 top - scrollOffset), 최대 스크롤)`이고(최대 스크롤 = `document.documentElement.scrollHeight - window.innerHeight`), 판정식은 `목표 <= window.scrollY`입니다. 클릭 이동도 같은 목표로 스크롤합니다. 첫 헤딩이 기준선에 닿기 전에는 활성 항목이 없습니다.
+    - 문서 끝: 짧은 마지막 절처럼 목표가 최대 스크롤보다 큰 헤딩은 목표가 문서 끝으로 제한되므로, 끝까지 스크롤하면 **마지막 헤딩**이 활성입니다(`/examples/tech-blog` `3840x2160`은 최대 스크롤 `156px`로 다섯 헤딩 모두 해당).
     - 클릭 기억: 목표가 문서 끝으로 제한된 항목을 클릭하면 그 헤딩을 기억해, 스크롤이 문서 끝에 닿아 있는 동안 마지막 헤딩 대신 **클릭한 항목**을 활성으로 둡니다. 문서 끝에 한 번 닿은 뒤 끝을 벗어나면 기억을 지우고 위치 기준으로 돌아갑니다(다시 끝에 닿으면 마지막 헤딩). 그 밖의 항목을 클릭하면 기억을 지웁니다. 따라서 어느 항목을 클릭해도 이동을 마치면 그 항목이 활성입니다. 기억은 헤딩 요소 기준이라 인디케이터를 다시 그려도 유지됩니다.
     - DOM: 활성 항목 버튼에만 `data-active='true'`와 `aria-current='location'`을 두고, 활성이 바뀌면 이전 버튼에서 두 속성을 지웁니다.
-    - 갱신: 창 `scroll`(`passive`)을 `requestAnimationFrame` 한 번으로 묶어 헤딩의 현재 `offsetTop`을 읽고 바뀐 경우에만 DOM 속성을 직접 고칩니다. React 상태를 쓰지 않으므로 스크롤 중 리렌더는 0회입니다. 인디케이터를 다시 그릴 때(문서 크기 변화, `contentKey` 변경 등)에는 새 버튼을 붙인 같은 프레임에 활성을 다시 계산해 활성 상태가 끊기지 않습니다.
+    - 갱신: 창 `scroll`(`passive`)을 `requestAnimationFrame` 한 번으로 묶어 헤딩의 현재 문서 top을 읽고 바뀐 경우에만 DOM 속성을 직접 고칩니다. React 상태를 쓰지 않으므로 스크롤 중 리렌더는 0회입니다. 인디케이터를 다시 그릴 때(문서 크기 변화, `contentKey` 변경 등)에는 새 버튼을 붙인 같은 프레임에 활성을 다시 계산해 활성 상태가 끊기지 않습니다.
     - 시각: 색만 바꿉니다. 접힌 상태에서 활성 항목의 막대는 `--sp-foreground`, 비활성 항목은 수준별 기존 톤(`h1` `foreground`, `h2` `muted-foreground`, 그 외 `border`)을 유지하고, 호버로 펼친 라벨에서는 활성 항목 글자만 `--sp-foreground`(비활성 `muted-foreground`)입니다. 크기와 위치는 바뀌지 않습니다. 전환은 기존 인디케이터 전환(`--sp-motion-fade-duration` `150ms`, `--sp-motion-ease-standard`)을 따르고 `prefers-reduced-motion: reduce`에서는 `reset.css`의 전역 규칙으로 즉시 바뀝니다. `h1` 막대는 비활성 톤이 이미 `foreground`라 접힌 상태에서는 활성 여부가 색으로 구분되지 않으며, 펼친 라벨 색과 `aria-current`로 구분됩니다.
-- **본문과의 배치 규칙**: 인디케이터는 뷰포트 오른쪽 `rightOffset`(기본 `8px`) + 최대 폭 `18px` = **`26px` 띠를 화면 전체 높이로** 차지합니다. 풀블리드 화면에서는 `lg`(`1024px`) 이상에서 이 띠를 본문 컨트롤이 쓰지 않도록 페이지 전체 높이의 우측 레일을 예약합니다(특정 영역에만 거터를 두면 스크롤에 따라 다른 영역이 겹칩니다). `/tech-blog`는 `<div aria-hidden='true' data-slot='scrollbar-toc-rail' className='hidden w-8 shrink-0 border-l border-border bg-sidebar lg:block' />`(`32px`)를 본문 행의 세 번째 열로 둡니다. 호버 시 `168px`로 펼쳐지는 라벨은 의도된 일시적 오버레이입니다. 가운데 열(`max-w-* mx-auto`) 배치로 양옆을 비우는 방식은 전 해상도 공백 제어 규칙(`docs/ai/RULES.md` 6절)과 맞지 않아 쓰지 않습니다.
+- **본문과의 배치 규칙**: 인디케이터는 뷰포트 오른쪽 `rightOffset`(기본 `8px`) + 최대 폭 `18px` = **`26px` 띠를 화면 전체 높이로** 차지합니다. 풀블리드 화면에서는 `lg`(`1024px`) 이상에서 이 띠를 본문 컨트롤이 쓰지 않도록 페이지 전체 높이의 우측 레일을 예약합니다(특정 영역에만 거터를 두면 스크롤에 따라 다른 영역이 겹칩니다). `/examples/tech-blog`는 `<div aria-hidden='true' data-slot='scrollbar-toc-rail' className='hidden w-8 shrink-0 border-l border-border bg-sidebar lg:block' />`(`32px`)를 본문 행의 세 번째 열로 둡니다. 호버 시 `168px`로 펼쳐지는 라벨은 의도된 일시적 오버레이입니다. 가운데 열(`max-w-* mx-auto`) 배치로 양옆을 비우는 방식은 전 해상도 공백 제어 규칙(`docs/ai/RULES.md` 6절)과 맞지 않아 쓰지 않습니다.
 
 ### GoToTop (`@shared/ui/go-to-top`, `'use client'`)
 
@@ -55,7 +56,7 @@
 
 - **주요 Props**: `content: string`, `hasHardBreaks?: boolean`, `className?: string`. 보조 유틸 `extractMarkdownToc(content)` 제공.
 - **고도화**: 클라이언트 `useEffect` 비동기 파싱 대신 순수 TypeScript 동기 GFM 파서(`internal/markdown-parser.ts`)로 서버(RSC)에서 즉시 렌더링합니다. 한글·영문 결정적 헤딩 슬러그, `CodeBlock` 구문 강조 연동, GFM 표, 체크리스트, GitHub 콜아웃(`[!NOTE]`~`[!CAUTION]`), 안전 URL 검증(`javascript:` 차단) 및 `<u>`/`<kbd>` 화이트리스트를 지원합니다.
-- **해시 이동 위치**: 헤딩과 `.sp-prose` 헤딩 규칙에는 `scroll-margin`이 없고, `reset.css`의 `html` `scroll-padding-block-start`(`80px`) 하나가 이동 위치를 정합니다. 둘을 함께 두면 오프셋이 더해져 헤딩이 `160px` 이상 아래에 놓입니다(`docs/bug/2026-12-04-markdown-anchor-double-offset.md`).
+- **해시 이동 위치**: 헤딩과 `.sp-prose` 헤딩 규칙에는 `scroll-margin`이 없고, `reset.css`의 `html` `scroll-padding-block-start` 하나가 이동 위치를 정합니다. 값은 고정 크롬 높이입니다: 기본 `40px`(모바일 주 헤더), `768px` 이상 `44px`(주 헤더), `768px` 이상에서 `[data-sticky-chrome='sub-bar']`가 있으면 `84px`, `.sp-sub-header`가 있으면 `68px`(`docs/bug/2026-12-05-scroll-offset-mismatch-with-sticky-chrome.md`). 헤딩에 `scroll-margin`을 함께 두면 오프셋이 두 번 더해져 헤딩이 고정 크롬보다 그만큼 아래에 놓입니다(`docs/bug/2026-12-04-markdown-anchor-double-offset.md`).
 
 ### Editor (`@shared/ui/editor`, `'use client'`)
 
@@ -76,7 +77,7 @@
 
 ### UserCard (`@shared/ui/user-card`, Server Component)
 
-- `p-0` 아키텍처 프로필 카드 (`Avatar`, `Badge`, `handle`, `bio`, 통계 개수만큼 균등 분할한 한 줄 `tabular-nums` 통계 띠(`grid-flow-col auto-cols-fr`, 셀 사이 `border-l`, 첫 셀 `border-l-0`), 하단 풀블리드 `LinkGroup`).
+- `p-0` 아키텍처 프로필 카드 (`Avatar`, `Badge`, `handle`, `bio`, 통계 개수만큼 균등 분할한 한 줄 `tabular-nums` 통계 띠(`grid-flow-col auto-cols-fr`, 셀 사이 `border-s`, 첫 셀 `first:border-s-0`), 하단 풀블리드 `LinkGroup`).
 - 이름 줄은 `flex-wrap`이라 폭이 모자라면 `roleLabel` 배지가 다음 줄로 내려가고, 그래도 넘치는 이름만 말줄임됩니다. 링크 바 `LinkGroup`의 접근성 이름은 `<name> 링크`입니다.
 
 ### LinkGroup (`@shared/ui/link-group`, Server Component)

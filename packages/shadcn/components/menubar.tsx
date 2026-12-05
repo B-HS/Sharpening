@@ -16,7 +16,7 @@ export const MenubarTrigger: FC<ComponentProps<typeof RadixMenubar.Trigger>> = (
     <RadixMenubar.Trigger
         data-slot='menubar-trigger'
         className={cn(
-            'inline-flex h-full items-center justify-center gap-1.5 rounded-none border-r border-border px-3 text-xs leading-none font-medium text-muted-foreground transition-colors outline-none select-none hover:bg-muted/60 hover:text-foreground focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring data-[state=open]:bg-muted data-[state=open]:text-foreground [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0',
+            'inline-flex h-full items-center justify-center gap-1.5 rounded-none border-e border-border px-3 text-xs leading-none font-medium text-muted-foreground transition-colors outline-none select-none hover:bg-muted/60 hover:text-foreground focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring data-[state=open]:bg-muted data-[state=open]:text-foreground [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0',
             className,
         )}
         {...props}

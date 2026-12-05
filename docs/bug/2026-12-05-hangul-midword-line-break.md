@@ -2,7 +2,7 @@
 
 ## 대상 파일
 
-- `packages/css/reset.css` (`html`의 `word-break: keep-all`, `overflow-wrap: break-word`)
+- `packages/css/reset.css` (한국어 `lang` 요소의 `word-break: keep-all`, 한국어가 아닌 `lang` 요소의 `word-break: normal`, `html`의 `overflow-wrap: break-word`)
 - 중복이 된 개별 지정 제거: `packages/shadcn/components/dialog.tsx`, `alert-dialog.tsx`, `sheet.tsx`, `drawer.tsx`(제목 · 설명), `empty.tsx`, `user-card.tsx`, `media-image.tsx`, `typography.tsx`(`doc`)의 `break-keep`, `editor.tsx` · `log-feed.tsx` · `comment-thread.tsx`의 `break-words`, 쇼케이스 `app/not-found.tsx`, `features/component-demo/*`(6곳), `features/component-doc/component-doc-nav.client.tsx`, `widgets/component-doc/*`(7곳)의 `break-keep`
 - 문서 내용: `apps/showcase/src/entities/component-doc/content/media-image.ts`, `empty.ts`, `typography.ts`(`break-keep` 설명을 전역 규칙 설명으로 바꿈)
 - 회귀 테스트: `apps/showcase/e2e/geometry/hangul-line-break.e2e.ts`(전역 규칙 1건, 9개 경로 x 뷰포트 5종 45건), `apps/showcase/e2e/interaction/component-doc-pages.e2e.ts`(81종 x `380` · `1440` 문서 본문)
@@ -28,7 +28,7 @@
 
 ## 해결
 
-- `reset.css`의 `@layer base` `html` 규칙에 `word-break: keep-all`을 두었습니다. 상속 속성이라 포털로 그리는 표면까지 모든 요소가 물려받고, 줄은 띄어쓰기 자리에서만 바뀝니다. 한글이 아닌 글자에는 영향이 없습니다.
+- `reset.css`의 `@layer base`에서 `word-break: keep-all`을 줬습니다(처음에는 `html` 규칙, 범위는 아래 후속 수정에서 한국어로 좁힘). 상속 속성이라 포털로 그리는 표면까지 모든 요소가 물려받고, 한국어 문구는 띄어쓰기 자리에서만 줄이 바뀝니다.
 - 띄어쓰기 없는 긴 문자열(URL, 경로, 해시)이 상자를 넘지 않도록 `overflow-wrap: break-word`를 함께 두었습니다. 넘칠 때만 그 문자열 안에서 꺾습니다.
 - `overflow-wrap` 값은 두 후보를 실제 화면에서 비교해 골랐습니다(같은 빌드에 각 규칙을 주입해 같은 페이지를 잼, 측정 스크립트 `/private/tmp/claude-501/s/266993026106/scratchpad/polish/wordbreak.mjs`).
 
@@ -45,11 +45,23 @@
 
 수정 후 측정: 위 45개 화면과 문서 156개 화면 모두에서 한글 단어 중간 줄바꿈 `0`건, 문서 가로 넘침 `0`.
 
+## 후속 수정 (2026-12-05) — `keep-all`이 중국어 · 일본어 줄바꿈까지 막던 문제
+
+- 증상: 처음 해결은 `html`에 언어 조건 없이 `word-break: keep-all`을 줬고, 이 문서는 "한글이 아닌 글자에는 영향이 없습니다"라고 적었습니다. 사실이 아닙니다. CSS Text 3의 `keep-all`은 글자(typographic letter unit)와 UAX14 `NU` · `AL` · `AI` · `ID` 분류 글자 사이의 암묵적 줄바꿈 기회를 모두 막고, 규격 본문도 "이 방식에서는 CJK 글자 열이 끊기지 않는다"고 적습니다. 한자와 가나(`ID`)도 대상이라, `@sharpning/css/reset`을 쓰는 앱의 띄어쓰기 없는 중국어 · 일본어 문장은 문장부호 자리에서만 줄이 바뀌고, 앞 줄에 자리가 있어도 통째로 다음 줄로 밀리거나 넘칠 때 `overflow-wrap: break-word`의 비상 줄바꿈으로 금칙 처리 없이 끊깁니다. 라틴 · 숫자 문구는 `keep-all`이어도 `normal`과 같습니다.
+- 해결: `keep-all`을 한국어 콘텐츠로 좁혔습니다.
+    - `:where([lang]:lang(ko)) { word-break: keep-all }`: `lang`이 한국어(`ko`, `ko-KR` 등)인 요소에 주고 자손이 물려받습니다. 보통 `<html lang="ko">` 하나입니다.
+    - `:where([lang]:not(:lang(ko))) { word-break: normal }`: 한국어 문서 안에서 `lang="ja"` · `lang="zh"` 등 다른 언어를 선언한 요소는 부모의 `keep-all`을 물려받지 않고 기본 줄바꿈으로 돌아가며, 그 안에 다시 `lang="ko"`를 두면 `keep-all`로 돌아옵니다. `:lang(ko)`만 쓰면 `lang="ja"` 자식이 한국어 부모의 계산값을 상속하므로 되돌리는 규칙이 필요합니다.
+    - 두 규칙 모두 `lang` 속성을 가진 요소에만 걸리므로, `lang`이 없는 중간 요소에 소비자가 둔 `word-break`는 그대로 상속됩니다. `:where()`로 명시도를 `0`으로 둬 소비자 규칙이 언제나 이깁니다.
+    - `overflow-wrap: break-word`는 언어와 관계없이 `html`에 남깁니다.
+- 쇼케이스는 `<html lang="ko">`이고 다른 `lang` 속성을 가진 요소가 없어(`apps/showcase/src`, `packages` 검색) 모든 요소의 계산값이 이전과 같습니다. 통합 확인(macOS Chromium): `e2e/geometry/hangul-line-break.e2e.ts` 46건이 통과했고, `html` 계산값은 `word-break: keep-all` · `overflow-wrap: break-word`입니다. `/components/typography` 무대에 넣은 `<p lang="ja" style="width:200px">`는 `word-break: normal`로 2줄에 접히고 가로 넘침 `0`, 그 안의 `<span lang="ko">`는 `keep-all`입니다(`/private/tmp/claude-501/s/266993026106/scratchpad/fix5-integrate2/verify/checks.verify.ts`).
+- 계약 변화: `lang` 속성이 없는 문서(`<html>`)에서는 `keep-all`이 걸리지 않습니다. 한국어 앱은 `<html lang="ko">`를 선언합니다(`docs/adapters/*`의 예시는 모두 선언함).
+
 ## 소비 앱 영향
 
-- `@sharpning/shadcn`의 모달 제목 · 설명, `Empty`, `UserCard`, `MediaImage`, `Typography` `doc`는 이제 `@sharpning/css/reset`의 전역 규칙에 기대어 어절 단위로 줄을 바꿉니다. `docs/adapters/nextjs-shadcn.md`의 설치 절차대로 `reset`을 불러오지 않는 앱에서는 음절 단위 줄바꿈으로 돌아갑니다. 변경 기록(`CHANGELOG.md`)에 남겨야 합니다.
+- `@sharpning/shadcn`의 모달 제목 · 설명, `Empty`, `UserCard`, `MediaImage`, `Typography` `doc`는 이제 `@sharpning/css/reset`의 규칙에 기대어 어절 단위로 줄을 바꿉니다. `docs/adapters/nextjs-shadcn.md`의 설치 절차대로 `reset`을 불러오지 않거나 `<html lang="ko">`가 없는 앱에서는 음절 단위 줄바꿈으로 돌아갑니다. `CHANGELOG.md` `[Unreleased]` '변경'에 마이그레이션과 함께 기록했습니다.
 
 ## 적용 시점
 
 - 컴포넌트에 `break-keep` · `break-words`를 새로 두지 않습니다. 다른 규칙이 필요한 곳(`wrap-anywhere`, `break-all`)만 개별로 둡니다.
+- 언어마다 줄바꿈 관례가 다른 속성(`word-break`, `line-break`, `hyphens`)을 전역에 줄 때는 `:lang()`으로 범위를 정하고, 다른 언어의 하위 요소가 상속받지 않게 되돌리는 규칙을 함께 둡니다.
 - `overflow-wrap: anywhere`를 넓은 범위에 주지 않습니다. 최소 내용 폭이 바뀌어 내용 폭으로 크기가 정해지는 항목이 좁아집니다.

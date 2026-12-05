@@ -2,7 +2,7 @@
 
 ## 대상 파일
 
-- `packages/css/reset.css` (`[data-sticky-chrome] *`의 `scroll-margin-block-end`, `:focus-visible`의 `scroll-margin-block`)
+- `packages/css/reset.css` (`[data-sticky-chrome] *` · `.sp-page-header *` · `.sp-sub-header *`의 `scroll-margin-block-end`, `:focus-visible`의 `scroll-margin-block`)
 - `apps/showcase/src/widgets/theme-bar/theme-bar.tsx` 외 고정 크롬 3곳(`data-sticky-chrome`)
 
 ## 증상
@@ -39,9 +39,16 @@
 - 문서를 `400px` 내린 상태에서 고정 · 스티키 영역 안의 포커스 가능한 요소 전부(`/components/button` `1440` 39개 · `768` 29개, `/examples/developer-portal` `1440` 9개, `/examples/media-studio` `900` 10개)에 `focus()`를 호출해도 `window.scrollY`가 바뀌지 않습니다.
 - 6개 라우트 × 2개 폭에서 `Tab`으로 헤더에 들어갈 때 이동량 `0`, 문서 끝에서 `Shift+Tab` 70회 동안 크롬에 가려진 포커스 요소 `0`건(뷰포트보다 큰 `TabsContent` 제외), 아웃라인이 크롬 밑으로 들어간 요소 `0`건입니다.
 
+## 후속 수정 (2026-12-05) — 순수 CSS 고정 헤더
+
+- 증상: `@sharpning/css/layout`의 `.sp-page-header`(`position: sticky; top: 0`, 높이 `--sp-dim-header-height-mobile` · `768px` 이상 `--sp-dim-header-height`)는 스크롤 패딩 띠와 정확히 같은 자리에 있는데 예외 선택자가 `[data-sticky-chrome=...]`뿐이었습니다. `768px` 미만에서 `.sp-shell`은 문서를 스크롤하므로, 순수 CSS 소비자의 헤더 안 컨트롤에 포커스가 돌아오면 위 원인 그대로 문서가 반 화면가량 튑니다. `.sp-sub-header`도 `768px` 이상에서 `top: var(--sp-dim-header-height)`에 고정되므로 문서를 스크롤하는 배치에서는 같은 띠 문제를 갖습니다.
+- 해결: 예외 선택자에 `.sp-page-header`와 그 자손(모든 폭), `.sp-sub-header`와 그 자손(`768px` 이상, `[data-sticky-chrome='sub-bar']`와 같은 조건)을 더했습니다. `.sp-sub-header`의 스크롤 패딩 가산은 `docs/bug/2026-12-05-scroll-offset-mismatch-with-sticky-chrome.md`의 후속 수정에 적었습니다.
+- `.sp-shell`은 `768px` 이상에서 문서를 스크롤하지 않고 `.sp-page`(`overflow: hidden`)도 넘치는 내용이 없어, 그 폭에서는 예외가 스크롤을 일으키거나 막을 대상이 없습니다(최대 스크롤 `0`).
+- 쇼케이스에는 `.sp-page-header` · `.sp-sub-header`를 쓰는 화면이 없어 쇼케이스 화면은 바뀌지 않습니다.
+- 통합 확인(macOS Chromium, 고정 HTML `.sp-shell > .sp-main > .sp-page > .sp-page-header` + 긴 본문, `380x812`): `scrollTo(0, 600)` 뒤 헤더 버튼 `focus()`, 헤더 안 `Tab`, 본문 입력에서 `Shift+Tab`으로 헤더 진입 모두 `window.scrollY`가 `600` 그대로입니다. 같은 절차를 `7560c24` CSS로 하면 `190`으로 튑니다. 계산 `scroll-padding-top`은 `380` `40px`, `1440` `44px`, `.sp-sub-header`가 있으면 `68px`, `[data-sticky-chrome='sub-bar']`도 있으면 `84px`입니다(`/private/tmp/claude-501/s/266993026106/scratchpad/fix5-integrate2/verify/checks.verify.ts`).
+
 ## 남은 한계
 
-- 순수 CSS 계층의 `.sp-page-header`(고정 헤더)에는 같은 예외가 없습니다. 모바일에서 문서가 스크롤되는 `.sp-shell` 화면은 같은 증상이 날 수 있습니다. 쇼케이스에 순수 CSS 화면이 없어 측정하지 못했습니다.
 - 뷰포트보다 큰 포커스 요소(`/examples/tech-blog`의 `TabsContent`)는 브라우저가 스크롤하지 않으므로 상단이 크롬 밑에 남을 수 있습니다. 브라우저 동작입니다.
 - 고정된 `Sidebar`의 헤더 줄(`y 44 ~ 84`)은 보조 헤더와 같은 띠에 있지만 표시가 없습니다. 지금 문서 페이지의 사이드바 헤더에는 포커스 가능한 요소가 없습니다. 고정 사이드바 헤더에 접기 버튼 같은 컨트롤을 두면 같은 증상이 납니다.
 - Chromium에서만 확인했습니다.
@@ -49,4 +56,5 @@
 ## 적용 시점
 
 - 고정되는 크롬(주 헤더, 고정 보조 헤더)에는 반드시 `data-sticky-chrome`을 붙입니다. 스크롤 패딩과 이 예외는 한 쌍입니다.
+- `@sharpning/css`에 고정 크롬 클래스를 새로 만들면 `reset.css`의 예외 선택자와 스크롤 패딩 규칙에 함께 넣습니다(`.sp-page-header`, `.sp-sub-header`와 같은 방식).
 - 포커스 복귀를 검증할 때는 문서를 내린 상태(`scrollY > 0`)에서 `window.scrollY`가 그대로인지도 함께 봅니다.

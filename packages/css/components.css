@@ -211,7 +211,7 @@
     }
 
     .sp-btn-group > .sp-btn + .sp-btn {
-        margin-left: -1px;
+        margin-inline-start: -1px;
     }
 
     .sp-btn-group > .sp-btn:focus-visible {
@@ -219,13 +219,13 @@
     }
 
     .sp-btn-group > .sp-btn:first-child {
-        border-top-left-radius: var(--sp-radius-control);
-        border-bottom-left-radius: var(--sp-radius-control);
+        border-start-start-radius: var(--sp-radius-control);
+        border-end-start-radius: var(--sp-radius-control);
     }
 
     .sp-btn-group > .sp-btn:last-child {
-        border-top-right-radius: var(--sp-radius-control);
-        border-bottom-right-radius: var(--sp-radius-control);
+        border-start-end-radius: var(--sp-radius-control);
+        border-end-end-radius: var(--sp-radius-control);
     }
 
     .sp-input,
@@ -316,7 +316,7 @@
         height: 100%;
         border-top: 0;
         border-bottom: 0;
-        border-right: 0;
+        border-inline-end: 0;
         border-radius: 0;
         background: transparent;
     }
@@ -331,7 +331,7 @@
         height: 100%;
         padding: 0 10px;
         border: 0;
-        border-right: 1px solid var(--sp-border);
+        border-inline-end: 1px solid var(--sp-border);
         background: transparent;
         color: var(--sp-muted-foreground);
         font-size: var(--sp-text-2xs);
@@ -344,7 +344,7 @@
     }
 
     .sp-segmented-item:last-child {
-        border-right: 0;
+        border-inline-end: 0;
     }
 
     .sp-segmented-item:focus-visible {
@@ -598,7 +598,7 @@
         height: 100%;
         padding: 0 14px;
         border: 0;
-        border-right: 1px solid var(--sp-border);
+        border-inline-end: 1px solid var(--sp-border);
         background: transparent;
         color: var(--sp-muted-foreground);
         font-size: var(--sp-text-xs);
@@ -612,7 +612,7 @@
     }
 
     .sp-tabs[data-variant='fitted'] > .sp-tab:last-child {
-        border-right: 0;
+        border-inline-end: 0;
     }
 
     .sp-tab:hover {

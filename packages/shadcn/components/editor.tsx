@@ -61,7 +61,7 @@ const EditorToolbarButton: FC<ToolbarButtonProps> = ({ label, shortcut, isActive
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={onClick}
                 className={cn(
-                    'w-9 border-r border-border',
+                    'w-9 border-e border-border',
                     isActive
                         ? 'bg-foreground text-background hover:bg-foreground/90'
                         : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground',
@@ -415,7 +415,7 @@ export const Editor: FC<EditorProps> = ({
                     ref={toolbarScrollRef}
                     className={cn(
                         'flex h-full min-w-0 items-stretch overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
-                        isToolbarOverflowing && '[&>*:last-child]:border-r-0',
+                        isToolbarOverflowing && '[&>*:last-child]:border-e-0',
                     )}>
                     <EditorToolbarButton label='실행 취소' shortcut='Ctrl+Z' isDisabled={!historyFlags.canUndo} onClick={handleUndo}>
                         <Undo2 className='size-3.5' />
@@ -461,7 +461,7 @@ export const Editor: FC<EditorProps> = ({
                     </EditorToolbarButton>
                 </div>
 
-                <div className='flex h-full shrink-0 items-stretch border-l border-border'>
+                <div className='flex h-full shrink-0 items-stretch border-s border-border'>
                     <Button
                         type='button'
                         variant={viewMode === 'write' ? 'default' : 'ghost'}
@@ -469,7 +469,7 @@ export const Editor: FC<EditorProps> = ({
                         aria-label='작성'
                         aria-pressed={viewMode === 'write'}
                         onClick={() => setViewMode('write')}
-                        className='border-r border-border'>
+                        className='border-e border-border'>
                         <PenLine className='size-3' />
                         <span className='hidden sm:inline'>작성</span>
                     </Button>
@@ -480,7 +480,7 @@ export const Editor: FC<EditorProps> = ({
                         aria-label='분할'
                         aria-pressed={viewMode === 'split'}
                         onClick={() => setViewMode('split')}
-                        className='border-r border-border'>
+                        className='border-e border-border'>
                         <Columns2 className='size-3' />
                         <span className='hidden sm:inline'>분할</span>
                     </Button>
@@ -520,7 +520,7 @@ export const Editor: FC<EditorProps> = ({
                     <div
                         className={cn(
                             'relative flex flex-col bg-background',
-                            viewMode === 'split' && 'border-b border-border md:border-r md:border-b-0',
+                            viewMode === 'split' && 'border-b border-border md:border-e md:border-b-0',
                         )}>
                         {!currentValue && (
                             <span aria-hidden='true' className='pointer-events-none absolute top-3 left-3 font-mono text-xs text-muted-foreground'>

@@ -161,7 +161,7 @@ export const DeploymentExplorer: FC<DeploymentExplorerProps> = ({ records }) => 
                     value={windowRange}
                     onValueChange={handleWindowChange}
                     aria-label='집계 시간 창'
-                    className='h-9 border-l-0 border-r border-border'>
+                    className='h-9 border-s-0 border-e border-border'>
                     <ToggleGroupItem value='all'>ALL</ToggleGroupItem>
                     <ToggleGroupItem value='1h'>1H</ToggleGroupItem>
                     <ToggleGroupItem value='24h'>24H</ToggleGroupItem>

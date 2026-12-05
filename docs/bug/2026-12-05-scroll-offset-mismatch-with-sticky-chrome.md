@@ -54,7 +54,13 @@
 ## 남은 한계
 
 - 해시가 붙은 주소로 처음 열 때 대상이 문서 끝 한 화면 안에 있으면, 하이드레이션 뒤 `GoToTopRail`(`60px`)이 생기기 전의 최대 스크롤 위치에 멈춥니다. 대상이 크롬 아래까지 올라올 수 없는 구간이라 화면 안에는 보이지만 `60px` 더 올라갈 수 있는 위치입니다(`/components/markdown#doc-props` `1440`).
-- 순수 CSS 계층(`.sp-page-header`, `.sp-sub-header`)에는 `data-sticky-chrome` 표시가 없습니다. `.sp-shell`은 `768px` 이상에서 문서를 스크롤하지 않으므로 보조 헤더 가산이 필요 없고, 모바일에서는 주 헤더 높이만 쓰는 기본값이 맞습니다.
+- 순수 CSS 계층(`.sp-page-header`, `.sp-sub-header`)에는 `data-sticky-chrome` 표시가 없습니다. `.sp-page-header` 높이는 기본값(`40` · `44px`)과 같고, `.sp-sub-header`는 아래 후속 수정으로 가산합니다.
+
+## 후속 수정 (2026-12-05) — `.sp-sub-header` 가산
+
+- `.sp-sub-header`는 `768px` 이상에서 `position: sticky; top: var(--sp-dim-header-height)`(높이 `--sp-dim-sub-header-height` `24px`)라, 문서를 스크롤하는 배치에서는 주 헤더 아래 `24px` 띠를 덮습니다. `.sp-shell` 밖에서 쓰면 해시 이동 대상이 그 띠 밑으로 들어갑니다.
+- `reset.css`의 `768px` 이상 규칙에 `html:has(.sp-sub-header)`를 더해 스크롤 패딩을 `calc(var(--sp-dim-header-height) + var(--sp-dim-sub-header-height))`(`68px`)로 둡니다. `[data-sticky-chrome='sub-bar']` 규칙을 뒤에 둬 두 표시가 함께 있으면 `84px`이 이깁니다.
+- `.sp-shell` 화면은 `768px` 이상에서 문서가 스크롤되지 않으므로 이 값이 이동 위치에 영향을 주지 않습니다. 쇼케이스에는 `.sp-sub-header`를 쓰는 화면이 없어 계산된 스크롤 패딩은 그대로입니다.
 
 ## 적용 시점
 

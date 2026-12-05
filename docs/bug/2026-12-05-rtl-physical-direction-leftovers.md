@@ -40,6 +40,59 @@
 - `Bubble` `system` 변형의 `2px` 선 굵기는 상태색 강조선 정책(미결)에 속해 그대로 뒀습니다.
 - 두 화면 밖에서 물리 방향 클래스를 쓰는 컴포넌트(`ArticleFilter`, `Editor`, `Attachment`의 `-mr-0.5`, `Trace`의 `text-right`, `Accordion` · `Questionnaire`의 `text-left`, `NavigationMenu`의 `border-r`과 `left-0` 등)는 확인하지 않았습니다.
 
+## 후속 수정 (2026-12-05) — 같은 패턴이 남아 있던 컴포넌트와 `.sp-*` 클래스
+
+### 증상
+
+- 구분선 결함을 `TabsTrigger`, `ButtonGroup`, `InputGroupAddon`에서만 고쳤고, 같은 패턴(셀마다 물리 방향 한쪽 선 + `last:` · `first:`로 말단 선 제거, 한쪽 패딩)이 다른 컴포넌트와 순수 CSS에 남아 있었습니다. `dir='rtl'`에서는 셀이 오른쪽부터 놓이므로 첫 셀의 선이 묶음 외곽선과 맞닿아 `2px`가 되고, 왼쪽 끝 두 셀 사이에는 선이 없습니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`에서 같은 클래스 조합을 측정).
+- `.sp-btn-group`은 버튼 겹침(`margin-left: -1px`)과 처음 · 마지막 버튼의 모서리 반경이 물리 방향이라, RTL에서 겹침이 바깥쪽에 걸려 `2px` 선이 되고 둥근 모서리가 안쪽 모서리에 붙습니다.
+
+### 해결
+
+물리 방향을 논리 방향으로만 바꿨습니다. LTR에서는 논리 속성이 같은 물리 속성으로 계산되고, 선택자와 명시도는 그대로라 계산값이 같습니다.
+
+| 대상                                                                            | 수정 전                                                                                    | 수정 후                                                                                        |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `ToggleGroupItem`                                                               | `border-r` · `last:border-r-0`                                                             | `border-e` · `last:border-e-0`                                                                 |
+| `ToggleGroup` `flush`                                                           | `border-r-0 border-l`                                                                      | `border-e-0 border-s`                                                                          |
+| `LinkGroup` 링크                                                                | `border-r` · `last:border-r-0`                                                             | `border-e` · `last:border-e-0`                                                                 |
+| `UserCard` 통계 칸                                                              | `border-l` · `first:border-l-0`                                                            | `border-s` · `first:border-s-0`                                                                |
+| `NavigationMenuTrigger` · `NavigationMenuLink`                                  | `border-r`, 드롭다운 안 `[&_[data-slot=navigation-menu-link]]:border-r-0`                  | `border-e`, `...:border-e-0`                                                                   |
+| `MenubarTrigger`                                                                | `border-r`                                                                                 | `border-e`                                                                                     |
+| `PaginationLink` · `PaginationEllipsis` `flush`                                 | `border-l`                                                                                 | `border-s`                                                                                     |
+| `ArticleFilter` 카테고리 셀 · 검색 영역                                         | `border-r`, `lg:border-l`                                                                  | `border-e`, `lg:border-s`                                                                      |
+| `Editor` 툴바 버튼 · 넘칠 때 마지막 선 · 보기 전환 묶음 · 보기 버튼 · 분할 경계 | `border-r`, `[&>*:last-child]:border-r-0`, `border-l`, `border-r`, `md:border-r`           | `border-e`, `...:border-e-0`, `border-s`, `border-e`, `md:border-e`                            |
+| `Sidebar` 레일 경계 · 모바일 시트 헤더 · 닫기 셀                                | `border-r`, `pr-0 pl-3`, `border-l`                                                        | `border-e`, `ps-3 pe-0`, `border-s`                                                            |
+| `ImageLightbox` 헤더 · 닫기 셀                                                  | `pr-0 pl-4`, `border-l`                                                                    | `ps-4 pe-0`, `border-s`                                                                        |
+| `.sp-tab`, `.sp-tabs[data-variant='fitted'] > .sp-tab:last-child`               | `border-right`                                                                             | `border-inline-end`                                                                            |
+| `.sp-segmented-item`(`:last-child` 포함), `.sp-segmented[data-variant='flush']` | `border-right`                                                                             | `border-inline-end`                                                                            |
+| `.sp-btn-group`                                                                 | `margin-left: -1px`, `border-top-left` · `bottom-left` / `top-right` · `bottom-right` 반경 | `margin-inline-start: -1px`, `border-start-start` · `end-start` / `start-end` · `end-end` 반경 |
+| `.sp-sidebar` 경계                                                              | `border-right`                                                                             | `border-inline-end`                                                                            |
+| `.sp-page-header` 시작 패딩                                                     | `padding: 0 0 0 inset`                                                                     | `padding: 0; padding-inline-start: inset`                                                      |
+
+- 사용처 덮어쓰기와의 관계(LTR 동일성 확인): Tailwind v4는 같은 층 안에서 논리 속성 유틸리티를 물리 속성 유틸리티보다 앞에 출력하고(`tailwindcss` 4.3.5의 속성 순서 `border-inline-start-width` · `border-inline-end-width` 다음 `border-right-width` · `border-left-width`), `tailwind-merge` 3.7.3은 `border-0` · `border-x-0`이 `border-s` · `border-e`를 지웁니다. 그래서 사용처가 물리 방향으로 덮어쓰던 곳의 LTR 결과가 같습니다: `/examples/paas-console` 집계 `ToggleGroup`의 `border-l-0 border-r`(오른쪽 선만), `/examples/tech-blog` 세로 `LinkGroup`의 `[&>a]:border-r-0`(명시도 `0,1,1`로 링크의 `border-e`를 이김).
+- 통합 단계에서 쇼케이스 쪽을 맞췄습니다. 컴포넌트 문서 내용 파일의 클래스 설명(`toggle-group`, `link-group`, `navigation-menu`, `menubar`, `paginator`, `user-card`, `image-lightbox`, `sidebar`)을 `border-s` · `border-e`로 고쳤고, 바 셀 구분선 안내(`button`, `select`, `toggle`, `combobox`, `date-picker`, `alert-dialog`, `card`)도 `docs/ai/RULES.md` 4절과 같이 `border-s` · `border-e` · `ps-*` · `pe-*`로 바꿨습니다. 사용처 덮어쓰기도 논리 방향으로 바꿨습니다: `/examples/tech-blog`의 `[&>a]:border-e-0`, `/examples/paas-console`의 `border-s-0 border-e`(LTR 계산값 같음, `tailwind-merge` 결과 `border-y-0 ... border-s-0 border-e`).
+- 안내 문구를 논리 방향으로 바꾼 문서의 데모 조립 코드도 같은 클래스로 맞췄습니다. 한 페이지 안에서 안내 문구는 `border-s`를 권하는데 '코드' 탭의 데모 소스는 `border-l`을 보여 주면 서로 어긋나기 때문입니다: `button-demo.tsx`(바 버튼 3개), `card-demo.tsx`(바 머리글 · 푸터 `ps-3 pe-0`, 바 버튼 2개), `select-demo.tsx`(바 안 `SelectTrigger`와 새로고침 버튼), `toggle-demo.client.tsx`, `combobox-demo.client.tsx`, `date-picker-demo.client.tsx`, `alert-dialog-demo.client.tsx`(바 버튼 2개)는 `border-s`, `sidebar-demo.client.tsx`의 `md:hidden` 열기 버튼은 `border-e`입니다. LTR 무대 기준 이미지는 바뀌지 않았습니다(전체 스위트 통과).
+
+### 그대로 둔 물리 방향(같은 패턴이 아님)
+
+- 화면 쪽이 정해진 배치: `SheetContent`의 `side='left' | 'right'` 경계, 닫기 버튼 `absolute right-3`과 그 자리를 비우는 `pr-11`(`Dialog` · `Sheet` · `Drawer`), `Select` · `NativeSelect`의 화살표 `right-2`와 `pr-7`, `DropdownMenu` 표시 `left-2`와 `pl-7`, `ArticleFilter` 검색 아이콘 `left-2.5`와 `pl-8`, `Editor` 자리 표시 문구 `left-3`, `GoToTop` · `MessageScroller` 버튼, `NavigationMenuContent`의 `left-0`과 가로 위치 보정. 아이콘과 패딩이 같은 물리 방향이라 RTL에서 겹치지는 않지만 거울 배치는 아닙니다.
+- 상태색 강조선: `Alert` · `Toaster` · `Markdown` 콜아웃과 인용 · `.sp-alert` · `.sp-toast`의 `border-l-4`(`border-left-width: 4px`). `Bubble` `system`만 `border-s-2`이고, 강조선 정책(미결)과 함께 정합니다.
+- 칩 · 배지 한쪽 여백: `ArticleFilter`의 `ACTIVE TAGS` `mr-1`과 태그 배지 `pr-1`, `Attachment` 제거 버튼 `-mr-0.5`.
+- `ScrollArea` 세로 막대의 투명 `border-l`(Radix가 RTL에서 막대를 왼쪽으로 옮김), 글자 정렬 `text-left` · `text-right`.
+- 쇼케이스 데모 조립 코드의 바 셀 한쪽 선 중 안내 문구가 물리 방향을 그대로 설명하는 문서의 데모(`apps/showcase/src/features/component-demo/*`의 `tooltip`, `dropdown-menu`, `sheet`, `collapsible`, `breadcrumb`, `marker`, `spinner`, `scrollbar-toc`, `hover-card`, `scroll-area`, `data-table`, `markdown`)와 예시 화면 · 사이트 셸의 같은 패턴(`console-shell.client.tsx` · `component-doc-shell.client.tsx`의 `md:hidden` 열기 버튼 `border-r`, `workspace-members-card.client.tsx` · `deployment-explorer.client.tsx`의 바 `pr-0 pl-3`, 랜딩 · 예시 목록의 `pr-0 pl-4`와 `border-l` 등). LTR 화면만 보여 주는 코드라 페이지 안 문구와 어긋나는 곳만 고쳤고, 나머지 일괄 변환은 `docs/ai/RULES.md` 4절 규칙 적용 범위를 정할 때 함께 합니다.
+- 끝으로 미는 자동 여백과 목록 들여쓰기(통합 단계 RTL 측정에서 확인): `CardAction`의 `ml-auto`, `DropdownMenuShortcut` · `MenubarShortcut`의 `ml-auto`, `DataTable` `align: 'right'` 열의 `ml-auto`, `Markdown` 체크 목록 항목의 `-ml-5`(목록 `pl-5`와 짝). `/components/card` 무대를 RTL로 뒤집으면 `CardAction`의 `bar-icon` 버튼이 머리글 끝이 아니라 제목 바로 옆(LTR 거울 위치 `64px` 대신 `261.5px`)에 놓입니다. 선 자체는 버튼의 시작 쪽에 있어 이중 선은 생기지 않습니다. 여백 · 들여쓰기는 이번 지적(구분선)의 패턴 밖이라 고치지 않았고, 남은 RTL 정책 결정과 함께 `ms-auto` · `-ms-5` + `ps-5`로 바꿀지 정합니다.
+
+### 확인 (통합 단계, macOS Chromium)
+
+- `/components/direction`(`ToggleGroup` · `ButtonGroup` 데모 추가 뒤), `380` · `1440`: 두 묶음 모두 높이 `32px`, 외곽 `1px`, 왼쪽 끝 셀 왼쪽 선 `0`, 오른쪽 끝 셀 오른쪽 선 `0`, 이웃 셀 사이 선 합 `1px`입니다. RTL 오른쪽 끝 셀은 `border-left-width` `1px` · `border-right-width` `0`이고, RTL 셀 위치와 선은 LTR을 좌우로 뒤집은 값과 같습니다.
+- 무대(`[data-slot='component-doc-stage']`)에 `dir='rtl'`을 주고(무대 안 Radix 루트의 `dir`도 `rtl`로 바꿈) 세로선을 모아 LTR 거울상과 비교했습니다(`1440`). `link-group` · `user-card` · `navigation-menu` · `menubar` · `pagination` · `article-filter` · `sidebar`와 연 `ImageLightbox` 표면은 차이 `0`건, 맞닿은 평행선 `0`건입니다. 데모 코드를 맞춘 `button` · `select` · `toggle` · `combobox` · `date-picker` · `alert-dialog` 무대도 차이 `0`건, 맞닿은 평행선 `0`건입니다. `card` 무대는 맞닿은 평행선 `0`건이고, 차이는 `CardAction`의 `ml-auto` 때문에 버튼 위치가 달라진 `1`건뿐입니다(위 '그대로 둔 물리 방향').
+- 처음 측정에서 데모 조립 코드의 물리 방향 선 3곳이 RTL 이중 선을 만들었습니다: `link-group-demo.tsx`의 `flush` 바 래퍼 `border-l`, `editor-demo.client.tsx` 머리 바 버튼 2개의 `border-l`. `border-s`로 바꿔 차이와 맞닿은 평행선이 `0`건이 됐고, LTR 무대 기준 이미지는 바뀌지 않았습니다.
+- `editor`에 남는 차이는 정책상 예외입니다: 마크다운 인용의 상태색 강조선(`border-l-4`, 아래 '그대로 둔 물리 방향')과, RTL 문단 안 LTR 인라인 코드가 양방향 재배열로 놓이는 위치(구분선이 아님).
+- 순수 CSS(`packages/css/dist/sharpning.css`, 고정 HTML): `.sp-tabs[data-variant='fitted'] > .sp-tab`, `.sp-segmented`(기본 · `flush`), `.sp-btn-group > .sp-btn`의 LTR 계산값(선 · 바깥 여백 · 모서리 반경 · 위치)이 `7560c24` CSS와 같고, RTL은 그 거울상이며 맞닿은 평행선 `0`건입니다. RTL `.sp-btn-group`의 둥근 모서리는 오른쪽 끝 첫 버튼의 위 · 아래 오른쪽과 왼쪽 끝 마지막 버튼의 위 · 아래 왼쪽에만 있습니다.
+- 측정 스크립트: `/private/tmp/claude-501/s/266993026106/scratchpad/fix5-integrate2/verify/checks.verify.ts`(임시 경로, 저장소 밖).
+
 ## 적용 시점
 
 - 셀을 나누는 선과 한쪽 패딩은 논리 속성(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 씁니다. 코드처럼 방향이 고정된 내용에는 `dir='ltr'`을 줍니다.
+- 순수 CSS도 같습니다: `border-inline-start` · `border-inline-end`, `margin-inline-*`, `padding-inline-*`, `border-start-start-radius` 등 논리 속성을 씁니다. 한 컴포넌트에서 결함을 고치면 같은 클래스 조합을 `packages` 전체에서 검색해 함께 고칩니다.

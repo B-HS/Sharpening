@@ -246,6 +246,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`ButtonGroup` 가로 `default` 묶음의 높이를 고정했습니다. 묶음이 `h-8`이고 바로 아래 버튼(`data-slot="button"`)이 `h-full`로 테두리 안쪽을 채우며, 안 버튼의 `data-size`가 `sm` · `icon-sm`이면 `h-7`, `xs` · `icon-xs`이면 `h-6`, `lg` · `icon-lg`이면 `h-9`입니다. 이전에는 묶음이 안 버튼보다 테두리 `2px`만큼 높았습니다(`32px` 버튼의 묶음 `34px`). 다른 높이가 필요하면 묶음 `className`의 `h-*`로 덮어씁니다. 세로 묶음과 `flush`는 그대로입니다(`docs/bug/2026-12-04-button-group-default-height-exceeds-button.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -395,6 +409,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '오류 · 비활성 상태 표시: `SelectTrigger`와 `NativeSelect`는 `aria-invalid`이면 `destructive` 테두리(포커스 동안 `ring`), `InputGroup`은 안의 입력이 `aria-invalid`이면 묶음 테두리가 `destructive`, 비활성 `NativeSelect`는 화살표 아이콘도 흐리게, 비활성 `AccordionTrigger` · `ToggleGroupItem`은 `opacity-40`과 포인터 비활성으로 그립니다. `SelectTrigger`의 선택 전 문구(`data-placeholder`)는 `text-muted-foreground`입니다(`docs/bug/2026-12-04-select-aria-invalid-border.md`, `docs/bug/2026-12-04-select-placeholder-not-muted.md`, `docs/bug/2026-12-04-input-group-invalid-border-hidden.md`, `docs/bug/2026-12-04-native-select-invalid-width-disabled-icon.md`, `docs/bug/2026-12-04-accordion-disabled-trigger-unstyled.md`, `docs/bug/2026-12-04-toggle-group-disabled-no-visual-state.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -516,6 +544,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`InputOtp`: 숫자가 있는 슬롯을 눌러 새 숫자를 입력하면 무시되던 문제(포커스 · 선택 변화 때 슬롯 숫자를 선택)(`docs/bug/2026-12-04-input-otp-filled-slot-ignores-click-input.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -791,6 +826,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`FieldLegend`: 제목과 첫 필드 사이가 `4px`로 붙던 문제(`mb-1`에서 `mb-3`)(`docs/bug/2026-12-04-field-legend-gap-collapsed.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -864,6 +906,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '수정',
                 text: '포커스 표시가 두 줄이거나 없던 문제: 테두리가 있는 원시 `button`(`Calendar` · `Carousel` 이동, `MessageScroller` 최신 메시지, `LogFeed` 첨부 썸네일)과 `SliderThumb`이 테두리와 전역 아웃라인 · 링을 함께 그림, ThemeBar 라우트 링크 · `NavigationMenuLink` · `LinkGroup` 링크가 안쪽 링과 전역 아웃라인을 함께 그림, 바 `Button`이 한쪽 테두리를 `ring` 색으로 바꾸며 안쪽 링을 더함, 선택된 `Checkbox` · `RadioGroupItem` · `Switch`와 켜진 `Toggle`(상태 테두리 색이 포커스 색을 이김), `TabsContent`, `Command` 검색창, `.sp-btn` 바 크기 · `outline` · `destructive` 변형, `.sp-segmented-item` · `.sp-tab` · `.sp-range`에 포커스 표시가 없음',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`Checkbox`의 부분 선택(`checked="indeterminate"`)이 선택 해제처럼 보이던 문제: 채움 배경과 `Minus` 아이콘을 그립니다(`docs/bug/2026-12-04-checkbox-indeterminate-unstyled.md`)',
                 match: 'mention',
             },
             {
@@ -1118,6 +1167,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '`Slider`의 `thumbLabels?: readonly string[]` prop: 썸마다 접근성 이름을 줍니다. 값이 2개 이상인 범위 슬라이더는 루트가 `role="group"`이 되어 `aria-label` · `aria-labelledby`를 묶음 이름으로 쓰고, 값이 하나인 슬라이더는 그 이름을 썸에 넘깁니다(`docs/bug/2026-12-04-slider-thumb-missing-accessible-name.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -1178,6 +1234,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`NativeSelect`의 `className`을 `<select>`가 아니라 래퍼 `div`(`data-slot="native-select"`)에 붙입니다. 폭 · 여백 · 배치 클래스(`w-48`, `max-w-xs` 등)가 래퍼에 걸려 의도대로 동작합니다. 마이그레이션: `className`으로 `<select>`의 높이 · 글자 크기(`h-9`, `text-sm` 등)를 바꾸던 사용처는 효과가 사라지므로 `className="[&>select]:h-9 [&>select]:text-sm"`처럼 자식 선택 변형으로 옮깁니다(`docs/bug/2026-12-04-native-select-invalid-width-disabled-icon.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '오류 · 비활성 상태 표시: `SelectTrigger`와 `NativeSelect`는 `aria-invalid`이면 `destructive` 테두리(포커스 동안 `ring`), `InputGroup`은 안의 입력이 `aria-invalid`이면 묶음 테두리가 `destructive`, 비활성 `NativeSelect`는 화살표 아이콘도 흐리게, 비활성 `AccordionTrigger` · `ToggleGroupItem`은 `opacity-40`과 포인터 비활성으로 그립니다. `SelectTrigger`의 선택 전 문구(`data-placeholder`)는 `text-muted-foreground`입니다(`docs/bug/2026-12-04-select-aria-invalid-border.md`, `docs/bug/2026-12-04-select-placeholder-not-muted.md`, `docs/bug/2026-12-04-input-group-invalid-border-hidden.md`, `docs/bug/2026-12-04-native-select-invalid-width-disabled-icon.md`, `docs/bug/2026-12-04-accordion-disabled-trigger-unstyled.md`, `docs/bug/2026-12-04-toggle-group-disabled-no-visual-state.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -1357,8 +1427,22 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '변경',
+                text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '수정',
                 text: '화면 끝 트리거의 `Tooltip`이 반올림으로 뷰포트 밖에 `0.140625px` 나가던 문제, 같은 메뉴 안에서 행 높이가 `24` · `28` · `32px`로 갈리고 라디오 · 체크 · `Select` 항목에 `leading-none`이 빠져 있던 문제, `Select` 목록이 트리거보다 `2px` 넓던 문제, 쌓인 토스트의 뒤쪽 글자가 앞 토스트 위로 비치던 문제(`unstyled`에서 sonner의 숨김 규칙이 빠짐)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '오류 · 비활성 상태 표시: `SelectTrigger`와 `NativeSelect`는 `aria-invalid`이면 `destructive` 테두리(포커스 동안 `ring`), `InputGroup`은 안의 입력이 `aria-invalid`이면 묶음 테두리가 `destructive`, 비활성 `NativeSelect`는 화살표 아이콘도 흐리게, 비활성 `AccordionTrigger` · `ToggleGroupItem`은 `opacity-40`과 포인터 비활성으로 그립니다. `SelectTrigger`의 선택 전 문구(`data-placeholder`)는 `text-muted-foreground`입니다(`docs/bug/2026-12-04-select-aria-invalid-border.md`, `docs/bug/2026-12-04-select-placeholder-not-muted.md`, `docs/bug/2026-12-04-input-group-invalid-border-hidden.md`, `docs/bug/2026-12-04-native-select-invalid-width-disabled-icon.md`, `docs/bug/2026-12-04-accordion-disabled-trigger-unstyled.md`, `docs/bug/2026-12-04-toggle-group-disabled-no-visual-state.md`)',
                 match: 'mention',
             },
             {
@@ -1518,8 +1602,36 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '추가',
+                text: '`DatePicker`의 `id` · `ariaLabel` · `disabled` prop과 `Combobox`의 `disabled` prop: `ariaLabel`을 주면 트리거 이름이 `<ariaLabel>, <표시 값>`이 됩니다. 두 트리거 모두 선택 전 문구를 `text-muted-foreground`로 흐리게 그립니다(`docs/bug/2026-12-04-date-picker-combobox-trigger-name-disabled.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '변경',
                 text: '메뉴 · 목록 행(`DropdownMenuItem` · `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem`, `ContextMenuItem`, `MenubarItem`, `SelectItem`, `Combobox` 옵션, `ArticleFilter` 태그 옵션)의 높이를 `py-1.5` 대신 `h-7`(`28px`)로 고정하고 `leading-none`을 통일. 기존 `24` · `26` · `32px` 행이 `28px`이 됩니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`truncate leading-none` 라벨의 글자 아래쪽(하강부)이 잘리던 문제: `Attachment` 파일 이름, `CodeBlock` 파일 이름, `Combobox` 트리거 · 옵션, `LinkGroup` 라벨, `SidebarNavItem` 라벨은 `leading-normal`, `LogInfoList` 행은 `leading-4`로 바꿨습니다(`docs/bug/2026-12-04-truncate-leading-none-clips-descenders.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`Combobox`: 화살표 키 강조가 스크린리더에 전달되지 않고 옵션이 `Tab` 순서에 들어가던 문제. 검색 입력이 `role="combobox"`와 `aria-activedescendant`(강조 옵션 `id`) · `aria-expanded` · `aria-controls` · `aria-autocomplete="list"`를 갖고, 옵션은 `tabIndex={-1}`이며 강조가 바뀌면 그 옵션이 목록 안에 보이도록 스크롤합니다(`docs/bug/2026-12-04-combobox-active-option-not-announced.md`)',
                 match: 'mention',
             },
             {
@@ -1628,6 +1740,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '변경',
+                text: '`Calendar`: 선택 값과 `defaultMonth`가 없으면 고정 `2026년 12월` 대신 현재 달을 보여 줍니다. 서버 렌더링과 하이드레이션 첫 화면은 `2026년 12월`이고 하이드레이션 뒤 현재 달로 바뀝니다(`useSyncExternalStore`). 값이 없는 `DatePicker`의 달력도 같습니다. 서버 렌더링부터 같은 달을 보여야 하면 `defaultMonth`를 넘깁니다(`docs/bug/2026-12-04-calendar-fixed-default-month.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '수정',
                 text: '굵은 포인터에서 28px 이하 아이콘 버튼의 터치 영역이 44px 에 못 미치던 문제(`Button` `icon-xs` `38px` · `icon-sm` `42px`, `Carousel` · `Calendar` `38px`, `Dialog` · `Sheet` · `Drawer` 닫기 `40px`, `Attachment` 제거 `36px`, `MessageScroller` · `Toaster` 닫기는 확장 없음)와 나란히 놓인 `24px` 버튼(`CommentThread` 수정 · 삭제, `Carousel` 이전 · 다음)의 히트 영역이 이웃 버튼의 보이는 영역까지 덮던 문제. 확장을 버튼 중앙의 `--sp-dim-touch-min`(`44px`) 정사각형 `::after`로 바꾸고 `24px` 버튼 묶음은 굵은 포인터에서 `gap-5`로 벌림(`packages/css`의 `.sp-btn` 아이콘 크기 포함)',
                 match: 'mention',
@@ -1637,6 +1756,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '수정',
                 text: '포커스 표시가 두 줄이거나 없던 문제: 테두리가 있는 원시 `button`(`Calendar` · `Carousel` 이동, `MessageScroller` 최신 메시지, `LogFeed` 첨부 썸네일)과 `SliderThumb`이 테두리와 전역 아웃라인 · 링을 함께 그림, ThemeBar 라우트 링크 · `NavigationMenuLink` · `LinkGroup` 링크가 안쪽 링과 전역 아웃라인을 함께 그림, 바 `Button`이 한쪽 테두리를 `ring` 색으로 바꾸며 안쪽 링을 더함, 선택된 `Checkbox` · `RadioGroupItem` · `Switch`와 켜진 `Toggle`(상태 테두리 색이 포커스 색을 이김), `TabsContent`, `Command` 검색창, `.sp-btn` 바 크기 · `outline` · `destructive` 변형, `.sp-segmented-item` · `.sp-tab` · `.sp-range`에 포커스 표시가 없음',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`Calendar`: 날짜 칸이 행(`role="row"`) 없이 `grid`에 바로 놓이고 모든 날짜 버튼이 `Tab` 순서에 들어가던 문제. 주 단위 행으로 묶고 `Tab` 순서에는 날짜 하나(선택한 날, 없으면 1일)만 두며, 방향키(하루 · 한 주) · `PageUp` · `PageDown`(한 달) · `Home` · `End`(주의 처음 · 끝)로 이동합니다. 달을 넘어가면 보이는 달도 바뀝니다(`docs/bug/2026-12-04-calendar-grid-without-rows.md`)',
                 match: 'mention',
             },
             {
@@ -1789,6 +1915,27 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '추가',
                 text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(18개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '`DatePicker`의 `id` · `ariaLabel` · `disabled` prop과 `Combobox`의 `disabled` prop: `ariaLabel`을 주면 트리거 이름이 `<ariaLabel>, <표시 값>`이 됩니다. 두 트리거 모두 선택 전 문구를 `text-muted-foreground`로 흐리게 그립니다(`docs/bug/2026-12-04-date-picker-combobox-trigger-name-disabled.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`Calendar`: 선택 값과 `defaultMonth`가 없으면 고정 `2026년 12월` 대신 현재 달을 보여 줍니다. 서버 렌더링과 하이드레이션 첫 화면은 `2026년 12월`이고 하이드레이션 뒤 현재 달로 바뀝니다(`useSyncExternalStore`). 값이 없는 `DatePicker`의 달력도 같습니다. 서버 렌더링부터 같은 달을 보여야 하면 `defaultMonth`를 넘깁니다(`docs/bug/2026-12-04-calendar-fixed-default-month.md`)',
                 match: 'mention',
             },
             {
@@ -2004,6 +2151,34 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`SidebarNavItem`: `asChild`로 `Link` 같은 요소를 넘기면 `Slot failed to slot onto its children` 예외로 렌더링이 끝나던 문제. 넘긴 요소를 복제해 그 안에 아이콘 · 라벨 `span`을 넣고 요소 하나만 `Slot`에 넘깁니다. `Slot`의 단일 자식 계약만 쓰므로 선언한 peer 범위(`radix-ui` `^1.0.0`) 전체에서 같은 마크업을 냅니다(`@radix-ui/react-slot` 1.1.1 · 1.2.3 · 1.5.0에서 확인). 접힌 상태의 `aria-label` · `title` 자동 보존은 넘긴 요소의 문자열 자식을 읽습니다(`docs/bug/2026-12-04-sidebar-nav-item-as-child-throws.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`SidebarNavItem`의 키보드 포커스 아웃라인 좌우가 스크롤 목록(`overflow-y-auto`)에 잘리던 문제: 아웃라인을 항목 안쪽에 그립니다(`focus-visible:-outline-offset-1`)(`docs/bug/2026-12-04-sidebar-nav-item-focus-outline-clipped.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`truncate leading-none` 라벨의 글자 아래쪽(하강부)이 잘리던 문제: `Attachment` 파일 이름, `CodeBlock` 파일 이름, `Combobox` 트리거 · 옵션, `LinkGroup` 라벨, `SidebarNavItem` 라벨은 `leading-normal`, `LogInfoList` 행은 `leading-4`로 바꿨습니다(`docs/bug/2026-12-04-truncate-leading-none-clips-descenders.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -2144,6 +2319,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '스크린리더 문구: `BreadcrumbEllipsis`의 `생략됨`이 `aria-hidden` 안에 있어 읽히지 않던 문제(`aria-hidden` 제거), `PaginationEllipsis`(`aria-hidden`)의 읽히지 않는 `sr-only` 문구 제거, `Markdown` 체크리스트 항목에 완료 여부 문구(`sr-only`) 추가(`docs/bug/2026-12-04-breadcrumb-ellipsis-dead-sr-only.md`, `docs/bug/2026-12-04-pagination-ellipsis-flush-height-and-dead-sr-only.md`, `docs/bug/2026-12-04-markdown-checklist-state.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -2276,6 +2458,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -2378,6 +2567,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '오류 · 비활성 상태 표시: `SelectTrigger`와 `NativeSelect`는 `aria-invalid`이면 `destructive` 테두리(포커스 동안 `ring`), `InputGroup`은 안의 입력이 `aria-invalid`이면 묶음 테두리가 `destructive`, 비활성 `NativeSelect`는 화살표 아이콘도 흐리게, 비활성 `AccordionTrigger` · `ToggleGroupItem`은 `opacity-40`과 포인터 비활성으로 그립니다. `SelectTrigger`의 선택 전 문구(`data-placeholder`)는 `text-muted-foreground`입니다(`docs/bug/2026-12-04-select-aria-invalid-border.md`, `docs/bug/2026-12-04-select-placeholder-not-muted.md`, `docs/bug/2026-12-04-input-group-invalid-border-hidden.md`, `docs/bug/2026-12-04-native-select-invalid-width-disabled-icon.md`, `docs/bug/2026-12-04-accordion-disabled-trigger-unstyled.md`, `docs/bug/2026-12-04-toggle-group-disabled-no-visual-state.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -2604,6 +2800,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -2733,6 +2943,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '변경',
+                text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '수정',
                 text: '포커스 표시가 두 줄이거나 없던 문제: 테두리가 있는 원시 `button`(`Calendar` · `Carousel` 이동, `MessageScroller` 최신 메시지, `LogFeed` 첨부 썸네일)과 `SliderThumb`이 테두리와 전역 아웃라인 · 링을 함께 그림, ThemeBar 라우트 링크 · `NavigationMenuLink` · `LinkGroup` 링크가 안쪽 링과 전역 아웃라인을 함께 그림, 바 `Button`이 한쪽 테두리를 `ring` 색으로 바꾸며 안쪽 링을 더함, 선택된 `Checkbox` · `RadioGroupItem` · `Switch`와 켜진 `Toggle`(상태 테두리 색이 포커스 색을 이김), `TabsContent`, `Command` 검색창, `.sp-btn` 바 크기 · `outline` · `destructive` 변형, `.sp-segmented-item` · `.sp-tab` · `.sp-range`에 포커스 표시가 없음',
                 match: 'mention',
@@ -2742,6 +2959,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '수정',
                 text: '`NavigationMenu` 드롭다운 링크가 가운데 정렬 · `32px`로 다른 메뉴 행과 달랐고, `Command` 항목이 `Kbd`가 있으면 `32px`이던 문제',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -3724,6 +3948,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`Table`: 셀 안 절대 위치 요소가 스크롤 래퍼를 빠져나가 문서 가로 넘침을 만들던 문제(래퍼 `relative`)(`docs/bug/2026-12-04-table-container-sr-only-overflows-page.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -4159,6 +4390,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`truncate leading-none` 라벨의 글자 아래쪽(하강부)이 잘리던 문제: `Attachment` 파일 이름, `CodeBlock` 파일 이름, `Combobox` 트리거 · 옵션, `LinkGroup` 라벨, `SidebarNavItem` 라벨은 `leading-normal`, `LogInfoList` 행은 `leading-4`로 바꿨습니다(`docs/bug/2026-12-04-truncate-leading-none-clips-descenders.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -4253,6 +4498,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '한글 줄바꿈: `@sharpning/css/reset`이 `lang`이 한국어인 요소(`:where([lang]:lang(ko))`, 보통 `<html lang="ko">`)에 `word-break: keep-all`을 주고, 한국어가 아닌 `lang`을 가진 요소(`:where([lang]:not(:lang(ko)))`)에서는 `normal`로 되돌립니다. 한국어 문구는 띄어쓰기 자리에서만 줄이 바뀌어 단어 중간에서 끊기지 않고, 중국어 · 일본어처럼 띄어쓰기 없이 쓰는 언어는 `lang`만 맞으면 글자 사이 줄바꿈을 그대로 씁니다(`keep-all`은 CJK 글자 사이 줄바꿈을 모두 막음). `html`에는 언어와 관계없이 `overflow-wrap: break-word`를 둬 띄어쓰기 없는 긴 문자열(URL, 경로)이 넘칠 때만 꺾습니다. 겹치게 된 컴포넌트의 개별 지정(`Typography` `doc` 변형의 `break-keep`, `CommentThread` · `LogFeed` 본문과 `Editor` 입력의 `break-words`)은 지웠습니다. 마이그레이션: `reset`을 불러오고 `<html lang="ko">`를 선언합니다. `lang`이 없으면 한글이 음절 단위로 줄바꿈됩니다. `reset` 없이 쓰는 앱은 `CommentThread` · `LogFeed` 본문의 긴 URL이 상자를 넘지 않도록 상위에 `overflow-wrap: break-word`(`wrap-break-word`)를 둡니다. 한국어 화면 안의 중국어 · 일본어 영역에는 `lang="zh"` · `lang="ja"`를 붙입니다(`docs/bug/2026-12-05-hangul-midword-line-break.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -4720,6 +4972,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '모달 머리글의 긴 제목이 기본 닫기 버튼 아래로 들어가던 문제: `DialogContent` · `SheetContent`가 `data-has-close-button`을 갖고, 닫기 버튼이 있으면 `DialogHeader` · `SheetHeader`의 오른쪽 패딩이 `pr-11`(`44px`)입니다. `DrawerHeader`는 항상 `pr-11`입니다(`docs/bug/2026-12-04-dialog-header-under-close-button.md`, `docs/bug/2026-12-04-sheet-header-under-close-button.md`, `docs/bug/2026-12-04-drawer-header-under-close-button.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -4869,6 +5128,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '수정',
                 text: '`Dialog` · `Sheet` · `Drawer`의 닫기 버튼이 오른쪽 위가 아니라 표면 왼쪽 아래 바깥에 놓이고 표면 아래에 `24px` 빈 띠가 생기던 문제(`relative`와 `absolute`를 함께 적어 `relative`가 적용됨)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '모달 머리글의 긴 제목이 기본 닫기 버튼 아래로 들어가던 문제: `DialogContent` · `SheetContent`가 `data-has-close-button`을 갖고, 닫기 버튼이 있으면 `DialogHeader` · `SheetHeader`의 오른쪽 패딩이 `pr-11`(`44px`)입니다. `DrawerHeader`는 항상 `pr-11`입니다(`docs/bug/2026-12-04-dialog-header-under-close-button.md`, `docs/bug/2026-12-04-sheet-header-under-close-button.md`, `docs/bug/2026-12-04-drawer-header-under-close-button.md`)',
                 match: 'mention',
             },
             {
@@ -5073,6 +5339,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '모달 머리글의 긴 제목이 기본 닫기 버튼 아래로 들어가던 문제: `DialogContent` · `SheetContent`가 `data-has-close-button`을 갖고, 닫기 버튼이 있으면 `DialogHeader` · `SheetHeader`의 오른쪽 패딩이 `pr-11`(`44px`)입니다. `DrawerHeader`는 항상 `pr-11`입니다(`docs/bug/2026-12-04-dialog-header-under-close-button.md`, `docs/bug/2026-12-04-sheet-header-under-close-button.md`, `docs/bug/2026-12-04-drawer-header-under-close-button.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -5190,6 +5463,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`PopoverContent` · `HoverCardContent`의 기본 바깥 패딩(`p-3`)을 없앴습니다. 외곽 표면에 바깥 패딩을 두지 않는 불변식(`AGENTS.md`)에 맞춰, 영역마다 패딩을 갖는 내용(목록, 폼, 머리글 · 바닥글 구분선)의 선이 좌우 끝까지 닿습니다. 마이그레이션: 영역이 나뉘지 않는 짧은 문구만 담는 표면에는 `className="p-3"`을 줍니다. 주지 않으면 내용이 테두리에 붙습니다. 이미 `className="p-0"`으로 덮어쓰던 사용처는 그대로입니다(`docs/bug/2026-12-04-popover-content-default-padding.md`, `docs/bug/2026-12-05-hover-card-content-default-padding.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -5303,6 +5590,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '추가',
                 text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(18개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`PopoverContent` · `HoverCardContent`의 기본 바깥 패딩(`p-3`)을 없앴습니다. 외곽 표면에 바깥 패딩을 두지 않는 불변식(`AGENTS.md`)에 맞춰, 영역마다 패딩을 갖는 내용(목록, 폼, 머리글 · 바닥글 구분선)의 선이 좌우 끝까지 닿습니다. 마이그레이션: 영역이 나뉘지 않는 짧은 문구만 담는 표면에는 `className="p-3"`을 줍니다. 주지 않으면 내용이 테두리에 붙습니다. 이미 `className="p-0"`으로 덮어쓰던 사용처는 그대로입니다(`docs/bug/2026-12-04-popover-content-default-padding.md`, `docs/bug/2026-12-05-hover-card-content-default-padding.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
                 match: 'mention',
             },
             {
@@ -5499,6 +5800,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -5631,6 +5939,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '메뉴 · 목록 행(`DropdownMenuItem` · `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem`, `ContextMenuItem`, `MenubarItem`, `SelectItem`, `Combobox` 옵션, `ArticleFilter` 태그 옵션)의 높이를 `py-1.5` 대신 `h-7`(`28px`)로 고정하고 `leading-none`을 통일. 기존 `24` · `26` · `32px` 행이 `28px`이 됩니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
                 match: 'mention',
             },
             {
@@ -5895,6 +6210,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '수정',
                 text: '굵은 포인터에서 28px 이하 아이콘 버튼의 터치 영역이 44px 에 못 미치던 문제(`Button` `icon-xs` `38px` · `icon-sm` `42px`, `Carousel` · `Calendar` `38px`, `Dialog` · `Sheet` · `Drawer` 닫기 `40px`, `Attachment` 제거 `36px`, `MessageScroller` · `Toaster` 닫기는 확장 없음)와 나란히 놓인 `24px` 버튼(`CommentThread` 수정 · 삭제, `Carousel` 이전 · 다음)의 히트 영역이 이웃 버튼의 보이는 영역까지 덮던 문제. 확장을 버튼 중앙의 `--sp-dim-touch-min`(`44px`) 정사각형 `::after`로 바꾸고 `24px` 버튼 묶음은 굵은 포인터에서 `gap-5`로 벌림(`packages/css`의 `.sp-btn` 아이콘 크기 포함)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`Toaster`: 로딩 스피너가 아이콘 칸이 아니라 토스트 왼쪽 위 모서리에 뜨던 문제(아이콘 칸 `relative`), 본문과 닫기 버튼 사이 `12px` 확보(`pr-8`에서 `pr-10`)(`docs/bug/2026-12-04-toast-loading-spinner-detached-from-icon-slot.md`)',
                 match: 'mention',
             },
             {
@@ -6225,6 +6547,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`Progress`: `max`를 `100`이 아닌 값으로 주면 막대가 가득 차 보이던 문제(인디케이터를 `value / max` 비율로 그리고, `max`가 `0` 이하이면 `100`을 씀)(`docs/bug/2026-12-04-progress-max-ignored-in-indicator.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -6459,6 +6788,27 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '스크린리더 문구: `BreadcrumbEllipsis`의 `생략됨`이 `aria-hidden` 안에 있어 읽히지 않던 문제(`aria-hidden` 제거), `PaginationEllipsis`(`aria-hidden`)의 읽히지 않는 `sr-only` 문구 제거, `Markdown` 체크리스트 항목에 완료 여부 문구(`sr-only`) 추가(`docs/bug/2026-12-04-breadcrumb-ellipsis-dead-sr-only.md`, `docs/bug/2026-12-04-pagination-ellipsis-flush-height-and-dead-sr-only.md`, `docs/bug/2026-12-04-markdown-checklist-state.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`Pagination`: 굵은 포인터에서 `default` 변형의 이웃 링크 터치 영역이 겹치고 `PaginationPrevious` · `PaginationNext`에 터치 영역 확장이 없던 문제(굵은 포인터 간격 `gap-4`, 이전 · 다음 `44px` 확장), `flush` 바에서 `PaginationEllipsis`가 바 높이를 채우지 않고 위로 붙던 문제(링크와 같은 셀 모양)(`docs/bug/2026-12-05-pagination-touch-targets.md`, `docs/bug/2026-12-04-pagination-ellipsis-flush-height-and-dead-sr-only.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -6680,6 +7030,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '오류 · 비활성 상태 표시: `SelectTrigger`와 `NativeSelect`는 `aria-invalid`이면 `destructive` 테두리(포커스 동안 `ring`), `InputGroup`은 안의 입력이 `aria-invalid`이면 묶음 테두리가 `destructive`, 비활성 `NativeSelect`는 화살표 아이콘도 흐리게, 비활성 `AccordionTrigger` · `ToggleGroupItem`은 `opacity-40`과 포인터 비활성으로 그립니다. `SelectTrigger`의 선택 전 문구(`data-placeholder`)는 `text-muted-foreground`입니다(`docs/bug/2026-12-04-select-aria-invalid-border.md`, `docs/bug/2026-12-04-select-placeholder-not-muted.md`, `docs/bug/2026-12-04-input-group-invalid-border-hidden.md`, `docs/bug/2026-12-04-native-select-invalid-width-disabled-icon.md`, `docs/bug/2026-12-04-accordion-disabled-trigger-unstyled.md`, `docs/bug/2026-12-04-toggle-group-disabled-no-visual-state.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -6787,6 +7151,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`truncate leading-none` 라벨의 글자 아래쪽(하강부)이 잘리던 문제: `Attachment` 파일 이름, `CodeBlock` 파일 이름, `Combobox` 트리거 · 옵션, `LinkGroup` 라벨, `SidebarNavItem` 라벨은 `leading-normal`, `LogInfoList` 행은 `leading-4`로 바꿨습니다(`docs/bug/2026-12-04-truncate-leading-none-clips-descenders.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -6867,6 +7238,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -7434,6 +7812,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`Questionnaire`: 테두리 없는 합성에서 질문이 선택지에 붙고 선택지 높이가 `34.5px`로 소수이던 문제(질문 `float-left` · `leading-4`, 선택지 `min-h-8` · `py-1.5`)(`docs/bug/2026-12-04-questionnaire-legend-gap-fractional-option-height.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -7520,6 +7905,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`Trace`: 스팬 이름 글자 아랫부분이 잘리고 행 높이가 소수이던 문제, 헤더 단위 `(Nms)`가 대문자로 바뀌던 문제. 행 `h-8` · 헤더 `h-7` 고정 높이와 `leading-4`로 그리고, 상태 표시는 Marker 컴포넌트 대신 `6px` 상태색 점과 이름 `span`입니다(`docs/bug/2026-12-04-trace-span-label-clipped-fractional-rows.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -7710,6 +8102,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`VirtualScroll`: 2축(`orientation="both"`) 스크롤에서 두 썸 트랙이 오른쪽 아래 모서리에서 겹치던 문제(각 트랙 끝을 상대 트랙 두께 `10px`만큼 비움)(`docs/bug/2026-12-04-virtual-scroll-corner-thumb-overlap.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -7854,7 +8253,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '변경',
-                text: '`ScrollbarToc`: `scrollOffset`은 양수(헤딩 위 여백, 기본 `88`)로 정의하고 라이브러리에는 음수로 전달, 클릭 시점의 헤딩 위치로 이동, 문서 크기 변화에 인디케이터 위치 재계산, `data-bscroll-toc`를 그룹이 아니라 버튼에 부여하고 `data-heading-level` 추가',
+                text: '`ScrollbarToc`: `scrollOffset`은 양수(헤딩 위 여백)로 정의하고 라이브러리에는 음수로 전달, 클릭 시점의 헤딩 위치로 이동, 문서 크기 변화에 인디케이터 위치 재계산, `data-bscroll-toc`를 그룹이 아니라 버튼에 부여하고 `data-heading-level` 추가',
                 match: 'mention',
             },
             {
@@ -7869,6 +8268,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '`ScrollbarToc` 활성 판정과 클릭 이동 목표를 최대 스크롤(`scrollHeight - innerHeight`)로 제한: 문서 끝까지 스크롤하면 마지막 헤딩이 활성이 되고, 최대 스크롤로 닿지 못하는 항목을 클릭하면 문서 끝에 머무는 동안 그 항목이 활성으로 남습니다(끝을 벗어나면 기억을 지움)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`ScrollbarToc`: `scrollOffset`을 넘기지 않으면 고정 기본값(`88`) 대신 `html`의 `scroll-padding-block-start` 계산값을 인디케이터를 조립할 때마다 읽어, 클릭 이동 위치와 활성 판정 기준선이 해시 이동 · 키보드 포커스 이동과 같은 기준(고정 크롬 바로 아래)에 놓입니다. 인디케이터는 `scrollOffset + 8px`보다 아래에만 놓여 고정 헤더 · 보조 헤더 셀을 덮지 않고, 문서가 스크롤되지 않으면 그리지 않습니다. 마이그레이션: `@sharpning/css/reset`을 쓰지 않는 앱은 스크롤 패딩이 `0`이라 헤딩이 화면 맨 위로 이동하므로 `html`에 `scroll-padding-block-start`를 주거나 `scrollOffset`을 넘깁니다(`docs/bug/2026-12-04-scrollbar-toc-indicator-over-sticky-bars.md`, `docs/bug/2026-12-05-scroll-offset-mismatch-with-sticky-chrome.md`)',
                 match: 'mention',
             },
             {
@@ -7897,6 +8303,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '수정',
                 text: 'E2E 테스트의 거짓 통과 경로: 터치 패스스루 단언이 JS 드래그에서도 통과하던 문제, `ScrollbarToc` 클릭 테스트가 `3840x2160`에서 오프셋을 검증하지 못하고 헤딩 0개에서도 통과하던 문제, `HoverCard` 바깥 클릭 테스트가 포인터 이탈만으로도 통과하던 문제',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`ScrollbarToc`: 항목을 눌러 이동한 헤딩이 고정 헤더 밑으로 `1px` 미만 들어가던 문제(목표 위치를 `getBoundingClientRect` 기준으로 계산하고 내림)(`docs/bug/2026-12-05-scrollbar-toc-heading-under-header-subpixel.md`)',
                 match: 'mention',
             },
             {
@@ -8027,6 +8440,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '`GoToTopRail`: 창 기준 `GoToTop` 버튼이 문서 끝에서 놓이는 `60px` 띠(`h-15`, 위 `1px` 선, `bg-sidebar`, `aria-hidden`, `data-slot="go-to-top-rail"`)를 문서 맨 끝에 예약해 마지막 내용이 버튼에 가리지 않게 합니다. 문서를 `threshold`(기본 `200px`, `GoToTop`과 같은 값)보다 더 스크롤할 수 없는 화면에서는 그리지 않고, `body` 크기와 창 크기가 바뀌면 다시 판단합니다. 고정 사이드바가 있는 셸에서는 본문 열 안 끝에 둡니다(`docs/bug/2026-12-05-go-to-top-covers-end-of-document.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`GoToTop`: 숨은 버튼이 `Tab` 순서에 남던 문제(숨김 동안 `inert`)(`docs/bug/2026-12-04-go-to-top-hidden-tab-order.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -8251,6 +8678,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`@sharpning/css/reset`의 스크롤 패딩(`scroll-padding-block-start`)을 `80px` 고정(`--sp-dim-rail-chrome-height`의 2배)에서 고정 크롬 높이로 바꿨습니다. 기본은 모바일 주 헤더 `40px`(`--sp-dim-header-height-mobile`), `768px` 이상은 `44px`(`--sp-dim-header-height`)입니다. `768px` 이상에서 문서에 `[data-sticky-chrome=\'sub-bar\']` 요소가 있으면 `84px`(+ `--sp-dim-sub-bar-height`), `.sp-sub-header`가 있으면 `68px`(+ `--sp-dim-sub-header-height`)입니다. 해시 이동 오프셋의 출처를 하나로 모으려고 `Markdown` 헤딩의 `scroll-mt-20`과 `.sp-prose` 헤딩의 `scroll-margin-top: 5.5rem`을 지웠습니다. 마이그레이션: 높이가 다른 고정 헤더를 둔 앱은 `html`의 `scroll-padding-block-start`를 덮어쓰고, `768px` 이상에서 고정되는 보조 헤더에는 `data-sticky-chrome="sub-bar"`를 붙입니다. 헤딩마다 두던 `scroll-mt-*`는 지웁니다(남기면 오프셋이 두 번 더해짐)(`docs/bug/2026-12-05-scroll-offset-mismatch-with-sticky-chrome.md`, `docs/bug/2026-12-04-markdown-anchor-double-offset.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '스크린리더 문구: `BreadcrumbEllipsis`의 `생략됨`이 `aria-hidden` 안에 있어 읽히지 않던 문제(`aria-hidden` 제거), `PaginationEllipsis`(`aria-hidden`)의 읽히지 않는 `sr-only` 문구 제거, `Markdown` 체크리스트 항목에 완료 여부 문구(`sr-only`) 추가(`docs/bug/2026-12-04-breadcrumb-ellipsis-dead-sr-only.md`, `docs/bug/2026-12-04-pagination-ellipsis-flush-height-and-dead-sr-only.md`, `docs/bug/2026-12-04-markdown-checklist-state.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -8412,6 +8853,27 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '한글 줄바꿈: `@sharpning/css/reset`이 `lang`이 한국어인 요소(`:where([lang]:lang(ko))`, 보통 `<html lang="ko">`)에 `word-break: keep-all`을 주고, 한국어가 아닌 `lang`을 가진 요소(`:where([lang]:not(:lang(ko)))`)에서는 `normal`로 되돌립니다. 한국어 문구는 띄어쓰기 자리에서만 줄이 바뀌어 단어 중간에서 끊기지 않고, 중국어 · 일본어처럼 띄어쓰기 없이 쓰는 언어는 `lang`만 맞으면 글자 사이 줄바꿈을 그대로 씁니다(`keep-all`은 CJK 글자 사이 줄바꿈을 모두 막음). `html`에는 언어와 관계없이 `overflow-wrap: break-word`를 둬 띄어쓰기 없는 긴 문자열(URL, 경로)이 넘칠 때만 꺾습니다. 겹치게 된 컴포넌트의 개별 지정(`Typography` `doc` 변형의 `break-keep`, `CommentThread` · `LogFeed` 본문과 `Editor` 입력의 `break-words`)은 지웠습니다. 마이그레이션: `reset`을 불러오고 `<html lang="ko">`를 선언합니다. `lang`이 없으면 한글이 음절 단위로 줄바꿈됩니다. `reset` 없이 쓰는 앱은 `CommentThread` · `LogFeed` 본문의 긴 URL이 상자를 넘지 않도록 상위에 `overflow-wrap: break-word`(`wrap-break-word`)를 둡니다. 한국어 화면 안의 중국어 · 일본어 영역에는 `lang="zh"` · `lang="ja"`를 붙입니다(`docs/bug/2026-12-05-hangul-midword-line-break.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`Editor`: 편집 영역에 키보드 포커스 표시가 없던 문제(안쪽 아웃라인), 툴바가 넘칠 때 마지막 서식 버튼과 보기 전환 셀 사이가 `2px` 이중 선이 되던 문제(넘칠 때 마지막 버튼의 선 제거), `md` 미만에서 분할 버튼이 사라지고 `sm` 미만에서 보기 전환 버튼 이름이 비던 문제(분할 버튼은 모든 폭에서 보이고 라벨은 `sm` 이상, 세 버튼에 `aria-label` · `aria-pressed`), 2열 배치에서 편집 영역이 남는 높이를 채우지 않던 문제(`flex-1`)(`docs/bug/2026-12-04-editor-focus-indicator.md`, `docs/bug/2026-12-04-editor-toolbar-double-border.md`, `docs/bug/2026-12-04-editor-view-mode-cells.md`, `docs/bug/2026-12-04-demo-columns-uneven-height.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -8552,6 +9014,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`PostCard`: 공지 · 호버 · 숨김 카드의 배경이 반투명해 헤어라인 격자의 틈 색이 비치던 문제. 배경은 `--sp-muted`를 `--sp-card`에 섞은 불투명 색이고, 숨김 카드는 카드 대신 내용에 `opacity-50`을 줍니다(키보드 포커스 동안 링크는 `opacity-100`)(`docs/bug/2026-12-04-post-card-translucent-background.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -8741,7 +9210,28 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 text: '메뉴 · 목록 행(`DropdownMenuItem` · `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem`, `ContextMenuItem`, `MenubarItem`, `SelectItem`, `Combobox` 옵션, `ArticleFilter` 태그 옵션)의 높이를 `py-1.5` 대신 `h-7`(`28px`)로 고정하고 `leading-none`을 통일. 기존 `24` · `26` · `32px` 행이 `28px`이 됩니다',
                 match: 'mention',
             },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
             { version: 'Unreleased', date: null, category: '수정', text: '`ArticleFilter` 태그 필터 콤보박스의 접근성 이름 누락', match: 'mention' },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`ArticleFilter`: `lg` 미만에서 카테고리 스트립과 태그 · 검색 영역 사이에 `8px` 틈이 생기던 문제, 한 줄 배치에서 카테고리 셀이 바 높이보다 `4px` 짧던 문제, 개수 `0`이 흐려지지 않던 문제, 선택 태그 제거 버튼에 굵은 포인터 터치 영역이 없던 문제(태그 줄 간격 `pointer-coarse:gap-y-6` 포함)(`docs/bug/2026-12-04-article-filter-stacked-gap.md`, `docs/bug/2026-12-04-article-filter-strip-short-of-bar.md`, `docs/bug/2026-12-04-article-filter-zero-count.md`, `docs/bug/2026-12-04-article-filter-tag-remove-touch-target.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -8880,6 +9370,27 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`LinkGroup`의 기본 `aria-label`을 `외부 링크 모음`에서 `링크 모음`으로 바꿨습니다(내부 링크도 담음). `UserCard`는 링크 묶음에 `<이름> 링크`를 줍니다(`docs/bug/2026-12-04-link-group-fixed-external-aria-label.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`UserCard`: 좁은 카드에서 이름이 역할 배지에 밀려 말줄임되던 문제(이름 · 배지 줄 `flex-wrap`), 통계 칸이 보더색 덩어리로 보이고 항목 수가 3의 배수가 아니면 빈 칸이 드러나던 문제(항목 수만큼 같은 폭 칸 `grid-flow-col auto-cols-fr`, 칸 사이 `1px` 선, 라벨 · 값 `truncate`)(`docs/bug/2026-12-04-user-card-name-truncated-by-role-badge.md`, `docs/bug/2026-12-04-user-card-stats-border-tinted-cells.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -8977,8 +9488,36 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '추가',
+                text: "`LinkGroup`이 `nav` 요소의 속성(`aria-label`, `id`, `data-*` 등)을 받습니다(`ComponentProps<'nav'>`에서 `children`을 뺀 속성 + `links` · `variant` · `showLabels`). 한 화면에 묶음을 여럿 둘 때 `aria-label`로 이름을 나눕니다(`docs/bug/2026-12-04-link-group-fixed-external-aria-label.md`)",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`LinkGroup`의 기본 `aria-label`을 `외부 링크 모음`에서 `링크 모음`으로 바꿨습니다(내부 링크도 담음). `UserCard`는 링크 묶음에 `<이름> 링크`를 줍니다(`docs/bug/2026-12-04-link-group-fixed-external-aria-label.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '수정',
                 text: '포커스 표시가 두 줄이거나 없던 문제: 테두리가 있는 원시 `button`(`Calendar` · `Carousel` 이동, `MessageScroller` 최신 메시지, `LogFeed` 첨부 썸네일)과 `SliderThumb`이 테두리와 전역 아웃라인 · 링을 함께 그림, ThemeBar 라우트 링크 · `NavigationMenuLink` · `LinkGroup` 링크가 안쪽 링과 전역 아웃라인을 함께 그림, 바 `Button`이 한쪽 테두리를 `ring` 색으로 바꾸며 안쪽 링을 더함, 선택된 `Checkbox` · `RadioGroupItem` · `Switch`와 켜진 `Toggle`(상태 테두리 색이 포커스 색을 이김), `TabsContent`, `Command` 검색창, `.sp-btn` 바 크기 · `outline` · `destructive` 변형, `.sp-segmented-item` · `.sp-tab` · `.sp-range`에 포커스 표시가 없음',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`truncate leading-none` 라벨의 글자 아래쪽(하강부)이 잘리던 문제: `Attachment` 파일 이름, `CodeBlock` 파일 이름, `Combobox` 트리거 · 옵션, `LinkGroup` 라벨, `SidebarNavItem` 라벨은 `leading-normal`, `LogInfoList` 행은 `leading-4`로 바꿨습니다(`docs/bug/2026-12-04-truncate-leading-none-clips-descenders.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -9059,6 +9598,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`truncate leading-none` 라벨의 글자 아래쪽(하강부)이 잘리던 문제: `Attachment` 파일 이름, `CodeBlock` 파일 이름, `Combobox` 트리거 · 옵션, `LinkGroup` 라벨, `SidebarNavItem` 라벨은 `leading-normal`, `LogInfoList` 행은 `leading-4`로 바꿨습니다(`docs/bug/2026-12-04-truncate-leading-none-clips-descenders.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -9220,6 +9766,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '변경',
+                text: '한글 줄바꿈: `@sharpning/css/reset`이 `lang`이 한국어인 요소(`:where([lang]:lang(ko))`, 보통 `<html lang="ko">`)에 `word-break: keep-all`을 주고, 한국어가 아닌 `lang`을 가진 요소(`:where([lang]:not(:lang(ko)))`)에서는 `normal`로 되돌립니다. 한국어 문구는 띄어쓰기 자리에서만 줄이 바뀌어 단어 중간에서 끊기지 않고, 중국어 · 일본어처럼 띄어쓰기 없이 쓰는 언어는 `lang`만 맞으면 글자 사이 줄바꿈을 그대로 씁니다(`keep-all`은 CJK 글자 사이 줄바꿈을 모두 막음). `html`에는 언어와 관계없이 `overflow-wrap: break-word`를 둬 띄어쓰기 없는 긴 문자열(URL, 경로)이 넘칠 때만 꺾습니다. 겹치게 된 컴포넌트의 개별 지정(`Typography` `doc` 변형의 `break-keep`, `CommentThread` · `LogFeed` 본문과 `Editor` 입력의 `break-words`)은 지웠습니다. 마이그레이션: `reset`을 불러오고 `<html lang="ko">`를 선언합니다. `lang`이 없으면 한글이 음절 단위로 줄바꿈됩니다. `reset` 없이 쓰는 앱은 `CommentThread` · `LogFeed` 본문의 긴 URL이 상자를 넘지 않도록 상위에 `overflow-wrap: break-word`(`wrap-break-word`)를 둡니다. 한국어 화면 안의 중국어 · 일본어 영역에는 `lang="zh"` · `lang="ja"`를 붙입니다(`docs/bug/2026-12-05-hangul-midword-line-break.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '수정',
                 text: '굵은 포인터에서 28px 이하 아이콘 버튼의 터치 영역이 44px 에 못 미치던 문제(`Button` `icon-xs` `38px` · `icon-sm` `42px`, `Carousel` · `Calendar` `38px`, `Dialog` · `Sheet` · `Drawer` 닫기 `40px`, `Attachment` 제거 `36px`, `MessageScroller` · `Toaster` 닫기는 확장 없음)와 나란히 놓인 `24px` 버튼(`CommentThread` 수정 · 삭제, `Carousel` 이전 · 다음)의 히트 영역이 이웃 버튼의 보이는 영역까지 덮던 문제. 확장을 버튼 중앙의 `--sp-dim-touch-min`(`44px`) 정사각형 `::after`로 바꾸고 `24px` 버튼 묶음은 굵은 포인터에서 `gap-5`로 벌림(`packages/css`의 `.sp-btn` 아이콘 크기 포함)',
                 match: 'mention',
@@ -9229,6 +9782,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '수정',
                 text: '`Trigger` 없이 여는 모달(`CommentThread` · `LogFeed` 삭제 확인, `ImageLightbox`, `Sidebar` 모바일 시트)을 닫으면 포커스가 `body`로 가던 문제',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`CommentThread` · `LogFeed`의 빈 상태가 2열 배치에서 남는 높이를 채우지 않아 아래가 비던 문제(`flex-1`)(`docs/bug/2026-12-04-demo-columns-uneven-height.md`)',
                 match: 'mention',
             },
             {
@@ -9374,6 +9934,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '변경',
+                text: '한글 줄바꿈: `@sharpning/css/reset`이 `lang`이 한국어인 요소(`:where([lang]:lang(ko))`, 보통 `<html lang="ko">`)에 `word-break: keep-all`을 주고, 한국어가 아닌 `lang`을 가진 요소(`:where([lang]:not(:lang(ko)))`)에서는 `normal`로 되돌립니다. 한국어 문구는 띄어쓰기 자리에서만 줄이 바뀌어 단어 중간에서 끊기지 않고, 중국어 · 일본어처럼 띄어쓰기 없이 쓰는 언어는 `lang`만 맞으면 글자 사이 줄바꿈을 그대로 씁니다(`keep-all`은 CJK 글자 사이 줄바꿈을 모두 막음). `html`에는 언어와 관계없이 `overflow-wrap: break-word`를 둬 띄어쓰기 없는 긴 문자열(URL, 경로)이 넘칠 때만 꺾습니다. 겹치게 된 컴포넌트의 개별 지정(`Typography` `doc` 변형의 `break-keep`, `CommentThread` · `LogFeed` 본문과 `Editor` 입력의 `break-words`)은 지웠습니다. 마이그레이션: `reset`을 불러오고 `<html lang="ko">`를 선언합니다. `lang`이 없으면 한글이 음절 단위로 줄바꿈됩니다. `reset` 없이 쓰는 앱은 `CommentThread` · `LogFeed` 본문의 긴 URL이 상자를 넘지 않도록 상위에 `overflow-wrap: break-word`(`wrap-break-word`)를 둡니다. 한국어 화면 안의 중국어 · 일본어 영역에는 `lang="zh"` · `lang="ja"`를 붙입니다(`docs/bug/2026-12-05-hangul-midword-line-break.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '수정',
                 text: '`Trigger` 없이 여는 모달(`CommentThread` · `LogFeed` 삭제 확인, `ImageLightbox`, `Sidebar` 모바일 시트)을 닫으면 포커스가 `body`로 가던 문제',
                 match: 'mention',
@@ -9383,6 +9950,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '수정',
                 text: '포커스 표시가 두 줄이거나 없던 문제: 테두리가 있는 원시 `button`(`Calendar` · `Carousel` 이동, `MessageScroller` 최신 메시지, `LogFeed` 첨부 썸네일)과 `SliderThumb`이 테두리와 전역 아웃라인 · 링을 함께 그림, ThemeBar 라우트 링크 · `NavigationMenuLink` · `LinkGroup` 링크가 안쪽 링과 전역 아웃라인을 함께 그림, 바 `Button`이 한쪽 테두리를 `ring` 색으로 바꾸며 안쪽 링을 더함, 선택된 `Checkbox` · `RadioGroupItem` · `Switch`와 켜진 `Toggle`(상태 테두리 색이 포커스 색을 이김), `TabsContent`, `Command` 검색창, `.sp-btn` 바 크기 · `outline` · `destructive` 변형, `.sp-segmented-item` · `.sp-tab` · `.sp-range`에 포커스 표시가 없음',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`CommentThread` · `LogFeed`의 빈 상태가 2열 배치에서 남는 높이를 채우지 않아 아래가 비던 문제(`flex-1`)(`docs/bug/2026-12-04-demo-columns-uneven-height.md`)',
                 match: 'mention',
             },
             {
@@ -9539,6 +10113,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: 'RTL(`dir="rtl"`)에서 셀 구분선 · 묶음 선 · 바 패딩이 반대쪽에 놓여 맞닿은 `2px` 이중 선과 빠진 선이 생기던 문제: 물리 방향(`border-l` · `border-r`, `last:border-r-0` · `first:border-l-0`, 한쪽 `pl-*` · `pr-*`)을 논리 방향(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 바꿨습니다. 대상은 `ButtonGroup`(가로 묶음 · `flush`), `InputGroupAddon`, `ToggleGroup`(`flush` 시작선) · `ToggleGroupItem`, `LinkGroup` 링크, `UserCard` 통계 칸, `NavigationMenuTrigger` · `NavigationMenuLink`(드롭다운 안 선 제거 포함), `MenubarTrigger`, `PaginationLink` · `PaginationEllipsis`(`flush`), `ArticleFilter` 카테고리 셀과 검색 영역, `Editor` 툴바 · 보기 전환 · 분할 경계, `Sidebar` 레일 경계와 모바일 시트 헤더(패딩, 닫기 셀), `ImageLightbox` 헤더(패딩, 닫기 셀), `Bubble` `system` 강조선입니다. `TabsTrigger`는 `rtl:` 변형으로 선을 옮기고, `CodeBlock`의 `pre`는 `dir="ltr"`로 코드 방향을 고정합니다. LTR 계산값은 그대로입니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`, `docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -9644,6 +10225,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '수정',
                 text: '`MediaImage`가 하이드레이션 전에 로드되거나 실패한 이미지를 영구 스켈레톤으로 표시하던 문제',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`MediaImage` 실패 플레이스홀더: 자체 테두리가 바깥 썸네일 테두리와 겹쳐 `2px`가 되던 문제(테두리 제거), 문구가 단어 중간에서 끊기고 작은 썸네일에서 넘치던 문제(`p-3`, `leading-4`)(`docs/bug/2026-12-04-media-image-failure-placeholder-double-border.md`, `docs/bug/2026-12-04-media-image-placeholder-label-wrap.md`)',
                 match: 'mention',
             },
             {

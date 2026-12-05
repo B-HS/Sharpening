@@ -18,7 +18,7 @@
 - 가로 `default` 묶음은 묶음이 높이를 소유합니다. 기본 `h-8`(`32px`)이고 자식 `Button`의 `size`가 `sm` · `xs` · `lg`(`icon-*` 포함)이면 `h-7` · `h-6` · `h-9`가 되며, 자식 버튼은 `h-full`로 테두리 안쪽을 채웁니다. 묶음 높이가 같은 크기의 단독 `Button`과 같아 한 행에 나란히 둘 수 있습니다. 한 묶음 안의 버튼 크기는 하나로 맞춥니다(`docs/bug/2026-12-04-button-group-default-height-exceeds-button.md`).
 - 묶음 안 구분선은 논리 방향(`border-e`, 마지막 자식 `border-e-0`, `flush` 묶음의 시작선 `border-s`)이라 `dir='rtl'`에서도 이웃 쪽에 한 줄로 놓입니다(`docs/bug/2026-12-04-button-group-input-group-rtl-separator.md`).
 - `bar-icon`은 `h-full w-10`(폭 `40px`) 아이콘 셀이며 `relative`만 유지하고 터치 확장 `::after`는 없습니다. 화면 오른쪽 끝에 붙는 셀(ThemeBar 프리셋 버튼 등)에 확장이 있으면 굵은 포인터에서 확장이 문서 밖으로 나가 가로로 넘칩니다.
-- 바 사이즈(`bar`, `bar-sm`, `bar-icon`)는 **4면 `border-0`이 기본**입니다. 인접 셀과의 분할선은 `className`에 `border-l border-border` 또는 `border-r border-border` 중 **한쪽만** 추가해 이중 보더를 방지합니다.
+- 바 사이즈(`bar`, `bar-sm`, `bar-icon`)는 **4면 `border-0`이 기본**입니다. 인접 셀과의 분할선은 `className`에 `border-s border-border`(시작 쪽) 또는 `border-e border-border`(줄 끝 쪽) 중 **한쪽만** 추가해 이중 보더를 방지합니다. 논리 방향이라 `dir='rtl'`에서도 선이 이웃 쪽에 남습니다(`border-l` · `border-r`은 RTL에서 반대쪽이 됨).
 - 둘 다 Server Component 호환이며, `Button asChild`로 `next/link`의 `<Link>`를 감싸 라우트 이동 버튼으로 사용할 수 있습니다.
 
 ## 2. Field · Label · Input · Input Group · Textarea (`field`, `label`, `input`, `input-group`, `textarea`)

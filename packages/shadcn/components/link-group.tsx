@@ -48,7 +48,7 @@ export const LinkGroup: FC<LinkGroupProps> = ({ links, variant = 'bordered', sho
                     rel={isExternal ? 'noopener noreferrer' : undefined}
                     aria-label={item.label}
                     className={cn(
-                        'inline-flex items-center justify-center gap-1.5 border-r border-border text-xs leading-none font-medium text-muted-foreground transition-colors last:border-r-0 outline-none hover:bg-muted/60 hover:text-foreground focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0',
+                        'inline-flex items-center justify-center gap-1.5 border-e border-border text-xs leading-none font-medium text-muted-foreground transition-colors last:border-e-0 outline-none hover:bg-muted/60 hover:text-foreground focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0',
                         sizeClass,
                     )}>
                     {item.icon ?? <ExternalLink />}

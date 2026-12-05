@@ -11,12 +11,12 @@
 ## 1. Sidebar (`sidebar`)
 
 - 데스크톱(`md:flex`) 접이식 레일(`isCollapsed` + `hasKeyboardShortcut`으로 `Ctrl/Cmd+B` 토글)과 모바일(`md:hidden`) 좌측 `Sheet` 드로어(`isMobileOpen` / `onMobileOpenChange`)를 동시에 지원합니다.
-- `SidebarNavItem`은 `asChild`를 지원하며, 접힘 상태에서도 문자열 라벨을 `aria-label`과 `title`로 자동 보존합니다.
+- `SidebarNavItem`은 `asChild`를 지원합니다. `asChild`이면 넘긴 요소 하나(`<Link>` 등)가 루트가 되고, 아이콘 `span`과 라벨 `span`(원래 요소의 자식)이 그 안에 들어갑니다. `Slot`의 단일 자식 계약만 써서 `radix-ui` `^1.0.0` 전체에서 같은 마크업입니다(`docs/bug/2026-12-04-sidebar-nav-item-as-child-throws.md`). 접힘 상태에서도 문자열 라벨(`asChild`이면 넘긴 요소의 문자열 자식)을 `aria-label`과 `title`로 자동 보존합니다.
 - `SidebarNavItem`의 포커스는 전역 아웃라인을 `focus-visible:-outline-offset-1`로 항목 안쪽에 그립니다. 목록(`nav`)이 `overflow-y-auto`라 바깥 아웃라인은 좌우가 잘립니다(`docs/bug/2026-12-04-sidebar-nav-item-focus-outline-clipped.md`). 라벨은 `truncate leading-normal`입니다(`docs/bug/2026-12-04-truncate-leading-none-clips-descenders.md`).
 - **`data-slot`**: 데스크톱 `aside`는 `data-slot='sidebar'`(접힘 상태는 `data-collapsed`), 상단 헤더는 `data-slot='sidebar-header'`(`h-sub-bar` `40px` + `border-b`), 항목은 `data-slot='sidebar-nav-item'`(활성 `data-active`)입니다. `sidebar-header`는 우측 페이지 2단 헤더(`h-sub-bar`)와 하단 경계 좌표 일치를 E2E가 검증하는 앵커이므로 지우거나 높이 토큰을 바꾸지 않습니다.
 - 헤더의 접기·펼치기 버튼은 `size-8`(`32px`)에 `COARSE_POINTER_TOUCH_TARGET`(`internal/touch-target.ts`)으로 굵은 포인터에서 중앙 `44px` 터치 영역을 확보합니다.
-- **접힌 상태**: 레일 폭 `48px`(우측 `1px` 선 포함), 헤더 높이는 그대로 `h-sub-bar`라 우측 보조 헤더와 하단 경계가 일치하고, 보조 헤더는 레일의 `1px` 선이 끝나는 `x = 48px`에서 시작합니다. 항목은 아이콘만 `47px` 내용 폭의 가운데에 남습니다. `footer`와 `brand`로 넘기는 내용은 접힌 폭에 들어가는 형태를 호출부가 따로 줍니다(`/paas-console`은 키캡 문구를 `Ctrl+B`에서 `^B`로 줄이고 패딩을 없앱니다). ThemeBar 브랜드 셀의 수직선(`x = 256px`)은 접힘과 무관하게 그대로입니다.
-- **모바일 시트**: `SheetContent side='left'`(`w-72`)에 `hasCloseButton={false}`를 주고, `h-sub-bar` 헤더 오른쪽 끝에 바 높이 닫기 셀(`SheetClose asChild` + `Button size='bar-icon'`, `aria-label='닫기'`, `border-l`)을 둡니다. 헤더 하단선은 모바일 ThemeBar(`40px`) 하단선과 같은 높이에서 이어집니다. 닫으면 포커스가 시트를 연 버튼으로 돌아옵니다.
+- **접힌 상태**: 레일 폭 `48px`(우측 `1px` 선 포함), 헤더 높이는 그대로 `h-sub-bar`라 우측 보조 헤더와 하단 경계가 일치하고, 보조 헤더는 레일의 `1px` 선이 끝나는 `x = 48px`에서 시작합니다. 항목은 아이콘만 `47px` 내용 폭의 가운데에 남습니다. `footer`와 `brand`로 넘기는 내용은 접힌 폭에 들어가는 형태를 호출부가 따로 줍니다(`/examples/paas-console`은 키캡 문구를 `Ctrl+B`에서 `^B`로 줄이고 패딩을 없앱니다). ThemeBar 브랜드 셀의 수직선(`x = 256px`)은 접힘과 무관하게 그대로입니다.
+- **모바일 시트**: `SheetContent side='left'`(`w-72`)에 `hasCloseButton={false}`를 주고, `h-sub-bar` 헤더 오른쪽 끝에 바 높이 닫기 셀(`SheetClose asChild` + `Button size='bar-icon'`, `aria-label='닫기'`, `border-s`)을 둡니다. 헤더 패딩은 시작 쪽만(`ps-3 pe-0`)입니다. 헤더 하단선은 모바일 ThemeBar(`40px`) 하단선과 같은 높이에서 이어집니다. 닫으면 포커스가 시트를 연 버튼으로 돌아옵니다.
 
 ## 2. Breadcrumb · Tabs · Navigation Menu · Menubar (`breadcrumb`, `tabs`, `navigation-menu`, `menubar`)
 
@@ -26,8 +26,8 @@
 - **Tabs rtl**: `dir='rtl'`에서는 `rtl:border-r-0 rtl:border-l`로 구분선이 왼쪽(줄 끝 방향)에 놓이고, `fitted`의 마지막 탭은 `rtl:last:border-l-0`으로 왼쪽 선을 지웁니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`).
 - **Tabs 라벨 한 줄 유지**: `TabsTrigger`는 `whitespace-nowrap`이라 라벨이 `36px` 바 안에서 줄바꿈되지 않고, 탭은 라벨 폭 아래로 줄어들지 않습니다(`bar`는 `shrink-0`, `fitted`는 `flex-1`이어도 최소 폭이 라벨 폭). `TabsList`는 `overflow-x-auto overflow-y-hidden`(스크롤바 숨김)이라 탭 폭 합이 바보다 크면(좁은 화면의 `fitted`) 바 안에서 가로로 스크롤되며, 탭 폭 합이 바보다 작을 때만 `fitted`가 `flex-1`로 전폭을 채웁니다. 넘친 탭은 스크롤바 없이 잘린 라벨로만 더 있음을 알립니다.
 - **TabsContent 포커스**: Radix 는 패널에 `tabIndex=0`을 주므로 키보드로 패널에 닿습니다. 패널은 `outline-none`으로 표시를 지우지 않고 전역 아웃라인을 `focus-visible:-outline-offset-1`로 패널 안쪽 `1px`에 그립니다. 바깥으로 그리면 가로 스크롤 · `overflow` 부모에 잘리고, `box-shadow` 링은 패널 자식 배경에 가려집니다.
-- `Menubar`: `h-9 items-stretch px-0 gap-0 border-b bg-card` 오픈형 바이므로 마지막 트리거도 `border-r`을 유지합니다. 데스크톱에서만 `md:sticky md:top-header`로 2단 고정할 수 있고, 상위 바와 `md:w-rail`(`256px`) 열 폭을 맞춰 수직선을 `1자`로 정렬합니다.
-- `NavigationMenu`: 상단 오픈형 바에서 `h-full items-stretch gap-0`으로 동작하며 마지막 항목도 `border-r`을 유지합니다. 드롭다운 `NavigationMenuContent` 내부 링크는 자동으로 다른 메뉴와 같은 `h-7`(`28px`) `w-full justify-start` 메뉴 행(왼쪽 정렬, `items-center leading-none`)으로 전환되고, 바에 놓인 트리거 · 최상위 링크 셀의 모양은 그대로입니다. 링크와 트리거는 `outline-none`과 안쪽 링(`focus-visible:ring-1 focus-visible:ring-inset`) 한 줄로 포커스를 표시합니다. `NavigationMenuTrigger`와 `NavigationMenuLink` 라벨은 `whitespace-nowrap`으로 한 줄을 유지하며, 드롭다운이 잘리지 않도록 바를 가로 스크롤 래퍼로 감싸지 않고 좁은 폭에서는 보조 표시를 숨겨 폭을 확보합니다.
+- `Menubar`: `h-9 items-stretch px-0 gap-0 border-b bg-card` 오픈형 바이므로 마지막 트리거도 줄 끝 쪽 선(`border-e`)을 유지합니다. 데스크톱에서만 `md:sticky md:top-header`로 2단 고정할 수 있고, 상위 바와 `md:w-rail`(`256px`) 열 폭을 맞춰 수직선을 `1자`로 정렬합니다.
+- `NavigationMenu`: 상단 오픈형 바에서 `h-full items-stretch gap-0`으로 동작하며 마지막 항목도 줄 끝 쪽 선(`border-e`)을 유지합니다. 드롭다운 `NavigationMenuContent` 내부 링크는 자동으로 다른 메뉴와 같은 `h-7`(`28px`) `w-full justify-start` 메뉴 행(왼쪽 정렬, `items-center leading-none`)으로 전환되고, 바에 놓인 트리거 · 최상위 링크 셀의 모양은 그대로입니다. 링크와 트리거는 `outline-none`과 안쪽 링(`focus-visible:ring-1 focus-visible:ring-inset`) 한 줄로 포커스를 표시합니다. `NavigationMenuTrigger`와 `NavigationMenuLink` 라벨은 `whitespace-nowrap`으로 한 줄을 유지하며, 드롭다운이 잘리지 않도록 바를 가로 스크롤 래퍼로 감싸지 않고 좁은 폭에서는 보조 표시를 숨겨 폭을 확보합니다.
 
 ## 3. Accordion · Collapsible (`accordion`, `collapsible`)
 

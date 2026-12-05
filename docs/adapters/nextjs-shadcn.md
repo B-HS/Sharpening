@@ -17,6 +17,9 @@ Sharpning의 네이티브 기준 구현 환경입니다. Next.js 16 App Router, 
 - `@sharpning/shadcn/theme`에는 `@source './components';`와 `@source './internal';`이 포함되어 있어 모노레포 외부 디렉터리에 있는 81종 컴포넌트의 유틸리티 클래스가 누락 없이 스캔됩니다.
 - `@sharpning/css/{reset,layout,components}`는 각각 `@layer base`와 `@layer components`로 감싸져 있어 Tailwind v4의 `@layer utilities`(`border-primary`, `border-transparent`, `outline-none` 등)를 덮어쓰지 않습니다.
 - 루트 `layout.tsx`의 `<html>`에는 기본 프리셋 속성과 `suppressHydrationWarning`, 그리고 Next.js 16에서 `scroll-behavior: smooth` 라우트 전환 경고를 차단하는 **`data-scroll-behavior='smooth'`** 를 반드시 함께 선언합니다.
+- `@sharpning/css/reset`이 앱에 기대하는 계약:
+    - **`lang`**: 한글 어절 단위 줄바꿈(`word-break: keep-all`)은 `lang`이 한국어인 요소에만 걸립니다. 한국어 앱은 `<html lang='ko'>`를 선언합니다. 한국어가 아닌 `lang`을 가진 요소(`lang='ja'`, `lang='zh'` 등)는 `word-break: normal`로 돌아가므로, 한국어 화면 안의 중국어 · 일본어 영역에는 `lang`을 붙입니다(`keep-all`은 CJK 글자 사이 줄바꿈을 모두 막음). `overflow-wrap: break-word`는 언어와 관계없이 `html`에 걸립니다.
+    - **고정 크롬**: `html`의 `scroll-padding-block-start`가 모바일 `40px`, `768px` 이상 `44px`(주 헤더 높이)입니다. 직접 만든 고정 주 헤더에는 `data-sticky-chrome='header'`, `768px` 이상에서 고정되는 보조 헤더(`40px`)에는 `data-sticky-chrome='sub-bar'`를 붙입니다. 보조 헤더 표시가 있으면 스크롤 패딩이 `84px`가 되고, 두 표시는 크롬 안 컨트롤에 포커스가 돌아올 때 문서가 튀지 않게 합니다. 순수 CSS의 `.sp-page-header` · `.sp-sub-header`는 표시 없이 같은 규칙을 받습니다. 높이가 다른 고정 헤더는 앱에서 `scroll-padding-block-start`를 덮어씁니다.
 
 ```tsx
 <html lang='ko' data-scroll-behavior='smooth' data-palette='neutral' data-theme='dark' data-radius='micro' className='dark' suppressHydrationWarning>

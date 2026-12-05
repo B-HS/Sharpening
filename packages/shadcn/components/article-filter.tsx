@@ -109,7 +109,7 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                             type='button'
                             onClick={() => onCategoryChange?.(null)}
                             className={cn(
-                                'inline-flex h-full shrink-0 items-center gap-1.5 border-r border-border px-3 text-xs leading-none font-medium transition-colors outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring',
+                                'inline-flex h-full shrink-0 items-center gap-1.5 border-e border-border px-3 text-xs leading-none font-medium transition-colors outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring',
                                 selectedCategoryId === null
                                     ? 'bg-foreground text-background'
                                     : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground',
@@ -124,7 +124,7 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                                     type='button'
                                     onClick={() => handleCategorySelect(category.id)}
                                     className={cn(
-                                        'inline-flex h-full shrink-0 items-center gap-1.5 border-r border-border px-3 text-xs leading-none font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring',
+                                        'inline-flex h-full shrink-0 items-center gap-1.5 border-e border-border px-3 text-xs leading-none font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring',
                                         isActive ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground',
                                     )}>
                                     <span>{category.label}</span>
@@ -143,7 +143,7 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                     </nav>
                 </VirtualScroll>
 
-                <div className='flex flex-wrap items-center gap-2 border-t border-border p-2 lg:flex-nowrap lg:border-t-0 lg:border-l lg:border-border lg:p-1'>
+                <div className='flex flex-wrap items-center gap-2 border-t border-border p-2 lg:flex-nowrap lg:border-t-0 lg:border-s lg:border-border lg:p-1'>
                     {tags.length > 0 && (
                         <Popover open={isTagOpen} onOpenChange={setIsTagOpen}>
                             <PopoverTrigger asChild>

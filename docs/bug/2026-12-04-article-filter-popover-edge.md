@@ -19,6 +19,7 @@
 ## 해결
 
 - 태그 팝오버에 `collisionPadding={8}`(`POPOVER_COLLISION_PADDING_PX`)을 줍니다. 좁은 화면에서도 팝오버가 가장자리에서 `8px` 안쪽에 놓입니다.
+- 이후 변경(2026-12-05): `PopoverContent`의 `collisionPadding` 기본값이 `8`이 되어 태그 팝오버의 개별 지정은 지웠습니다. 결과 위치는 같습니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`).
 
 ## 적용 시점
 

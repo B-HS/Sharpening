@@ -30,6 +30,8 @@ export default defineNuxtConfig({
 })
 ```
 
+`/reset`(번들에 포함)은 `lang`이 한국어인 요소에만 한글 어절 단위 줄바꿈(`word-break: keep-all`)을 걸므로 `lang`을 `ko`로 둡니다. 한국어가 아닌 `lang` 요소는 기본 줄바꿈으로 돌아갑니다. 고정 헤더 `.sp-page-header` · `.sp-sub-header`는 스크롤 패딩과 포커스 예외를 자동으로 받고, 직접 만든 고정 헤더에는 `data-sticky-chrome='header'`(`768px` 이상 고정 보조 헤더는 `'sub-bar'`)를 붙입니다(`docs/adapters/nextjs-shadcn.md` 1절).
+
 Vue 템플릿에서는 `@layer base`와 `@layer components`에 정의된 `.sp-*` 시맨틱 클래스와 `data-variant` / `data-size` 속성을 그대로 사용합니다.
 
 ```vue

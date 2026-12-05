@@ -102,7 +102,7 @@ export const TechBlog: FC = () => (
                         links={AUTHOR_LINKS}
                         variant='bordered'
                         showLabels
-                        className='w-full flex-col [&>a]:border-r-0 [&>a]:border-b [&>a]:last:border-b-0'
+                        className='w-full flex-col [&>a]:border-e-0 [&>a]:border-b [&>a]:last:border-b-0'
                     />
                 </div>
             </aside>

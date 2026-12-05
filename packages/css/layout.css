@@ -13,7 +13,7 @@
         flex-shrink: 0;
         background: var(--sp-sidebar);
         color: var(--sp-sidebar-foreground);
-        border-right: 1px solid var(--sp-sidebar-border);
+        border-inline-end: 1px solid var(--sp-sidebar-border);
     }
 
     .sp-sidebar[data-collapsed='true'] {
@@ -89,7 +89,8 @@
         justify-content: space-between;
         gap: 8px;
         height: var(--sp-dim-header-height-mobile);
-        padding: 0 0 0 var(--sp-space-inset);
+        padding: 0;
+        padding-inline-start: var(--sp-space-inset);
         background: var(--sp-background);
         border-bottom: 1px solid var(--sp-border);
         flex-shrink: 0;

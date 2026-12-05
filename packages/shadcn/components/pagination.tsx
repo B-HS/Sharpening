@@ -60,7 +60,7 @@ export const PaginationLink: FC<PaginationLinkProps> = ({ className, isActive = 
             data-active={isActive}
             className={cn(
                 buttonVariants({ variant: isActive ? 'default' : 'outline', size }),
-                'tabular-nums group-data-[variant=flush]/pagination:h-full group-data-[variant=flush]/pagination:min-w-9 group-data-[variant=flush]/pagination:rounded-none group-data-[variant=flush]/pagination:border-0 group-data-[variant=flush]/pagination:border-l group-data-[variant=flush]/pagination:border-border group-data-[variant=flush]/pagination:px-3 group-data-[variant=flush]/pagination:after:hidden',
+                'tabular-nums group-data-[variant=flush]/pagination:h-full group-data-[variant=flush]/pagination:min-w-9 group-data-[variant=flush]/pagination:rounded-none group-data-[variant=flush]/pagination:border-0 group-data-[variant=flush]/pagination:border-s group-data-[variant=flush]/pagination:border-border group-data-[variant=flush]/pagination:px-3 group-data-[variant=flush]/pagination:after:hidden',
                 isActive && 'border-border pointer-events-none',
                 className,
             )}
@@ -88,7 +88,7 @@ export const PaginationEllipsis: FC<ComponentProps<'span'>> = ({ className, ...p
         aria-hidden='true'
         data-slot='pagination-ellipsis'
         className={cn(
-            'flex size-7 items-center justify-center text-muted-foreground group-data-[variant=flush]/pagination:h-full group-data-[variant=flush]/pagination:w-auto group-data-[variant=flush]/pagination:min-w-9 group-data-[variant=flush]/pagination:border-l group-data-[variant=flush]/pagination:border-border group-data-[variant=flush]/pagination:px-3',
+            'flex size-7 items-center justify-center text-muted-foreground group-data-[variant=flush]/pagination:h-full group-data-[variant=flush]/pagination:w-auto group-data-[variant=flush]/pagination:min-w-9 group-data-[variant=flush]/pagination:border-s group-data-[variant=flush]/pagination:border-border group-data-[variant=flush]/pagination:px-3',
             className,
         )}
         {...props}>

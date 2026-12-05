@@ -11,9 +11,9 @@
 ## 1. Message · Bubble · Message Scroller · Attachment (`message`, `bubble`, `message-scroller`, `attachment`)
 
 - `Message`: `author` + `timestamp`(`font-mono tabular-nums`) 헤더 + `Bubble` 본문 + 선택적 `footer`.
-- `Bubble`: `roleVariant` 3종 — `user`(`bg-muted`), `assistant`(`bg-card`), `system`(`border-l-2 border-l-signal bg-sidebar font-mono text-2xs`).
+- `Bubble`: `roleVariant` 3종 — `user`(`bg-muted`), `assistant`(`bg-card`), `system`(`border-s-2 border-s-signal bg-sidebar font-mono text-2xs`, 강조선은 글이 시작하는 쪽).
 - `MessageScroller`: 내부 스크롤 컨테이너 + 우하단 최신 메시지 이동 버튼(`shadow-md`, `28px`, `right-3 bottom-3`, 굵은 포인터에서 중앙 `44px` 터치 영역). 스크롤 영역은 `p-3 pb-13`으로, 아래 패딩 `52px`(버튼 오프셋 `12` + 버튼 `28` + 간격 `12`)가 목록 끝까지 스크롤했을 때 마지막 내용을 버튼 위 `12px`에서 끝내고 굵은 포인터의 터치 영역(버튼 위 `8px`까지)도 내용에 닿지 않게 합니다(`docs/ai/RULES.md` 7절, `docs/bug/2026-12-04-message-scroller-button-covers-last-content.md`). 스크롤 도중에는 내용이 버튼 아래를 지나갑니다.
-- `Attachment`: `'use client'` 선언으로 `onRemove` 콜백 유무와 관계없이 안전하게 렌더링되며, `16px` 제거 버튼은 `COARSE_POINTER_TOUCH_TARGET`으로 굵은 포인터에서 중앙 `44px` 터치 영역을 가집니다(예전 `-inset-2.5`는 `36px`). 칩(`28px`)을 `flex-wrap`으로 여러 줄에 늘어놓는 묶음은 굵은 포인터에서 줄 중심 거리가 `44px` 이상이 되도록 `pointer-coarse:gap-y-4`(`28 + 16`)를 줍니다. 줄 간격이 `gap-1.5`면 위아래 칩의 제거 버튼 터치 영역이 겹쳐 아래 줄 첨부가 대신 제거됩니다(`/ai-workbench` 입력 폼, `docs/bug/2026-12-04-attachment-row-touch-targets-overlap.md`).
+- `Attachment`: `'use client'` 선언으로 `onRemove` 콜백 유무와 관계없이 안전하게 렌더링되며, `16px` 제거 버튼은 `COARSE_POINTER_TOUCH_TARGET`으로 굵은 포인터에서 중앙 `44px` 터치 영역을 가집니다(예전 `-inset-2.5`는 `36px`). 칩(`28px`)을 `flex-wrap`으로 여러 줄에 늘어놓는 묶음은 굵은 포인터에서 줄 중심 거리가 `44px` 이상이 되도록 `pointer-coarse:gap-y-4`(`28 + 16`)를 줍니다. 줄 간격이 `gap-1.5`면 위아래 칩의 제거 버튼 터치 영역이 겹쳐 아래 줄 첨부가 대신 제거됩니다(`/examples/ai-workbench` 입력 폼, `docs/bug/2026-12-04-attachment-row-touch-targets-overlap.md`).
 
 ## 2. Trace & Marker (`trace`, `marker`)
 
@@ -22,5 +22,5 @@
 
 ## 3. Command & Questionnaire (`command`, `questionnaire`)
 
-- `Command`: `role='combobox'` 검색창 + `role='listbox'`/`role='option'` 그룹 목록. 항목 행은 다른 메뉴와 같은 `h-7`(`28px`) `items-center leading-none`으로 고정되어 `Kbd` 단축키 유무와 관계없이 높이가 같고, 입력 줄(`h-9`)과 그룹 제목 높이는 별도입니다. 검색창은 테두리가 없으므로 입력 줄의 아래 선이 `focus-within:border-ring`으로 포커스를 표시합니다. `ArrowDown` / `ArrowUp` 항목 이동, `Enter` 즉시 실행, `Escape` 검색어 초기화 및 닫기(`onEscape`) 키보드 제어를 내장합니다. `Escape`는 검색어가 있으면 검색어만 지우고, 비어 있을 때 `onEscape`를 부릅니다. Radix `Popover` · `Dialog` 안에 둘 때는 Radix 의 `document` 캡처 리스너가 먼저 닫아 버리므로, 호스트의 `onEscapeKeyDown`에서 이벤트 대상이 값이 있는 `input`이면 `preventDefault`합니다(`/ai-workbench`의 `WorkbenchToolbar`).
+- `Command`: `role='combobox'` 검색창 + `role='listbox'`/`role='option'` 그룹 목록. 항목 행은 다른 메뉴와 같은 `h-7`(`28px`) `items-center leading-none`으로 고정되어 `Kbd` 단축키 유무와 관계없이 높이가 같고, 입력 줄(`h-9`)과 그룹 제목 높이는 별도입니다. 검색창은 테두리가 없으므로 입력 줄의 아래 선이 `focus-within:border-ring`으로 포커스를 표시합니다. `ArrowDown` / `ArrowUp` 항목 이동, `Enter` 즉시 실행, `Escape` 검색어 초기화 및 닫기(`onEscape`) 키보드 제어를 내장합니다. `Escape`는 검색어가 있으면 검색어만 지우고, 비어 있을 때 `onEscape`를 부릅니다. Radix `Popover` · `Dialog` 안에 둘 때는 Radix 의 `document` 캡처 리스너가 먼저 닫아 버리므로, 호스트의 `onEscapeKeyDown`에서 이벤트 대상이 값이 있는 `input`이면 `preventDefault`합니다(`/examples/ai-workbench`의 `WorkbenchToolbar`).
 - `Questionnaire`: `<fieldset>` 기반 선택 카드 목록. 모바일(`< 768px`)에서는 터치 조작을 위해 상하 1열(`grid-cols-1`)로 쌓고, 태블릿·PC(`md:grid-cols-2`)에서는 좌우 병렬로 배치합니다. 선택 항목은 `border-border bg-foreground text-background`로 반전되며 호버 시에는 배경만 미세하게 변합니다.

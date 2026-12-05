@@ -29,4 +29,4 @@
 
 ## 적용 시점
 
-- `className`으로 `<select>`의 높이 · 글자 크기를 바꾸던 사용처가 있다면 이제 래퍼에 붙습니다. 저장소 안 사용처(`workspace-general-form.client.tsx`, `workspace-invite-dialog.client.tsx`)는 `className`을 쓰지 않아 영향이 없습니다. 패키지 소비자에게는 동작 변경이라 `CHANGELOG.md`에 기록이 필요합니다.
+- `className`으로 `<select>`의 높이 · 글자 크기를 바꾸던 사용처가 있다면 이제 래퍼에 붙습니다. 저장소 안 사용처(`workspace-general-form.client.tsx`, `workspace-invite-dialog.client.tsx`)는 `className`을 쓰지 않아 영향이 없습니다. 패키지 소비자에게는 동작 변경이라 `CHANGELOG.md` `[Unreleased]` '변경'에 마이그레이션(`[&>select]:` 변형)과 함께 기록했습니다.

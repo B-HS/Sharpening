@@ -1,6 +1,6 @@
 'use client'
 
-import { isValidElement, useEffect, type ComponentProps, type FC, type ReactNode } from 'react'
+import { cloneElement, isValidElement, useEffect, type ComponentProps, type FC, type ReactNode } from 'react'
 import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { Slot } from 'radix-ui'
 import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
@@ -56,7 +56,7 @@ export const Sidebar: FC<SidebarProps> = ({
                 data-slot='sidebar'
                 data-collapsed={resolvedCollapsed}
                 className={cn(
-                    'hidden shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-180 ease-standard md:flex',
+                    'hidden shrink-0 flex-col border-e border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-180 ease-standard md:flex',
                     resolvedCollapsed ? 'w-12' : 'w-64',
                     className,
                 )}
@@ -82,13 +82,13 @@ export const Sidebar: FC<SidebarProps> = ({
             {onMobileOpenChange && (
                 <Sheet open={isMobileOpen} onOpenChange={onMobileOpenChange}>
                     <SheetContent side='left' hasCloseButton={false} className='w-72 bg-sidebar p-0 text-sidebar-foreground md:hidden'>
-                        <SheetHeader className='h-sub-bar shrink-0 flex-row items-center justify-between gap-2 border-b border-sidebar-border py-0 pr-0 pl-3'>
+                        <SheetHeader className='h-sub-bar shrink-0 flex-row items-center justify-between gap-2 border-b border-sidebar-border py-0 ps-3 pe-0'>
                             <SheetTitle className='min-w-0 truncate text-sm font-semibold tracking-tight text-foreground'>
                                 {brand ?? '메뉴'}
                             </SheetTitle>
                             <SheetDescription className='sr-only'>모바일 내비게이션 메뉴</SheetDescription>
                             <SheetClose asChild>
-                                <Button variant='ghost' size='bar-icon' aria-label='닫기' className='border-l border-sidebar-border'>
+                                <Button variant='ghost' size='bar-icon' aria-label='닫기' className='border-s border-sidebar-border'>
                                     <X className='size-4' />
                                 </Button>
                             </SheetClose>
@@ -126,8 +126,16 @@ export const SidebarNavItem: FC<SidebarNavItemProps> = ({
 }) => {
     const resolvedActive = isActive ?? active
     const resolvedCollapsed = isCollapsed ?? collapsed
-    const labelSource = asChild && isValidElement<{ children?: ReactNode }>(children) ? children.props.children : children
-    const fallbackLabel = typeof labelSource === 'string' ? labelSource : undefined
+    const slottedElement = asChild && isValidElement<{ children?: ReactNode }>(children) ? children : null
+    const label = slottedElement ? slottedElement.props.children : children
+    const fallbackLabel = typeof label === 'string' ? label : undefined
+    const content = (
+        <>
+            {icon && <span className='inline-flex shrink-0 items-center justify-center [&>svg]:block [&>svg]:size-4'>{icon}</span>}
+            {!resolvedCollapsed && <span className='truncate leading-normal'>{label}</span>}
+        </>
+    )
+    const slotChild = slottedElement ? cloneElement(slottedElement, undefined, content) : children
     const Comp = asChild ? Slot.Root : 'a'
 
     return (
@@ -146,10 +154,7 @@ export const SidebarNavItem: FC<SidebarNavItemProps> = ({
                 className,
             )}
             {...props}>
-            {icon && <span className='inline-flex shrink-0 items-center justify-center [&>svg]:block [&>svg]:size-4'>{icon}</span>}
-            <Slot.Slottable child={children}>
-                {(label) => !resolvedCollapsed && <span className='truncate leading-normal'>{label}</span>}
-            </Slot.Slottable>
+            {asChild ? slotChild : content}
         </Comp>
     )
 }

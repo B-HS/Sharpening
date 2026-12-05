@@ -26,6 +26,7 @@
 
 - `ContextMenuContent`의 `collisionPadding` 기본값을 `8`(`CONTEXT_MENU_COLLISION_PADDING_PX`)로 둡니다. 밀어 넣은 위치가 뷰포트 끝에서 `8px` 안쪽이라 반올림으로 밖에 나가지 않습니다. 소비자는 prop으로 덮어쓸 수 있습니다.
 - `ContextMenu`는 화면 끝 트리거에 맞춰 끝을 붙일 이유가 없어(누른 지점 기준 배치) 메뉴 · 팝오버의 `collisionPadding 0` 규칙에서 뺐습니다.
+- 이후 변경(2026-12-05): 메뉴 · 팝오버도 화면 끝 트리거에서 뷰포트 끝에 붙던 문제로 모든 Popper 기반 표면의 기본값이 `8`이 되어, `collisionPadding 0` 규칙은 없어졌습니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`).
 
 ## 적용 시점
 

@@ -50,7 +50,7 @@ export const UserCard: FC<UserCardProps> = ({ name, handle, roleLabel, bio, avat
         {stats && stats.length > 0 && (
             <dl className='grid auto-cols-fr grid-flow-col border-t border-border bg-muted/20'>
                 {stats.map((stat) => (
-                    <div key={stat.label} className='flex min-w-0 flex-col gap-0.5 border-l border-border px-3 py-2 first:border-l-0'>
+                    <div key={stat.label} className='flex min-w-0 flex-col gap-0.5 border-s border-border px-3 py-2 first:border-s-0'>
                         <dt className='sp-eyebrow truncate'>{stat.label}</dt>
                         <dd
                             className={cn(

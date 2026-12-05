@@ -82,7 +82,7 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({ images, initialIndex = 0
                 className={cn('flex h-[90dvh] max-h-[90dvh] w-[calc(100%-2rem)] max-w-5xl flex-col bg-sidebar p-0', className)}>
                 <DialogTitle className='sr-only'>이미지 상세 보기</DialogTitle>
 
-                <div className='flex h-sub-bar shrink-0 items-stretch justify-between border-b border-border bg-card pr-0 pl-4'>
+                <div className='flex h-sub-bar shrink-0 items-stretch justify-between border-b border-border bg-card ps-4 pe-0'>
                     <div className='flex min-w-0 items-center gap-2'>
                         <span className='shrink-0 font-mono text-2xs whitespace-nowrap text-muted-foreground tabular-nums'>
                             {total > 0 ? `${safeIndex + 1} / ${total}` : '0 / 0'}
@@ -95,7 +95,7 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({ images, initialIndex = 0
                         size='bar-icon'
                         aria-label='라이트박스 닫기'
                         onClick={() => onOpenChange(false)}
-                        className='border-l border-border'>
+                        className='border-s border-border'>
                         <X className='size-4' />
                     </Button>
                 </div>
