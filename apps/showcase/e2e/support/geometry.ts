@@ -469,3 +469,17 @@ export const readGridContentFit = (grid: Locator) =>
             rowsHeight: toLayoutUnit(rows.reduce((total, row) => total + row[0].height, 0) + rowGap * Math.max(rows.length - 1, 0)),
         }
     })
+
+/**
+ * Asserts that a card grid is content sized: it has at least one item and one row, every row is exactly as tall as the tallest
+ * card content in that row, and the grid is exactly as tall as its rows plus row gaps, so no leftover height stretches the cards.
+ * @param grid - locator resolving to a single CSS grid of cards
+ */
+export const expectGridContentFit = async (grid: Locator) => {
+    const fit = await readGridContentFit(grid)
+
+    expect(fit.itemCount).toBeGreaterThan(0)
+    expect(fit.rows.length).toBeGreaterThan(0)
+    expect(fit.rows.map((row) => row.height)).toEqual(fit.rows.map((row) => row.contentHeight))
+    expect(fit.gridHeight).toBe(fit.rowsHeight)
+}

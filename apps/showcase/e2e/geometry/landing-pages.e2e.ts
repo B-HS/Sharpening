@@ -14,7 +14,7 @@ import {
     SLOT,
     VIEWPORT,
 } from '../support/constants'
-import { expectClippedCellGrid, expectHairlineGridTiling, readDocumentOverflow, readGridContentFit } from '../support/geometry'
+import { expectClippedCellGrid, expectGridContentFit, expectHairlineGridTiling, readDocumentOverflow } from '../support/geometry'
 import { gotoStable } from '../support/navigation'
 import { applyViewport } from '../support/viewport'
 
@@ -88,12 +88,7 @@ for (const viewport of BREAKPOINT_SWEEP_VIEWPORTS) {
                     expect(await grid.count()).toBeGreaterThan(0)
 
                     for (const gridItem of await grid.all()) {
-                        const fit = await readGridContentFit(gridItem)
-
-                        expect(fit.itemCount).toBeGreaterThan(0)
-                        expect(fit.rows.length).toBeGreaterThan(0)
-                        expect(fit.rows.map((row) => row.height)).toEqual(fit.rows.map((row) => row.contentHeight))
-                        expect(fit.gridHeight).toBe(fit.rowsHeight)
+                        await expectGridContentFit(gridItem)
                     }
                 }
             })

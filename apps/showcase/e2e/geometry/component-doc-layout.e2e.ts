@@ -17,13 +17,14 @@ import {
     VIEWPORT,
     VIEWPORTS,
 } from '../support/constants'
-import { expectClippedCellGrid, readDocumentOverflow, readRect, readRightHairline } from '../support/geometry'
+import { expectClippedCellGrid, expectGridContentFit, readDocumentOverflow, readRect, readRightHairline } from '../support/geometry'
 import { gotoStable, waitForLayoutFrames } from '../support/navigation'
 import { applyViewport } from '../support/viewport'
 
 const LAYOUT_PATHS = [COMPONENTS_PATH, findComponentDocPage('button').path, findComponentDocPage('dialog').path] as const
 const STICKY_SCROLL_PROBE_PX = 600
 const SIDEBAR_SCROLL_VIEWPORT_SLOT = 'scroll-area-viewport'
+const OVERVIEW_GRID_SELECTOR = `${COMPONENT_DOC_SLOT.CATEGORY} ul`
 
 const OVERVIEW_COLUMN_COUNT_BY_VIEWPORT: Record<(typeof VIEWPORTS)[number]['id'], number> = {
     [VIEWPORT.MOBILE.id]: 1,
@@ -252,11 +253,21 @@ for (const viewport of VIEWPORTS) {
             page,
         }) => {
             await gotoStable(page, COMPONENTS_PATH)
-            const grids = page.locator(`${COMPONENT_DOC_SLOT.CATEGORY} ul`)
+            const grids = page.locator(OVERVIEW_GRID_SELECTOR)
             await expect(grids).toHaveCount(COMPONENT_CATEGORIES.length)
 
             for (const grid of await grids.all()) {
                 await expectClippedCellGrid(grid, OVERVIEW_COLUMN_COUNT_BY_VIEWPORT[viewport.id], HAIRLINE_WIDTH_PX)
+            }
+        })
+
+        test(`${COMPONENTS_PATH} 카드 격자의 행이 내용 높이와 같아 카드가 세로로 늘어나지 않는다`, async ({ page }) => {
+            await gotoStable(page, COMPONENTS_PATH)
+            const grids = page.locator(OVERVIEW_GRID_SELECTOR)
+            await expect(grids).toHaveCount(COMPONENT_CATEGORIES.length)
+
+            for (const grid of await grids.all()) {
+                await expectGridContentFit(grid)
             }
         })
     })

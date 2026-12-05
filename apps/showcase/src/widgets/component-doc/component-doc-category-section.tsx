@@ -12,14 +12,12 @@ const CATEGORY_SECTION_LAYOUT = {
         categoryHeading: 'h2',
         cardHeading: 'h3',
         hasAnchor: true,
-        sectionClassName: 'grow',
         gridClassName: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-6 4xl:grid-cols-8 5xl:grid-cols-12',
     },
     landing: {
         categoryHeading: 'h3',
         cardHeading: 'h4',
         hasAnchor: false,
-        sectionClassName: '',
         gridClassName: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-6',
     },
 } as const
@@ -43,7 +41,7 @@ type ComponentDocCategorySectionProps = {
 }
 
 export const ComponentDocCategorySection: FC<ComponentDocCategorySectionProps> = ({ category, layout }) => {
-    const { categoryHeading: CategoryHeading, cardHeading: CardHeading, hasAnchor, sectionClassName, gridClassName } = CATEGORY_SECTION_LAYOUT[layout]
+    const { categoryHeading: CategoryHeading, cardHeading: CardHeading, hasAnchor, gridClassName } = CATEGORY_SECTION_LAYOUT[layout]
     const headingId = `${category.id}-heading`
 
     return (
@@ -51,7 +49,7 @@ export const ComponentDocCategorySection: FC<ComponentDocCategorySectionProps> =
             id={hasAnchor ? category.id : undefined}
             aria-labelledby={headingId}
             data-slot='component-doc-category'
-            className={cn('group/category flex flex-col', sectionClassName)}>
+            className='group/category flex flex-col'>
             <div className='flex h-9 shrink-0 items-center justify-between gap-3 border-b border-border bg-muted/35 px-4'>
                 <CategoryHeading id={headingId} className='flex min-w-0 items-center gap-2 text-xs leading-none font-semibold text-foreground'>
                     <span className='font-mono text-2xs font-normal text-muted-foreground tabular-nums'>{category.index}</span>
@@ -59,8 +57,8 @@ export const ComponentDocCategorySection: FC<ComponentDocCategorySectionProps> =
                 </CategoryHeading>
                 <span className='font-mono text-2xs text-muted-foreground tabular-nums'>{category.docs.length}</span>
             </div>
-            <div className='flex flex-1 flex-col overflow-hidden border-b border-border bg-card group-last/category:border-b-0'>
-                <ul className={cn('-me-px -mb-px grid flex-1', gridClassName)}>
+            <div className='overflow-hidden border-b border-border bg-card group-last/category:border-b-0'>
+                <ul className={cn('-me-px -mb-px grid', gridClassName)}>
                     {category.docs.map((doc) => (
                         <li key={doc.slug} className='flex min-w-0 border-e border-b border-border'>
                             <Link
