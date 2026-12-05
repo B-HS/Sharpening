@@ -14,6 +14,7 @@ import {
     renderClientDemoHostModule,
     renderGeneratedModules,
     renderServerDemoLoadersModule,
+    resolveDemoAllowedPackages,
     selectBlockingViolations,
     toDemoDisplaySource,
     toHistoryIdentifiers,
@@ -387,6 +388,22 @@ describe('내용 · 데모 계약 검사', () => {
         expect(
             checkDemoSource('alert-dialog', 'alert-dialog-demo.tsx', valid.replace('FC = ()', 'FC<{ id: string }> = ()'), ALLOWED_PACKAGES),
         ).toHaveLength(1)
+    })
+
+    test('데모가 import 할 수 있는 패키지는 프레임워크와 shadcn peer 이고 컴포넌트가 감싸는 Sharpning 패키지는 빠진다', () => {
+        const allowedPackages = resolveDemoAllowedPackages({
+            '@sharpning/css': 'workspace:^',
+            '@sharpning/scrollbar-toc': '^0.1.0',
+            'lucide-react': '^1.0.0',
+            react: '^19.0.0',
+        })
+        const scrollbarTocDemo =
+            "'use client'\n\nimport type { FC } from 'react'\nimport { createScrollbarToc } from '@sharpning/scrollbar-toc/dom'\n\nexport const ScrollbarTocDemo: FC = () => null\n"
+
+        expect([...allowedPackages].sort()).toEqual(['lucide-react', 'next', 'react', 'react-dom'])
+        expect(
+            checkDemoSource('scrollbar-toc', 'scrollbar-toc-demo.client.tsx', scrollbarTocDemo, allowedPackages).map((violation) => violation.code),
+        ).toEqual(['forbidden-import'])
     })
 
     test('내용 문장의 예전 예시 경로(/<id>)를 찾고 /examples 경로와 다른 경로는 통과시킨다', () => {

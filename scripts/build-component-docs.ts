@@ -123,7 +123,7 @@ const SHOWCASE_CN_ALIAS = '@shared/lib/cn'
 const PACKAGE_UI_PATH = `${PACKAGE_IMPORT_PREFIX}/components/`
 const PACKAGE_CN_PATH = `${PACKAGE_IMPORT_PREFIX}/lib/cn`
 const FRAMEWORK_PACKAGES = ['react', 'react-dom', 'next'] as const
-const EXCLUDED_PEER_PACKAGES = new Set(['@sharpning/css'])
+const EXCLUDED_PEER_PACKAGES = new Set(['@sharpning/css', '@sharpning/scrollbar-toc'])
 const NON_REGISTRY_NPM_PACKAGES = new Set(['react', 'react-dom'])
 const MISSING_VIOLATION_CODES = new Set<ContractViolationCode>(['missing-content', 'missing-demo'])
 const UNRELEASED_VERSION = 'Unreleased'
@@ -466,6 +466,13 @@ export const checkContentExampleRoutes = (slug: string, file: string, content: C
             message: `예전 예시 경로: \`${code}\` (\`${EXAMPLES_ROUTE_BASE}${code}\` 로 적습니다)`,
         }))
 
+/**
+ * Lists the npm packages a demo may import: the framework packages and the `@sharpning/shadcn` peers, without the Sharpning packages that components
+ * already wrap (`@sharpning/css` is imported once by the app, `@sharpning/scrollbar-toc` is used through `ScrollbarToc`).
+ */
+export const resolveDemoAllowedPackages = (peerDependencies: Readonly<Record<string, string>>) =>
+    new Set([...FRAMEWORK_PACKAGES, ...Object.keys(peerDependencies).filter((name) => !EXCLUDED_PEER_PACKAGES.has(name))])
+
 const isAllowedDemoImport = (specifier: string, allowedPackages: ReadonlySet<string>) =>
     (specifier.startsWith(SHOWCASE_UI_ALIAS) && specifier.length > SHOWCASE_UI_ALIAS.length) ||
     specifier === SHOWCASE_CN_ALIAS ||
@@ -769,10 +776,7 @@ export const buildComponentDocs = async ({ slugs = [] }: { slugs?: readonly stri
     const placement = indexComponentPlacement(categories, registryNames)
     const catalog = parseCatalog(catalogRaw)
     const changelog = parseChangelog(changelogRaw)
-    const allowedPackages = new Set([
-        ...FRAMEWORK_PACKAGES,
-        ...Object.keys(input.peerDependencies).filter((name) => !EXCLUDED_PEER_PACKAGES.has(name)),
-    ])
+    const allowedPackages = resolveDemoAllowedPackages(input.peerDependencies)
     const targets = [...(slugs.length > 0 ? slugs : registryNames)].sort(
         (left, right) => (placement.get(left)?.order ?? 0) - (placement.get(right)?.order ?? 0),
     )

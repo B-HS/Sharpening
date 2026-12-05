@@ -1,0 +1,32 @@
+{
+    "name": "@sharpning/scrollbar-toc",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Scrollbar-style table of contents indicator for any web framework",
+    "license": "MIT",
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist",
+        "LICENSE"
+    ],
+    "scripts": {
+        "build": "bun run scripts/build-dist.ts",
+        "prepack": "bun run build",
+        "prepare": "bun run build"
+    },
+    "exports": {
+        "./core/*": {
+            "types": "./dist/core/*.d.ts",
+            "default": "./dist/core/*.js"
+        },
+        "./dom": {
+            "types": "./dist/dom/create-scrollbar-toc.d.ts",
+            "default": "./dist/dom/create-scrollbar-toc.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "devDependencies": {
+        "@happy-dom/global-registrator": "^21.0.4"
+    }
+}

@@ -7,7 +7,7 @@
 - **목표**: `R-BMS`, `image-crop-scanner`, `bblog`, `scrollbar-toc`의 웹 화면·시각 언어·에디토리얼·스크롤 컴포넌트를 단일 디자인 토큰과 `1px` 헤어라인 아키텍처로 통합한 AI-Driven 디자인 시스템(`sharpning/`) 구축.
 - **현재 상태**: **검증 단계(Phase 1 ~ Phase 5)와 Phase 6 · 8 · 9 완료**(2026-12-04). 같은 날 후속 라운드로 남은 결함 정리 · E2E 범위 확장(모달 · 플로팅 · `sharp` · 키보드 포커스) · 패키지 `.tgz` 묶음과 외부 소비자 검증까지 끝났습니다(결정과 근거는 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`). 현재 목적은 Sharpning 자체의 완성이며 Phase 7(원본 3개 프로덕트 역이식)은 범위 밖으로 보류했습니다(`docs/feedback/2026-12-04-sharpning-is-the-goal-not-source-product-update.md`). 다음 작업은 `docs/ROADMAP.md` 후속 과제 중에서 사용자가 지정합니다. 저장소는 아직 Git 저장소가 아닙니다.
     - **토큰 SSOT**: `tokens/{palette,semantic,typography,layout}.json` -> `scripts/build-tokens.ts` -> `packages/css/tokens.css`, `packages/shadcn/theme.css`, `packages/native/tokens.ts`, `docs/tokens.json`.
-    - **컴포넌트 패키지**: `@sharpning/shadcn` **81종** (`packages/shadcn/components/*.tsx`, 내부 모듈 `packages/shadcn/internal/*`, 레지스트리 `packages/shadcn/registry.json`), `scrollbar-toc@1.0.3` 로컬 벤더 연결(`vendor/scrollbar-toc`).
+    - **컴포넌트 패키지**: `@sharpning/shadcn` **81종** (`packages/shadcn/components/*.tsx`, 내부 모듈 `packages/shadcn/internal/*`, 레지스트리 `packages/shadcn/registry.json`), `ScrollbarToc`는 워크스페이스 패키지 `@sharpning/scrollbar-toc`(`packages/scrollbar-toc`)를 감쌈.
     - **실전 시안 앱 (`apps/showcase`, Next.js 16.4.6 App Router)**: 6종 시안(`/`, `/paas-console`, `/ai-workbench`, `/workspace-settings`, `/media-studio`, `/developer-portal`, `/tech-blog`)에서 81종 전체 100% 실동작 배치 완료.
     - **패키징 (Phase 6)**: 세 패키지(`@sharpning/css`, `@sharpning/shadcn`, `@sharpning/native`)가 `bun run build:packages`로 빌드되고 `bun pm pack --cwd packages/<이름>`으로 tarball이 만들어집니다. 모두 `private: true`이며 `publish`는 구현하지 않았습니다(공개 배포 · 라이선스는 사용자 결정 대기). `@sharpning/shadcn`은 `@sharpning/css`를 `peerDependencies`로 요구합니다. 레지스트리 JSON 92개(컴포넌트 81 + 지원 모듈 9 + 테마 1 + 인덱스 1)는 `packages/shadcn/dist/r/`에 생성됩니다. `bun run pack:packages`는 세 패키지의 `.tgz`를 저장소 루트 `dist/packages/`에 만들고(`sharpning-css-0.1.0.tgz`, `sharpning-shadcn-0.1.0.tgz`, `sharpning-native-0.1.0.tgz`), `bun run test:consumer`는 `fixtures/consumer-next` 템플릿을 임시 디렉터리에 복사해 이 `.tgz` 3개를 `bun add`로 설치한 뒤 타입체크 · `next build --webpack` · 빌드 산출물 검사 · `next start` · Playwright를 실행합니다.
     - **릴리스 · CI**: `bun run release`(`scripts/release.ts`, 기본 dry-run, lockstep SemVer), 변경 이력 `CHANGELOG.md`, `.github/workflows/ci.yml`(실제 실행기에서는 미검증).
@@ -40,13 +40,13 @@
     - `tokens/` · `scripts/build-tokens.ts` — 디자인 토큰 원본 및 생성기
     - `packages/css/` — 프레임워크 무관 순수 CSS (`@layer base / components`)와 단일 번들 `dist/sharpning.css`
     - `packages/shadcn/` — 81종 Next.js/React/Tailwind v4 컴포넌트, `registry.json`, 빌드 산출물 `dist/`(레지스트리 `dist/r/`, 라이브러리 ESM)
+    - `packages/scrollbar-toc/` — 프레임워크 무관 스크롤바 목차 라이브러리 `@sharpning/scrollbar-toc`(원본 `scrollbar-toc` 소스 이전, MIT). 순수 계산 `src/core/`, DOM 계층 `src/dom/create-scrollbar-toc.ts`, 테스트 `tests/`, 빌드 스크립트 `scripts/build-dist.ts`(`prepare` · `prepack`)
     - `packages/native/` — React Native / Expo 토큰 모듈, 프리미티브 7종(`components/`), 스타일 빌더(`styles/`), 테마(`theme/`), 불변식 · 패키징 테스트(`tests/`), 빌드 스크립트(`scripts/build-dist.ts`)
-    - `scripts/` — 빌드 · 검증 · 릴리스 · 패키지 묶음 스크립트: `build-tokens.ts`, `build-css.ts`, `build-registry.ts`, `verify-system.ts`, `release.ts`, `pack-packages.ts`(`.tgz` 3개 생성), `consumer-smoke.ts`(외부 소비자 설치 · 빌드 검증)와 각 단위 테스트, 공용 모듈 `scripts/lib/`(`collect-files`, `module-specifiers`, `json-guards`, `is-record`)
+    - `scripts/` — 빌드 · 검증 · 릴리스 · 패키지 묶음 스크립트: `build-tokens.ts`, `build-css.ts`, `build-registry.ts`, `verify-system.ts`, `release.ts`, `pack-packages.ts`(의존 순서대로 `.tgz` 4개 생성), `consumer-smoke.ts`(외부 소비자 설치 · 빌드 검증)와 각 단위 테스트, 공용 모듈 `scripts/lib/`(`collect-files`, `module-specifiers`, `json-guards`, `is-record`)
     - `fixtures/consumer-next/` — 소비자 검증 템플릿(Next.js 앱, 루트 `workspaces` 밖, `next` · `react` · `react-dom`과 도구만 선언하고 peer는 `bun add`의 자동 설치에 맡김, 자체 Playwright 스펙 `e2e/consumer.e2e.ts`)
-    - `dist/packages/` — `bun run pack:packages`가 만드는 `.tgz` 3개(Git 무시 대상, 실행마다 이전 파일을 지움)
+    - `dist/packages/` — `bun run pack:packages`가 만드는 `.tgz` 4개(Git 무시 대상, 실행마다 이전 파일을 지움)
     - `.github/workflows/ci.yml` — `verify` 잡(소비자 검증 단계 포함) + `e2e` 잡
     - `CHANGELOG.md` — Keep a Changelog 형식 변경 이력(`[Unreleased]`가 비면 릴리스가 거부됨)
-    - `vendor/scrollbar-toc/` — 오프라인 재현용 패키징된 `scrollbar-toc@1.0.3`
     - `apps/showcase/` — 6종 시안 및 81종 커버리지 검증 앱, `e2e/`(Playwright: `visual`, `geometry`, `hydration`, `interaction`, `support`, `__screenshots__`; 열린 표면 대상 목록은 `support/modal-targets.ts` · `support/floating-targets.ts`)
     - `docs/` — AI-Driven 규칙, 어댑터, 카탈로그, 출처, 피드백, 로드맵(`docs/ROADMAP.md`), 결정 기록(`docs/acknowledge`), 버그 기록(`docs/bug`), 검증 항목과 테스트 부채(`docs/quality-assurance`)
 - **필수 검증 명령어** (`/Users/hyunseokbyun/development/sharpning` 기준):

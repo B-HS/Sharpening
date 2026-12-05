@@ -34,6 +34,13 @@
 - `Slider`의 `thumbLabels?: readonly string[]` prop: 썸마다 접근성 이름을 줍니다. 값이 2개 이상인 범위 슬라이더는 루트가 `role="group"`이 되어 `aria-label` · `aria-labelledby`를 묶음 이름으로 쓰고, 값이 하나인 슬라이더는 그 이름을 썸에 넘깁니다(`docs/bug/2026-12-04-slider-thumb-missing-accessible-name.md`)
 - `DatePicker`의 `id` · `ariaLabel` · `disabled` prop과 `Combobox`의 `disabled` prop: `ariaLabel`을 주면 트리거 이름이 `<ariaLabel>, <표시 값>`이 됩니다. 두 트리거 모두 선택 전 문구를 `text-muted-foreground`로 흐리게 그립니다(`docs/bug/2026-12-04-date-picker-combobox-trigger-name-disabled.md`)
 - `LinkGroup`이 `nav` 요소의 속성(`aria-label`, `id`, `data-*` 등)을 받습니다(`ComponentProps<'nav'>`에서 `children`을 뺀 속성 + `links` · `variant` · `showLabels`). 한 화면에 묶음을 여럿 둘 때 `aria-label`로 이름을 나눕니다(`docs/bug/2026-12-04-link-group-fixed-external-aria-label.md`)
+- `@sharpning/scrollbar-toc` 워크스페이스 패키지(`packages/scrollbar-toc`, `0.1.0`, `private`, 원본 MIT `LICENSE` 유지): 원본 `scrollbar-toc`(npm `1.0.3`과 같은 코드)의 소스를 옮겨 이 저장소에서 빌드 · 테스트합니다. 브라우저 전역을 참조하지 않는 순수 계산 `./core/*`(`heading-levels` · `track-layout` · `scroll-target` · `active-heading`)과 DOM 계층 `./dom`(`createScrollbarToc(container, options)` -> `{ refresh, destroy }`)을 하위 경로로 나누고, `tsc` + `fixDistImports`로 ESM과 `.d.ts`만 냅니다. `prepare` · `prepack`이 빌드하므로 깨끗한 체크아웃에서도 `bun install` 뒤에 `dist/`가 있습니다. 단위 테스트 105건(DOM 테스트는 파일마다 `@happy-dom/global-registrator` 등록 · 해제)과 패키지 빌드 · tarball · DOM 없는 Node import 테스트, 개발 의존성 `@happy-dom/global-registrator` `^21.0.4`(`docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`)
+- `ScrollbarToc` 키보드 포커스 펼침: 항목이 `:focus-visible`이면 호버처럼 모든 라벨이 `168x22px`로 펼쳐지고, 포커스 항목은 전역 아웃라인 대신 테두리 색 `--sp-ring` 한 줄로 표시됩니다
+- `ScrollbarToc` 문서 방향: `html`의 계산된 `direction`이 `rtl`이면 인디케이터를 왼쪽 가장자리에서 `rightOffset`만큼 띄우고 라벨은 `text-align: start`입니다
+- `scripts/build-registry.ts`의 `resolveWorkspaceRange` · `resolvePublishedPeerDependencies`: 레지스트리 아이템 `dependencies`의 `workspace:` 범위를 워크스페이스 버전 범위(`bun pm pack`과 같은 규칙, `@sharpning/scrollbar-toc@^0.1.0`)로 바꿉니다
+- `scripts/pack-packages.ts`의 `toPackStages` · `readPackManifests`: 각 `package.json`의 의존으로 묶음 단계를 나눠, 의존하는 패키지가 먼저 묶인 뒤에 묶습니다
+- 소비자 검증 템플릿 `fixtures/consumer-next`에 `ScrollbarToc` 사용과 브라우저 단언(헤딩마다 같은 라벨의 인디케이터, 클릭하면 헤딩이 `scroll-padding-top` 바로 아래로 이동, `aria-current='location'`)
+- `ScrollbarToc` E2E 10건(`interaction/scrollbar-toc.e2e.ts`): 굵은 포인터 숨김, 키보드 포커스 펼침과 한 줄 포커스 표시, 키보드 포커스를 둔 채 다시 그린 뒤 포커스 · 펼침 유지, RTL 문서의 왼쪽 배치, 동작 줄이기에서 클릭 즉시 이동, `document` 버블 클릭 전달, 문서 순서와 화면 순서가 다른 같은 제목 헤딩의 이동, 숨은 · 빈 헤딩 제외, 헤딩 200개를 더한 긴 문서의 묶음 위치, `containerSelector`로 찾은 본문 요소가 교체된 뒤 새 요소의 헤딩과 변화를 따름
 
 ### 변경
 
@@ -77,10 +84,18 @@
 - 한글 줄바꿈: `@sharpning/css/reset`이 `lang`이 한국어인 요소(`:where([lang]:lang(ko))`, 보통 `<html lang="ko">`)에 `word-break: keep-all`을 주고, 한국어가 아닌 `lang`을 가진 요소(`:where([lang]:not(:lang(ko)))`)에서는 `normal`로 되돌립니다. 한국어 문구는 띄어쓰기 자리에서만 줄이 바뀌어 단어 중간에서 끊기지 않고, 중국어 · 일본어처럼 띄어쓰기 없이 쓰는 언어는 `lang`만 맞으면 글자 사이 줄바꿈을 그대로 씁니다(`keep-all`은 CJK 글자 사이 줄바꿈을 모두 막음). `html`에는 언어와 관계없이 `overflow-wrap: break-word`를 둬 띄어쓰기 없는 긴 문자열(URL, 경로)이 넘칠 때만 꺾습니다. 겹치게 된 컴포넌트의 개별 지정(`Typography` `doc` 변형의 `break-keep`, `CommentThread` · `LogFeed` 본문과 `Editor` 입력의 `break-words`)은 지웠습니다. 마이그레이션: `reset`을 불러오고 `<html lang="ko">`를 선언합니다. `lang`이 없으면 한글이 음절 단위로 줄바꿈됩니다. `reset` 없이 쓰는 앱은 `CommentThread` · `LogFeed` 본문의 긴 URL이 상자를 넘지 않도록 상위에 `overflow-wrap: break-word`(`wrap-break-word`)를 둡니다. 한국어 화면 안의 중국어 · 일본어 영역에는 `lang="zh"` · `lang="ja"`를 붙입니다(`docs/bug/2026-12-05-hangul-midword-line-break.md`)
 - `Calendar`: 선택 값과 `defaultMonth`가 없으면 고정 `2026년 12월` 대신 현재 달을 보여 줍니다. 서버 렌더링과 하이드레이션 첫 화면은 `2026년 12월`이고 하이드레이션 뒤 현재 달로 바뀝니다(`useSyncExternalStore`). 값이 없는 `DatePicker`의 달력도 같습니다. 서버 렌더링부터 같은 달을 보여야 하면 `defaultMonth`를 넘깁니다(`docs/bug/2026-12-04-calendar-fixed-default-month.md`)
 - `LinkGroup`의 기본 `aria-label`을 `외부 링크 모음`에서 `링크 모음`으로 바꿨습니다(내부 링크도 담음). `UserCard`는 링크 묶음에 `<이름> 링크`를 줍니다(`docs/bug/2026-12-04-link-group-fixed-external-aria-label.md`)
+- `ScrollbarToc`가 `@sharpning/scrollbar-toc`의 `createScrollbarToc`를 효과에서 만들고 정리 함수에서 `destroy`하는 래퍼가 되었습니다. 공개 props와 기본값, DOM 계약(`div[data-slot='scrollbar-toc-group']`, `button[type='button'][data-bscroll-toc='true'][data-heading-level]`, `data-active` · `aria-current='location'`), 인디케이터 위치 공식은 그대로입니다. 래퍼가 메우던 클릭 시점 목표 · 최대 스크롤 제한 · 소수 위치 · 활성 표시와 문서 끝 기억 · `scroll-padding` 기본 오프셋 · 트랙 하한 · 스크롤 불가 시 숨김 · 관찰자와 rAF 예약은 패키지가 맡습니다. 래퍼는 컨테이너를 찾는 함수(`containerRef.current ?? querySelector(containerSelector)`)를 넘겨, 이전처럼 다시 그릴 때마다 컨테이너를 새로 찾고 교체되거나 나중에 나타난 본문 요소를 따릅니다
+- `@sharpning/shadcn`의 peer `scrollbar-toc` `^1.0.3`을 `@sharpning/scrollbar-toc`(`workspace:^`, pack 후 `^0.1.0`)로, 개발 의존성을 `workspace:*`로 바꿨습니다. 마이그레이션: tarball로 설치하는 소비자는 `sharpning-scrollbar-toc-<버전>.tgz`를 함께 설치합니다(빠뜨리면 npm에 없어 `bun add`가 실패). 레지스트리 방식의 `scrollbar-toc` 아이템은 `@sharpning/scrollbar-toc`가 npm에 게시될 때까지 이 의존성을 받지 못합니다(`docs/adapters/nextjs-shadcn.md`)
+- `ScrollbarToc` 이동: `prefers-reduced-motion: reduce`이면 `behavior: 'instant'`로 즉시 이동합니다. 항목 클릭은 캡처 단계에서 전파를 막지 않아 `document`의 버블 단계 클릭 리스너에도 전달됩니다
+- `ScrollbarToc` 표시 조건: 굵은 포인터(`pointer: coarse`) 기기에서는 폭과 상관없이 CSS로 숨습니다(DOM 유지). `2px` 막대에는 `44px` 터치 영역을 둘 수 없습니다
+- `ScrollbarToc` 문서 끝 기억은 휠 · 터치 · 스크롤 키(`ArrowUp` · `ArrowDown` · `PageUp` · `PageDown` · `Home` · `End` · `Space`) 입력이 오면 지웁니다
+- `ScrollbarToc` 인디케이터 묶음의 `z-index`를 인라인 스타일에서 `packages/css/components.css`의 `[data-slot='scrollbar-toc-group']` 규칙으로 옮겼습니다(값 `var(--sp-z-scroll-indicator)` 그대로)
+- `bun run pack:packages` · `bun run test:consumer`가 `.tgz` 4개(`@sharpning/scrollbar-toc` 포함)를 만들고 설치합니다. 루트 `typecheck`와 `scripts/verify-system.ts` 검사 대상에 `packages/scrollbar-toc`를 넣고, 컴포넌트 문서 데모의 허용 import 에서 `@sharpning/scrollbar-toc`를 뺐습니다(`resolveDemoAllowedPackages`)
 
 ### 제거
 
 - `ScrollbarToc`의 `buttonTopOffset` prop: `scrollbar-toc@1.0.3`이 `ButtonOptions` 타입에만 선언하고 `dist/index.js` · `dist/index.cjs` 어디에서도 읽지 않아 효과가 없었습니다. 넘기던 코드는 prop을 지우면 됩니다(동작 변화 없음)
+- `vendor/scrollbar-toc`(npm `scrollbar-toc@1.0.3` 빌드 산출물 사본)와 관련 설정(`.gitignore`의 `!vendor/scrollbar-toc/dist`, `.prettierignore`의 `vendor`, 루트 · 쇼케이스 `tsconfig`의 `exclude`, `apps/showcase` · `packages/shadcn`의 `file:` 의존)
 
 ### 수정
 
@@ -140,6 +155,7 @@
 - `GoToTop`: 숨은 버튼이 `Tab` 순서에 남던 문제(숨김 동안 `inert`)(`docs/bug/2026-12-04-go-to-top-hidden-tab-order.md`)
 - `Pagination`: 굵은 포인터에서 `default` 변형의 이웃 링크 터치 영역이 겹치고 `PaginationPrevious` · `PaginationNext`에 터치 영역 확장이 없던 문제(굵은 포인터 간격 `gap-4`, 이전 · 다음 `44px` 확장), `flush` 바에서 `PaginationEllipsis`가 바 높이를 채우지 않고 위로 붙던 문제(링크와 같은 셀 모양)(`docs/bug/2026-12-05-pagination-touch-targets.md`, `docs/bug/2026-12-04-pagination-ellipsis-flush-height-and-dead-sr-only.md`)
 - `ScrollbarToc`: 항목을 눌러 이동한 헤딩이 고정 헤더 밑으로 `1px` 미만 들어가던 문제(목표 위치를 `getBoundingClientRect` 기준으로 계산하고 내림)(`docs/bug/2026-12-05-scrollbar-toc-heading-under-header-subpixel.md`)
+- `ScrollbarToc`(원본 `scrollbar-toc` 라이브러리 결함): 전역 `history.pushState` · `replaceState` 패치와 매 프레임 `requestAnimationFrame` 폴링, 렌더 시점에 고정된 클릭 목표와 정수 위치, 크기 · 내용 변화 재계산 없음, `type` 없는 버튼과 텍스트 일치 대응으로 같은 제목의 다른 헤딩으로 이동하던 문제, 동작 줄이기 설정 무시, 모든 수준 제외 시 `DOMException`, `buttonHeight: 0` 무시, 헤딩이 많은 긴 문서에서 묶음이 뷰포트 밖으로 밀리던 문제(200 헤딩에서 40묶음 중 33개), 다듬지 않은 라벨 · 빈 헤딩 · 숨은 헤딩 인디케이터, 사용자가 스크롤해도 남던 문서 끝 기억(`docs/bug/2026-12-05-scrollbar-toc-library-lifecycle-and-globals.md`, `docs/bug/2026-12-05-scrollbar-toc-navigation-and-layout.md`, `docs/bug/2026-12-05-scrollbar-toc-heading-collection-and-pinned-memory.md`)
 
 ## [0.1.0] - 2026-12-03
 

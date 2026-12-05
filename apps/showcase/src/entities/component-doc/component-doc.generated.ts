@@ -8164,7 +8164,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpning/shadcn/components/scrollbar-toc',
         registryItemName: '@sharpning/scrollbar-toc',
-        dependencies: { npm: ['scrollbar-toc'], registry: [], internal: [] },
+        dependencies: { npm: ['@sharpning/scrollbar-toc'], registry: [], internal: [] },
         exports: [
             { name: 'ScrollbarTocProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -8206,7 +8206,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: '8',
                         origin: 'own',
-                        description: '인디케이터 묶음을 뷰포트 오른쪽 끝에서 띄우는 거리(px)입니다.',
+                        description: '인디케이터 묶음을 뷰포트 오른쪽 끝(문서가 `dir="rtl"`이면 왼쪽 끝)에서 띄우는 거리(px)입니다.',
                     },
                     {
                         name: 'buttonHeight',
@@ -8222,7 +8222,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: null,
                         origin: 'own',
-                        description: '인디케이터에서 뺄 헤딩 수준 목록으로, 예를 들어 `[4, 5, 6]`이면 `h4`~`h6`을 건너뜁니다.',
+                        description:
+                            '인디케이터에서 뺄 헤딩 수준 목록으로, 예를 들어 `[4, 5, 6]`이면 `h4`~`h6`을 건너뜁니다. `1`~`6` 밖의 값은 무시합니다.',
                     },
                     {
                         name: 'contentKey',
@@ -8241,22 +8242,24 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         content: {
             summary: '본문 헤딩의 문서 위치를 뷰포트 오른쪽 가장자리에 짧은 막대로 표시하고, 누르면 그 헤딩으로 이동하는 스크롤바 목차입니다.',
             description: [
-                '`scrollbar-toc@1.0.3`의 하위 API(`parseHeading`, `calculateHeadingPositions`, `renderButtons`)로 인디케이터를 조립하는 래퍼입니다. 컴포넌트 자체는 `null`을 렌더링하고, 인디케이터 묶음(`div[data-slot="scrollbar-toc-group"]`, `position: fixed`)을 `document.body`에 직접 붙입니다.',
-                '항목은 `button[type="button"][data-bscroll-toc="true"][data-heading-level="1".."6"]`이고 텍스트는 헤딩 텍스트입니다. 접힌 상태에서는 높이 `2px` 막대(폭 `h1` `18px`, `h2` `14px`, `h3` `10px`, 그 외 `12px`)이고, 어느 항목에든 포인터를 올리면 모든 항목이 `168x22px` 라벨로 펼쳐집니다. 인디케이터의 세로 위치는 `(헤딩 문서 위치 - scrollOffset) / 문서 높이 × 뷰포트 높이`이며 `scrollOffset + 8px`보다 위로 올라가지 않습니다.',
-                '항목을 누르면 그 시점의 헤딩 위치에서 `scrollOffset`을 뺀 곳(최대 스크롤로 제한)으로 `window.scrollTo({ behavior: "smooth" })` 합니다. 기준선(`scrollOffset`)을 지난 마지막 헤딩이 활성 항목이 되어 `data-active="true"`와 `aria-current="location"`을 받고, 스크롤 중에는 React 상태 없이 DOM 속성만 바꿉니다.',
-                '컨테이너 · 문서 · `body` 크기 변화(`ResizeObserver`), 컨테이너 내용 변화(`MutationObserver`), 창 `resize`가 있으면 다음 프레임에 인디케이터를 다시 그립니다. 문서가 스크롤되지 않으면(최대 스크롤 `0`) 인디케이터를 그리지 않습니다.',
+                '`@sharpning/scrollbar-toc`의 `createScrollbarToc`(`@sharpning/scrollbar-toc/dom`)로 인디케이터를 만들고, 효과 정리 때 `destroy`로 지우는 래퍼입니다. 컴포넌트 자체는 `null`을 렌더링하고, 인디케이터 묶음(`div[data-slot="scrollbar-toc-group"]`, `position: fixed`)을 `document.body`에 직접 붙입니다.',
+                '항목은 `button[type="button"][data-bscroll-toc="true"][data-heading-level="1".."6"]`이고 텍스트는 앞뒤 공백을 다듬은 헤딩 텍스트입니다. 텍스트가 없거나 상자를 그리지 않는(`display: none`, `hidden`) 헤딩은 항목을 만들지 않습니다. 접힌 상태에서는 높이 `2px` 막대(폭 `h1` `18px`, `h2` `14px`, `h3` `10px`, 그 외 `12px`)이고, 어느 항목에든 포인터를 올리거나 키보드 포커스가 오면 모든 항목이 `168x22px` 라벨로 펼쳐집니다.',
+                '인디케이터의 세로 위치는 `(헤딩 문서 위치 - scrollOffset) / 문서 높이 × 뷰포트 높이`이며 `scrollOffset + 8px`보다 위로 올라가지 않습니다. 펼친 묶음이 뷰포트 아래 끝을 넘으면 아래 끝 `8px` 위에서 끝나도록 당기므로, 헤딩이 많은 긴 문서에서도 묶음이 뷰포트 밖으로 밀려나지 않습니다. 이미 뷰포트 안에서 끝나는 묶음은 위 공식 그대로 둡니다.',
+                '항목을 누르면 그 시점의 헤딩 위치에서 `scrollOffset`을 뺀 곳(최대 스크롤로 제한)으로 `window.scrollTo` 합니다. `prefers-reduced-motion: reduce`이면 즉시(`instant`), 아니면 부드럽게(`smooth`) 이동합니다. 기준선(`scrollOffset`)을 지난 마지막 헤딩이 활성 항목이 되어 `data-active="true"`와 `aria-current="location"`을 받고, 스크롤 중에는 React 상태 없이 DOM 속성만 바꿉니다.',
+                '컨테이너 · 문서 · `body` 크기 변화(`ResizeObserver`), 컨테이너 내용 변화(`MutationObserver`), 창 `resize`가 있으면 다음 프레임에 인디케이터를 다시 그립니다. 다시 그릴 때마다 `containerRef`와 `containerSelector`로 컨테이너를 새로 찾으므로, 본문 요소가 교체되거나 나중에 나타나도 새 요소의 헤딩을 그립니다. 문서가 스크롤되지 않으면(최대 스크롤 `0`) 인디케이터를 그리지 않습니다.',
             ],
             usageNotes: [
                 '`scrollOffset`은 넘기지 않는 것이 기본입니다. 넘기지 않으면 `html`의 `scroll-padding-block-start` 계산값을 읽어 쓰므로, 클릭 이동 위치가 해시 이동 · 키보드 포커스 이동과 같은 기준(고정 헤더 바로 아래)에 놓입니다. `@sharpning/css/reset`은 이 값을 주 헤더 높이(모바일 `40px`, `md` 이상 `44px`)로 두고, `md` 이상에서 `data-sticky-chrome="sub-bar"`인 고정 보조 헤더가 문서에 있으면 보조 헤더 높이(`40px`)를 더합니다.',
                 '`scrollOffset`을 직접 넘길 때는 양수로, 고정 헤더 높이 합을 줍니다. 이 값이 클릭 이동 위치와 활성 판정 기준선을 정하고, 인디케이터는 그보다 `8px` 아래에서 시작합니다. 클릭하면 헤딩 요소의 상단이 기준선에 오므로, 바 안에 놓인 헤딩은 헤딩 요소가 바 높이를 채우게 합니다.',
-                '인디케이터는 뷰포트 오른쪽 `rightOffset` + 최대 폭 `18px` 띠를 화면 전체 높이로 차지합니다. 풀블리드 화면에서는 `lg` 이상에서 본문 행의 마지막 열로 전체 높이의 레일(`border-l border-border bg-sidebar`)을 두어 본문 컨트롤과 겹치지 않게 합니다.',
+                '인디케이터는 뷰포트 오른쪽 `rightOffset` + 최대 폭 `18px` 띠를 화면 전체 높이로 차지합니다. 문서(`html`)가 오른쪽에서 왼쪽으로 쓰는 방향(`dir="rtl"`)이면 같은 띠가 왼쪽에 놓입니다. 풀블리드 화면에서는 `lg` 이상에서 본문 행의 마지막 열로 전체 높이의 레일(`border-l border-border bg-sidebar`)을 두어 본문 컨트롤과 겹치지 않게 합니다.',
                 '한 화면에 인스턴스를 둘 이상 두면 인디케이터가 같은 오른쪽 띠에 섞이고, 한 항목에 포인터를 올리면 모든 인스턴스의 라벨이 함께 펼쳐집니다. 두 번째 인스턴스가 필요하면 `rightOffset`을 달리하고 필요할 때만 마운트합니다.',
                 '인디케이터는 헤딩의 문서 위치로 계산하므로, 헤딩을 내부 스크롤 영역(`overflow-auto`) 안에 두지 않고 문서 흐름 안에 둡니다.',
                 '본문을 바꾸었는데 문서 높이가 그대로라 관찰자가 감지하지 못하는 경우에는 `contentKey`를 바꾸어 다시 조립하게 합니다.',
             ],
             accessibility: [
                 '항목은 네이티브 `<button type="button">`이고 접근성 이름은 헤딩 텍스트입니다. 활성 항목에는 `aria-current="location"`이 붙습니다.',
-                '인디케이터 묶음은 `document.body` 끝에 붙으므로 키보드 포커스 순서에서 페이지 내용 뒤에 옵니다. 뷰포트 폭 `1023px` 이하에서는 CSS(`display: none`)로 숨어 포커스를 받지 않습니다.',
+                '인디케이터 묶음은 `document.body` 끝에 붙으므로 키보드 포커스 순서에서 페이지 내용 뒤에 옵니다. 항목에 키보드 포커스가 오면 모든 라벨이 펼쳐지고, 포커스 항목은 테두리 색(`--sp-ring`) 한 줄로 표시됩니다.',
+                '뷰포트 폭 `1023px` 이하와 굵은 포인터(`pointer: coarse`, 터치) 기기에서는 CSS(`display: none`)로 숨어 포커스를 받지 않습니다. `2px` 막대는 `44px` 터치 영역을 둘 수 없기 때문입니다.',
             ],
         },
         demo: {
@@ -8277,6 +8280,41 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '추가',
                 text: "`ScrollbarToc` 현재 위치(활성) 표시: 화면 상단에서 `scrollOffset`만큼 내려온 기준선을 지난 마지막 헤딩의 인디케이터 버튼에 `data-active='true'`와 `aria-current='location'`을 둡니다(클릭 이동 목표와 같은 식이라 클릭한 항목이 활성이 됨, 첫 헤딩 이전에는 없음). 창 `scroll`을 `requestAnimationFrame`으로 묶어 DOM 속성만 고치므로 스크롤 중 React 리렌더는 0회이고, 인디케이터를 다시 그려도 같은 프레임에 활성을 다시 계산합니다. 시각 표현은 색 전환만 씁니다(접힌 막대 `--sp-foreground`, 펼친 라벨 글자 `--sp-foreground`, 기존 `150ms` 감속 전환, `prefers-reduced-motion`에서 즉시)",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '`@sharpning/scrollbar-toc` 워크스페이스 패키지(`packages/scrollbar-toc`, `0.1.0`, `private`, 원본 MIT `LICENSE` 유지): 원본 `scrollbar-toc`(npm `1.0.3`과 같은 코드)의 소스를 옮겨 이 저장소에서 빌드 · 테스트합니다. 브라우저 전역을 참조하지 않는 순수 계산 `./core/*`(`heading-levels` · `track-layout` · `scroll-target` · `active-heading`)과 DOM 계층 `./dom`(`createScrollbarToc(container, options)` -> `{ refresh, destroy }`)을 하위 경로로 나누고, `tsc` + `fixDistImports`로 ESM과 `.d.ts`만 냅니다. `prepare` · `prepack`이 빌드하므로 깨끗한 체크아웃에서도 `bun install` 뒤에 `dist/`가 있습니다. 단위 테스트 105건(DOM 테스트는 파일마다 `@happy-dom/global-registrator` 등록 · 해제)과 패키지 빌드 · tarball · DOM 없는 Node import 테스트, 개발 의존성 `@happy-dom/global-registrator` `^21.0.4`(`docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '`ScrollbarToc` 키보드 포커스 펼침: 항목이 `:focus-visible`이면 호버처럼 모든 라벨이 `168x22px`로 펼쳐지고, 포커스 항목은 전역 아웃라인 대신 테두리 색 `--sp-ring` 한 줄로 표시됩니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '`ScrollbarToc` 문서 방향: `html`의 계산된 `direction`이 `rtl`이면 인디케이터를 왼쪽 가장자리에서 `rightOffset`만큼 띄우고 라벨은 `text-align: start`입니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: "소비자 검증 템플릿 `fixtures/consumer-next`에 `ScrollbarToc` 사용과 브라우저 단언(헤딩마다 같은 라벨의 인디케이터, 클릭하면 헤딩이 `scroll-padding-top` 바로 아래로 이동, `aria-current='location'`)",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '`ScrollbarToc` E2E 10건(`interaction/scrollbar-toc.e2e.ts`): 굵은 포인터 숨김, 키보드 포커스 펼침과 한 줄 포커스 표시, 키보드 포커스를 둔 채 다시 그린 뒤 포커스 · 펼침 유지, RTL 문서의 왼쪽 배치, 동작 줄이기에서 클릭 즉시 이동, `document` 버블 클릭 전달, 문서 순서와 화면 순서가 다른 같은 제목 헤딩의 이동, 숨은 · 빈 헤딩 제외, 헤딩 200개를 더한 긴 문서의 묶음 위치, `containerSelector`로 찾은 본문 요소가 교체된 뒤 새 요소의 헤딩과 변화를 따름',
                 match: 'mention',
             },
             {
@@ -8305,6 +8343,48 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '`ScrollbarToc`: `scrollOffset`을 넘기지 않으면 고정 기본값(`88`) 대신 `html`의 `scroll-padding-block-start` 계산값을 인디케이터를 조립할 때마다 읽어, 클릭 이동 위치와 활성 판정 기준선이 해시 이동 · 키보드 포커스 이동과 같은 기준(고정 크롬 바로 아래)에 놓입니다. 인디케이터는 `scrollOffset + 8px`보다 아래에만 놓여 고정 헤더 · 보조 헤더 셀을 덮지 않고, 문서가 스크롤되지 않으면 그리지 않습니다. 마이그레이션: `@sharpning/css/reset`을 쓰지 않는 앱은 스크롤 패딩이 `0`이라 헤딩이 화면 맨 위로 이동하므로 `html`에 `scroll-padding-block-start`를 주거나 `scrollOffset`을 넘깁니다(`docs/bug/2026-12-04-scrollbar-toc-indicator-over-sticky-bars.md`, `docs/bug/2026-12-05-scroll-offset-mismatch-with-sticky-chrome.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: "`ScrollbarToc`가 `@sharpning/scrollbar-toc`의 `createScrollbarToc`를 효과에서 만들고 정리 함수에서 `destroy`하는 래퍼가 되었습니다. 공개 props와 기본값, DOM 계약(`div[data-slot='scrollbar-toc-group']`, `button[type='button'][data-bscroll-toc='true'][data-heading-level]`, `data-active` · `aria-current='location'`), 인디케이터 위치 공식은 그대로입니다. 래퍼가 메우던 클릭 시점 목표 · 최대 스크롤 제한 · 소수 위치 · 활성 표시와 문서 끝 기억 · `scroll-padding` 기본 오프셋 · 트랙 하한 · 스크롤 불가 시 숨김 · 관찰자와 rAF 예약은 패키지가 맡습니다. 래퍼는 컨테이너를 찾는 함수(`containerRef.current ?? querySelector(containerSelector)`)를 넘겨, 이전처럼 다시 그릴 때마다 컨테이너를 새로 찾고 교체되거나 나중에 나타난 본문 요소를 따릅니다",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`@sharpning/shadcn`의 peer `scrollbar-toc` `^1.0.3`을 `@sharpning/scrollbar-toc`(`workspace:^`, pack 후 `^0.1.0`)로, 개발 의존성을 `workspace:*`로 바꿨습니다. 마이그레이션: tarball로 설치하는 소비자는 `sharpning-scrollbar-toc-<버전>.tgz`를 함께 설치합니다(빠뜨리면 npm에 없어 `bun add`가 실패). 레지스트리 방식의 `scrollbar-toc` 아이템은 `@sharpning/scrollbar-toc`가 npm에 게시될 때까지 이 의존성을 받지 못합니다(`docs/adapters/nextjs-shadcn.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: "`ScrollbarToc` 이동: `prefers-reduced-motion: reduce`이면 `behavior: 'instant'`로 즉시 이동합니다. 항목 클릭은 캡처 단계에서 전파를 막지 않아 `document`의 버블 단계 클릭 리스너에도 전달됩니다",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`ScrollbarToc` 표시 조건: 굵은 포인터(`pointer: coarse`) 기기에서는 폭과 상관없이 CSS로 숨습니다(DOM 유지). `2px` 막대에는 `44px` 터치 영역을 둘 수 없습니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`ScrollbarToc` 문서 끝 기억은 휠 · 터치 · 스크롤 키(`ArrowUp` · `ArrowDown` · `PageUp` · `PageDown` · `Home` · `End` · `Space`) 입력이 오면 지웁니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: "`ScrollbarToc` 인디케이터 묶음의 `z-index`를 인라인 스타일에서 `packages/css/components.css`의 `[data-slot='scrollbar-toc-group']` 규칙으로 옮겼습니다(값 `var(--sp-z-scroll-indicator)` 그대로)",
                 match: 'mention',
             },
             {
@@ -8340,6 +8420,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '수정',
                 text: '`ScrollbarToc`: 항목을 눌러 이동한 헤딩이 고정 헤더 밑으로 `1px` 미만 들어가던 문제(목표 위치를 `getBoundingClientRect` 기준으로 계산하고 내림)(`docs/bug/2026-12-05-scrollbar-toc-heading-under-header-subpixel.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`ScrollbarToc`(원본 `scrollbar-toc` 라이브러리 결함): 전역 `history.pushState` · `replaceState` 패치와 매 프레임 `requestAnimationFrame` 폴링, 렌더 시점에 고정된 클릭 목표와 정수 위치, 크기 · 내용 변화 재계산 없음, `type` 없는 버튼과 텍스트 일치 대응으로 같은 제목의 다른 헤딩으로 이동하던 문제, 동작 줄이기 설정 무시, 모든 수준 제외 시 `DOMException`, `buttonHeight: 0` 무시, 헤딩이 많은 긴 문서에서 묶음이 뷰포트 밖으로 밀리던 문제(200 헤딩에서 40묶음 중 33개), 다듬지 않은 라벨 · 빈 헤딩 · 숨은 헤딩 인디케이터, 사용자가 스크롤해도 남던 문서 끝 기억(`docs/bug/2026-12-05-scrollbar-toc-library-lifecycle-and-globals.md`, `docs/bug/2026-12-05-scrollbar-toc-navigation-and-layout.md`, `docs/bug/2026-12-05-scrollbar-toc-heading-collection-and-pinned-memory.md`)',
                 match: 'mention',
             },
             {

@@ -19,6 +19,8 @@ const RAW_RADIX_REEXPORT_PATTERN = /export\s+const\s+\w+\s*=\s*Radix\w+\./
 
 const NATIVE_SOURCE_DIRECTORIES = ['components', 'styles', 'theme', 'scripts', 'tests'] as const
 
+const SCROLLBAR_TOC_SOURCE_DIRECTORIES = ['src', 'tests', 'scripts'] as const
+
 /**
  * Scans TypeScript/TSX source for disallowed line (`//`) or non-JSDoc block (`/*`) comments while ignoring string and template literals.
  */
@@ -123,18 +125,25 @@ export const verifySharpningSystem = async () => {
         .filter((item): item is { name: string } => isRecord(item) && typeof item.name === 'string')
         .map((item) => item.name)
 
-    const [componentFiles, internalFiles, showcaseFiles, nativeFileGroups, e2eFiles, catalogContent, themeCssContent] = await Promise.all([
-        collectFiles(path.join(ROOT_DIR, 'packages', 'shadcn', 'components'), ['.tsx']),
-        collectFiles(path.join(ROOT_DIR, 'packages', 'shadcn', 'internal'), ['.ts', '.tsx']),
-        collectFiles(path.join(ROOT_DIR, 'apps', 'showcase', 'src'), ['.ts', '.tsx']),
-        Promise.all(
-            NATIVE_SOURCE_DIRECTORIES.map((directory) => collectFiles(path.join(ROOT_DIR, 'packages', 'native', directory), ['.ts', '.tsx'])),
-        ),
-        collectFiles(path.join(ROOT_DIR, 'apps', 'showcase', 'e2e'), ['.ts']),
-        readFile(path.join(ROOT_DIR, 'docs', 'components', 'CATALOG.md'), 'utf8'),
-        readFile(path.join(ROOT_DIR, 'packages', 'shadcn', 'theme.css'), 'utf8'),
-    ])
+    const [componentFiles, internalFiles, showcaseFiles, nativeFileGroups, scrollbarTocFileGroups, e2eFiles, catalogContent, themeCssContent] =
+        await Promise.all([
+            collectFiles(path.join(ROOT_DIR, 'packages', 'shadcn', 'components'), ['.tsx']),
+            collectFiles(path.join(ROOT_DIR, 'packages', 'shadcn', 'internal'), ['.ts', '.tsx']),
+            collectFiles(path.join(ROOT_DIR, 'apps', 'showcase', 'src'), ['.ts', '.tsx']),
+            Promise.all(
+                NATIVE_SOURCE_DIRECTORIES.map((directory) => collectFiles(path.join(ROOT_DIR, 'packages', 'native', directory), ['.ts', '.tsx'])),
+            ),
+            Promise.all(
+                SCROLLBAR_TOC_SOURCE_DIRECTORIES.map((directory) =>
+                    collectFiles(path.join(ROOT_DIR, 'packages', 'scrollbar-toc', directory), ['.ts']),
+                ),
+            ),
+            collectFiles(path.join(ROOT_DIR, 'apps', 'showcase', 'e2e'), ['.ts']),
+            readFile(path.join(ROOT_DIR, 'docs', 'components', 'CATALOG.md'), 'utf8'),
+            readFile(path.join(ROOT_DIR, 'packages', 'shadcn', 'theme.css'), 'utf8'),
+        ])
     const nativeFiles = nativeFileGroups.flat()
+    const scrollbarTocFiles = scrollbarTocFileGroups.flat()
 
     const actualSlugs = new Set(componentFiles.map((filePath) => path.basename(filePath, '.tsx')))
     const showcaseJoined = (await Promise.all(showcaseFiles.map((filePath) => readFile(filePath, 'utf8')))).join('\n')
@@ -161,6 +170,7 @@ export const verifySharpningSystem = async () => {
         ...internalFiles,
         ...showcaseFiles,
         ...nativeFiles,
+        ...scrollbarTocFiles,
         ...e2eFiles,
         path.join(ROOT_DIR, 'apps', 'showcase', 'playwright.config.ts'),
     ]

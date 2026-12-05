@@ -23,6 +23,7 @@
         "@hookform/resolvers": "^5.9.1",
         "@sharpning/css": "workspace:*",
         "@sharpning/native": "workspace:*",
+        "@sharpning/scrollbar-toc": "workspace:*",
         "@sharpning/shadcn": "workspace:*",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
@@ -32,7 +33,6 @@
         "react": "19.3.0",
         "react-dom": "19.3.0",
         "react-hook-form": "^7.87.0",
-        "scrollbar-toc": "file:../../vendor/scrollbar-toc",
         "sonner": "^2.0.8",
         "tailwind-merge": "^3.7.2",
         "zod": "^4.6.7"

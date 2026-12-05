@@ -36,24 +36,24 @@
     },
     "peerDependencies": {
         "@sharpning/css": "workspace:^",
+        "@sharpning/scrollbar-toc": "workspace:^",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "lucide-react": "^1.0.0",
         "radix-ui": "^1.0.0",
         "react": "^19.0.0",
-        "scrollbar-toc": "^1.0.3",
         "sonner": "^2.0.0",
         "tailwind-merge": "^3.0.0"
     },
     "devDependencies": {
         "@sharpning/css": "workspace:*",
+        "@sharpning/scrollbar-toc": "workspace:*",
         "@types/react": "^19",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "lucide-react": "^1.84.0",
         "radix-ui": "^1.8.1",
         "react": "19.3.0",
-        "scrollbar-toc": "file:../../vendor/scrollbar-toc",
         "sonner": "^2.0.8",
         "tailwind-merge": "^3.7.2"
     }
