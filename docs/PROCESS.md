@@ -44,7 +44,7 @@
 - [x] 7. 통합 — `ROADMAP.md`·`HANDOFF.md`·`llms.txt`·`AGENTS.md`·`CHANGELOG.md`·`docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`·테스트 부채 문서 동기화. 최종 통과: `tokens:build`(생성물 변화 없음), `format:check`, `typecheck`, `lint`, `verify`(컴포넌트 81종 · TS/TSX 207개 · 문서 84개 위반 0건), `bun test` 173 pass, `build:packages`, `test:e2e` 1560 pass(프로덕션 빌드 포함), `test:e2e:ci` 1265 pass
 - [x] 8. 최종 패키지 묶음 — `bun run pack:packages`가 `dist/packages/`에 `.tgz` 3개 생성(`sharpning-css-0.1.0.tgz` 12,180바이트, `sharpning-shadcn-0.1.0.tgz` 204,810바이트, `sharpning-native-0.1.0.tgz` 14,331바이트). `bun run test:consumer`가 `fixtures/consumer-next` 템플릿을 임시 디렉터리에 복사해 `.tgz` 설치 → 타입체크 → `next build --webpack` → 산출물 검사 → `next start` HTTP 확인 → Playwright 계산 스타일 확인까지 통과(전 게이트 통과 뒤 마지막에 실행)
 
-남은 결정(사용자 확인 필요): `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 11절(예: `@sharpning/native`의 `react-native` peer를 선택 사항으로 둘지, 오류 필드의 포커스 표시 정책), 공개 배포 여부와 라이선스, Git 저장소화. 저장소 밖 스크래치 디렉터리에 임시 프로젝트 약 15GB가 남아 있으며 삭제 명령이 권한에서 거부돼 지우지 못했다.
+남은 결정(사용자 확인 필요): `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 11절(예: `@sharpning/native`의 `react-native` peer를 선택 사항으로 둘지, 오류 필드의 포커스 표시 정책), 공개 배포 여부와 라이선스. Git 저장소화는 해소됨(초기 커밋 `715ba60`, 원격 `B-HS/Sharpening`, 첫 CI `7560c24`, 기준 이미지는 LFS 없이 일반 추적). 저장소 밖 스크래치 디렉터리에 임시 프로젝트 약 15GB가 남아 있으며 삭제 명령이 권한에서 거부돼 지우지 못했다.
 
 ## 작업: ROADMAP Phase 6 · 8 · 9 병렬 진행 (완료)
 
@@ -64,7 +64,7 @@
 - [x] 9. 독립 리뷰 및 지적 사항 반영 — 5개 관점 리뷰와 반증 검증으로 지적 40건 중 확인 34 · 개연성 4 · 반증 2건 판정, 반증 2건을 뺀 38건과 사전 인지 2건(ArticleFilter 접근성 이름, fitted 탭 줄바꿈) 수정. 통합 단계에서 `theme.css` 토큰 import를 패키지 지정자로 변경(pkg-3), `.gitignore` vendor dist 예외(R1), `/developer-portal` 보조 바 내비게이션 라벨 줄바꿈 수정, `scripts/lib/is-record.ts` 공용화 처리
 - [x] 10. 문서 동기화 및 최종 게이트 — `ROADMAP.md`, `HANDOFF.md`, `llms.txt`, `AGENTS.md`, `CHANGELOG.md`, 컴포넌트 명세·`RULES.md`·`CHECKLIST.md`, `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`, `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/bug/2026-12-04-*` 14건 정리. 최종 통과: `tokens:build`(생성물 변화 없음), `format:check`, `typecheck`, `lint`, `verify`(컴포넌트 81종 · TS/TSX 186개 · CSS 8개 · 문서 61개 위반 0건), `bun test` 145 pass, `build:packages`, `test:e2e` 396 pass(프로덕션 빌드 포함), `test:e2e:ci` 256 pass
 
-남은 결정(사용자 확인 필요): 공개 배포 여부와 라이선스, Git 저장소화(기준 이미지 약 26MiB 보관 방식 포함). Phase 7은 범위 밖으로 보류했고 다음 작업은 `docs/ROADMAP.md` 후속 과제 중 Sharpning 안에서 끝나는 일에서 고른다. 근거는 `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`와 `docs/ROADMAP.md` 후속 과제 절에 있다.
+남은 결정(사용자 확인 필요): 공개 배포 여부와 라이선스. Git 저장소화(기준 이미지 보관 방식 포함)는 해소됨(초기 커밋 `715ba60`, 원격 `B-HS/Sharpening`, 첫 CI `7560c24`, 기준 이미지는 LFS 없이 일반 추적). Phase 7은 범위 밖으로 보류했고 다음 작업은 `docs/ROADMAP.md` 후속 과제 중 Sharpning 안에서 끝나는 일에서 고른다. 근거는 `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`와 `docs/ROADMAP.md` 후속 과제 절에 있다.
 
 ## 작업: Sharpning 전체 감사 교정 및 표준화 페이즈 진행 (완료)
 

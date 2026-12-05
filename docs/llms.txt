@@ -1,6 +1,6 @@
 # Sharpning Design System — llms.txt
 
-> 초저반경(구조 0px / 컨트롤 2px), 무그림자 표면, OKLCH 3단 깊이, 고밀도 `1px` 헤어라인 격자 디자인 시스템 (81종 컴포넌트 · 6종 실전 시안 · 패키지 `.tgz` 3종 · Playwright E2E 1560건).
+> 초저반경(구조 0px / 컨트롤 2px), 무그림자 표면, OKLCH 3단 깊이, 고밀도 `1px` 헤어라인 격자 디자인 시스템 (81종 컴포넌트 · 6종 실전 시안 · 패키지 `.tgz` 4종 · Playwright E2E 스위트).
 > 기본 프리셋: `data-palette='neutral'`, `data-theme='dark'`, `data-radius='micro'` (1급 프리셋: `warm`, `light`, `sharp`).
 
 ## 상황별 필독 라우팅
@@ -15,7 +15,10 @@
 - React Native / Expo 프로젝트: `docs/adapters/react-native-expo.md` -> `packages/native/tokens.ts`(소비는 `@sharpning/native/tokens`, 빌드 산출물 `dist/tokens.js`)
 - 패키지 빌드 · tarball 설치 · 릴리스: `docs/adapters/nextjs-shadcn.md`(shadcn 레지스트리 · 패키지 설치), `docs/adapters/react-native-expo.md` 1-1절(`@sharpning/native` 패키징) -> `bun run build:packages` -> `scripts/release.ts`(`bun run release`) -> `CHANGELOG.md` -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 2~3절
 - 패키지 묶음(`.tgz`) · 외부 소비자 설치 검증: `bun run pack:packages`(`scripts/pack-packages.ts`, 산출물 `dist/packages/*.tgz`) -> `bun run test:consumer`(`scripts/consumer-smoke.ts`, 템플릿 `fixtures/consumer-next`) -> `docs/adapters/nextjs-shadcn.md` 패키지 방식 검증 절 -> 실패 원인은 `docs/bug/2026-12-04-consumer-fixture-masks-missing-peers.md`, 남은 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-1절
-- E2E(Playwright 스냅샷·기하·인터랙션) 검증 · 실패 분석: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` -> `bun run test:e2e:ci` / `bun run test:e2e` -> 관련 `docs/bug/2026-12-04-*.md` -> 테스트 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`
+- E2E(Playwright 스냅샷·기하·인터랙션) 검증 · 실패 분석: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` -> `bun run test:e2e:ci` / `bun run test:e2e` -> 관련 `docs/bug/*.md` -> 테스트 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`
+- Linux CI(`ubuntu-latest`) E2E 재현 · 한국어 글꼴 전제: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 7.1절 -> `docs/acknowledge/2026-12-05-linux-ci-korean-font.md` -> `.github/workflows/ci.yml`
+- `@sharpning/scrollbar-toc` 패키지(`packages/scrollbar-toc`, 코어 `core` + DOM 컨트롤러 `dom`) 작업 · `ScrollbarToc` 래퍼 수정: `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md` -> `docs/components/editorial-and-scroll.md` -> `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`
+- 컴포넌트 문서(`/components/<slug>`) 생성기 · 새 컴포넌트 편입: `docs/ai/EXTENDING-SHADCN.md` 10단계 -> `bun run components:build -- --check` / `--strict`(`scripts/build-component-docs.ts`) -> `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 3.7절
 - 향후 새 shadcn/ui 컴포넌트를 추가할 때: `docs/ai/EXTENDING-SHADCN.md`(이 저장소 안에서 `shadcn add`를 실행하지 않는 이유는 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 9절)
 - 구현 완료 전 자가 점검: `docs/ai/CHECKLIST.md` + `scripts/verify-system.ts`
 
@@ -56,9 +59,12 @@
 - `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`: Phase 6 · 8 · 9 패키징 · 릴리스 · CI · E2E · 네이티브 프리미티브 결정 기록과 사용자 결정 대기 항목(일부는 후속 라운드에서 해소 표시)
 - `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`: 터치 영역 · `ScrollbarToc` 활성 판정 · 메뉴 행 높이 · 포커스 한 줄 · `sharp` 토큰 수정과 매트릭스 · 오버레이 캡처 · `components.json` · `.tgz`와 소비자 검증 결정 기록과 사용자 확인 대기 항목(11절)
 - `docs/acknowledge/2026-12-04-toolchain-evaluation-vite-ts7-flashwright.md`: Vite · TypeScript 7 · Flashwright 전환 검토의 측정 결과와 결정(Turbopack 빌드로 전환, TypeScript 5.9와 순정 Playwright 유지)
+- `docs/acknowledge/2026-12-05-linux-ci-korean-font.md`: 첫 CI e2e 실패 11건의 원인 3가지와 Linux CI 한국어 글꼴 전제(글꼴을 번들하지 않고 CI 에 `fonts-noto-cjk` 설치) 결정 기록
+- `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`: `scrollbar-toc` 원본 소스를 워크스페이스 패키지 `packages/scrollbar-toc`로 이전하고 코어 · DOM 컨트롤러로 나눈 결정과 원본 결함 수정 기록
 - `docs/quality-assurance/phase-8-playwright-visual-geometry.md`: Phase 8 Playwright 스냅샷·기하·인터랙션 E2E 구성, 실행 명령, 기준 이미지 갱신 절차, 테스트 부채
 - `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`: Phase 6 · 8 · 9와 후속 라운드(E2E 범위 확장 · 소비자 검증)의 검증하지 못한 항목의 재현 조건·생략 이유·남은 위험·필요 시점, 해소된 부채
-- `docs/bug/2026-12-04-ai-workbench-sub-bar-wraps-on-mobile.md`: `/ai-workbench` 모바일 보조 헤더에서 제목이 두 줄로 접히고 명령 팔레트 버튼이 잘리는 문제 기록
+- `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`: `packages/scrollbar-toc` 이전 · 고도화의 기준선과 검증하지 못한 항목의 재현 조건 · 생략 이유 · 남은 위험 · 필요 시점
+- `docs/bug/2026-12-04-ai-workbench-sub-bar-wraps-on-mobile.md`: `/examples/ai-workbench` 모바일 보조 헤더에서 제목이 두 줄로 접히고 명령 팔레트 버튼이 잘리는 문제 기록
 - `docs/bug/2026-12-04-article-filter-tag-combobox-missing-name.md`: `ArticleFilter` 태그 필터 콤보박스에 접근성 이름이 없는 문제와 `tagFilterLabel` 기록
 - `docs/bug/2026-12-04-attachment-row-touch-targets-overlap.md`: `Attachment` 두 줄로 접힌 첨부 칩의 제거 버튼 터치 영역이 겹치던 문제 기록
 - `docs/bug/2026-12-04-centered-dialog-half-pixel-blur.md`: `Dialog` · `AlertDialog` 가운데 정렬이 반 픽셀 위치에서 `1px` 선과 글자를 번지게 하던 문제 기록
@@ -67,8 +73,8 @@
 - `docs/bug/2026-12-04-command-palette-escape-skips-query-clear.md`: `Command` 팔레트가 검색어가 있어도 `Escape` 한 번에 닫히던 문제 기록
 - `docs/bug/2026-12-04-consumer-fixture-masks-missing-peers.md`: 소비자 검증 템플릿이 `@sharpning/shadcn`의 peer 누락을 가리던 문제 기록
 - `docs/bug/2026-12-04-controlled-overlay-focus-not-restored.md`: `Trigger` 없이 여는 모달을 닫은 뒤 포커스가 연 요소로 돌아오지 않던 문제 기록
-- `docs/bug/2026-12-04-developer-portal-mobile-horizontal-overflow.md`: `/developer-portal` 모바일(380px) 문서 가로 오버플로 110px 기록
-- `docs/bug/2026-12-04-developer-portal-sub-bar-nav-label-wraps-on-mobile.md`: `/developer-portal` 모바일 보조 바의 내비게이션 라벨이 두 줄로 접히는 문제 기록
+- `docs/bug/2026-12-04-developer-portal-mobile-horizontal-overflow.md`: `/examples/developer-portal` 모바일(380px) 문서 가로 오버플로 110px 기록
+- `docs/bug/2026-12-04-developer-portal-sub-bar-nav-label-wraps-on-mobile.md`: `/examples/developer-portal` 모바일 보조 바의 내비게이션 라벨이 두 줄로 접히는 문제 기록
 - `docs/bug/2026-12-04-editor-undo-caret-jumps-to-document-end.md`: `Editor` 되돌리기 후 커서가 편집 위치가 아니라 문서 끝으로 가는 문제 기록
 - `docs/bug/2026-12-04-fitted-tabs-label-wraps-on-mobile.md`: `Tabs` fitted 탭 라벨이 좁은 폭에서 두 줄로 접히는 문제 기록
 - `docs/bug/2026-12-04-focus-indicator-double-line.md`: 포커스 표시가 테두리와 아웃라인 · 링으로 두 줄이거나 아예 없던 문제와 한 줄 통일 기록
@@ -82,12 +88,12 @@
 - `docs/bug/2026-12-04-navigation-menu-dropdown-link-centered.md`: `NavigationMenu` 드롭다운 링크가 메뉴 행인데 가운데 정렬 · `32px`이던 문제 기록
 - `docs/bug/2026-12-04-overlay-close-button-misplaced.md`: `Dialog` · `Sheet` · `Drawer` 닫기 버튼이 오른쪽 위가 아니라 표면 아래 바깥에 놓이던 문제 기록
 - `docs/bug/2026-12-04-scrollbar-toc-active-unreachable-headings.md`: `ScrollbarToc` 최대 스크롤로 닿지 못하는 문서 끝 헤딩이 활성이 되지 않던 문제 기록
-- `docs/bug/2026-12-04-scrollbar-toc-indicator-overlaps-content.md`: `/tech-blog` `ScrollbarToc` 인디케이터가 본문 우측 컨트롤과 겹치는 문제 기록
+- `docs/bug/2026-12-04-scrollbar-toc-indicator-overlaps-content.md`: `/examples/tech-blog` `ScrollbarToc` 인디케이터가 본문 우측 컨트롤과 겹치는 문제 기록
 - `docs/bug/2026-12-04-scrollbar-toc-offset-and-indicator-target.md`: `ScrollbarToc` 인디케이터 클릭 불가와 `scrollOffset` 부호 문제 기록
 - `docs/bug/2026-12-04-scrollbar-toc-stale-position-after-layout-shift.md`: `ScrollbarToc` 본문 위쪽 레이아웃 변경 뒤 클릭 위치가 낡는 문제 기록
 - `docs/bug/2026-12-04-select-list-wider-than-trigger.md`: `Select` 열린 목록이 트리거보다 `2px` 넓던 문제 기록
-- `docs/bug/2026-12-04-series-strip-border-colored-block-on-wide-screens.md`: `/tech-blog` 시리즈 레일의 고해상도 보더색 빈 블록 문제 기록
-- `docs/bug/2026-12-04-series-strip-switch-covered-on-mobile.md`: `/tech-blog` 시리즈 레일 모바일 `alwaysVisible` 스위치 가림 문제 기록
+- `docs/bug/2026-12-04-series-strip-border-colored-block-on-wide-screens.md`: `/examples/tech-blog` 시리즈 레일의 고해상도 보더색 빈 블록 문제 기록
+- `docs/bug/2026-12-04-series-strip-switch-covered-on-mobile.md`: `/examples/tech-blog` 시리즈 레일 모바일 `alwaysVisible` 스위치 가림 문제 기록
 - `docs/bug/2026-12-04-sharp-radius-ignored-in-neutral-dark.md`: `data-radius='sharp'`가 기본 팔레트(`neutral-dark`)에서 컨트롤 반경을 `0px`로 바꾸지 못하던 문제 기록
 - `docs/bug/2026-12-04-toast-hidden-close-button-tappable.md`: `Toast` 접힌 더미의 숨은 뒤쪽 닫기 버튼이 탭을 받던 문제 기록
 - `docs/bug/2026-12-04-toast-stack-behind-content-visible.md`: `Toast` 접힌 더미에서 뒤쪽 토스트의 글자가 앞 토스트 위로 비치던 문제 기록
@@ -107,3 +113,4 @@
 - `docs/feedback/2026-12-03-two-tier-sidebar-header-parity-and-scroll-precision.md`: 2단 헤더-사이드바 헤더 높이 일치, `1px` 상단 스크롤 제거 및 `data-scroll-behavior` 교정 피드백
 - `docs/feedback/2026-12-04-sharpning-is-the-goal-not-source-product-update.md`: 현재 목적은 Sharpning 자체이며 원본 프로덕트 역이식(Phase 7)은 범위 밖이라는 피드백
 - `docs/feedback/2026-12-04-decision-docs-record-instruction-not-wording.md`: 결정 문서에는 확정된 지시만 적고 표현 해석 과정은 적지 않는다는 피드백
+- `docs/feedback/2026-12-05-commit-at-each-verified-stage.md`: 검증이 끝난 단계마다 커밋하고 끝에서 한꺼번에 미루지 않는다는 피드백
