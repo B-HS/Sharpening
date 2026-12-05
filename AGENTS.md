@@ -4,14 +4,14 @@
 
 ## 문서 진입 순서
 
-작업 시작 전 필요한 범위만 `docs/llms.txt`에서 찾아 읽습니다. 2파일·2스텝 이상 작업은 `docs/PROCESS.md`를 먼저 확인하고 갱신합니다. 새 세션·타 하네스 진입 시 `docs/HANDOFF.md`와 `docs/ROADMAP.md`를 함께 확인하고, 미결 사항은 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 11절과 `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 6절, 검증 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`에서 확인합니다.
+작업 시작 전 필요한 범위만 `docs/llms.txt`에서 찾아 읽습니다. 2파일·2스텝 이상 작업은 `docs/PROCESS.md`를 먼저 확인하고 갱신합니다. 새 세션·타 하네스 진입 시 `docs/HANDOFF.md`를 함께 확인하고, 미결 사항은 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 11절과 `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 6절, 검증 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`, `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 8절에서 확인합니다.
 
 1. 실행 계약 · 핸드오프 · 근거 확인: `docs/HANDOFF.md`, `docs/ai/HARNESS-CONTRACT.md`, `docs/foundations/PROVENANCE.md`
 2. 규칙 확인: `docs/ai/RULES.md` (반경/굵기/그림자/색/모션/스크롤/2단 헤더·사이드바 정합/SSR·CSR 제약)
 3. 레이아웃·컴포넌트·경계 선택: `docs/ai/DECISION-MATRIX.md`, `docs/patterns/SHOWCASE-BLUEPRINTS.md`
 4. 토큰·명세 조회: `docs/tokens.json`, `docs/components/CATALOG.md` (81종) 및 카테고리별 명세
 5. 타깃 프레임워크 적용: `docs/adapters/nextjs-shadcn.md`, `nuxt.md`, `svelte.md`, `react-native-expo.md`
-6. 신규 shadcn 컴포넌트 추가 및 다음 페이즈: `docs/ai/EXTENDING-SHADCN.md`, `docs/ROADMAP.md`. 패키지 빌드·묶음·릴리스는 `bun run build:packages`, `bun run pack:packages`(`dist/packages/*.tgz`), `bun run release`, `CHANGELOG.md`. 이 저장소 안에서는 `shadcn add`를 실행하지 않습니다
+6. 신규 shadcn 컴포넌트 추가: `docs/ai/EXTENDING-SHADCN.md`. 패키지 빌드·묶음·릴리스는 `bun run build:packages`, `bun run pack:packages`(`dist/packages/*.tgz`), `bun run release`, `CHANGELOG.md`. 이 저장소 안에서는 `shadcn add`를 실행하지 않습니다
 7. 완료 전 검증: `docs/ai/CHECKLIST.md` + `bun run verify` + `bun run typecheck` + `bun test` + `bun run format:check`. 패키지를 바꿨다면 `bun run build:packages`와 `bun run test:consumer`(`.tgz`를 외부 Next.js 앱에 설치해 검증), 화면이나 인터랙션을 바꿨다면 `bun run test:e2e:ci`(시각 스냅샷 포함 전체는 `bun run test:e2e`, 의도한 시각 변경 뒤 기준 이미지는 `bun run test:e2e:update`, 절차는 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`)
 
 ## 디자인 핵심 불변식

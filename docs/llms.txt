@@ -6,7 +6,7 @@
 ## 상황별 필독 라우팅
 
 - 처음 진입하는 모든 AI 하네스 · 새 세션: `AGENTS.md` -> `docs/HANDOFF.md` -> `docs/PROCESS.md` -> `docs/ai/HARNESS-CONTRACT.md` -> `docs/ai/RULES.md`
-- 다음 단계 계획 · 후속 과제 확인: `docs/ROADMAP.md` -> `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`(미결 사항 11절) -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`(미결 사항 6절)
+- 다음 단계 계획 · 후속 과제 확인: `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`(미결 사항 11절) -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`(미결 사항 6절)
 - 설계 근거·출처 확인: `docs/foundations/PROVENANCE.md` -> `docs/tokens.json`
 - 새 페이지 설계 시: `docs/ai/DECISION-MATRIX.md` -> `docs/patterns/SHOWCASE-BLUEPRINTS.md`
 - Next.js App Router + shadcn/ui 프로젝트 (SSR/CSR 경계 필독): `docs/adapters/nextjs-shadcn.md` -> `docs/components/CATALOG.md`
@@ -27,7 +27,7 @@
 - `AGENTS.md`: AI 에이전트 루트 진입점
 - `CLAUDE.md`: Claude Code 진입점 (`AGENTS.md` 및 `docs/llms.txt` 연결)
 - `docs/HANDOFF.md`: 멀티 하네스·새 세션 즉시 재개용 핸드오프 기준 문서
-- `docs/ROADMAP.md`: 검증 이후 차기 페이즈 로드맵(Phase 6 · 8 · 9 완료 요약, Phase 7 보류 사유, 후속 과제)
+- `docs/history/2026-12-04-roadmap-phase-6-8-9.md`: 옛 차기 페이즈 로드맵 이력(Phase 6 · 8 · 9 완료 요약, Phase 7 보류 사유, 당시 후속 과제)
 - `docs/PROCESS.md`: 진행 중·누적 작업 체크리스트
 - `CHANGELOG.md`: Keep a Changelog 형식 변경 이력(`scripts/release.ts`가 `[Unreleased]`를 릴리스 섹션으로 옮김)
 - `docs/tokens.json`: 기계 판독용 전체 토큰 사전 (OKLCH + HEX + 치수 + 모션 + 불변식)

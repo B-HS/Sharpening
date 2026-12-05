@@ -27,7 +27,7 @@
     - [ ] 7. `.gitignore` · `.prettierignore` 정리
     - [ ] 8. 현행 문서의 낡은 사실 수정(예전 예시 경로, 이름, 수치)
     - [ ] 9. `llms.txt` 색인과 진행 기록 동기화, 해소된 결정 표시
-    - [ ] 10. `ROADMAP.md` 를 `docs/history/` 로 이동(사용자 결정), `HANDOFF.md` 사실 갱신(사용자 결정)
+    - [x] 10. `ROADMAP.md` 를 `docs/history/` 로 이동(사용자 결정), `HANDOFF.md` 사실 갱신(사용자 결정)
 - [ ] 8. 문서 동기화, 전 게이트 통과, 커밋 · 푸시, CI 결과 확인 — 초기 커밋 뒤 미커밋으로 쌓인 변경을 논리 단위별 커밋으로 나눈다(맞물린 파일은 같은 커밋, 각 커밋은 별도 작업 디렉터리에서 타입체크 · 단위 테스트 확인). 이후 워크플로는 단계 경계마다 커밋한다(`docs/feedback/2026-12-05-commit-at-each-verified-stage.md`)
     - [x] 8-1. 6-1 까지의 변경을 6개 커밋으로 분할 — 패키지 결함 수정(`7153e79`), 문서 생성기와 81종 문서 · 데모(`0357dc8`), 사이트 개편(`0f84911`), Turbopack · browserslist(`917d477`), E2E 재구성과 예전 기준 이미지 258장 삭제(`76310f5`), 진행 기록. 활성 기준 이미지 487장
 
@@ -64,7 +64,7 @@
 - [x] 9. 독립 리뷰 및 지적 사항 반영 — 5개 관점 리뷰와 반증 검증으로 지적 40건 중 확인 34 · 개연성 4 · 반증 2건 판정, 반증 2건을 뺀 38건과 사전 인지 2건(ArticleFilter 접근성 이름, fitted 탭 줄바꿈) 수정. 통합 단계에서 `theme.css` 토큰 import를 패키지 지정자로 변경(pkg-3), `.gitignore` vendor dist 예외(R1), `/developer-portal` 보조 바 내비게이션 라벨 줄바꿈 수정, `scripts/lib/is-record.ts` 공용화 처리
 - [x] 10. 문서 동기화 및 최종 게이트 — `ROADMAP.md`, `HANDOFF.md`, `llms.txt`, `AGENTS.md`, `CHANGELOG.md`, 컴포넌트 명세·`RULES.md`·`CHECKLIST.md`, `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`, `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/bug/2026-12-04-*` 14건 정리. 최종 통과: `tokens:build`(생성물 변화 없음), `format:check`, `typecheck`, `lint`, `verify`(컴포넌트 81종 · TS/TSX 186개 · CSS 8개 · 문서 61개 위반 0건), `bun test` 145 pass, `build:packages`, `test:e2e` 396 pass(프로덕션 빌드 포함), `test:e2e:ci` 256 pass
 
-남은 결정(사용자 확인 필요): 공개 배포 여부와 라이선스. Git 저장소화(기준 이미지 보관 방식 포함)는 해소됨(초기 커밋 `715ba60`, 원격 `B-HS/Sharpening`, 첫 CI `7560c24`, 기준 이미지는 LFS 없이 일반 추적). Phase 7은 범위 밖으로 보류했고 다음 작업은 `docs/ROADMAP.md` 후속 과제 중 Sharpning 안에서 끝나는 일에서 고른다. 근거는 `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`와 `docs/ROADMAP.md` 후속 과제 절에 있다.
+남은 결정(사용자 확인 필요): 공개 배포 여부와 라이선스. Git 저장소화(기준 이미지 보관 방식 포함)는 해소됨(초기 커밋 `715ba60`, 원격 `B-HS/Sharpening`, 첫 CI `7560c24`, 기준 이미지는 LFS 없이 일반 추적). Phase 7은 범위 밖으로 보류했고 다음 작업은 acknowledge 문서들의 미결 절 중 Sharpning 안에서 끝나는 일에서 고른다. 근거는 `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`와 `docs/history/2026-12-04-roadmap-phase-6-8-9.md` 후속 과제 절에 있다.
 
 ## 작업: Sharpning 전체 감사 교정 및 표준화 페이즈 진행 (완료)
 

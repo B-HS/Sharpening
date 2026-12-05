@@ -1,3 +1,5 @@
+> 이력 문서입니다. 2026-12-05에 `docs/ROADMAP.md`에서 이 경로로 옮겼고 내용은 당시 그대로 보존합니다. 현재 미결 사항은 `docs/acknowledge`의 미결 절과 `docs/quality-assurance` 문서에 있습니다.
+
 # Sharpning 차기 페이즈 로드맵 (ROADMAP)
 
 Phase 1 ~ Phase 5를 통해 디자인 토큰 SSOT, `@sharpning/css`, `@sharpning/shadcn` 81종 컴포넌트, `@sharpning/native` 토큰, 6종 실전 시안(`apps/showcase`), 정적 검증 게이트 및 단위 테스트까지 **디자인 시스템 검증 단계**를 완료했습니다. Phase 6, 8, 9는 2026-12-04에 구현과 독립 리뷰 수정까지 마쳤고, 같은 날 남은 결함 정리 · E2E 범위 확장(모달 · 플로팅 · sharp · 키보드 포커스) · 패키지 묶음과 외부 소비자 검증까지 더했습니다(결정과 근거는 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`). 현재 목적은 Sharpning 자체의 완성이며 Phase 7(원본 프로덕트 역이식)은 범위 밖으로 보류합니다. 다음 작업은 아래 후속 과제 중에서 사용자가 지정합니다.
