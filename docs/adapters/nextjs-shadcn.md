@@ -36,23 +36,44 @@ Sharpening의 네이티브 기준 구현 환경입니다. Next.js 16 App Router,
 
 ### 레지스트리 방식 (shadcn CLI)
 
-- 빌드 산출물: `packages/shadcn/dist/r/`에 81종 컴포넌트(`registry:ui`), 내부 모듈(`lib-cn`, `internal-*`, `registry:lib`), 테마(`theme`, `registry:theme`) 아이템 JSON과 인덱스 `registry.json`이 생성됩니다.
-- 아이템 간 의존은 `@sharpening/<name>` 네임스페이스로 기록되므로 소비자 `components.json`에 레지스트리를 등록합니다. `dist/r/`를 정적 호스팅(사내 CDN, 로컬 `http://localhost:<port>/r/` 등)한 URL을 씁니다.
-- 검증 상태: `shadcn add`의 URL · 로컬 파일 설치는 확인했고, 아래 네임스페이스(`registries`) 설치는 검증하지 않았습니다. 공개 호스팅 URL은 정하지 않았습니다(`docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md` 미결 절).
+- 빌드 산출물: `packages/shadcn/dist/r/`에 81종 컴포넌트(`registry:ui`), 내부 모듈(`lib-cn`, `internal-*`, `registry:lib`), 테마(`theme`, `registry:theme`) 아이템 JSON과 인덱스 `registry.json`이 생성됩니다. `package.json`의 `files`에 `dist`가 있어 `@sharpening/shadcn` 패키지 tarball에 `dist/r/`가 그대로 실립니다.
+- 호스팅: 레지스트리를 따로 호스팅하지 않고, npm 패키지의 파일을 경로 그대로 서빙하는 npm CDN 주소를 씁니다(`docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 사용자 결정 5번). `<버전>`은 쓸 패키지 버전(예: `0.1.0`)으로 바꿉니다.
+
+| CDN      | `registries`에 넣는 주소                                                    |
+| -------- | --------------------------------------------------------------------------- |
+| jsDelivr | `https://cdn.jsdelivr.net/npm/@sharpening/shadcn@<버전>/dist/r/{name}.json` |
+| unpkg    | `https://unpkg.com/@sharpening/shadcn@<버전>/dist/r/{name}.json`            |
+
+- 이 주소는 패키지가 npm에 게시된 뒤에 응답합니다. `bun info @sharpening/shadcn version`이 버전을 출력하면 게시된 상태이고, `404 Not Found`로 끝나면 게시 전입니다.
+- 버전은 정확한 버전으로 고정합니다. 범위(`@0.1`)나 태그(`@latest`)를 쓰면 새 버전이 게시될 때 받는 소스가 달라집니다.
+- 아이템 간 의존은 주소가 아니라 `@sharpening/<name>` 네임스페이스로 기록되므로 소비 프로젝트 `components.json`의 `registries`에 `@sharpening`을 등록합니다. CLI가 의존 아이템을 등록한 주소로 이어서 받으며, 두 CDN 중 어느 주소를 등록해도 같은 JSON을 받습니다. 등록하지 않으면 `Unknown registry "@sharpening"` 오류로 끝납니다.
 
 ```json
 {
     "registries": {
-        "@sharpening": "https://<host>/r/{name}.json"
+        "@sharpening": "https://cdn.jsdelivr.net/npm/@sharpening/shadcn@<버전>/dist/r/{name}.json"
     }
 }
 ```
 
+- `components.json`을 직접 고치는 대신 CLI로 같은 항목을 등록할 수 있습니다.
+
 ```bash
-bunx shadcn@latest add @sharpening/theme @sharpening/button @sharpening/code-block
+bunx shadcn@latest registry add "@sharpening=https://cdn.jsdelivr.net/npm/@sharpening/shadcn@<버전>/dist/r/{name}.json"
 ```
 
-- 로컬 파일로 바로 설치할 때는 네임스페이스 대신 절대 경로 의존으로 다시 빌드합니다(shadcn CLI의 네임스페이스 템플릿은 URL만 받습니다).
+```bash
+bunx shadcn@latest add @sharpening/theme @sharpening/button @sharpening/code-block
+bunx shadcn@latest list @sharpening
+bunx shadcn@latest view @sharpening/button
+```
+
+- `list @sharpening`은 같은 주소의 `registry.json`(인덱스)을 읽어 아이템을 나열하고, `view`는 아이템 JSON을 출력합니다.
+- 다시 받기: `registries` 주소의 버전을 바꾼 뒤 `bunx shadcn@latest add <아이템> --overwrite`로 받습니다. `--overwrite` 없이 받으면 내용이 같은 파일은 건너뛰고, 내용이 다른 파일은 덮어쓸지 묻습니다(`--yes`를 줘도 묻습니다). 덮어쓰면 프로젝트에서 고친 내용이 사라집니다.
+- 검증 상태(2026-12-06, shadcn CLI `4.24.1`, Bun `1.4.5`):
+    - 확인한 것: `bun run pack:packages`가 만든 `sharpening-shadcn-0.1.0.tgz`를 풀어 두 CDN과 같은 경로 모양(`/npm/@sharpening/shadcn@0.1.0/dist/r/`, `/@sharpening/shadcn@0.1.0/dist/r/`)으로 로컬 정적 서버에 올리고, 새 Next.js 프로젝트의 `registries`에 그 주소를 등록해 위 명령을 실행했습니다. `theme`, `button`, `markdown`, `dialog`와 네임스페이스 의존 아이템 12개가 받아져 파일 15개가 쓰이고 npm 의존성 6개가 설치됐으며, 그 프로젝트의 `tsc --noEmit`과 `next build --webpack`이 통과했습니다.
+    - 확인하지 못한 것: jsDelivr · unpkg 주소로 받는 실제 설치입니다. 패키지가 게시된 뒤에만 확인할 수 있습니다. 재현 절차와 게시 뒤 확인 항목은 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-6절에 있습니다.
+- 게시 전이거나 저장소의 현재 소스를 로컬 파일로 바로 설치할 때는 네임스페이스 대신 절대 경로 의존으로 다시 빌드합니다(shadcn CLI의 네임스페이스 템플릿은 URL만 받습니다).
 
 ```bash
 bun run scripts/build-registry.ts --base-url /abs/path/r --out-dir /abs/path/r
@@ -61,7 +82,7 @@ bunx shadcn@latest add /abs/path/r/theme.json /abs/path/r/button.json
 
 - `--out-dir`로 지정한 디렉터리는 비우지 않습니다. 아이템 JSON과 `registry.json`만 새로 쓰거나 덮어쓰므로 컴포넌트를 삭제하거나 이름을 바꿨다면 남은 이전 JSON은 직접 지웁니다. `--out-dir` 없이 실행하면 `packages/shadcn/dist/`를 비운 뒤 `dist/r/`에 씁니다.
 - 설치 위치: 컴포넌트는 `aliases.ui`(예: `@/components/ui/button.tsx`), 내부 모듈은 `aliases.lib` 아래 `sharpening/cn.ts`, `sharpening/internal/*`에 놓이며 import는 소비자 alias(`@/components/ui/*`, `@/lib/sharpening/*`)로 자동 변환됩니다. npm 의존성(`radix-ui`, `lucide-react` 등)은 `peerDependencies` 범위로 함께 설치됩니다. 워크스페이스 패키지 peer(`workspace:^`)는 그 패키지 버전의 범위로 바뀌어 기록됩니다(`scrollbar-toc` 아이템: `@sharpening/scrollbar-toc@^<현재 버전>`).
-- `@sharpening/scrollbar-toc`는 아직 npm에 게시되지 않았으므로 레지스트리 방식으로 `scrollbar-toc` 아이템을 설치하면 이 의존성을 받지 못합니다. 레지스트리 소비자 처리는 미정입니다(`docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`). 그때까지 `ScrollbarToc`가 필요하면 아래 패키지 방식의 tarball로 `@sharpening/scrollbar-toc`를 함께 설치합니다.
+- `scrollbar-toc` 아이템은 npm 패키지 `@sharpening/scrollbar-toc@^<현재 버전>`을 의존성으로 선언합니다. CLI는 파일을 쓰기 전에 의존성을 설치하므로, 이 패키지가 npm에 게시되기 전에는 `bun add`가 `404`로 실패하고 컴포넌트 파일도 쓰이지 않습니다. tarball로 `@sharpening/scrollbar-toc`를 미리 설치해 두어도 결과는 같습니다. 게시된 뒤에는 npm에서 받게 되며, 이 경로는 게시 뒤에 확인합니다. 게시 전에 `ScrollbarToc`가 필요하면 아래 패키지 방식을 씁니다.
 - `theme` 아이템은 소비자 Tailwind CSS 파일에 `@theme inline` 매핑(덮어쓰기), `--sp-*` 토큰 선택자(`data-palette`/`data-theme`/`data-radius`), `@custom-variant dark`, `@layer base`, 모션 `@keyframes`를 병합합니다. 소스가 프로젝트 안에 있으므로 `@source` 지정은 필요 없습니다.
 
 ### 패키지 방식 (`@sharpening/shadcn`)

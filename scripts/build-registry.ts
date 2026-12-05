@@ -69,11 +69,17 @@ export type RegistryBuildOptions = {
     baseUrl?: string
 }
 
+/**
+ * Directory of the registry JSON inside the published `@sharpening/shadcn` package.
+ * An npm CDN serves an item at `<package>@<version>/dist/r/<item>.json`, so renaming it breaks every consumer `registries` URL.
+ */
+export const REGISTRY_PACKAGE_DIRECTORY = 'dist/r'
+
 const ROOT_DIR = path.resolve(import.meta.dir, '..')
 const PACKAGES_DIR = path.join(ROOT_DIR, 'packages')
 const PACKAGE_DIR = path.join(PACKAGES_DIR, 'shadcn')
 const DIST_DIR = path.join(PACKAGE_DIR, 'dist')
-const REGISTRY_OUTPUT_DIR = path.join(DIST_DIR, 'r')
+const REGISTRY_OUTPUT_DIR = path.join(PACKAGE_DIR, REGISTRY_PACKAGE_DIRECTORY)
 const TOKENS_CSS_PATH = path.join(ROOT_DIR, 'packages', 'css', 'tokens.css')
 const COMPONENT_DIRECTORY = 'components'
 const SOURCE_DIRECTORIES = [COMPONENT_DIRECTORY, 'internal', 'lib'] as const

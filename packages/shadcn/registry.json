@@ -1,7 +1,7 @@
 {
     "$schema": "https://ui.shadcn.com/schema/registry.json",
     "name": "sharpening",
-    "homepage": "https://sharpening.local",
+    "homepage": "https://github.com/B-HS/Sharpening",
     "style": "radix-nova",
     "theme": "./theme.css",
     "items": [

@@ -65,6 +65,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 생략 이유: 테스트는 빌드 산출물이 `@/registry/<style>/...` 규칙을 따르는지만 봅니다.
     - 남은 위험: 다른 버전에서 import 변환이 달라질 수 있습니다.
     - 필요 시점: `shadcn` 주 버전이 바뀔 때.
+    - 2026-12-06: 네임스페이스 설치(6-6절 2번)는 CLI `4.24.1`로 실행했고 import가 소비자 alias로 바뀌는 것을 확인했습니다(`@/registry/sharpening/lib/sharpening/*` -> `@/lib/sharpening/*`, `@/registry/sharpening/ui/*` -> `@/components/ui/*`).
 
 ### 1-3. `@sharpening/native` 패키징
 
@@ -390,4 +391,32 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
 ### 6-6. `components.json`
 
 1. **다른 패키지 매니저**: 스크래치에서 `bun.lock`만 두고 `bun`으로 `add`를 확인했습니다. `pnpm` · `npm`으로 쓰기 시작할 때 의존성 설치 동작을 확인해야 합니다.
-2. **`@sharpening` 네임스페이스 레지스트리 사용(`registries` 필드)**: 범위 밖이라 검증하지 않았습니다.
+2. **`@sharpening` 네임스페이스 레지스트리 사용(`registries` 필드)**(해소: 로컬 정적 서버 기준, 2026-12-06. CDN 주소로 받는 설치는 3번에 남음)
+    - 실행 환경: macOS, Bun `1.4.5`, shadcn CLI `4.24.1`, Next.js `16.4.6` 최소 프로젝트(`components.json`의 `style`은 `new-york`, alias는 `@/components/ui` · `@/lib`).
+    - 재현 절차: `bun run pack:packages`가 만든 `dist/packages/sharpening-shadcn-0.1.0.tgz`를 풀어 jsDelivr 경로 모양 `/npm/@sharpening/shadcn@0.1.0/`과 unpkg 경로 모양 `/@sharpening/shadcn@0.1.0/` 아래에 두고 `127.0.0.1`의 정적 서버로 제공합니다. 소비 프로젝트 `registries`에 `"@sharpening": "http://127.0.0.1:<포트>/npm/@sharpening/shadcn@0.1.0/dist/r/{name}.json"`을 등록하고 `bunx --bun shadcn@latest`로 실행합니다.
+    - 확인한 것(jsDelivr 경로 모양, 실제 설치):
+        - `add @sharpening/theme @sharpening/button --yes`: `button.json`, `internal-touch-target.json`, `lib-cn.json`, `theme.json`을 `200`으로 받아 파일 3개(`src/components/ui/button.tsx`, `src/lib/sharpening/cn.ts`, `src/lib/sharpening/internal/touch-target.ts`)를 쓰고 `globals.css`에 테마를 병합했습니다. import는 `@/lib/sharpening/*`로 바뀌었습니다.
+        - `add @sharpening/markdown @sharpening/dialog --yes`: 컴포넌트 사이 의존(`markdown` -> `code-block` · `kbd` · `media-image` · `separator` · `skeleton` · `table`)과 내부 모듈 의존을 이어서 받아 파일 12개를 쓰고 이미 있는 2개는 건너뛰었습니다.
+        - 두 번의 설치로 npm 의존성 6개(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `sonner`, `tailwind-merge`)가 `peerDependencies`의 범위로 `package.json`에 들어갔습니다.
+        - 설치한 `Button`, `CodeBlock`, `Markdown`, `Dialog`를 쓰는 페이지로 `next typegen && tsc --noEmit`과 `next build --webpack`이 통과했습니다. 빌드된 CSS에 `--sp-background` 정의, `.rounded-\[var\(--sp-radius-control\)\]`, `[data-radius=sharp]` 규칙, `sp-fade-in` 키프레임이 있고 서버 렌더링 HTML에 `data-slot` `button` · `code-block` · `markdown`이 있습니다.
+        - `list @sharpening`은 `registry.json?limit=<n>&offset=<n>`을 요청해 아이템 91개를 찾았고, `view @sharpening/button`은 아이템 JSON을 출력했습니다. `registry add "@sharpening=<주소>"`는 `components.json`에 `registries` 항목을 썼습니다.
+        - `registries`에 `@sharpening`이 없으면 `add`가 `Unknown registry "@sharpening"` 오류와 종료 코드 `1`로 끝납니다.
+        - 프로젝트에서 고친 `button.tsx`가 있을 때 `add @sharpening/button --yes`는 덮어쓸지 묻고 고친 내용을 그대로 두었고, `--overwrite`를 주면 레지스트리 소스로 되돌렸습니다.
+    - 확인한 것(unpkg 경로 모양): `add @sharpening/theme @sharpening/tabs --yes --dry-run`이 `tabs.json`, `lib-cn.json`, `theme.json`을 `200`으로 받아 파일 2개, 의존성 3개, CSS 변수 104개를 계획했습니다. 실제 설치는 jsDelivr 경로 모양에서만 했습니다.
+    - 위 실행에서 로컬 서버가 받은 요청은 모두 `200`이었습니다.
+3. **npm CDN 주소로 받는 레지스트리 설치**
+    - 재현 조건: 패키지를 게시한 뒤 `curl -I`로 `https://cdn.jsdelivr.net/npm/@sharpening/shadcn@0.1.0/dist/r/registry.json`과 `https://unpkg.com/@sharpening/shadcn@0.1.0/dist/r/button.json`이 `200`과 `application/json`으로 응답하는지 보고, 새 Next.js 프로젝트의 `registries`에 두 주소를 차례로 등록해 `add @sharpening/theme @sharpening/button`과 `list @sharpening`을 실행.
+    - 생략 이유: 패키지가 아직 npm에 없어 두 주소가 응답하지 않습니다. 2번은 같은 경로 모양을 로컬 서버로 흉내 낸 것입니다. 대신 CLI가 두 CDN의 응답을 읽는지만 이미 게시된 다른 공개 패키지의 `package.json`으로 확인했습니다. 두 CDN 모두 응답을 JSON으로 읽어 레지스트리 아이템 스키마 검증(`type` 불일치)까지 갔고, jsDelivr에 없는 파일은 `The item at <주소> was not found` 오류였습니다. 인덱스 요청에 붙는 `?limit=<n>&offset=<n>` 쿼리도 두 CDN에서 `200`과 `application/json`이었습니다.
+    - 남은 위험: 게시 직후 CDN 반영 시점, 스코프 패키지의 실제 아이템을 받을 때의 차이는 확인되지 않았습니다. 정확한 버전 주소만 확인 대상이며 범위 · 태그 주소는 쓰지 않습니다.
+    - 필요 시점: 첫 게시 직후.
+4. **게시 전 `scrollbar-toc` 아이템 설치 실패**
+    - 재현 조건: 2번의 프로젝트에서 `add @sharpening/scrollbar-toc --yes`.
+    - 결과(2026-12-06): `scrollbar-toc.json`은 `200`으로 받지만 의존성 설치 `bun add -- '@sharpening/scrollbar-toc@^0.1.0'`이 `GET https://registry.npmjs.org/@sharpening%2fscrollbar-toc - 404`로 실패해 CLI가 종료 코드 `1`로 끝나고, 컴포넌트 파일과 `package.json`은 바뀌지 않습니다. `bun add <tarball>`로 `@sharpening/scrollbar-toc`를 먼저 설치한 뒤 다시 실행해도 같은 명령에서 같은 오류로 실패합니다.
+    - 남은 위험: 게시 전에는 레지스트리 방식으로 `ScrollbarToc`를 설치할 수 없습니다. 게시 뒤 npm에서 `^0.1.0`이 받아지는지는 확인되지 않았습니다(`docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md` 3절 1번과 같은 부채).
+    - 필요 시점: 첫 게시 직후 3번과 함께.
+5. **네임스페이스 설치의 자동 검증 없음**
+    - 재현 조건: 2번의 절차를 스크립트로 반복 실행.
+    - 생략 이유: 2번은 손으로 한 번 실행한 결과입니다. `bun run test:consumer`는 패키지 방식만 검증하고, 레지스트리 방식은 실행할 때마다 shadcn CLI를 네트워크로 받아야 합니다. `scripts/build-registry.test.ts`는 아이템의 네임스페이스 의존이 모두 생성된 아이템을 가리키는지, 산출물 디렉터리 `dist/r`이 `files`에 실리는지, 인덱스 `homepage`가 저장소 주소인지만 고정합니다.
+    - 남은 위험: shadcn CLI가 네임스페이스 해석이나 import 변환을 바꾸면 자동으로는 잡히지 않습니다(1-2절 6번과 같은 위험).
+    - 필요 시점: 레지스트리 방식을 CI에서 지키기로 할 때, 또는 `shadcn` 주 버전이 바뀔 때.
+6. **`shadcn registry validate`는 빌드 산출물에 쓸 수 없음**: 이 명령은 `registry.json`이 가리키는 소스 파일이 그 파일 기준 상대 경로에 있는지 확인합니다. 빌드된 인덱스 `dist/r/registry.json`의 `files[].path`는 `sharpening/components/<name>.tsx` 같은 논리 경로라 90개 파일 모두 `not found`로 실패합니다(그 밖의 스키마 오류는 없었습니다). 빌드 산출물 검증 수단으로 쓰지 않습니다.

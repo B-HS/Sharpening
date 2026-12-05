@@ -9,6 +9,7 @@ import {
     createRegistryItems,
     parseCssTree,
     readRegistryBuildInput,
+    REGISTRY_PACKAGE_DIRECTORY,
     resolvePublishedPeerDependencies,
     resolveWorkspaceRange,
     toInstallTarget,
@@ -18,7 +19,7 @@ import {
     type RegistryItem,
 } from './build-registry'
 import { isRecord } from './lib/is-record'
-import { isStringRecord } from './lib/json-guards'
+import { isStringArray, isStringRecord } from './lib/json-guards'
 import { appendJsExtensions, fixDistImports, rewriteModuleSpecifiers } from './lib/module-specifiers'
 import { hasUseClientDirective } from './lib/use-client-directive'
 
@@ -34,6 +35,7 @@ const SCROLLBAR_TOC_PACKAGE_JSON_PATH = path.resolve(import.meta.dir, '..', 'pac
 const CSS_PACKAGE_NAME = '@sharpening/css'
 const SCROLLBAR_TOC_PACKAGE_NAME = '@sharpening/scrollbar-toc'
 const WORKSPACE_PROTOCOL = 'workspace:'
+const REPOSITORY_URL_DECORATION_PATTERN = /^git\+|\.git$/g
 
 const input = await readRegistryBuildInput()
 const items = createRegistryItems(input)
@@ -338,5 +340,24 @@ describe('@sharpening/shadcn package.json', () => {
         expect(parsed.devDependencies[SCROLLBAR_TOC_PACKAGE_NAME]).toBe('workspace:*')
         expect(parsed.peerDependenciesMeta).toBeUndefined()
         expect(parsed.scripts.prepack).toBe('bun run build')
+    })
+})
+
+describe('게시 패키지에 실리는 레지스트리', () => {
+    test('레지스트리 인덱스의 homepage 는 package.json repository 의 저장소 주소다', async () => {
+        const manifest: unknown = JSON.parse(await readFile(SHADCN_PACKAGE_JSON_PATH, 'utf8'))
+        const repositoryUrl =
+            isRecord(manifest) && isRecord(manifest.repository) && typeof manifest.repository.url === 'string' ? manifest.repository.url : ''
+
+        expect(repositoryUrl).not.toBe('')
+        expect(input.registry.homepage).toBe(repositoryUrl.replace(REPOSITORY_URL_DECORATION_PATTERN, ''))
+        expect(createRegistryIndex(input.registry, items).homepage).toBe(input.registry.homepage)
+    })
+
+    test('레지스트리 산출물 디렉터리는 package.json 의 files 에 들어 있어 tarball 에 실린다', async () => {
+        const manifest: unknown = JSON.parse(await readFile(SHADCN_PACKAGE_JSON_PATH, 'utf8'))
+        const files = isRecord(manifest) && isStringArray(manifest.files) ? manifest.files : []
+
+        expect(files.filter((entry) => entry === REGISTRY_PACKAGE_DIRECTORY || REGISTRY_PACKAGE_DIRECTORY.startsWith(`${entry}/`))).not.toEqual([])
     })
 })
