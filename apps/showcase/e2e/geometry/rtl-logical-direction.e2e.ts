@@ -14,6 +14,8 @@ const MENU_ROW_SELECTOR = '[role="menuitemcheckbox"], [role="menuitemradio"], [r
 const CODE_ISLAND_SELECTOR = 'pre, code, [data-slot^="code-block"]'
 const CLOSE_BUTTON_SELECTOR = '[aria-label="닫기"]'
 const SHORTCUT_SELECTOR = '[data-slot$="-shortcut"]'
+const SONNER_MOBILE_MAX_WIDTH_PX = 600
+const MOBILE_TOAST_INLINE_GAP_PX = 16
 
 type InlineAnchor = 'start' | 'end' | 'both'
 
@@ -344,6 +346,13 @@ const dismissToasts = async (page: Page) => {
 
 const readViewportRightGap = (locator: Locator) => locator.evaluate((element) => window.innerWidth - element.getBoundingClientRect().right)
 
+const readViewportInlineGaps = (locator: Locator) =>
+    locator.evaluate((element) => {
+        const rect = element.getBoundingClientRect()
+
+        return { left: rect.left, right: window.innerWidth - rect.right }
+    })
+
 test.describe('문서가 RTL 이면 포털 표면의 닫기 버튼 · 머리글 패딩 · 토스트 강조선이 LTR 의 거울 쪽에 놓인다', () => {
     for (const viewport of MIRROR_VIEWPORTS) {
         test.describe(viewport.id, () => {
@@ -395,6 +404,24 @@ test.describe('문서가 RTL 이면 포털 표면의 닫기 버튼 · 머리글 
 
             await setDirection(page, page.locator('html'), RIGHT_TO_LEFT)
             expect(await readViewportRightGap(await showSuccessToast(page))).toBe(ltrRightGap)
+        })
+    })
+
+    test.describe(VIEWPORT.MOBILE.id, () => {
+        applyViewport(VIEWPORT.MOBILE)
+
+        test(`${stagePath('toast')} ${SONNER_MOBILE_MAX_WIDTH_PX}px 이하 Toaster 토스트의 좌우 여백은 RTL 에서도 LTR 과 같은 양쪽 ${MOBILE_TOAST_INLINE_GAP_PX}px 이다`, async ({
+            page,
+        }) => {
+            await gotoStage(page, 'toast')
+            const ltrGaps = await readViewportInlineGaps(await showSuccessToast(page))
+            expect(ltrGaps).toEqual({ left: MOBILE_TOAST_INLINE_GAP_PX, right: MOBILE_TOAST_INLINE_GAP_PX })
+            await dismissToasts(page)
+
+            await setDirection(page, page.locator('html'), RIGHT_TO_LEFT)
+            const rtlToast = await showSuccessToast(page)
+            await expect(rtlToast.locator('xpath=ancestor::ol[1]')).toHaveAttribute('dir', RIGHT_TO_LEFT)
+            expect(await readViewportInlineGaps(rtlToast)).toEqual(ltrGaps)
         })
     })
 })

@@ -172,7 +172,7 @@
 - `Bubble` `system` 강조선 굵기(`2px`, 위치는 이미 시작 쪽).
 - `packages/native` `SpTabs`의 `borderRightWidth`: 아래 '후속 수정 — React Native `SpTabs` 구분선'에서 `borderEndWidth`로 고쳤습니다.
 - `Progress` 채움 방향(`translateX`)도 진행 방향 범주입니다.
-- 모바일(`600px` 이하) RTL 토스트 배치: sonner 의 `[data-sonner-toaster][dir='rtl'] { left: calc(var(--mobile-offset-left) * -1) }` 때문에 토스트가 화면 왼쪽 `8px` · 오른쪽 `24px`에 놓입니다(LTR 은 양쪽 `16px`). 수정 전 빌드도 같아 이번 변경과 무관합니다.
+- 모바일(`600px` 이하) RTL 토스트 배치: 토스트가 화면 왼쪽 `8px` · 오른쪽 `24px`에 놓입니다(LTR 은 양쪽 `16px`). 수정 전 빌드도 같아 이번 변경과 무관합니다. 아래 '후속 수정 — 모바일 RTL 토스트 좌우 여백'에서 양쪽 `16px`로 고쳤습니다.
 - `NavigationMenuContent` RTL 보정은 저장소 E2E 가 없습니다. 무대 `dir`로는 Radix 방향 컨텍스트를 바꿀 수 없어, `/components/direction` 데모에 `NavigationMenu`를 두거나 `DirectionProvider` 무대를 둘 때 고정합니다.
 
 ## 후속 수정 (2026-12-05) — React Native `SpTabs` 구분선
@@ -193,8 +193,30 @@
 - 같은 패키지의 다른 스타일 빌더와 컴포넌트에는 좌우 물리 방향 선 · 여백 · 패딩 키가 없었습니다(활성 막대의 `left: 0` · `right: 0`은 양쪽을 모두 채워 방향과 무관).
 - 재발 방지: `sp-source-invariants.test.ts`가 `border(Left|Right)*` · `margin(Left|Right)` · `padding(Left|Right)` 키를 금지하고, `sp-style-invariants.test.ts`가 `borderEndWidth`로 선 두께와 `fitted` 마지막 탭 제거를 검증합니다. 수정 전 코드에서 두 단언이 모두 실패했습니다.
 
+## 후속 수정 (2026-12-05) — 모바일 RTL 토스트 좌우 여백
+
+`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`의 후속 사용자 결정 2를 적용했습니다.
+
+### 증상
+
+- 폭 `600px` 이하에서 `html` `dir='rtl'`이면 기본 위치(`bottom-right`)의 토스트가 화면 왼쪽 `8px` · 오른쪽 `24px`에 놓였습니다. LTR 은 양쪽 `16px`입니다. `top-right`도 같고, `*-left` · `*-center`는 RTL 에서도 양쪽 `16px`였습니다.
+
+### 원인
+
+- sonner 2.0.8 이 런타임에 넣는 CSS(층 없음)에서 데스크톱 규칙 `[data-sonner-toaster][data-x-position='right'] { right: var(--offset-right) }`(명시도 `(0,2,0)`)가 `@media (max-width: 600px)` 안의 `[data-sonner-toaster] { right: var(--mobile-offset-right) }`(`(0,1,0)`)를 이겨, 모바일에서도 목록(`ol`)의 `right`가 데스크톱 여백 `24px`로 남습니다.
+- 모바일 목록은 `left` · `right` · `width: 100%`가 모두 정해진 과잉 제약 상자입니다. 포함 블록이 LTR 이면 `right`를 버려 문제가 드러나지 않지만, RTL 이면 `left`(`[dir='rtl']`의 `-16px`)를 버리고 `right: 24px`를 써서 목록이 왼쪽으로 `8px` 더 밀립니다. 토스트 폭은 모바일 여백 기준(`100% - 32px`)이고 RTL 토스트는 목록의 오른쪽 끝에 붙으므로 왼쪽 `8px` · 오른쪽 `24px`가 됩니다.
+- 측정(`380`, 수정 전): LTR 목록 계산값 `left: 16px` · `right: 24px`, 상자 왼쪽 `16` · 오른쪽 `-16`. RTL 목록 계산값 `left: -16px` · `right: 24px`, 상자 왼쪽 `-24` · 오른쪽 `24`.
+
+### 해결
+
+- `packages/shadcn/components/toast.tsx`의 `Toaster`가 목록에 `[@media(max-width:600px)]:rtl:right-(--mobile-offset-right)!`를 줍니다(사용처의 `className`은 `cn`으로 뒤에 합침). sonner 규칙은 층 밖이라 명시도와 관계없이 층 안의 일반 유틸리티를 이기므로 `!important`로 덮습니다. 미디어 조건은 sonner 와 같은 `max-width: 600px`(Tailwind `max-[600px]`는 `width < 600px`라 `600px`에서 어긋남)이고, 값은 sonner 의 `mobileOffset`(기본 `16px`) 변수를 그대로 씁니다.
+- RTL 모바일 목록이 `right: 16px`로 화면 왼쪽 `-16` · 오른쪽 `16`에 놓이고, 토스트는 양쪽 `16px`입니다(`380` · `600`). LTR(`380` · `600` · `601` · `1440`)과 RTL 데스크톱(`601` · `1440`)의 목록 계산값 · 토스트 상자는 수정 전과 같습니다. 정적 재현(sonner CSS + 같은 규칙)에서 `bottom-left` · `bottom-center` · `top-right`도 LTR · RTL 모두 양쪽 `16px`이고, 수정 전에 맞던 위치는 바뀌지 않았습니다.
+- 재발 방지: `apps/showcase/e2e/geometry/rtl-logical-direction.e2e.ts`의 `mobile-380x812` 토스트 좌우 여백 단언(LTR 양쪽 `16px`, RTL 이 LTR 과 같음). 수정 전 빌드에서 `left: 8` · `right: 24`로 실패했습니다. 토스트 관련 스펙 5개(`rtl-logical-direction` · `toast-stack` · `floating-overlays` 시각 · `touch-viewport` · `component-defect-regressions`) 209건이 통과했고 기준 이미지 변경은 `0`장입니다.
+- 측정 스크립트: `/private/tmp/claude-501/s/266993026106/scratchpad/followup-run/work/toast-rtl/`(임시 경로, 저장소 밖).
+
 ## 적용 시점
 
 - 셀을 나누는 선과 한쪽 패딩은 논리 속성(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 씁니다. 코드처럼 방향이 고정된 내용에는 `dir='ltr'`을 줍니다.
 - 순수 CSS도 같습니다: `border-inline-start` · `border-inline-end`, `margin-inline-*`, `padding-inline-*`, `border-start-start-radius` 등 논리 속성을 씁니다. 한 컴포넌트에서 결함을 고치면 같은 클래스 조합을 `packages` 전체에서 검색해 함께 고칩니다.
 - 한쪽으로 미는 여백(`ms-auto`), 들여쓰기(`ps-*` + `-ms-*`), 상태색 강조선(`border-s-4`), 표면 안 한쪽에 붙는 컨트롤과 그 자리를 비우는 패딩(`inset-s-*` · `inset-e-*` + `ps-*` · `pe-*`), 기본 글자 정렬(`text-start` · `text-end`)도 논리 속성으로 씁니다. 물리 방향은 사용처가 쪽을 고르는 API와 뷰포트 고정 배치에만 남깁니다.
+- 층 없이 들어오는 서드파티 CSS(sonner 런타임 CSS 등)의 RTL 배치를 고칠 때는 층 안의 유틸리티가 명시도로 이길 수 없으므로, 그 라이브러리와 같은 미디어 조건 · 방향 변형으로 범위를 좁힌 뒤 `!`로 덮고 값은 라이브러리의 변수를 씁니다. 과잉 제약 상자(`left` · `right` · `width`가 모두 정해짐)는 RTL 에서 `left`를 버리므로 `right` 값까지 확인합니다.

@@ -16,7 +16,7 @@
     - 생략 이유: 콘텐츠의 `dir` 속성은 Radix 컨텍스트 값이라 무대나 `html`의 `dir`만 바꿔서는 RTL 을 만들 수 없고, 쇼케이스에 `DirectionProvider` 아래 `NavigationMenu`가 없습니다. 통합 단계에서 `dir` 속성 쓰기를 가로채 측정만 했습니다(`1440` 오른쪽 끝 정렬, `320` 왼쪽 `8px`).
     - 남은 위험: 보정 식의 RTL 분기(`clientWidth - rect.right`)가 회귀해도 E2E 가 잡지 못합니다.
     - 실행이 필요해지는 시점: `/components/direction` 데모에 `NavigationMenu`를 두거나 `DirectionProvider` 무대를 만들 때.
-2. 모바일 RTL 토스트 배치
+2. 모바일 RTL 토스트 배치(해소: 2026-12-05 후속 사용자 결정 2에 따라 `Toaster`가 `600px` 이하 RTL 목록의 `right`를 `--mobile-offset-right`로 맞춰 양쪽 `16px`이 됐습니다. `rtl-logical-direction.e2e.ts`의 `mobile-380x812` 토스트 좌우 여백 단언이 고정하며 수정 전 빌드에서는 왼쪽 `8px` · 오른쪽 `24px`로 실패합니다. 원인과 해결은 `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`의 '후속 수정 — 모바일 RTL 토스트 좌우 여백')
     - 재현 조건: 폭 `600px` 이하, `html` `dir='rtl'`에서 토스트를 띄움.
     - 생략 이유: sonner 의 RTL 모바일 규칙 때문에 토스트가 왼쪽 `8px` · 오른쪽 `24px`에 놓이며, 이번 변경 전에도 같습니다. 정책(대칭 `16px`으로 맞출지)이 정해지지 않아 E2E 는 모바일에서 화면 쪽을 단언하지 않습니다.
     - 남은 위험: 모바일 RTL 토스트의 좌우 여백이 대칭이 아닙니다.

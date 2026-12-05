@@ -3,11 +3,15 @@
 import { Toaster as SonnerToaster, type ToasterProps } from 'sonner'
 import type { FC } from 'react'
 import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
+import { cn } from '../lib/cn'
 
-export const Toaster: FC<ToasterProps> = ({ position = 'bottom-right', closeButton = true, ...props }) => (
+const SONNER_MOBILE_RTL_RIGHT_OFFSET = '[@media(max-width:600px)]:rtl:right-(--mobile-offset-right)!'
+
+export const Toaster: FC<ToasterProps> = ({ position = 'bottom-right', closeButton = true, className, ...props }) => (
     <SonnerToaster
         position={position}
         closeButton={closeButton}
+        className={cn(SONNER_MOBILE_RTL_RIGHT_OFFSET, className)}
         toastOptions={{
             unstyled: true,
             classNames: {

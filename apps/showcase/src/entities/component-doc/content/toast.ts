@@ -4,7 +4,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     summary: '작업 결과를 화면 모서리에 잠시 띄워 알리는 토스트로, `sonner`의 `Toaster`를 Sharpning 스타일로 감싼 컴포넌트입니다.',
     description: [
         '`Toaster`는 `sonner`의 `Toaster`를 `unstyled` 모드로 감싸고 토스트 각 부분(`toast` · `icon` · `content` · `title` · `description` · `actionButton` · `cancelButton` · `closeButton`)에 클래스를 입힙니다. 토스트를 띄우는 함수는 컴포넌트가 아니라 `sonner`의 `toast`이므로 `import { toast } from "sonner"`로 가져와 호출합니다. `AppToaster`는 같은 컴포넌트의 별칭입니다.',
-        '토스트는 `1px` `border-border` 테두리와 시작 쪽(LTR 왼쪽 · RTL 오른쪽) `4px` 의미 색상 막대를 가지며 그림자가 없습니다. 막대 색은 기본 `primary`, `toast.success`는 `success`, `toast.error`는 `destructive`, `toast.warning`은 `warning`, `toast.info`는 `ring`입니다. 폭은 `w-80`(`320px`)이며 `sonner`의 모바일 규칙에 따라 뷰포트가 `600px` 이하이면 좌우 `16px` 여백만 남기고 화면 폭을 채웁니다. 반경은 컨트롤 반경(`var(--sp-radius-control)`)입니다.',
+        '토스트는 `1px` `border-border` 테두리와 시작 쪽(LTR 왼쪽 · RTL 오른쪽) `4px` 의미 색상 막대를 가지며 그림자가 없습니다. 막대 색은 기본 `primary`, `toast.success`는 `success`, `toast.error`는 `destructive`, `toast.warning`은 `warning`, `toast.info`는 `ring`입니다. 폭은 `w-80`(`320px`)이며 `sonner`의 모바일 규칙에 따라 뷰포트가 `600px` 이하이면 좌우 `16px` 여백만 남기고 화면 폭을 채웁니다. 문서 방향이 RTL 이어도 좌우 여백은 양쪽 `16px`로 같습니다. 반경은 컨트롤 반경(`var(--sp-radius-control)`)입니다.',
         '아이콘과 본문은 세로가 아닌 가로(`flex-row items-center gap-2.5`)로 정렬되고, 닫기 버튼은 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 가운데에 고정됩니다. `description`은 제목 아래 `text-2xs` 보조 문구로, `action` · `cancel`은 `h-7` 버튼으로 그려집니다.',
         '토스트가 여러 개 쌓이면 최신 토스트만 내용을 보이고 이전 토스트는 위로 `14px`씩 올라가며 테두리 띠만 드러냅니다. 마우스를 올리면 겹치지 않게 펼쳐집니다.',
         '`position`의 기본값은 `bottom-right`, `closeButton`의 기본값은 `true`입니다. 그 밖의 `sonner` `Toaster` props(`duration` · `visibleToasts` · `expand` 등)는 그대로 넘길 수 있습니다.',
