@@ -23,4 +23,4 @@
 
 ## 적용 시점
 
-- 방향이 있는 여백 · 선 · 배치를 새로 쓸 때는 논리 속성(`ms-*`, `me-*`, `ps-*`, `pe-*`, `border-s`, `border-e`, `start-*`, `end-*`)을 씁니다. 물리 방향은 소비자가 고른 쪽을 그대로 따르는 API 에만 씁니다.
+- 방향이 있는 여백 · 선 · 배치를 새로 쓸 때는 논리 속성(`ms-*`, `me-*`, `ps-*`, `pe-*`, `border-s`, `border-e`, `inset-s-*`, `inset-e-*`, `text-start`, `text-end`)을 씁니다. Tailwind 4.2 부터 `start-*` · `end-*` 는 폐기 예정이라 위치에는 `inset-s-*` · `inset-e-*` 를 씁니다. 물리 방향은 소비자가 고른 쪽을 그대로 따르는 API 에만 씁니다.
