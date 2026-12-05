@@ -1,5 +1,3 @@
-import type { TraceSpan } from '@shared/ui/trace'
-
 export type LayoutDirection = 'ltr' | 'rtl'
 export type VerificationStrategy = 'strict' | 'warn'
 
@@ -16,8 +14,4 @@ export type SessionLogEntry = {
     timestamp: string
     roleVariant: 'user' | 'assistant'
     body: string
-}
-
-export type WorkbenchInitialState = {
-    spans: readonly TraceSpan[]
 }

@@ -149,8 +149,6 @@ const toPosix = (filePath: string) => filePath.split(path.sep).join('/')
 
 const toRepoPath = (filePath: string) => toPosix(path.relative(ROOT_DIR, filePath))
 
-const isCategoryId = (value: string): value is ComponentDocCategoryId => CATEGORY_IDS.some((id) => id === value)
-
 const isExampleId = (value: string): value is ComponentDocExampleId => EXAMPLE_IDS.some((id) => id === value)
 
 const isChangeCategory = (value: string): value is ComponentDocChangeCategory => CHANGE_CATEGORIES.some((category) => category === value)

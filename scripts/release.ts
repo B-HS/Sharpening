@@ -38,16 +38,12 @@ type Semver = {
 
 type BumpKind = (typeof BUMP_KINDS)[number]
 
-export type ReleaseOptions = ReturnType<typeof parseReleaseArgs>
-
 export type WorkspacePackage = {
     manifestPath: string
     name: string
     version: string
     source: string
 }
-
-export type ReleasePlan = ReturnType<typeof planRelease>
 
 const isBumpKind = (value: string): value is BumpKind => BUMP_KINDS.some((kind) => kind === value)
 
