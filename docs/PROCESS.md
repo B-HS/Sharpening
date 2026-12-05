@@ -1,6 +1,6 @@
 # PROCESS
 
-## 작업: RTL 후속 결정 4건 (진행 중)
+## 작업: RTL 후속 결정 4건 (완료)
 
 사용자 결정(2026-12-05): `docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md` 의 후속 사용자 결정 절.
 
@@ -8,7 +8,7 @@
 - [x] 2. `toast.error` 강조선을 `destructive` 로(종류별 색이 CSS 출력 순서에 기대지 않게) — 종류별 색을 sonner `data-type` 변형(`data-[type=error]:border-s-destructive` 등, 명시도 `(0,2,0)`)으로, `.sp-toast`는 이미 속성 선택자 명시도로 맞음. 강조선 색 E2E 2건 추가(수정 전 빌드에서 `error`만 실패), 기준 이미지 변경 0
 - [x] 3. `600px` 이하 RTL 토스트 좌우 여백을 양쪽 `16px` 로 — 원인은 sonner 데스크톱 규칙 `[data-x-position='right'] { right: var(--offset-right) }`(명시도 `(0,2,0)`)가 모바일 `right`를 이겨 `24px`가 남고 RTL 과잉 제약 상자가 `left`를 버리는 것. `Toaster` 목록에 `[@media(max-width:600px)]:rtl:right-(--mobile-offset-right)!`(사용처 `className`은 뒤에 합침). E2E 1건 추가(수정 전 빌드에서 `8` · `24`로 실패), 토스트 관련 스펙 5개 209건 통과, 기준 이미지 변경 0
 - [x] 4. 포갠 `ScrollbarToc` 인디케이터는 지금 모양 유지(변경 없음)
-- [ ] 5. 검증(macOS 전체 E2E, 관련 기준 이미지), 커밋 · 푸시 · CI
+- [x] 5. 검증(macOS 전체 E2E, 관련 기준 이미지), 커밋 · 푸시 · CI — macOS 2548건 · 단위 테스트 330건 · 소비자 검증 통과, 기준 이미지 변경 0. 커밋 `2a9ef7b` · `b83129c` · `26092b3`, CI(`26092b3`) verify · e2e 통과
 
 ## 작업: RTL 방향 정책과 ScrollbarToc 넘침 정책 (완료)
 
