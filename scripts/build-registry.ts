@@ -4,6 +4,8 @@ import { parseArgs } from 'node:util'
 import { collectFiles } from './lib/collect-files'
 import { isRecord } from './lib/is-record'
 import { collectModuleSpecifiers, fixDistImports, isRelativeSpecifier, rewriteModuleSpecifiers } from './lib/module-specifiers'
+import { toPosixPath } from './lib/to-posix-path'
+import { hasUseClientDirective } from './lib/use-client-directive'
 import { readManifestIdentity } from './release'
 
 type SourceRegistryItem = {
@@ -96,11 +98,8 @@ const THEME_ITEM_NAME = 'theme'
 const FRAMEWORK_PACKAGES = new Set(['react', 'react-dom'])
 const THEME_INLINE_AT_RULE = '@theme inline'
 const THEME_EXCLUDED_AT_RULES = ['@import', '@source'] as const
-const USE_CLIENT_PATTERN = /^\s*['"]use client['"]/
 const WORKSPACE_PROTOCOL = 'workspace:'
 const WORKSPACE_VERSION_PREFIXES = { '*': '', '^': '^', '~': '~' } as const
-
-const toPosix = (filePath: string) => filePath.split(path.sep).join('/')
 
 const unique = (values: readonly string[]) => Array.from(new Set(values)).sort()
 
@@ -472,11 +471,6 @@ export const createRegistryIndex = (registry: SourceRegistry, items: readonly Re
     })),
 })
 
-/**
- * Returns true when the module source starts with a `'use client'` directive.
- */
-export const hasUseClientDirective = (source: string) => USE_CLIENT_PATTERN.test(source)
-
 const parseSourceRegistry = (raw: string): SourceRegistry => {
     const parsed: unknown = JSON.parse(raw)
 
@@ -568,7 +562,7 @@ export const readRegistryBuildInput = async (): Promise<RegistryBuildInput> => {
         .flat()
         .filter((filePath) => SOURCE_EXTENSIONS.some((extension) => filePath.endsWith(extension)))
     const sourceEntries = await Promise.all(
-        sourceFiles.map(async (filePath) => [toPosix(path.relative(PACKAGE_DIR, filePath)), await readFile(filePath, 'utf8')] as const),
+        sourceFiles.map(async (filePath) => [toPosixPath(path.relative(PACKAGE_DIR, filePath)), await readFile(filePath, 'utf8')] as const),
     )
     const [registryRaw, packageRaw, tokensCss, themeCss, workspaceVersions] = await Promise.all([
         readFile(path.join(PACKAGE_DIR, 'registry.json'), 'utf8'),
@@ -621,7 +615,7 @@ export const fixLibraryImports = async () => {
         outputFiles
             .filter((filePath) => filePath.endsWith('.js'))
             .map(async (filePath) => {
-                const moduleId = toPosix(path.relative(DIST_DIR, filePath)).replace(/\.js$/, '')
+                const moduleId = toPosixPath(path.relative(DIST_DIR, filePath)).replace(/\.js$/, '')
                 const sourceModule = sources.get(`${moduleId}.tsx`) ?? sources.get(`${moduleId}.ts`) ?? ''
                 const isLost = hasUseClientDirective(sourceModule) && !hasUseClientDirective(await readFile(filePath, 'utf8'))
 

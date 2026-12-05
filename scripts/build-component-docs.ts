@@ -17,12 +17,14 @@ import type {
     ComponentDocUsage,
     ComponentDocVariant,
 } from '../apps/showcase/src/entities/component-doc/component-doc.type'
-import { analyzeModuleImports, hasUseClientDirective, readRegistryBuildInput, toPackageName, toRegistryDependency } from './build-registry'
+import { analyzeModuleImports, readRegistryBuildInput, toPackageName, toRegistryDependency } from './build-registry'
 import { collectInlineCodeIdentifiers, parseChangelog, type ChangelogEntry } from './lib/changelog-parser'
 import { createComponentProgram, extractComponentApi, type ExtractedBase, type ExtractedExport } from './lib/component-api-extractor'
 import { isRecord } from './lib/is-record'
 import { isStringArray, isStringRecord } from './lib/json-guards'
 import { collectModuleSpecifiers, rewriteModuleSpecifiers } from './lib/module-specifiers'
+import { toPosixPath } from './lib/to-posix-path'
+import { hasUseClientDirective } from './lib/use-client-directive'
 
 /**
  * Kind of a content or demo contract violation. `missing-*` codes are tolerated by the default build during the documentation rollout.
@@ -145,9 +147,7 @@ const EXAMPLES_ROUTE_BASE = '/examples'
 const EXAMPLES_ROUTE_PREFIX = `${EXAMPLES_ROUTE_BASE}/`
 const LEGACY_EXAMPLE_ROUTE_PATTERN = new RegExp(`^/(?:${EXAMPLE_IDS.join('|')})(?:$|[/#?\\s])`)
 
-const toPosix = (filePath: string) => filePath.split(path.sep).join('/')
-
-const toRepoPath = (filePath: string) => toPosix(path.relative(ROOT_DIR, filePath))
+const toRepoPath = (filePath: string) => toPosixPath(path.relative(ROOT_DIR, filePath))
 
 const isExampleId = (value: string): value is ComponentDocExampleId => EXAMPLE_IDS.some((id) => id === value)
 

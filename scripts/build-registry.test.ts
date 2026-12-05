@@ -7,7 +7,6 @@ import {
     buildRegistry,
     createRegistryIndex,
     createRegistryItems,
-    hasUseClientDirective,
     parseCssTree,
     readRegistryBuildInput,
     resolvePublishedPeerDependencies,
@@ -21,6 +20,7 @@ import {
 import { isRecord } from './lib/is-record'
 import { isStringRecord } from './lib/json-guards'
 import { appendJsExtensions, fixDistImports, rewriteModuleSpecifiers } from './lib/module-specifiers'
+import { hasUseClientDirective } from './lib/use-client-directive'
 
 const COMPONENT_COUNT = 81
 const ITEM_TYPES = ['registry:ui', 'registry:lib', 'registry:theme'] as const

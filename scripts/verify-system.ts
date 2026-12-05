@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isRecord } from './lib/is-record'
+import { hasUseClientDirective } from './lib/use-client-directive'
 
 const CURRENT_FILE = fileURLToPath(import.meta.url)
 const ROOT_DIR = path.resolve(path.dirname(CURRENT_FILE), '..')
@@ -103,11 +104,6 @@ const collectFiles = async (dir: string, extensions: readonly string[]): Promise
     )
 
     return nested.flat()
-}
-
-const hasUseClientDirective = (content: string) => {
-    const trimmed = content.trimStart()
-    return trimmed.startsWith("'use client'") || trimmed.startsWith('"use client"')
 }
 
 const stripQuotedLiterals = (source: string) => source.replace(/(["'`])(?:\\.|(?!\1)[\s\S])*\1/g, "''")
