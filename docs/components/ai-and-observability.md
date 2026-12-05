@@ -12,12 +12,12 @@
 
 - `Message`: `author` + `timestamp`(`font-mono tabular-nums`) 헤더 + `Bubble` 본문 + 선택적 `footer`.
 - `Bubble`: `roleVariant` 3종 — `user`(`bg-muted`), `assistant`(`bg-card`), `system`(`border-s-2 border-s-signal bg-sidebar font-mono text-2xs`, 강조선은 글이 시작하는 쪽).
-- `MessageScroller`: 내부 스크롤 컨테이너 + 우하단 최신 메시지 이동 버튼(`shadow-md`, `28px`, `right-3 bottom-3`, 굵은 포인터에서 중앙 `44px` 터치 영역). 스크롤 영역은 `p-3 pb-13`으로, 아래 패딩 `52px`(버튼 오프셋 `12` + 버튼 `28` + 간격 `12`)가 목록 끝까지 스크롤했을 때 마지막 내용을 버튼 위 `12px`에서 끝내고 굵은 포인터의 터치 영역(버튼 위 `8px`까지)도 내용에 닿지 않게 합니다(`docs/ai/RULES.md` 7절, `docs/bug/2026-12-04-message-scroller-button-covers-last-content.md`). 스크롤 도중에는 내용이 버튼 아래를 지나갑니다.
-- `Attachment`: `'use client'` 선언으로 `onRemove` 콜백 유무와 관계없이 안전하게 렌더링되며, `16px` 제거 버튼은 `COARSE_POINTER_TOUCH_TARGET`으로 굵은 포인터에서 중앙 `44px` 터치 영역을 가집니다(예전 `-inset-2.5`는 `36px`). 칩(`28px`)을 `flex-wrap`으로 여러 줄에 늘어놓는 묶음은 굵은 포인터에서 줄 중심 거리가 `44px` 이상이 되도록 `pointer-coarse:gap-y-4`(`28 + 16`)를 줍니다. 줄 간격이 `gap-1.5`면 위아래 칩의 제거 버튼 터치 영역이 겹쳐 아래 줄 첨부가 대신 제거됩니다(`/examples/ai-workbench` 입력 폼, `docs/bug/2026-12-04-attachment-row-touch-targets-overlap.md`).
+- `MessageScroller`: 내부 스크롤 컨테이너 + 끝 쪽 아래(LTR 오른쪽 아래 · RTL 왼쪽 아래) 최신 메시지 이동 버튼(`shadow-md`, `28px`, `inset-e-3 bottom-3`, 굵은 포인터에서 중앙 `44px` 터치 영역). 스크롤 영역은 `p-3 pb-13`으로, 아래 패딩 `52px`(버튼 오프셋 `12` + 버튼 `28` + 간격 `12`)가 목록 끝까지 스크롤했을 때 마지막 내용을 버튼 위 `12px`에서 끝내고 굵은 포인터의 터치 영역(버튼 위 `8px`까지)도 내용에 닿지 않게 합니다(`docs/ai/RULES.md` 7절, `docs/bug/2026-12-04-message-scroller-button-covers-last-content.md`). 스크롤 도중에는 내용이 버튼 아래를 지나갑니다.
+- `Attachment`: `'use client'` 선언으로 `onRemove` 콜백 유무와 관계없이 안전하게 렌더링되며, `16px` 제거 버튼은 칩 끝 쪽 패딩으로 `2px` 당겨 붙고(`-me-0.5`) `COARSE_POINTER_TOUCH_TARGET`으로 굵은 포인터에서 중앙 `44px` 터치 영역을 가집니다(예전 `-inset-2.5`는 `36px`). 칩(`28px`)을 `flex-wrap`으로 여러 줄에 늘어놓는 묶음은 굵은 포인터에서 줄 중심 거리가 `44px` 이상이 되도록 `pointer-coarse:gap-y-4`(`28 + 16`)를 줍니다. 줄 간격이 `gap-1.5`면 위아래 칩의 제거 버튼 터치 영역이 겹쳐 아래 줄 첨부가 대신 제거됩니다(`/examples/ai-workbench` 입력 폼, `docs/bug/2026-12-04-attachment-row-touch-targets-overlap.md`).
 
 ## 2. Trace & Marker (`trace`, `marker`)
 
-- `Trace`: OpenTelemetry / 에이전트 실행 스팬 워터폴. 3열 고정 격자(`Span | Timeline (totalMs) | Duration`). `depth`별 `12px` 들여쓰기, 상태별 막대 색상(`ok: bg-foreground`, `warn: bg-warning`, `error: bg-destructive`).
+- `Trace`: OpenTelemetry / 에이전트 실행 스팬 워터폴. 3열 고정 격자(`Span | Timeline (totalMs) | Duration`). `depth`별 `12px` 시작 쪽 들여쓰기(`paddingInlineStart`), `Duration` 열은 줄 끝 쪽 정렬(`text-end`), 상태별 막대 색상(`ok: bg-foreground`, `warn: bg-warning`, `error: bg-destructive`).
 - `Marker`: `size-1.5` 완전 직각(`rounded-none`) 상태 점 + `text-2xs font-medium tabular-nums` 라벨.
 
 ## 3. Command & Questionnaire (`command`, `questionnaire`)

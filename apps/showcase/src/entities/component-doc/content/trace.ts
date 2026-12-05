@@ -4,8 +4,8 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     summary: '요청이나 에이전트 실행의 스팬을 시작 위치와 길이로 보여 주는 워터폴 표입니다.',
     description: [
         '`Trace`는 헤더 행과 스팬 행으로 이루어진 `div` 격자이며, 모든 행이 `Span | Timeline | Duration` 3열(`minmax(140px,1.2fr) 1fr 64px`)을 공유합니다. 헤더는 높이 `28px`(`h-7`)에 `bg-muted/45`의 `text-2xs uppercase` 보조 색 글자이고 `Timeline` 옆에 전체 길이를 `ms` 단위 그대로(대문자로 바뀌지 않게) 표시합니다.',
-        '각 스팬 행은 높이 `32px`(`h-8`)로 고정되고, 이름 앞에 `6px` 상태 점(`size-1.5`), 이름(`500` 굵기, 길면 말줄임), 이름 오른쪽에 `font-mono text-3xs` 서비스 이름을 놓고, 가운데 열의 `h-2.5` 트랙에서 `startMs`부터 `durationMs`만큼 막대를 그립니다. 막대 위치와 폭은 `totalDurationMs` 대비 백분율이며, 폭은 최소 `2%`입니다. 오른쪽 열에는 `<durationMs>ms`가 `font-mono tabular-nums`로 오른쪽 정렬됩니다.',
-        '`status`는 점과 막대 색을 정합니다. `ok`는 `success` 점과 `bg-foreground` 막대, `warn`은 `warning` 점과 `bg-warning` 막대, `error`는 `destructive` 점과 `bg-destructive` 막대입니다. `depth`는 이름 영역을 단계마다 `12px`씩 들여씁니다.',
+        '각 스팬 행은 높이 `32px`(`h-8`)로 고정되고, 이름 앞에 `6px` 상태 점(`size-1.5`), 이름(`500` 굵기, 길면 말줄임), 이름 오른쪽에 `font-mono text-3xs` 서비스 이름을 놓고, 가운데 열의 `h-2.5` 트랙에서 `startMs`부터 `durationMs`만큼 막대를 그립니다. 막대 위치와 폭은 `totalDurationMs` 대비 백분율이며, 폭은 최소 `2%`입니다. 마지막 열에는 `<durationMs>ms`가 `font-mono tabular-nums`로 줄 끝 쪽 정렬(`text-end`)됩니다.',
+        '`status`는 점과 막대 색을 정합니다. `ok`는 `success` 점과 `bg-foreground` 막대, `warn`은 `warning` 점과 `bg-warning` 막대, `error`는 `destructive` 점과 `bg-destructive` 막대입니다. `depth`는 이름 영역을 단계마다 `12px`씩 시작 쪽(`paddingInlineStart`)으로 들여씁니다.',
         '표면은 `bg-card`에 `1px` 테두리이고 행 사이는 `border-b`이며 마지막 행 아래에는 선이 없습니다. 스팬 행은 호버 시 `bg-muted/40`으로 바뀝니다. Server Component입니다.',
     ],
     usageNotes: [

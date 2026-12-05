@@ -14,11 +14,13 @@ const alignContentWithinViewport = (content: HTMLDivElement | null) => {
         return
     }
 
-    const anchorLeft = anchor.getBoundingClientRect().left
-    const startLimit = NAVIGATION_MENU_COLLISION_PADDING_PX - anchorLeft
-    const endLimit = document.documentElement.clientWidth - NAVIGATION_MENU_COLLISION_PADDING_PX - content.offsetWidth - anchorLeft
+    const anchorRect = anchor.getBoundingClientRect()
+    const viewportWidth = document.documentElement.clientWidth
+    const anchorStart = getComputedStyle(content).direction === 'rtl' ? viewportWidth - anchorRect.right : anchorRect.left
+    const startLimit = NAVIGATION_MENU_COLLISION_PADDING_PX - anchorStart
+    const endLimit = viewportWidth - NAVIGATION_MENU_COLLISION_PADDING_PX - content.offsetWidth - anchorStart
 
-    content.style.left = `${Math.max(startLimit, Math.min(0, endLimit))}px`
+    content.style.insetInlineStart = `${Math.max(startLimit, Math.min(0, endLimit))}px`
 }
 
 export const NavigationMenu: FC<ComponentProps<typeof RadixNavigationMenu.Root>> = ({ className, children, ...props }) => (
@@ -83,7 +85,7 @@ export const NavigationMenuContent: FC<ComponentProps<typeof RadixNavigationMenu
             ref={handleContentRef}
             data-slot='navigation-menu-content'
             className={cn(
-                'absolute top-full left-0 z-50 mt-1 min-w-64 rounded-none border border-border bg-popover p-1 text-xs text-popover-foreground shadow-lg data-[state=closed]:animate-sp-overlay-out data-[state=open]:animate-sp-overlay-in [&_[data-slot=navigation-menu-link]]:h-7 [&_[data-slot=navigation-menu-link]]:w-full [&_[data-slot=navigation-menu-link]]:justify-start [&_[data-slot=navigation-menu-link]]:rounded-[var(--sp-radius-control)] [&_[data-slot=navigation-menu-link]]:border-e-0 [&_[data-slot=navigation-menu-link]]:px-2.5',
+                'absolute inset-s-0 top-full z-50 mt-1 min-w-64 rounded-none border border-border bg-popover p-1 text-xs text-popover-foreground shadow-lg data-[state=closed]:animate-sp-overlay-out data-[state=open]:animate-sp-overlay-in [&_[data-slot=navigation-menu-link]]:h-7 [&_[data-slot=navigation-menu-link]]:w-full [&_[data-slot=navigation-menu-link]]:justify-start [&_[data-slot=navigation-menu-link]]:rounded-[var(--sp-radius-control)] [&_[data-slot=navigation-menu-link]]:border-e-0 [&_[data-slot=navigation-menu-link]]:px-2.5',
                 className,
             )}
             {...props}

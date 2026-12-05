@@ -24,7 +24,7 @@ export const CardDescription: FC<ComponentProps<'p'>> = ({ className, ...props }
 )
 
 export const CardAction: FC<ComponentProps<'div'>> = ({ className, ...props }) => (
-    <div data-slot='card-action' className={cn('ml-auto flex items-center gap-1', className)} {...props} />
+    <div data-slot='card-action' className={cn('ms-auto flex items-center gap-1', className)} {...props} />
 )
 
 export const CardContent: FC<ComponentProps<'div'>> = ({ className, ...props }) => (

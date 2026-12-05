@@ -5,7 +5,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     description: [
         'Radix `NavigationMenu`를 감싼 합성입니다. `NavigationMenu`(`nav`) > `NavigationMenuList` > `NavigationMenuItem` 안에 바로 이동하는 `NavigationMenuLink`를 두거나, `NavigationMenuTrigger`와 `NavigationMenuContent`로 드롭다운을 둡니다.',
         '바에 놓인 트리거와 최상위 링크는 부모 높이를 채우는(`h-full`) `12px` `500` 굵기 셀이고, 간격 없이 줄 끝 쪽 `1px` 선(`border-e`)으로만 나뉩니다. 라벨은 `whitespace-nowrap`으로 한 줄을 유지합니다. 트리거의 `ChevronDown`은 열리면 `180`도 돌아가고, 열린 트리거와 `active` 링크는 `bg-muted`로 표시됩니다.',
-        '`NavigationMenuContent`는 포털이 아니라 항목 바로 아래(`absolute top-full left-0`, `4px` 간격)에 뜨는 최소 `256px` 폭의 표면이고 `shadow-lg`를 가집니다. 항목이 화면 끝에 붙어 있으면 표면을 옆으로 밀어 뷰포트 좌우 끝에서 `8px` 안쪽에 둡니다. 그 안의 `NavigationMenuLink`는 다른 메뉴와 같은 `28px`(`h-7`) 왼쪽 정렬 메뉴 행으로 자동 전환됩니다.',
+        '`NavigationMenuContent`는 포털이 아니라 항목 바로 아래 시작 쪽(`absolute inset-s-0 top-full`, `4px` 간격)에 뜨는 최소 `256px` 폭의 표면이고 `shadow-lg`를 가집니다. 항목이 화면 끝에 붙어 있으면 표면을 옆으로 밀어 뷰포트 좌우 끝에서 `8px` 안쪽에 둡니다. 그 안의 `NavigationMenuLink`는 다른 메뉴와 같은 `28px`(`h-7`) 시작 쪽 정렬 메뉴 행으로 자동 전환됩니다.',
         '루트는 `relative z-20 flex h-full max-w-max flex-1`이라 높이가 정해진 바(`h-sub-bar` 등) 안에 두어야 셀이 바 높이를 채웁니다.',
     ],
     usageNotes: [

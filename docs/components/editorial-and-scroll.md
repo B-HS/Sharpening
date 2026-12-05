@@ -70,6 +70,7 @@
 
 - **주요 Props**: `content: string`, `hasHardBreaks?: boolean`, `className?: string`. 보조 유틸 `extractMarkdownToc(content)` 제공.
 - **고도화**: 클라이언트 `useEffect` 비동기 파싱 대신 순수 TypeScript 동기 GFM 파서(`internal/markdown-parser.ts`)로 서버(RSC)에서 즉시 렌더링합니다. 한글·영문 결정적 헤딩 슬러그, `CodeBlock` 구문 강조 연동, GFM 표, 체크리스트, GitHub 콜아웃(`[!NOTE]`~`[!CAUTION]`), 안전 URL 검증(`javascript:` 차단) 및 `<u>`/`<kbd>` 화이트리스트를 지원합니다.
+- **방향**: 인용과 콜아웃의 `4px` 강조선은 시작 쪽(`border-s-4`, LTR 왼쪽 · RTL 오른쪽)에, 목록 들여쓰기는 시작 쪽 패딩(`ps-5`)에 둡니다. 체크리스트 항목은 같은 폭을 `-ms-5`로 되돌려 체크 상자가 목록 시작선에 붙습니다. GFM 표의 열 정렬(`:---` · `---:`)은 작성자가 고른 물리 방향(`text-left` · `text-right`) 그대로입니다.
 - **해시 이동 위치**: 헤딩과 `.sp-prose` 헤딩 규칙에는 `scroll-margin`이 없고, `reset.css`의 `html` `scroll-padding-block-start` 하나가 이동 위치를 정합니다. 값은 고정 크롬 높이입니다: 기본 `40px`(모바일 주 헤더), `768px` 이상 `44px`(주 헤더), `768px` 이상에서 `[data-sticky-chrome='sub-bar']`가 있으면 `84px`, `.sp-sub-header`가 있으면 `68px`(`docs/bug/2026-12-05-scroll-offset-mismatch-with-sticky-chrome.md`). 헤딩에 `scroll-margin`을 함께 두면 오프셋이 두 번 더해져 헤딩이 고정 크롬보다 그만큼 아래에 놓입니다(`docs/bug/2026-12-04-markdown-anchor-double-offset.md`).
 
 ### Editor (`@shared/ui/editor`, `'use client'`)
@@ -77,6 +78,7 @@
 - **주요 Props**: `value`, `defaultValue`, `onChange`, `onUploadImage?: (file: File) => Promise<string>`, `placeholder`, `defaultViewMode?: 'write' | 'split' | 'preview'`, `minHeightClassName`.
 - **Undo/Redo 선택 영역 복원**: 실행 취소는 되돌리기 직전 내용과 되돌아갈 스냅샷의 공통 접두사·접미사를 제외한 **변경 구간**을 선택 영역으로 복원합니다(입력을 되돌리면 입력했던 위치의 커서, 굵게 같은 감싸기를 되돌리면 원래 선택 범위). 다시 실행은 스냅샷에 기록된 편집 직후 커서 하나로 복원하며 선택 범위는 기록하지 않습니다. 두 동작 모두 미리보기 전용 모드가 아니면 편집기에 포커스를 돌려줍니다.
 - **고도화**: 최대 500단계 Undo/Redo 히스토리(`100ms` 디바운스 + Undo 직전 플러시), 한국어 IME 조합 안전성, 단축키(`Ctrl/Cmd+B/I/U/D`, `Ctrl/Cmd+Z` 실행 취소, `Ctrl/Cmd+Shift+Z` · `Ctrl/Cmd+Y` 다시 실행, `Tab`(공백 2칸), `Enter`), 커서 위치 활성 스타일 감지, 비차단 인라인 링크 입력 바, 이미지 업로드 콜백 및 실시간 분할 `<Markdown>` 미리보기를 제공합니다.
+- **자리 표시 문구**: 빈 편집 영역의 `placeholder`는 시작 쪽 위(`inset-s-3 top-3`)에 놓여 `dir='rtl'`에서 입력이 시작하는 오른쪽에 섭니다.
 
 ## 3. 에디토리얼 · 프로필 · 커뮤니티
 
@@ -87,6 +89,7 @@
 ### ArticleFilter (`@shared/ui/article-filter`, `'use client'`)
 
 - 가로 `VirtualScroll` 카테고리 셀 + 생성형 다중 태그 `Popover` 콤보박스 + `h-8` 높이 일치 검색 `Input`·`Button` 통합 바.
+- **방향**: 검색 아이콘은 입력의 시작 쪽(`inset-s-2.5`, 입력 `ps-8`)에, `ACTIVE TAGS` 라벨 뒤 여백(`me-1`)과 태그 배지의 제거 버튼 쪽 패딩(`pe-1`)은 끝 쪽에 둬 `dir='rtl'`에서 거울 배치됩니다.
 - **접근성 이름**: 태그 필터 트리거는 `role='combobox'`이며 `tagFilterLabel?: string`(기본 `'태그 필터'`)이 트리거의 `aria-label`과 선택 전 표시 문구에 함께 쓰입니다. 태그를 선택해 표시 문구가 `태그 (N)`으로 바뀌어도 접근성 이름은 `tagFilterLabel` 그대로입니다. 직접 `role='combobox'`를 지정하는 트리거에는 보이는 문구가 있어도 `aria-label` 또는 `aria-labelledby`를 함께 줍니다. 검색 입력(`게시글 검색`), 태그 검색(`태그 검색`), 카테고리 `nav`(`카테고리 필터`)도 각각 접근성 이름을 가집니다.
 
 ### UserCard (`@shared/ui/user-card`, Server Component)
@@ -101,7 +104,7 @@
 
 ### LogInfoList (`@shared/ui/log-info-list`, Server Component)
 
-- 아이콘+라벨+값/링크 헤어라인 목록 (행 `py-2 leading-4` 한 줄 `32px`, `items-center` 아이콘 정렬, `tabular-nums`, `last:border-b-0`). 말줄임(`truncate`) 문구에는 `leading-none`을 주지 않아 `g` · `p` · `y` 하강부가 잘리지 않습니다.
+- 아이콘+라벨+값/링크 헤어라인 목록 (행 `py-2 leading-4` 한 줄 `32px`, `items-center` 아이콘 정렬, `tabular-nums`, 값은 줄 끝 쪽 정렬 `text-end`, `last:border-b-0`). 말줄임(`truncate`) 문구에는 `leading-none`을 주지 않아 `g` · `p` · `y` 하강부가 잘리지 않습니다.
 
 ### CommentThread (`@shared/ui/comment-thread`, `'use client'`)
 

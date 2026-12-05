@@ -6,7 +6,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '`Card` · `CardHeader` · `CardTitle` · `CardDescription` · `CardAction` · `CardContent` · `CardFooter` 일곱 가지를 조합합니다. 모두 `div`, `h3`, `p` 요소를 감싼 얇은 래퍼이고 `className`과 나머지 요소 props를 그대로 받습니다.',
         '`Card`는 `flex flex-col`에 `1px` 테두리(`border-border`), `bg-card`, 반경 `0`(`rounded-none`), 그림자 없음(`shadow-none`)이고 바깥 패딩이 없습니다. 패딩은 안쪽 영역이 각자 가집니다.',
         '`CardHeader`는 `p-3`에 아래 선(`border-b`), `CardContent`는 `p-3`, `CardFooter`는 `p-3`에 위쪽 선과 옅은 배경(`bg-muted/35`)을 가집니다. `CardTitle`은 `text-sm` `600` 굵기의 `h3`, `CardDescription`은 `text-xs` 보조 색입니다.',
-        '`CardAction`은 `ml-auto flex items-center gap-1`인 오른쪽 정렬 슬롯입니다. 제목과 같은 행에 놓으려면 `CardHeader`를 `flex-row`로 바꿔 씁니다.',
+        '`CardAction`은 `ms-auto flex items-center gap-1`인 줄 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 정렬 슬롯입니다. 제목과 같은 행에 놓으려면 `CardHeader`를 `flex-row`로 바꿔 씁니다.',
         '`use client` 지시어가 없어 Server Component에서 바로 렌더링할 수 있습니다.',
     ],
     usageNotes: [

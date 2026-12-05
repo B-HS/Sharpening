@@ -32,7 +32,7 @@ export const Attachment: FC<AttachmentProps> = ({ name, sizeLabel, mime, onRemov
                 type='button'
                 onClick={onRemove}
                 aria-label={`${name} 제거`}
-                className={`relative -mr-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-[var(--sp-radius-thumb)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
+                className={`relative -me-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-[var(--sp-radius-thumb)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
                 <X className='block size-3' />
             </button>
         )}

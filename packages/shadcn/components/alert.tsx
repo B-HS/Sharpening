@@ -3,15 +3,15 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../lib/cn'
 
 export const alertVariants = cva(
-    'relative flex flex-col gap-1 rounded-[var(--sp-radius-control)] border border-border border-l-4 bg-popover px-3 py-2.5 text-xs text-popover-foreground shadow-none',
+    'relative flex flex-col gap-1 rounded-[var(--sp-radius-control)] border border-border border-s-4 bg-popover px-3 py-2.5 text-xs text-popover-foreground shadow-none',
     {
         variants: {
             variant: {
-                default: 'border-l-primary',
-                destructive: 'border-l-destructive',
-                warning: 'border-l-warning',
-                success: 'border-l-success',
-                info: 'border-l-ring',
+                default: 'border-s-primary',
+                destructive: 'border-s-destructive',
+                warning: 'border-s-warning',
+                success: 'border-s-success',
+                info: 'border-s-ring',
             },
         },
         defaultVariants: {

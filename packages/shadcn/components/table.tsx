@@ -23,7 +23,7 @@ export const TableHead: FC<ComponentProps<'th'>> = ({ className, ...props }) => 
     <th
         data-slot='table-head'
         className={cn(
-            'h-8 px-3 text-left align-middle text-2xs font-medium tracking-[0.025em] text-muted-foreground uppercase whitespace-nowrap',
+            'h-8 px-3 text-start align-middle text-2xs font-medium tracking-[0.025em] text-muted-foreground uppercase whitespace-nowrap',
             className,
         )}
         {...props}

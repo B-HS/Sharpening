@@ -43,7 +43,7 @@ export const DialogContent: FC<ComponentProps<typeof RadixDialog.Content> & { ha
                     <RadixDialog.Close
                         data-slot='dialog-close'
                         aria-label='닫기'
-                        className={`absolute top-3 right-3 inline-flex size-6 items-center justify-center rounded-[var(--sp-radius-control)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
+                        className={`absolute inset-e-3 top-3 inline-flex size-6 items-center justify-center rounded-[var(--sp-radius-control)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
                         <X className='size-3.5' />
                     </RadixDialog.Close>
                 )}
@@ -55,7 +55,7 @@ export const DialogContent: FC<ComponentProps<typeof RadixDialog.Content> & { ha
 export const DialogHeader: FC<ComponentProps<'div'>> = ({ className, ...props }) => (
     <div
         data-slot='dialog-header'
-        className={cn('flex flex-col gap-1 border-b border-border p-4 group-data-[has-close-button=true]/dialog-content:pr-11', className)}
+        className={cn('flex flex-col gap-1 border-b border-border p-4 group-data-[has-close-button=true]/dialog-content:pe-11', className)}
         {...props}
     />
 )

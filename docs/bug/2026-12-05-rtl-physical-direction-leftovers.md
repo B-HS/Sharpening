@@ -76,12 +76,12 @@
 
 ### 그대로 둔 물리 방향(같은 패턴이 아님)
 
-- 화면 쪽이 정해진 배치: `SheetContent`의 `side='left' | 'right'` 경계, 닫기 버튼 `absolute right-3`과 그 자리를 비우는 `pr-11`(`Dialog` · `Sheet` · `Drawer`), `Select` · `NativeSelect`의 화살표 `right-2`와 `pr-7`, `DropdownMenu` 표시 `left-2`와 `pl-7`, `ArticleFilter` 검색 아이콘 `left-2.5`와 `pl-8`, `Editor` 자리 표시 문구 `left-3`, `GoToTop` · `MessageScroller` 버튼, `NavigationMenuContent`의 `left-0`과 가로 위치 보정. 아이콘과 패딩이 같은 물리 방향이라 RTL에서 겹치지는 않지만 거울 배치는 아닙니다.
-- 상태색 강조선: `Alert` · `Toaster` · `Markdown` 콜아웃과 인용 · `.sp-alert` · `.sp-toast`의 `border-l-4`(`border-left-width: 4px`). `Bubble` `system`만 `border-s-2`이고, 강조선 정책(미결)과 함께 정합니다.
-- 칩 · 배지 한쪽 여백: `ArticleFilter`의 `ACTIVE TAGS` `mr-1`과 태그 배지 `pr-1`, `Attachment` 제거 버튼 `-mr-0.5`.
+- 화면 쪽이 정해진 배치: `SheetContent`의 `side='left' | 'right'` 경계, 닫기 버튼 `absolute right-3`과 그 자리를 비우는 `pr-11`(`Dialog` · `Sheet` · `Drawer`), `Select` · `NativeSelect`의 화살표 `right-2`와 `pr-7`, `DropdownMenu` 표시 `left-2`와 `pl-7`, `ArticleFilter` 검색 아이콘 `left-2.5`와 `pl-8`, `Editor` 자리 표시 문구 `left-3`, `GoToTop` · `MessageScroller` 버튼, `NavigationMenuContent`의 `left-0`과 가로 위치 보정. 아이콘과 패딩이 같은 물리 방향이라 RTL에서 겹치지는 않지만 거울 배치는 아닙니다. (해소: `SheetContent` `side`와 `GoToTop`을 뺀 나머지는 아래 '후속 수정' 절에서 논리 방향으로 바꿈)
+- 상태색 강조선: `Alert` · `Toaster` · `Markdown` 콜아웃과 인용 · `.sp-alert` · `.sp-toast`의 `border-l-4`(`border-left-width: 4px`). `Bubble` `system`만 `border-s-2`이고, 강조선 정책(미결)과 함께 정합니다. (해소: 아래 '후속 수정' 절, 강조선은 시작 쪽)
+- 칩 · 배지 한쪽 여백: `ArticleFilter`의 `ACTIVE TAGS` `mr-1`과 태그 배지 `pr-1`, `Attachment` 제거 버튼 `-mr-0.5`. (해소: 아래 '후속 수정' 절)
 - `ScrollArea` 세로 막대의 투명 `border-l`(Radix가 RTL에서 막대를 왼쪽으로 옮김), 글자 정렬 `text-left` · `text-right`.
 - 쇼케이스 데모 조립 코드의 바 셀 한쪽 선 중 안내 문구가 물리 방향을 그대로 설명하는 문서의 데모(`apps/showcase/src/features/component-demo/*`의 `tooltip`, `dropdown-menu`, `sheet`, `collapsible`, `breadcrumb`, `marker`, `spinner`, `scrollbar-toc`, `hover-card`, `scroll-area`, `data-table`, `markdown`)와 예시 화면 · 사이트 셸의 같은 패턴(`console-shell.client.tsx` · `component-doc-shell.client.tsx`의 `md:hidden` 열기 버튼 `border-r`, `workspace-members-card.client.tsx` · `deployment-explorer.client.tsx`의 바 `pr-0 pl-3`, 랜딩 · 예시 목록의 `pr-0 pl-4`와 `border-l` 등). LTR 화면만 보여 주는 코드라 페이지 안 문구와 어긋나는 곳만 고쳤고, 나머지 일괄 변환은 `docs/ai/RULES.md` 4절 규칙 적용 범위를 정할 때 함께 합니다.
-- 끝으로 미는 자동 여백과 목록 들여쓰기(통합 단계 RTL 측정에서 확인): `CardAction`의 `ml-auto`, `DropdownMenuShortcut` · `MenubarShortcut`의 `ml-auto`, `DataTable` `align: 'right'` 열의 `ml-auto`, `Markdown` 체크 목록 항목의 `-ml-5`(목록 `pl-5`와 짝). `/components/card` 무대를 RTL로 뒤집으면 `CardAction`의 `bar-icon` 버튼이 머리글 끝이 아니라 제목 바로 옆(LTR 거울 위치 `64px` 대신 `261.5px`)에 놓입니다. 선 자체는 버튼의 시작 쪽에 있어 이중 선은 생기지 않습니다. 여백 · 들여쓰기는 이번 지적(구분선)의 패턴 밖이라 고치지 않았고, 남은 RTL 정책 결정과 함께 `ms-auto` · `-ms-5` + `ps-5`로 바꿀지 정합니다.
+- 끝으로 미는 자동 여백과 목록 들여쓰기(통합 단계 RTL 측정에서 확인): `CardAction`의 `ml-auto`, `DropdownMenuShortcut` · `MenubarShortcut`의 `ml-auto`, `DataTable` `align: 'right'` 열의 `ml-auto`, `Markdown` 체크 목록 항목의 `-ml-5`(목록 `pl-5`와 짝). `/components/card` 무대를 RTL로 뒤집으면 `CardAction`의 `bar-icon` 버튼이 머리글 끝이 아니라 제목 바로 옆(LTR 거울 위치 `64px` 대신 `261.5px`)에 놓입니다. 선 자체는 버튼의 시작 쪽에 있어 이중 선은 생기지 않습니다. 여백 · 들여쓰기는 이번 지적(구분선)의 패턴 밖이라 고치지 않았고, 남은 RTL 정책 결정과 함께 `ms-auto` · `-ms-5` + `ps-5`로 바꿀지 정합니다. (해소: 아래 '후속 수정' 절)
 
 ### 확인 (통합 단계, macOS Chromium)
 
@@ -92,7 +92,74 @@
 - 순수 CSS(`packages/css/dist/sharpning.css`, 고정 HTML): `.sp-tabs[data-variant='fitted'] > .sp-tab`, `.sp-segmented`(기본 · `flush`), `.sp-btn-group > .sp-btn`의 LTR 계산값(선 · 바깥 여백 · 모서리 반경 · 위치)이 `7560c24` CSS와 같고, RTL은 그 거울상이며 맞닿은 평행선 `0`건입니다. RTL `.sp-btn-group`의 둥근 모서리는 오른쪽 끝 첫 버튼의 위 · 아래 오른쪽과 왼쪽 끝 마지막 버튼의 위 · 아래 왼쪽에만 있습니다.
 - 측정 스크립트: `/private/tmp/claude-501/s/266993026106/scratchpad/fix5-integrate2/verify/checks.verify.ts`(임시 경로, 저장소 밖).
 
+## 후속 수정 (2026-12-05) — 정책 결정 1 · 2 적용: 패키지의 한쪽 밀기 · 들여쓰기 · 강조선 · 표면 안 배치
+
+`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`의 사용자 결정 1(한쪽으로 미는 여백 · 들여쓰기는 쓰기 방향을 따름)과 2(상태색 강조선은 시작 쪽, 표면 안 한쪽 배치는 거울 배치)를 `packages/shadcn`과 `packages/css`에 적용했습니다.
+
+### 증상
+
+- 위 '그대로 둔 물리 방향'의 끝으로 미는 자동 여백 · 목록 들여쓰기 · 칩 한쪽 여백 · 상태색 강조선 · 표면 안 한쪽 배치가 `dir='rtl'`에서도 LTR 과 같은 물리 쪽에 남았습니다. 예: `/components/card` 무대를 RTL로 뒤집으면 `CardAction` 버튼이 머리글 끝이 아니라 제목 바로 옆에 놓입니다(통합 단계 측정, LTR 거울 위치 `64px` 대신 `261.5px`). 닫기 버튼은 RTL 제목이 시작하는 오른쪽 위에, 경고 · 토스트 막대는 글이 끝나는 왼쪽에 놓입니다.
+- 같은 검색에서 `Table`의 기본 머리글 정렬 `text-left`가 RTL에서 셀 글자(시작 쪽 = 오른쪽)와 반대쪽에 섭니다.
+
+### 원인
+
+- 물리 방향 유틸리티(`ml-auto`, `pl-*` · `pr-*`, `-ml-*` · `-mr-*`, `left-*` · `right-*`, `border-l-*`, `text-left` · `text-right`)와 순수 CSS 물리 속성(`border-left-*`, `text-align: left`)은 쓰기 방향과 상관없이 같은 화면 쪽에 붙습니다.
+
+### 해결
+
+물리 방향을 논리 방향으로만 바꿨습니다. 위치는 Tailwind 4.2부터 권장하는 `inset-s-*` · `inset-e-*`를 씁니다(`start-*` · `end-*`는 4.2.0에서 폐기 예정). LTR 에서는 논리 속성이 같은 물리 속성으로 계산되고, Tailwind 4.3.5는 같은 층에서 논리 속성 유틸리티를 물리 속성 유틸리티보다 앞에 출력하므로(`inset-inline-end` 다음 `right`, `margin-inline-start` 다음 `margin-left`, `padding-inline-end` 다음 `padding-right`) 사용처의 물리 방향 덮어쓰기도 LTR 결과가 같습니다.
+
+| 대상                                                                                                   | 수정 전                                       | 수정 후                                                           |
+| ------------------------------------------------------------------------------------------------------ | --------------------------------------------- | ----------------------------------------------------------------- |
+| `CardAction`, `DropdownMenuShortcut`, `MenubarShortcut`                                                | `ml-auto`                                     | `ms-auto`                                                         |
+| `Markdown` 목록 · 체크 항목                                                                            | `pl-5` · `-ml-5`                              | `ps-5` · `-ms-5`                                                  |
+| `Trace` 깊이 들여쓰기                                                                                  | `style.paddingLeft`                           | `style.paddingInlineStart`                                        |
+| `ArticleFilter` `ACTIVE TAGS` · 태그 배지                                                              | `mr-1` · `pr-1`                               | `me-1` · `pe-1`                                                   |
+| `Attachment` 제거 버튼                                                                                 | `-mr-0.5`                                     | `-me-0.5`                                                         |
+| `Alert`, `Toaster`, `Markdown` 인용 · 콜아웃                                                           | `border-l-4`, `border-l-<색>`                 | `border-s-4`, `border-s-<색>`                                     |
+| `.sp-alert`, `.sp-toast`(변형 포함)                                                                    | `border-left-width` · `border-left-color`     | `border-inline-start-width` · `border-inline-start-color`         |
+| `Dialog` · `Sheet` 닫기 버튼과 헤더                                                                    | `right-3`, `...:pr-11`                        | `inset-e-3`, `...:pe-11`                                          |
+| `Drawer` 닫기 버튼과 헤더                                                                              | `right-3`, `pr-11 pb-3 pl-4`                  | `inset-e-3`, `ps-4 pe-11 pb-3`                                    |
+| `Toaster` 닫기 버튼과 토스트 패딩                                                                      | `right-2`, `pr-10`                            | `inset-e-2`, `pe-10`                                              |
+| `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem`                                                   | 표시 `left-2`, 행 `pr-2 pl-7`                 | 표시 `inset-s-2`, 행 `ps-7 pe-2`                                  |
+| `SelectItem`                                                                                           | 표시 `right-2`, 행 `pr-7 pl-2`                | 표시 `inset-e-2`, 행 `ps-2 pe-7`                                  |
+| `NativeSelect`                                                                                         | 화살표 `right-2`, `select` `pr-7 pl-2.5`      | 화살표 `inset-e-2`, `select` `ps-2.5 pe-7`                        |
+| `ArticleFilter` 검색                                                                                   | 아이콘 `left-2.5`, 입력 `pl-8`                | 아이콘 `inset-s-2.5`, 입력 `ps-8`                                 |
+| `Editor` 자리 표시 문구                                                                                | `left-3`                                      | `inset-s-3`                                                       |
+| `MessageScroller` 이동 버튼                                                                            | `right-3`                                     | `inset-e-3`                                                       |
+| `NavigationMenuContent`                                                                                | `left-0`, 가로 보정 `style.left`              | `inset-s-0`, `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준) |
+| `TableHead`, `AccordionTrigger`, `Combobox` · `Command` · `ArticleFilter` 옵션, `Questionnaire` 선택지 | `text-left`                                   | `text-start`                                                      |
+| `Chart` 값, `LogInfoList` 값, `Trace` `Duration`                                                       | `text-right`                                  | `text-end`                                                        |
+| `DataTable` `align: 'right'` 열                                                                        | 머리글 · 셀 `text-right`, 정렬 버튼 `ml-auto` | 머리글 · 셀 `text-end`, `ml-auto` 제거                            |
+| `.sp-table` 셀                                                                                         | `text-align: left`                            | `text-align: start`                                               |
+
+- `DataTable` 정렬 버튼의 `ml-auto`는 원래 효과가 없었습니다. 머리글 칸(`th`)은 플렉스 컨테이너가 아니고 버튼은 `inline-flex`(원자 인라인)라 `auto` 여백의 사용값이 `0`입니다. 열의 쪽은 `text-end`가 정하므로 논리 방향으로 옮기지 않고 지웠습니다.
+- `DataTable`의 `align: 'right'`는 결정 1의 대상('`DataTable` 오른쪽 정렬 열')이라 숫자 열 정렬(줄 끝 쪽)로 읽습니다. 이름은 그대로 두고 JSDoc 에 쪽을 적었습니다.
+- `NavigationMenuContent`의 가로 보정은 항목의 시작 쪽 끝에서 뷰포트 시작 쪽 끝까지의 거리(`anchorStart`, LTR `rect.left`, RTL `clientWidth - rect.right`)로 같은 식을 풀어 `inset-inline-start`에 넣습니다. LTR 값은 이전 `left`와 같습니다.
+
+### 그대로 둔 물리 방향(이번 결정 밖)
+
+- 사용처가 쪽을 고르는 API: `SheetContent` `side`의 경계 · 위치 · 애니메이션, `Toaster` `position`, `Tooltip` `side`, `Markdown` GFM 표 열 정렬(`:---` · `---:`, `ALIGN_CLASS`).
+- 뷰포트 고정 배치: `GoToTop`(`fixed right-4 bottom-4`). 같은 화면 고정 층의 `Toaster` `position`이 물리 방향이라 함께 둡니다. 쇼케이스 데모의 `right-auto left-4` 덮어쓰기도 그대로 맞습니다.
+- 방향이 고정된 내용: `CodeBlock` 줄 번호 `text-right`(`pre dir='ltr'` 안).
+- 방향 효과가 없는 것: `Questionnaire` `legend`의 `float-left`(플렉스 항목이라 `float`가 무시되고 범례 렌더링만 끔. `float: inline-start`는 `browserslist`의 Chrome 111~117이 지원하지 않음), `COARSE_POINTER_TOUCH_TARGET`의 `left-1/2` + `-translate-1/2` 가운데 맞춤.
+- 결정되지 않은 범주(아래 '남은 범위').
+
+### 확인 (이 단계, 정적)
+
+- LTR 동일성: 바뀐 줄마다 수정 전 · 후 클래스를 Tailwind 4.3.5(`@tailwindcss/node` `compile` + `optimize`, 쇼케이스 테마)로 컴파일하고, 규칙 순서대로 선언을 쌓아 LTR 물리 속성으로 풀어 비교했습니다. 71쌍 중 차이는 `DataTable` `ml-auto` 제거 1건(효과 없음)뿐이고, RTL 결과는 모든 쌍에서 LTR 거울상입니다. `tailwind-merge` 3.7.3을 거치는 조합(`Input` + `ps-8`, `Badge` + `pe-1`, `TableHead` + `text-end`)도 같습니다. 스크립트: `/private/tmp/claude-501/s/266993026106/scratchpad/rtl-package/ltr-identity.ts`(임시 경로, 저장소 밖).
+- 브라우저 측정(RTL 거울 위치, LTR 기준 이미지)은 통합 단계에서 합니다.
+
+### 남은 범위
+
+- 방향 아이콘 · 화살표 키 · 진행 방향: `Breadcrumb` 구분 `ChevronRight`, `Pagination` · `Carousel` · `Calendar` · `ImageLightbox`의 이전 · 다음 아이콘과 `ArrowLeft` · `ArrowRight` 처리, `ImageLightbox` 이전 · 다음 버튼 `left-3` · `right-3`, `InputOTP` · `ResizableSplit` 화살표 키, `Switch` 손잡이 `translate-x-4`. 아이콘 뒤집기와 키 매핑을 함께 정해야 해서 이번 결정(여백 · 강조선 · 표면 안 배치) 밖입니다.
+- 스크롤 막대: `ScrollArea` 세로 막대의 투명 `border-l`, `VirtualScroll` 자체 막대(`right-0`, 항상 표시일 때 `pr-3`)와 가로 막대 위치 계산(RTL 의 `scrollLeft`는 음수).
+- `Trace` 타임라인 막대 위치(`style.left`, 시간 축).
+- `Bubble` `system` 강조선 굵기(`2px`, 위치는 이미 시작 쪽).
+- `packages/native` `SpTabs`의 `borderRightWidth`(React Native 는 `borderEndWidth`가 있음).
+
 ## 적용 시점
 
 - 셀을 나누는 선과 한쪽 패딩은 논리 속성(`border-s` · `border-e`, `ps-*` · `pe-*`)으로 씁니다. 코드처럼 방향이 고정된 내용에는 `dir='ltr'`을 줍니다.
 - 순수 CSS도 같습니다: `border-inline-start` · `border-inline-end`, `margin-inline-*`, `padding-inline-*`, `border-start-start-radius` 등 논리 속성을 씁니다. 한 컴포넌트에서 결함을 고치면 같은 클래스 조합을 `packages` 전체에서 검색해 함께 고칩니다.
+- 한쪽으로 미는 여백(`ms-auto`), 들여쓰기(`ps-*` + `-ms-*`), 상태색 강조선(`border-s-4`), 표면 안 한쪽에 붙는 컨트롤과 그 자리를 비우는 패딩(`inset-s-*` · `inset-e-*` + `ps-*` · `pe-*`), 기본 글자 정렬(`text-start` · `text-end`)도 논리 속성으로 씁니다. 물리 방향은 사용처가 쪽을 고르는 API와 뷰포트 고정 배치에만 남깁니다.

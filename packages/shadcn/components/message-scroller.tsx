@@ -30,7 +30,7 @@ export const MessageScroller: FC<MessageScrollerProps> = ({ children, className 
                 type='button'
                 onClick={handleScrollBottom}
                 aria-label='최신 메시지로 이동'
-                className={`absolute right-3 bottom-3 inline-flex size-7 items-center justify-center rounded-[var(--sp-radius-control)] border border-border bg-popover text-foreground shadow-md transition-colors outline-none hover:bg-muted focus-visible:border-ring ${COARSE_POINTER_TOUCH_TARGET}`}>
+                className={`absolute inset-e-3 bottom-3 inline-flex size-7 items-center justify-center rounded-[var(--sp-radius-control)] border border-border bg-popover text-foreground shadow-md transition-colors outline-none hover:bg-muted focus-visible:border-ring ${COARSE_POINTER_TOUCH_TARGET}`}>
                 <ArrowDown className='size-3.5' />
             </button>
         </div>

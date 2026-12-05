@@ -58,7 +58,7 @@ export const SheetContent: FC<SheetContentProps> = ({
                     <RadixDialog.Close
                         data-slot='sheet-close'
                         aria-label='닫기'
-                        className={`absolute top-3 right-3 inline-flex size-6 items-center justify-center rounded-[var(--sp-radius-control)] text-muted-foreground hover:bg-muted hover:text-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
+                        className={`absolute inset-e-3 top-3 inline-flex size-6 items-center justify-center rounded-[var(--sp-radius-control)] text-muted-foreground hover:bg-muted hover:text-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
                         <X className='size-3.5' />
                     </RadixDialog.Close>
                 )}
@@ -70,7 +70,7 @@ export const SheetContent: FC<SheetContentProps> = ({
 export const SheetHeader: FC<ComponentProps<'div'>> = ({ className, ...props }) => (
     <div
         data-slot='sheet-header'
-        className={cn('flex flex-col gap-1 border-b border-border p-4 group-data-[has-close-button=true]/sheet-content:pr-11', className)}
+        className={cn('flex flex-col gap-1 border-b border-border p-4 group-data-[has-close-button=true]/sheet-content:pe-11', className)}
         {...props}
     />
 )

@@ -5,7 +5,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     description: [
         '`Select`가 선택 값과 열림 상태를 갖는 루트이고, `SelectTrigger`가 `32px`(`h-8`) 트리거 버튼, `SelectValue`가 트리거 안의 선택 문구(선택 전에는 `placeholder`)입니다. 선택 전에는 Radix가 트리거에 `data-placeholder`를 붙여 문구가 `text-muted-foreground`로 흐려지고, 트리거 오른쪽에는 `ChevronDown` 아이콘이 붙습니다.',
         '`SelectContent`는 포털에 그려지는 목록 표면입니다. 구조 반경 `0`, `1px` 테두리, `shadow-lg`, 최대 높이 `max-h-72`를 갖고, 기본 `position="popper"`에서는 표면 자체가 트리거 폭을 최소 폭으로 가져 열린 목록의 좌우 끝이 트리거와 맞습니다.',
-        '`SelectItem`은 `28px`(`h-7`) 높이의 `leading-none` 행이고, 선택된 항목 오른쪽에 `Check` 표시가 붙습니다. `SelectGroup`으로 항목을 묶고 `SelectLabel`(`text-2xs` 대문자 보조 문구)로 묶음 제목을, `SelectSeparator`(`1px` 선, 목록 좌우 끝까지)로 묶음 사이를 나눕니다.',
+        '`SelectItem`은 `28px`(`h-7`) 높이의 `leading-none` 행이고, 선택된 항목 끝 쪽(LTR 오른쪽 · RTL 왼쪽, `inset-e-2`)에 `Check` 표시가 붙습니다. `SelectGroup`으로 항목을 묶고 `SelectLabel`(`text-2xs` 대문자 보조 문구)로 묶음 제목을, `SelectSeparator`(`1px` 선, 목록 좌우 끝까지)로 묶음 사이를 나눕니다.',
         '`defaultValue`만 주면 비제어로 동작하고, `value`와 `onValueChange`를 주면 값을 직접 제어합니다. 루트의 `disabled`는 트리거를, `SelectItem`의 `disabled`는 그 항목을 막습니다(`opacity-40`). 루트에 `name`을 주면 폼 값으로 제출됩니다. `SelectTrigger`에 `aria-invalid`를 주면 테두리가 `border-destructive`로 바뀌고, 포커스되면 `ring` 색 테두리가 우선합니다.',
     ],
     usageNotes: [

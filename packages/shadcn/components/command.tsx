@@ -108,7 +108,7 @@ export const Command: FC<CommandProps> = ({ items, placeholder = '명령어 또�
                                             onMouseEnter={() => setActiveIndex(itemIndex)}
                                             onClick={item.onSelect}
                                             className={cn(
-                                                'flex h-7 w-full items-center justify-between rounded-[var(--sp-radius-control)] px-2 text-left text-xs leading-none transition-colors',
+                                                'flex h-7 w-full items-center justify-between rounded-[var(--sp-radius-control)] px-2 text-start text-xs leading-none transition-colors',
                                                 isFocused ? 'bg-muted text-foreground' : 'hover:bg-muted',
                                             )}>
                                             <span>{item.label}</span>

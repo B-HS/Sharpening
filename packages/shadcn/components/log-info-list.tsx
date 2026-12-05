@@ -37,13 +37,13 @@ export const LogInfoList: FC<LogInfoListProps> = ({ items, className }) => (
                             target={isExternal ? '_blank' : undefined}
                             rel={isExternal ? 'noopener noreferrer' : undefined}
                             className={cn(
-                                'truncate text-right text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground tabular-nums',
+                                'truncate text-end text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground tabular-nums',
                                 item.isMono && 'font-mono text-2xs',
                             )}>
                             {item.value}
                         </a>
                     ) : (
-                        <span className={cn('truncate text-right text-foreground tabular-nums', item.isMono && 'font-mono text-2xs')}>
+                        <span className={cn('truncate text-end text-foreground tabular-nums', item.isMono && 'font-mono text-2xs')}>
                             {item.value}
                         </span>
                     )}

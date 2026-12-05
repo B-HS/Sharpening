@@ -173,7 +173,7 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                                         <button
                                             type='button'
                                             onClick={handleCreateTag}
-                                            className='flex h-7 w-full items-center gap-2 rounded-[var(--sp-radius-control)] px-2 text-left text-xs leading-none text-signal transition-colors hover:bg-muted [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0'>
+                                            className='flex h-7 w-full items-center gap-2 rounded-[var(--sp-radius-control)] px-2 text-start text-xs leading-none text-signal transition-colors hover:bg-muted [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0'>
                                             <Plus />
                                             <span>&quot;{tagQuery.trim()}&quot; 태그 추가</span>
                                         </button>
@@ -188,7 +188,7 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                                                     key={tag.id}
                                                     type='button'
                                                     onClick={() => handleToggleTag(tag.id)}
-                                                    className='flex h-7 w-full items-center justify-between gap-2 rounded-[var(--sp-radius-control)] px-2 text-left text-xs leading-none text-foreground transition-colors hover:bg-muted [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0'>
+                                                    className='flex h-7 w-full items-center justify-between gap-2 rounded-[var(--sp-radius-control)] px-2 text-start text-xs leading-none text-foreground transition-colors hover:bg-muted [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0'>
                                                     <span>#{tag.label}</span>
                                                     <Check className={isChecked ? 'opacity-100' : 'opacity-0'} />
                                                 </button>
@@ -203,7 +203,7 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                     <form role='search' onSubmit={handleSearchSubmit} className='flex flex-1 items-center gap-1.5 lg:flex-initial'>
                         <div className='relative flex-1 lg:w-48'>
                             <Search
-                                className='pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground'
+                                className='pointer-events-none absolute inset-s-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground'
                                 aria-hidden='true'
                             />
                             <Input
@@ -211,7 +211,7 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                                 onChange={(event) => onKeywordChange?.(event.target.value)}
                                 placeholder='제목·태그 검색...'
                                 aria-label='게시글 검색'
-                                className='pl-8'
+                                className='ps-8'
                             />
                         </div>
                         <Button type='submit' variant='outline' size='default'>
@@ -223,9 +223,9 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
 
             {selectedTags.length > 0 && (
                 <div className='flex flex-wrap items-center gap-1.5 bg-muted/20 px-3 py-2 pointer-coarse:gap-y-6'>
-                    <span className='sp-eyebrow mr-1'>ACTIVE TAGS</span>
+                    <span className='sp-eyebrow me-1'>ACTIVE TAGS</span>
                     {selectedTags.map((tag) => (
-                        <Badge key={tag.id} variant='secondary' className='gap-1 pr-1'>
+                        <Badge key={tag.id} variant='secondary' className='gap-1 pe-1'>
                             <span>#{tag.label}</span>
                             <button
                                 type='button'

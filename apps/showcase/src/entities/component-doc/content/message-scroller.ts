@@ -1,10 +1,10 @@
 import type { ComponentDocContent } from '@entities/component-doc/component-doc.type'
 
 export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
-    summary: '대화 목록을 세로로 스크롤하고 우하단 버튼으로 맨 아래 메시지까지 이동하는 영역입니다.',
+    summary: '대화 목록을 세로로 스크롤하고 끝 쪽 아래 모서리 버튼으로 맨 아래 메시지까지 이동하는 영역입니다.',
     description: [
         '`MessageScroller`는 `relative flex min-h-0 flex-1 flex-col` 루트 안에 내부 스크롤 영역과 최신 메시지 이동 버튼을 둔 컴포넌트입니다. 스크롤 영역은 `overflow-y-auto`이고 자식 사이 간격은 `gap-3`, 안쪽 여백은 `p-3 pb-13`입니다.',
-        '이동 버튼은 우하단(`right-3 bottom-3`)에 떠 있는 `28px` 아이콘 버튼이며, 누르면 스크롤 영역을 맨 아래까지 부드럽게(`smooth`) 스크롤합니다. 이 버튼은 포털 오버레이 밖에서 그림자(`shadow-md`)를 가질 수 있는 예외 요소입니다.',
+        '이동 버튼은 끝 쪽 아래(`inset-e-3 bottom-3`, LTR 오른쪽 아래 · RTL 왼쪽 아래)에 떠 있는 `28px` 아이콘 버튼이며, 누르면 스크롤 영역을 맨 아래까지 부드럽게(`smooth`) 스크롤합니다. 이 버튼은 포털 오버레이 밖에서 그림자(`shadow-md`)를 가질 수 있는 예외 요소입니다.',
         '아래 여백 `52px`(`pb-13`)는 버튼 오프셋 `12px`, 버튼 `28px`, 간격 `12px`의 합입니다. 끝까지 스크롤하면 마지막 내용이 버튼 위 `12px`에서 끝나고, 스크롤 도중에는 내용이 버튼 아래를 지나갑니다.',
         "`flex-1`과 `min-h-0`만 있고 높이를 정하지 않으므로 높이가 정해진 flex 컬럼 부모 안에 놓아야 스크롤이 생깁니다. 클라이언트 훅(`useRef`)을 쓰는 `'use client'` 모듈입니다.",
     ],

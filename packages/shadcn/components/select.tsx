@@ -71,12 +71,12 @@ export const SelectItem: FC<SelectItemProps> = ({ className, children, ...props 
     <RadixSelect.Item
         data-slot='select-item'
         className={cn(
-            'relative flex h-7 w-full cursor-default items-center rounded-[var(--sp-radius-control)] pr-7 pl-2 text-xs leading-none outline-none select-none focus:bg-muted focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
+            'relative flex h-7 w-full cursor-default items-center rounded-[var(--sp-radius-control)] ps-2 pe-7 text-xs leading-none outline-none select-none focus:bg-muted focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
             className,
         )}
         {...props}>
         <RadixSelect.ItemText>{children}</RadixSelect.ItemText>
-        <span className='absolute right-2 flex size-3.5 items-center justify-center'>
+        <span className='absolute inset-e-2 flex size-3.5 items-center justify-center'>
             <RadixSelect.ItemIndicator>
                 <Check className='size-3' />
             </RadixSelect.ItemIndicator>

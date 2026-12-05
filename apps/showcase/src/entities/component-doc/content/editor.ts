@@ -31,7 +31,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             onChange: '입력 · 서식 적용 · 실행 취소 등으로 원문이 바뀔 때마다 새 원문으로 호출됩니다.',
             onUploadImage:
                 '고른 이미지 파일을 올리고 본문에 넣을 주소를 돌려주는 비동기 함수로, 없으면 임시 `blob:` 주소를 쓰고 실패하면 오류 토스트를 띄웁니다.',
-            placeholder: '원문이 비어 있을 때 편집 영역 왼쪽 위에 흐리게 보이는 안내 문구입니다.',
+            placeholder: '원문이 비어 있을 때 편집 영역 시작 쪽 위(LTR 왼쪽 · RTL 오른쪽, `inset-s-3 top-3`)에 흐리게 보이는 안내 문구입니다.',
             defaultViewMode: '처음 열릴 때의 보기 모드로, `write`는 편집만, `split`은 편집과 미리보기 분할, `preview`는 미리보기만 보여 줍니다.',
             className: '루트(`data-slot="editor"`)에 더할 클래스로, 테두리 제거(`border-0`)나 바깥 배치를 정할 때 씁니다.',
             minHeightClassName: '편집 영역과 미리보기 영역에 함께 적용할 최소 높이 클래스입니다.',

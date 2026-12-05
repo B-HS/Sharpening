@@ -497,8 +497,8 @@
         gap: 4px;
         padding: 10px 12px;
         border: 1px solid var(--sp-border);
-        border-left-width: 4px;
-        border-left-color: var(--sp-primary);
+        border-inline-start-width: 4px;
+        border-inline-start-color: var(--sp-primary);
         border-radius: var(--sp-radius-control);
         background: var(--sp-popover);
         color: var(--sp-popover-foreground);
@@ -512,8 +512,8 @@
         gap: 10px;
         padding: 10px 12px;
         border: 1px solid var(--sp-border);
-        border-left-width: 4px;
-        border-left-color: var(--sp-primary);
+        border-inline-start-width: 4px;
+        border-inline-start-color: var(--sp-primary);
         border-radius: var(--sp-radius-control);
         background: var(--sp-popover);
         color: var(--sp-popover-foreground);
@@ -522,22 +522,22 @@
 
     .sp-alert[data-variant='destructive'],
     .sp-toast[data-variant='destructive'] {
-        border-left-color: var(--sp-destructive);
+        border-inline-start-color: var(--sp-destructive);
     }
 
     .sp-alert[data-variant='warning'],
     .sp-toast[data-variant='warning'] {
-        border-left-color: var(--sp-warning);
+        border-inline-start-color: var(--sp-warning);
     }
 
     .sp-alert[data-variant='success'],
     .sp-toast[data-variant='success'] {
-        border-left-color: var(--sp-success);
+        border-inline-start-color: var(--sp-success);
     }
 
     .sp-alert[data-variant='info'],
     .sp-toast[data-variant='info'] {
-        border-left-color: var(--sp-ring);
+        border-inline-start-color: var(--sp-ring);
     }
 
     .sp-table-wrap {
@@ -556,7 +556,7 @@
     .sp-table th,
     .sp-table td {
         padding: 8px 12px;
-        text-align: left;
+        text-align: start;
         border-bottom: 1px solid var(--sp-border);
     }
 

@@ -39,7 +39,7 @@ export const Trace: FC<TraceProps> = ({ spans, totalDurationMs, className }) => 
                 <span className='tabular-nums'>
                     Timeline <span className='normal-case'>({safeTotal}ms)</span>
                 </span>
-                <span className='text-right'>Duration</span>
+                <span className='text-end'>Duration</span>
             </div>
             {spans.map((span) => {
                 const leftPercent = Math.min(100, (span.startMs / safeTotal) * 100)
@@ -49,7 +49,7 @@ export const Trace: FC<TraceProps> = ({ spans, totalDurationMs, className }) => 
                     <div
                         key={span.id}
                         className='grid h-8 grid-cols-[minmax(140px,1.2fr)_1fr_64px] items-center gap-2 border-b border-border px-3 text-2xs leading-4 last:border-b-0 hover:bg-muted/40'>
-                        <div className='flex min-w-0 items-center gap-1.5' style={{ paddingLeft: `${(span.depth ?? 0) * 12}px` }}>
+                        <div className='flex min-w-0 items-center gap-1.5' style={{ paddingInlineStart: `${(span.depth ?? 0) * 12}px` }}>
                             <span className={cn('size-1.5 shrink-0', DOT_CLASS[span.status])} aria-hidden='true' />
                             <span className='min-w-0 truncate font-medium text-foreground'>{span.name}</span>
                             <span className='shrink-0 font-mono text-3xs text-muted-foreground'>{span.service}</span>
@@ -60,7 +60,7 @@ export const Trace: FC<TraceProps> = ({ spans, totalDurationMs, className }) => 
                                 style={{ left: `${leftPercent}%`, width: `${widthPercent}%` }}
                             />
                         </div>
-                        <span className='text-right font-mono text-2xs text-foreground tabular-nums'>{span.durationMs}ms</span>
+                        <span className='text-end font-mono text-2xs text-foreground tabular-nums'>{span.durationMs}ms</span>
                     </div>
                 )
             })}

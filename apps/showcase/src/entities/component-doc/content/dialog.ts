@@ -4,9 +4,9 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     summary: '현재 화면 위에 모달 표면을 띄워 입력이나 확인을 받는 대화상자입니다.',
     description: [
         'Radix `Dialog`를 감싼 합성 컴포넌트입니다. `Dialog`가 열림 상태를 갖고, `DialogTrigger`가 열며, `DialogContent`가 포털 · 배경(overlay) · 표면을 그립니다.',
-        '표면에는 바깥 패딩이 없습니다. `DialogHeader`(`p-4`, 아래 선, 기본 닫기 버튼이 있으면 오른쪽 `pr-11`로 `44px`를 비워 긴 제목이 버튼 아래로 들어가지 않음)와 `DialogFooter`(`p-3`, 위 선, 옅은 배경)가 각자 패딩을 가지므로 구분선이 표면 좌우 끝까지 닿습니다. 본문 영역에는 직접 `p-4`를 줍니다.',
+        '표면에는 바깥 패딩이 없습니다. `DialogHeader`(`p-4`, 아래 선, 기본 닫기 버튼이 있으면 줄 끝 쪽 `pe-11`로 `44px`를 비워 긴 제목이 버튼 아래로 들어가지 않음)와 `DialogFooter`(`p-3`, 위 선, 옅은 배경)가 각자 패딩을 가지므로 구분선이 표면 좌우 끝까지 닿습니다. 본문 영역에는 직접 `p-4`를 줍니다.',
         '표면 폭은 `max-w-md`이고 자동 여백(`fixed inset-0 m-auto h-fit`)으로 화면 가운데에 놓여 `1px` 테두리와 글자가 반 픽셀 위치에서 번지지 않습니다. 높이는 `100dvh - 2rem`을 넘지 않고, 좌우에 `16px` 이상 여백이 남습니다.',
-        '`DialogContent`는 표면 오른쪽 위에 `24px` 기본 닫기 버튼(`aria-label="닫기"`)을 그립니다. 굵은 포인터에서는 이 버튼의 터치 영역이 `44px`로 넓어집니다.',
+        '`DialogContent`는 표면 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 위에 `24px` 기본 닫기 버튼(`aria-label="닫기"`)을 그립니다. 굵은 포인터에서는 이 버튼의 터치 영역이 `44px`로 넓어집니다.',
     ],
     usageNotes: [
         '폼을 담을 때는 `DialogContent` 바로 안에 `<form>`을 두고 그 안에 `DialogHeader`, 본문, `DialogFooter`를 차례로 놓습니다. 실행 버튼은 `type="submit"`으로 둡니다.',
@@ -21,7 +21,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     ],
     props: {
         DialogContent: {
-            hasCloseButton: '`false`이면 표면 오른쪽 위의 기본 닫기 버튼을 그리지 않습니다. 헤더에 직접 닫기 셀을 둘 때 끕니다.',
+            hasCloseButton: '`false`이면 표면 끝 쪽 위의 기본 닫기 버튼을 그리지 않습니다. 헤더에 직접 닫기 셀을 둘 때 끕니다.',
         },
     },
 }

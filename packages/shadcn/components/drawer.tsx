@@ -91,7 +91,7 @@ export const DrawerContent: FC<ComponentProps<typeof RadixDialog.Content>> = ({
                     ref={closeButtonRef}
                     data-slot='drawer-close'
                     aria-label='닫기'
-                    className={`absolute top-3 right-3 inline-flex size-6 items-center justify-center rounded-[var(--sp-radius-control)] text-muted-foreground hover:bg-muted hover:text-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
+                    className={`absolute inset-e-3 top-3 inline-flex size-6 items-center justify-center rounded-[var(--sp-radius-control)] text-muted-foreground hover:bg-muted hover:text-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
                     <X className='size-3.5' />
                 </RadixDialog.Close>
             </RadixDialog.Content>
@@ -100,7 +100,7 @@ export const DrawerContent: FC<ComponentProps<typeof RadixDialog.Content>> = ({
 }
 
 export const DrawerHeader: FC<ComponentProps<'div'>> = ({ className, ...props }) => (
-    <div data-slot='drawer-header' className={cn('flex flex-col gap-1 border-b border-border pr-11 pb-3 pl-4', className)} {...props} />
+    <div data-slot='drawer-header' className={cn('flex flex-col gap-1 border-b border-border ps-4 pe-11 pb-3', className)} {...props} />
 )
 
 export const DrawerTitle: FC<ComponentProps<typeof RadixDialog.Title>> = ({ className, ...props }) => (

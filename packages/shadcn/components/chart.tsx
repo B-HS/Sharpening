@@ -39,7 +39,7 @@ export const Chart: FC<ChartProps> = ({ data, unit = '', ariaLabel, className })
                         <div className='h-3 w-full bg-muted'>
                             <div className={cn('h-full transition-[width] duration-240 ease-standard', barClass)} style={{ width: `${percent}%` }} />
                         </div>
-                        <span className={cn('text-right font-mono font-medium', item.value === 0 ? 'text-muted-foreground' : 'text-foreground')}>
+                        <span className={cn('text-end font-mono font-medium', item.value === 0 ? 'text-muted-foreground' : 'text-foreground')}>
                             {item.value.toLocaleString('ko-KR')}
                             {unit}
                         </span>

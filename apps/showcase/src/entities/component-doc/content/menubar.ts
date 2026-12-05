@@ -6,7 +6,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         'Radix `Menubar`를 감싼 합성입니다. `Menubar`가 바, `MenubarMenu`가 메뉴 하나, `MenubarTrigger`가 바의 셀, `MenubarContent`가 포털로 뜨는 메뉴 표면이고, `MenubarItem` · `MenubarSeparator` · `MenubarShortcut`이 메뉴 안을 채웁니다.',
         '`Menubar`는 `36px`(`h-9`) `bg-card` 바로, 좌우 패딩과 간격 없이 아래 `1px` 선(`border-b`)만 가집니다. `MenubarTrigger`는 바 높이를 채우는 셀이고 줄 끝 쪽 `1px` 선(`border-e`)으로 이웃과 나뉘며, 메뉴가 열린 동안 `bg-muted`로 표시됩니다.',
         '`MenubarContent`는 트리거 아래 `4px`(`sideOffset`)에 뜨는 최소 `176px` 폭의 표면입니다. 반경은 `0`이고 포털 오버레이라 `shadow-lg`를 가집니다. `MenubarItem`은 `28px`(`h-7`) 고정 행이며 `disabled`이면 `40%` 불투명도로 흐려집니다.',
-        '`MenubarShortcut`은 행 오른쪽 끝(`ml-auto`)에 단축키를 `font-mono`로 표시하는 문구입니다. 키 입력을 처리하지 않으므로 실제 단축키 동작은 사용처가 따로 연결합니다.',
+        '`MenubarShortcut`은 행 끝(`ms-auto`)에 단축키를 `font-mono`로 표시하는 문구입니다. 키 입력을 처리하지 않으므로 실제 단축키 동작은 사용처가 따로 연결합니다.',
     ],
     usageNotes: [
         '`Menubar`는 줄 끝 쪽에 빈 트랙이 이어지는 오픈형 바라 마지막 트리거도 `border-e`를 유지해 셀 끝을 닫습니다.',

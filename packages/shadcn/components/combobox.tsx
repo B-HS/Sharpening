@@ -139,7 +139,7 @@ export const Combobox: FC<ComboboxProps> = ({
                                     onMouseEnter={() => setActiveIndex(index)}
                                     onClick={() => handleSelectOption(option.value)}
                                     className={cn(
-                                        'flex h-7 w-full items-center justify-between rounded-[var(--sp-radius-control)] px-2 text-left text-xs leading-none transition-colors [&_svg]:block [&_svg]:shrink-0',
+                                        'flex h-7 w-full items-center justify-between rounded-[var(--sp-radius-control)] px-2 text-start text-xs leading-none transition-colors [&_svg]:block [&_svg]:shrink-0',
                                         isHighlighted ? 'bg-muted text-foreground' : 'hover:bg-muted',
                                     )}>
                                     <span className='truncate leading-normal'>{option.label}</span>

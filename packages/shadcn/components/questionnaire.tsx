@@ -31,7 +31,7 @@ export const Questionnaire: FC<QuestionnaireProps> = ({ question, options, value
                         aria-pressed={isSelected}
                         onClick={() => onChange(option.value)}
                         className={cn(
-                            'flex min-h-8 items-center justify-between gap-2 rounded-[var(--sp-radius-control)] border px-2.5 py-1.5 text-left text-xs leading-none transition-colors outline-none focus-visible:border-ring',
+                            'flex min-h-8 items-center justify-between gap-2 rounded-[var(--sp-radius-control)] border px-2.5 py-1.5 text-start text-xs leading-none transition-colors outline-none focus-visible:border-ring',
                             isSelected
                                 ? 'border-border bg-foreground text-background'
                                 : 'border-border bg-transparent text-foreground hover:bg-muted/60',

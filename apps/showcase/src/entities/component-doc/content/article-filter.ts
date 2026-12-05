@@ -3,10 +3,10 @@ import type { ComponentDocContent } from '@entities/component-doc/component-doc.
 export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     summary: '카테고리 셀 스트립, 다중 태그 콤보박스, 검색 입력을 한 바에 묶은 아티클 목록 필터입니다.',
     description: [
-        '왼쪽은 가로 `VirtualScroll` 안의 카테고리 셀 스트립(`nav`, 높이 `36px`)으로, 맨 앞 `전체` 셀과 `categories` 셀이 오른쪽 `1px` 선으로만 나뉘어 이어집니다. 선택된 셀은 반전 채움(`bg-foreground text-background`)이고, `count`가 있으면 라벨 옆에 `tabular-nums` 숫자로 표시되고, 선택되지 않은 셀의 `0`은 `text-muted-foreground`로 흐리게 고정됩니다. 셀이 넘치면 드래그 스와이프와 휠로 가로 스크롤됩니다.',
+        '왼쪽은 가로 `VirtualScroll` 안의 카테고리 셀 스트립(`nav`, 높이 `36px`)으로, 맨 앞 `전체` 셀과 `categories` 셀이 줄 끝 쪽 `1px` 선(`border-e`)으로만 나뉘어 이어집니다. 선택된 셀은 반전 채움(`bg-foreground text-background`)이고, `count`가 있으면 라벨 옆에 `tabular-nums` 숫자로 표시되고, 선택되지 않은 셀의 `0`은 `text-muted-foreground`로 흐리게 고정됩니다. 셀이 넘치면 드래그 스와이프와 휠로 가로 스크롤됩니다.',
         '오른쪽은 태그 필터와 검색 폼입니다. `tags`가 있으면 `Popover` 콤보박스 트리거가 나타나고, 안에서 태그를 검색해 여러 개 고르거나, 일치하는 태그가 없을 때 `onCreateTag`로 새 태그를 만들 수 있습니다. 검색 폼은 `Input`과 `검색` 버튼을 같은 `32px` 높이로 맞추고, 제출하면 `onSearch`를 호출합니다.',
         '선택된 태그가 있으면 바 아래에 `ACTIVE TAGS` 줄이 생기고, 태그마다 제거 버튼이 붙은 `Badge`로 표시됩니다.',
-        '`lg` 이상에서는 카테고리 스트립과 태그 · 검색 영역이 한 행에 놓이고 사이를 왼쪽 선 하나로 나눕니다. 그 아래에서는 두 영역이 간격 없이 위아래로 쌓이고 태그 · 검색 영역의 위쪽 선이 카테고리 스트립 바로 아래에 붙습니다. 태그 팝오버는 오른쪽 끝 정렬(`align="end"`, 폭 `256px`)이고 화면 가장자리에서 `8px` 안쪽으로 밀려 들어옵니다.',
+        '`lg` 이상에서는 카테고리 스트립과 태그 · 검색 영역이 한 행에 놓이고 사이를 시작 쪽 선(`border-s`) 하나로 나눕니다. 그 아래에서는 두 영역이 간격 없이 위아래로 쌓이고 태그 · 검색 영역의 위쪽 선이 카테고리 스트립 바로 아래에 붙습니다. 태그 팝오버는 오른쪽 끝 정렬(`align="end"`, 폭 `256px`)이고 화면 가장자리에서 `8px` 안쪽으로 밀려 들어옵니다.',
         '선택 상태와 검색어는 모두 상위가 소유하는 제어 컴포넌트입니다. 태그 팝오버의 열림 상태와 태그 검색어만 내부 상태입니다.',
     ],
     usageNotes: [

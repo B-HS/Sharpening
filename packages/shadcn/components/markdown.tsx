@@ -24,11 +24,11 @@ const HEADING_CLASS = {
 } as const
 
 const CALLOUT_STYLE: Record<MarkdownCalloutTone, { label: string; borderClass: string }> = {
-    note: { label: 'NOTE', borderClass: 'border-l-ring' },
-    tip: { label: 'TIP', borderClass: 'border-l-success' },
-    important: { label: 'IMPORTANT', borderClass: 'border-l-signal' },
-    warning: { label: 'WARNING', borderClass: 'border-l-warning' },
-    caution: { label: 'CAUTION', borderClass: 'border-l-destructive' },
+    note: { label: 'NOTE', borderClass: 'border-s-ring' },
+    tip: { label: 'TIP', borderClass: 'border-s-success' },
+    important: { label: 'IMPORTANT', borderClass: 'border-s-signal' },
+    warning: { label: 'WARNING', borderClass: 'border-s-warning' },
+    caution: { label: 'CAUTION', borderClass: 'border-s-destructive' },
 }
 
 const CHECKLIST_STATE_LABEL = {
@@ -198,8 +198,8 @@ export const Markdown: FC<MarkdownProps> = ({ content, hasHardBreaks = true, cla
                         <blockquote
                             key={blockKey}
                             className={cn(
-                                'flex flex-col gap-1 border border-border border-l-4 bg-muted/30 px-3.5 py-2.5 text-xs text-muted-foreground',
-                                callout ? callout.borderClass : 'border-l-border',
+                                'flex flex-col gap-1 border border-border border-s-4 bg-muted/30 px-3.5 py-2.5 text-xs text-muted-foreground',
+                                callout ? callout.borderClass : 'border-s-border',
                             )}>
                             {callout && <span className='font-mono text-3xs font-semibold tracking-[0.1em] text-foreground'>{callout.label}</span>}
                             {block.lines.map((line, lineIndex) => (
@@ -216,11 +216,11 @@ export const Markdown: FC<MarkdownProps> = ({ content, hasHardBreaks = true, cla
                     return (
                         <ListTag
                             key={blockKey}
-                            className={cn('flex flex-col gap-1.5 pl-5 text-sm leading-relaxed', block.isOrdered ? 'list-decimal' : 'list-disc')}>
+                            className={cn('flex flex-col gap-1.5 ps-5 text-sm leading-relaxed', block.isOrdered ? 'list-decimal' : 'list-disc')}>
                             {block.items.map((item, itemIndex) => {
                                 if (typeof item.isChecked === 'boolean') {
                                     return (
-                                        <li key={`${blockKey}-li-${itemIndex}`} className='-ml-5 flex list-none items-center gap-2'>
+                                        <li key={`${blockKey}-li-${itemIndex}`} className='-ms-5 flex list-none items-center gap-2'>
                                             <span
                                                 aria-hidden='true'
                                                 className={cn(

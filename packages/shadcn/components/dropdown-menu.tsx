@@ -55,11 +55,11 @@ export const DropdownMenuCheckboxItem: FC<ComponentProps<typeof RadixDropdownMen
         data-slot='dropdown-menu-checkbox-item'
         checked={checked}
         className={cn(
-            'relative flex h-7 cursor-default items-center gap-2 rounded-[var(--sp-radius-control)] pr-2 pl-7 text-xs leading-none outline-none select-none focus:bg-muted focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
+            'relative flex h-7 cursor-default items-center gap-2 rounded-[var(--sp-radius-control)] ps-7 pe-2 text-xs leading-none outline-none select-none focus:bg-muted focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
             className,
         )}
         {...props}>
-        <span className='absolute left-2 flex size-3.5 items-center justify-center'>
+        <span className='absolute inset-s-2 flex size-3.5 items-center justify-center'>
             <RadixDropdownMenu.ItemIndicator>
                 <Check className='size-3' />
             </RadixDropdownMenu.ItemIndicator>
@@ -76,11 +76,11 @@ export const DropdownMenuRadioItem: FC<ComponentProps<typeof RadixDropdownMenu.R
     <RadixDropdownMenu.RadioItem
         data-slot='dropdown-menu-radio-item'
         className={cn(
-            'relative flex h-7 cursor-default items-center gap-2 rounded-[var(--sp-radius-control)] pr-2 pl-7 text-xs leading-none outline-none select-none focus:bg-muted focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
+            'relative flex h-7 cursor-default items-center gap-2 rounded-[var(--sp-radius-control)] ps-7 pe-2 text-xs leading-none outline-none select-none focus:bg-muted focus:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
             className,
         )}
         {...props}>
-        <span className='absolute left-2 flex size-3.5 items-center justify-center'>
+        <span className='absolute inset-s-2 flex size-3.5 items-center justify-center'>
             <RadixDropdownMenu.ItemIndicator>
                 <Square className='size-2 fill-current' />
             </RadixDropdownMenu.ItemIndicator>
@@ -104,7 +104,7 @@ export const DropdownMenuLabel: FC<ComponentProps<typeof RadixDropdownMenu.Label
 export const DropdownMenuShortcut: FC<ComponentProps<'span'>> = ({ className, ...props }) => (
     <span
         data-slot='dropdown-menu-shortcut'
-        className={cn('ml-auto font-mono text-3xs tracking-widest text-muted-foreground', className)}
+        className={cn('ms-auto font-mono text-3xs tracking-widest text-muted-foreground', className)}
         {...props}
     />
 )

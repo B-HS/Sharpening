@@ -4,8 +4,8 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     summary: '버튼으로 여는 동작 · 선택 메뉴로, 일반 항목 · 체크 항목 · 라디오 항목 · 라벨 · 구분선 · 단축키 표시를 지원합니다.',
     description: [
         'Radix `DropdownMenu`를 감싼 합성 컴포넌트입니다. `DropdownMenu`가 열림 상태를 갖고, `DropdownMenuTrigger`가 메뉴를 열며, `DropdownMenuContent`가 포털 안에 표면을 그립니다. 표면은 최소 폭 `176px`(`min-w-44`), `p-1`, `1px` `border-border` 테두리, 구조 반경(`rounded-none`), 포털 오버레이용 그림자(`shadow-lg`)를 가지고 트리거에서 `4px` 떨어져 놓입니다.',
-        '행은 `DropdownMenuItem`(일반 동작), `DropdownMenuCheckboxItem`(켜고 끄는 선택, `Check` 표시), `DropdownMenuRadioGroup` 안의 `DropdownMenuRadioItem`(하나만 고르는 선택, 채운 사각 표시)입니다. 모든 행은 `h-7`(`28px`) `items-center leading-none`으로 높이가 같고, 체크 · 라디오 행은 왼쪽 `28px`(`pl-7`)에 선택 표시 자리를 둡니다.',
-        '`DropdownMenuLabel`은 `text-2xs` 대문자 보조 글자색 묶음 제목, `DropdownMenuSeparator`는 표면 좌우 끝까지 닿는 `1px` 선, `DropdownMenuGroup`은 항목 묶음입니다. `DropdownMenuShortcut`은 행 오른쪽 끝(`ml-auto`)에 고정폭 글꼴로 단축키를 표시합니다.',
+        '행은 `DropdownMenuItem`(일반 동작), `DropdownMenuCheckboxItem`(켜고 끄는 선택, `Check` 표시), `DropdownMenuRadioGroup` 안의 `DropdownMenuRadioItem`(하나만 고르는 선택, 채운 사각 표시)입니다. 모든 행은 `h-7`(`28px`) `items-center leading-none`으로 높이가 같고, 체크 · 라디오 행은 시작 쪽(LTR 왼쪽 · RTL 오른쪽) `28px`(`ps-7`)에 선택 표시 자리(`inset-s-2`)를 둡니다.',
+        '`DropdownMenuLabel`은 `text-2xs` 대문자 보조 글자색 묶음 제목, `DropdownMenuSeparator`는 표면 좌우 끝까지 닿는 `1px` 선, `DropdownMenuGroup`은 항목 묶음입니다. `DropdownMenuShortcut`은 행 끝(`ms-auto`)에 고정폭 글꼴로 단축키를 표시합니다.',
         '`DropdownMenuItem` 안의 아이콘은 `14px`로 맞춰집니다. `disabled` 행은 `opacity-40`으로 흐려지고 포인터를 받지 않습니다.',
     ],
     usageNotes: [

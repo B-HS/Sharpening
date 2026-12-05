@@ -12,6 +12,7 @@
 
 - 둘 다 순수 Server Component입니다.
 - 격자 배치 시 부모 `grid gap-px bg-border` + 자식 `Card className='border-0'`, 행 목록은 `Item`을 사용합니다.
+- `CardAction`은 `ms-auto`로 `flex-row` 머리글의 끝 쪽(LTR 오른쪽 · RTL 왼쪽)에 붙습니다.
 
 ## 2. Badge · Avatar · Kbd (`badge`, `avatar`, `kbd`)
 
@@ -21,12 +22,12 @@
 
 ## 3. Table & Data Table (`table`, `data-table`)
 
-- `Table`: Server Component.
-- `DataTable`: Client Component. 숫자와 문자열을 구분해 정렬(`12ms -> 18ms -> 64ms -> 142ms`)하며, 정렬 가능한 `<TableHead>`에 `aria-sort`(`ascending` / `descending` / `none`)를 자동 부여합니다.
+- `Table`: Server Component. `TableHead`의 기본 글자 정렬은 `text-start`라 `dir='rtl'`에서 머리글이 셀 글자와 같은 오른쪽에 섭니다(순수 CSS `.sp-table` 셀은 `text-align: start`). 숫자 열은 사용처가 `TableHead` · `TableCell`에 `text-end`를 줍니다.
+- `DataTable`: Client Component. 숫자와 문자열을 구분해 정렬(`12ms -> 18ms -> 64ms -> 142ms`)하며, 정렬 가능한 `<TableHead>`에 `aria-sort`(`ascending` / `descending` / `none`)를 자동 부여합니다. `align: 'right'` 열은 머리글과 셀이 줄 끝 쪽(`text-end`, LTR 오른쪽 · RTL 왼쪽)에 정렬됩니다.
 
 ## 4. Chart & Carousel (`chart`, `carousel`)
 
-- `Chart`: Server Component. 음수 입력 방어, `0`값 `text-muted-foreground` 처리, `role='img'` 접근성 라벨을 제공합니다.
+- `Chart`: Server Component. 음수 입력 방어, `0`값 `text-muted-foreground` 처리, `role='img'` 접근성 라벨을 제공합니다. 값 열은 줄 끝 쪽 정렬(`text-end`)입니다.
 - `Carousel`: Client Component. `role='region'`, `aria-roledescription='carousel'`, 좌우 방향키 탐색을 지원합니다. `24px` 이전/다음 버튼은 `COARSE_POINTER_TOUCH_TARGET`으로 굵은 포인터에서 중앙 `44px` 터치 영역을 가지며, 두 버튼 묶음은 굵은 포인터에서 `gap-5`(`20px`)로 벌어져 히트 영역이 겹치지 않습니다.
 
 ## 5. Code Block & Typography (`code-block`, `typography`)

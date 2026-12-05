@@ -1217,9 +1217,9 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         content: {
             summary: '브라우저 기본 `<select>`에 컨트롤 모양과 펼침 아이콘을 입힌 선택 상자입니다.',
             description: [
-                '`NativeSelect`는 `relative w-full` 래퍼(`data-slot="native-select"`) 안에 `w-full` `<select>`와 오른쪽 `ChevronDown` 아이콘을 둡니다. `<select>`는 `appearance-none`으로 브라우저 기본 화살표를 지우고, 아이콘 자리를 위해 오른쪽 안쪽 여백(`pr-7`)을 둡니다. 아이콘은 `pointer-events-none`이라 눌러도 `<select>`가 열립니다.',
+                '`NativeSelect`는 `relative w-full` 래퍼(`data-slot="native-select"`) 안에 `w-full` `<select>`와 끝 쪽(LTR 오른쪽 · RTL 왼쪽, `inset-e-2`) `ChevronDown` 아이콘을 둡니다. `<select>`는 `appearance-none`으로 브라우저 기본 화살표를 지우고, 아이콘 자리를 위해 끝 쪽 안쪽 여백(`pe-7`)을 둡니다. 아이콘은 `pointer-events-none`이라 눌러도 `<select>`가 열립니다.',
                 '높이는 `32px`(`h-8`), 글자는 `text-xs`, 테두리는 `border-input`, 반경은 `var(--sp-radius-control)`이며 그림자가 없습니다. 비활성이면 `<select>`와 아이콘이 함께 `opacity-40`이 되고 포인터 이벤트를 받지 않습니다. `aria-invalid`를 주면 테두리가 `border-destructive`로 바뀌고, 포커스되면 `ring` 색 테두리가 우선합니다.',
-                '`className`은 래퍼에 붙어 폭과 배치(`w-24`, `shrink-0`, `basis-*`)를 정하고, 아이콘도 래퍼 오른쪽 끝을 따라갑니다. 나머지 props는 모두 `<select>`에 전달되고, 자식으로 `<option>`과 `<optgroup>`을 그대로 씁니다. `name`, `required`, `defaultValue` 같은 네이티브 폼 동작을 그대로 쓸 수 있습니다.',
+                '`className`은 래퍼에 붙어 폭과 배치(`w-24`, `shrink-0`, `basis-*`)를 정하고, 아이콘도 래퍼 끝 쪽을 따라갑니다. 나머지 props는 모두 `<select>`에 전달되고, 자식으로 `<option>`과 `<optgroup>`을 그대로 씁니다. `name`, `required`, `defaultValue` 같은 네이티브 폼 동작을 그대로 쓸 수 있습니다.',
                 '`use client` 없이 작성돼 Server Component에서 바로 렌더링할 수 있습니다. 목록은 운영체제 기본 표면으로 열리므로 모바일에서는 기기의 선택 화면이 뜹니다.',
             ],
             usageNotes: [
@@ -1245,6 +1245,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '`NativeSelect`의 `className`을 `<select>`가 아니라 래퍼 `div`(`data-slot="native-select"`)에 붙입니다. 폭 · 여백 · 배치 클래스(`w-48`, `max-w-xs` 등)가 래퍼에 걸려 의도대로 동작합니다. 마이그레이션: `className`으로 `<select>`의 높이 · 글자 크기(`h-9`, `text-sm` 등)를 바꾸던 사용처는 효과가 사라지므로 `className="[&>select]:h-9 [&>select]:text-sm"`처럼 자식 선택 변형으로 옮깁니다(`docs/bug/2026-12-04-native-select-invalid-width-disabled-icon.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -1386,7 +1393,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             description: [
                 '`Select`가 선택 값과 열림 상태를 갖는 루트이고, `SelectTrigger`가 `32px`(`h-8`) 트리거 버튼, `SelectValue`가 트리거 안의 선택 문구(선택 전에는 `placeholder`)입니다. 선택 전에는 Radix가 트리거에 `data-placeholder`를 붙여 문구가 `text-muted-foreground`로 흐려지고, 트리거 오른쪽에는 `ChevronDown` 아이콘이 붙습니다.',
                 '`SelectContent`는 포털에 그려지는 목록 표면입니다. 구조 반경 `0`, `1px` 테두리, `shadow-lg`, 최대 높이 `max-h-72`를 갖고, 기본 `position="popper"`에서는 표면 자체가 트리거 폭을 최소 폭으로 가져 열린 목록의 좌우 끝이 트리거와 맞습니다.',
-                '`SelectItem`은 `28px`(`h-7`) 높이의 `leading-none` 행이고, 선택된 항목 오른쪽에 `Check` 표시가 붙습니다. `SelectGroup`으로 항목을 묶고 `SelectLabel`(`text-2xs` 대문자 보조 문구)로 묶음 제목을, `SelectSeparator`(`1px` 선, 목록 좌우 끝까지)로 묶음 사이를 나눕니다.',
+                '`SelectItem`은 `28px`(`h-7`) 높이의 `leading-none` 행이고, 선택된 항목 끝 쪽(LTR 오른쪽 · RTL 왼쪽, `inset-e-2`)에 `Check` 표시가 붙습니다. `SelectGroup`으로 항목을 묶고 `SelectLabel`(`text-2xs` 대문자 보조 문구)로 묶음 제목을, `SelectSeparator`(`1px` 선, 목록 좌우 끝까지)로 묶음 사이를 나눕니다.',
                 '`defaultValue`만 주면 비제어로 동작하고, `value`와 `onValueChange`를 주면 값을 직접 제어합니다. 루트의 `disabled`는 트리거를, `SelectItem`의 `disabled`는 그 항목을 막습니다(`opacity-40`). 루트에 `name`을 주면 폼 값으로 제출됩니다. `SelectTrigger`에 `aria-invalid`를 주면 테두리가 `border-destructive`로 바뀌고, 포커스되면 `ring` 색 테두리가 우선합니다.',
             ],
             usageNotes: [
@@ -1435,6 +1442,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -1624,6 +1638,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -2579,6 +2600,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '수정',
                 text: '오류 · 비활성 상태 표시: `SelectTrigger`와 `NativeSelect`는 `aria-invalid`이면 `destructive` 테두리(포커스 동안 `ring`), `InputGroup`은 안의 입력이 `aria-invalid`이면 묶음 테두리가 `destructive`, 비활성 `NativeSelect`는 화살표 아이콘도 흐리게, 비활성 `AccordionTrigger` · `ToggleGroupItem`은 `opacity-40`과 포인터 비활성으로 그립니다. `SelectTrigger`의 선택 전 문구(`data-placeholder`)는 `text-muted-foreground`입니다(`docs/bug/2026-12-04-select-aria-invalid-border.md`, `docs/bug/2026-12-04-select-placeholder-not-muted.md`, `docs/bug/2026-12-04-input-group-invalid-border-hidden.md`, `docs/bug/2026-12-04-native-select-invalid-width-disabled-icon.md`, `docs/bug/2026-12-04-accordion-disabled-trigger-unstyled.md`, `docs/bug/2026-12-04-toggle-group-disabled-no-visual-state.md`)',
                 match: 'mention',
@@ -2774,7 +2802,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 'Radix `Menubar`를 감싼 합성입니다. `Menubar`가 바, `MenubarMenu`가 메뉴 하나, `MenubarTrigger`가 바의 셀, `MenubarContent`가 포털로 뜨는 메뉴 표면이고, `MenubarItem` · `MenubarSeparator` · `MenubarShortcut`이 메뉴 안을 채웁니다.',
                 '`Menubar`는 `36px`(`h-9`) `bg-card` 바로, 좌우 패딩과 간격 없이 아래 `1px` 선(`border-b`)만 가집니다. `MenubarTrigger`는 바 높이를 채우는 셀이고 줄 끝 쪽 `1px` 선(`border-e`)으로 이웃과 나뉘며, 메뉴가 열린 동안 `bg-muted`로 표시됩니다.',
                 '`MenubarContent`는 트리거 아래 `4px`(`sideOffset`)에 뜨는 최소 `176px` 폭의 표면입니다. 반경은 `0`이고 포털 오버레이라 `shadow-lg`를 가집니다. `MenubarItem`은 `28px`(`h-7`) 고정 행이며 `disabled`이면 `40%` 불투명도로 흐려집니다.',
-                '`MenubarShortcut`은 행 오른쪽 끝(`ml-auto`)에 단축키를 `font-mono`로 표시하는 문구입니다. 키 입력을 처리하지 않으므로 실제 단축키 동작은 사용처가 따로 연결합니다.',
+                '`MenubarShortcut`은 행 끝(`ms-auto`)에 단축키를 `font-mono`로 표시하는 문구입니다. 키 입력을 처리하지 않으므로 실제 단축키 동작은 사용처가 따로 연결합니다.',
             ],
             usageNotes: [
                 '`Menubar`는 줄 끝 쪽에 빈 트랙이 이어지는 오픈형 바라 마지막 트리거도 `border-e`를 유지해 셀 끝을 닫습니다.',
@@ -2813,6 +2841,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -2906,7 +2941,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             description: [
                 'Radix `NavigationMenu`를 감싼 합성입니다. `NavigationMenu`(`nav`) > `NavigationMenuList` > `NavigationMenuItem` 안에 바로 이동하는 `NavigationMenuLink`를 두거나, `NavigationMenuTrigger`와 `NavigationMenuContent`로 드롭다운을 둡니다.',
                 '바에 놓인 트리거와 최상위 링크는 부모 높이를 채우는(`h-full`) `12px` `500` 굵기 셀이고, 간격 없이 줄 끝 쪽 `1px` 선(`border-e`)으로만 나뉩니다. 라벨은 `whitespace-nowrap`으로 한 줄을 유지합니다. 트리거의 `ChevronDown`은 열리면 `180`도 돌아가고, 열린 트리거와 `active` 링크는 `bg-muted`로 표시됩니다.',
-                '`NavigationMenuContent`는 포털이 아니라 항목 바로 아래(`absolute top-full left-0`, `4px` 간격)에 뜨는 최소 `256px` 폭의 표면이고 `shadow-lg`를 가집니다. 항목이 화면 끝에 붙어 있으면 표면을 옆으로 밀어 뷰포트 좌우 끝에서 `8px` 안쪽에 둡니다. 그 안의 `NavigationMenuLink`는 다른 메뉴와 같은 `28px`(`h-7`) 왼쪽 정렬 메뉴 행으로 자동 전환됩니다.',
+                '`NavigationMenuContent`는 포털이 아니라 항목 바로 아래 시작 쪽(`absolute inset-s-0 top-full`, `4px` 간격)에 뜨는 최소 `256px` 폭의 표면이고 `shadow-lg`를 가집니다. 항목이 화면 끝에 붙어 있으면 표면을 옆으로 밀어 뷰포트 좌우 끝에서 `8px` 안쪽에 둡니다. 그 안의 `NavigationMenuLink`는 다른 메뉴와 같은 `28px`(`h-7`) 시작 쪽 정렬 메뉴 행으로 자동 전환됩니다.',
                 '루트는 `relative z-20 flex h-full max-w-max flex-1`이라 높이가 정해진 바(`h-sub-bar` 등) 안에 두어야 셀이 바 높이를 채웁니다.',
             ],
             usageNotes: [
@@ -2954,6 +2989,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -3490,7 +3532,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '`Card` · `CardHeader` · `CardTitle` · `CardDescription` · `CardAction` · `CardContent` · `CardFooter` 일곱 가지를 조합합니다. 모두 `div`, `h3`, `p` 요소를 감싼 얇은 래퍼이고 `className`과 나머지 요소 props를 그대로 받습니다.',
                 '`Card`는 `flex flex-col`에 `1px` 테두리(`border-border`), `bg-card`, 반경 `0`(`rounded-none`), 그림자 없음(`shadow-none`)이고 바깥 패딩이 없습니다. 패딩은 안쪽 영역이 각자 가집니다.',
                 '`CardHeader`는 `p-3`에 아래 선(`border-b`), `CardContent`는 `p-3`, `CardFooter`는 `p-3`에 위쪽 선과 옅은 배경(`bg-muted/35`)을 가집니다. `CardTitle`은 `text-sm` `600` 굵기의 `h3`, `CardDescription`은 `text-xs` 보조 색입니다.',
-                '`CardAction`은 `ml-auto flex items-center gap-1`인 오른쪽 정렬 슬롯입니다. 제목과 같은 행에 놓으려면 `CardHeader`를 `flex-row`로 바꿔 씁니다.',
+                '`CardAction`은 `ms-auto flex items-center gap-1`인 줄 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 정렬 슬롯입니다. 제목과 같은 행에 놓으려면 `CardHeader`를 `flex-row`로 바꿔 씁니다.',
                 '`use client` 지시어가 없어 Server Component에서 바로 렌더링할 수 있습니다.',
             ],
             usageNotes: [
@@ -3511,6 +3553,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -3967,6 +4016,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '수정',
                 text: '`Table`: 셀 안 절대 위치 요소가 스크롤 래퍼를 빠져나가 문서 가로 넘침을 만들던 문제(래퍼 `relative`)(`docs/bug/2026-12-04-table-container-sr-only-overflows-page.md`)',
                 match: 'mention',
@@ -4048,7 +4104,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '`DataTable`은 `Table` 조각들로 표를 그리는 제네릭 클라이언트 컴포넌트입니다. 행 타입 `T`는 문자열 `id`를 가져야 하며, `columns`가 열 순서와 머리글 · 정렬 · 셀 렌더링을 정하고 `data`가 행을 채웁니다. 루트는 `bg-card`와 아래쪽 `1px` 선만 가진 래퍼입니다.',
                 '열(`DataTableColumn`)은 `key`(행의 속성 이름), `header`(머리글 텍스트), `align`(`left` | `right`), `isSortable`(정렬 가능 여부), `render`(셀을 직접 그리는 함수)로 구성됩니다. `render`가 없으면 `row[key]`를 문자열로 바꿔 표시하고, 이전 이름인 `sortable`도 `isSortable`이 없을 때 대신 읽습니다.',
                 '정렬 가능한 열의 머리글은 버튼이 됩니다. 처음 누르면 오름차순, 같은 열을 다시 누르면 내림차순과 오름차순을 번갈아 오가고, 다른 열을 누르면 그 열의 오름차순으로 바뀝니다. 숫자끼리는 값으로, 그 밖의 값은 한국어 로케일의 숫자 인식 문자열 비교(`localeCompare`)로 정렬하며, 정렬은 `data` 사본에 적용되므로 원본 배열은 바뀌지 않습니다. 활성 열에는 방향 화살표가 `signal` 색으로 표시됩니다.',
-                '행이 하나도 없으면 `emptyMessage`를 열 전체를 가로지르는 한 셀로 보여 줍니다. `align="right"` 열은 머리글과 셀 모두 오른쪽 정렬에 `tabular-nums`가 적용됩니다.',
+                '행이 하나도 없으면 `emptyMessage`를 열 전체를 가로지르는 한 셀로 보여 줍니다. `align="right"` 열은 머리글과 셀 모두 줄 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 정렬에 `tabular-nums`가 적용됩니다.',
             ],
             usageNotes: [
                 '`render`는 함수라서 서버 컴포넌트에서 `DataTable`로 넘길 수 없습니다. `columns`를 정의하는 파일은 `use client`로 두거나 이미 클라이언트인 부모 안에서 만듭니다.',
@@ -4069,6 +4125,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -4151,7 +4214,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             description: [
                 '`Chart`는 `data`의 항목마다 한 줄을 그리는 순수 서버 컴포넌트입니다. 한 줄은 `72px` 라벨 칸(말줄임), 가변 폭 막대 트랙(`h-3`, `bg-muted`), `56px` 값 칸의 3열 격자이며 숫자 글꼴은 `tabular-nums`입니다.',
                 '막대 폭은 `data`에서 가장 큰 값을 `100%`로 둔 비율입니다. 기준 최댓값은 최소 `1`이고 음수 값은 `0`으로 취급하므로, 값이 모두 `0`이어도 계산이 깨지지 않고 빈 트랙만 보입니다. 폭이 바뀔 때는 `width` 전환이 적용됩니다.',
-                '값 칸은 `ko-KR` 로케일 숫자(천 단위 쉼표) 뒤에 `unit`을 그대로 붙여 오른쪽 정렬로 표시합니다. 값이 `0`이면 `text-muted-foreground`로 낮춥니다.',
+                '값 칸은 `ko-KR` 로케일 숫자(천 단위 쉼표) 뒤에 `unit`을 그대로 붙여 줄 끝 쪽 정렬(`text-end`)로 표시합니다. 값이 `0`이면 `text-muted-foreground`로 낮춥니다.',
                 '막대 색은 항목의 `tone`으로 고르며 `chart-1`~`chart-5`와 `signal`을 쓸 수 있고 기본은 `chart-1`입니다. 루트는 `role="img"`와 `ariaLabel`을 가지며 `className`으로 바깥 여백이나 폭을 조정합니다.',
             ],
             usageNotes: [
@@ -4171,6 +4234,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -4568,7 +4638,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: "'default'",
                         origin: 'variant',
                         description:
-                            '왼쪽 막대 색을 정합니다. `default`는 `primary`, `destructive`는 오류 · 파괴, `warning`은 경고, `success`는 성공, `info`는 `ring` 색 안내입니다.',
+                            '시작 쪽 막대 색을 정합니다. `default`는 `primary`, `destructive`는 오류 · 파괴, `warning`은 경고, `success`는 성공, `info`는 `ring` 색 안내입니다.',
                     },
                 ],
             },
@@ -4611,15 +4681,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             globalPlacements: [],
         },
         content: {
-            summary: '왼쪽 `4px` 의미 색 막대로 상태를 구분하는, 그림자 없는 인라인 알림 상자입니다.',
+            summary: '시작 쪽(LTR 왼쪽 · RTL 오른쪽) `4px` 의미 색 막대로 상태를 구분하는, 그림자 없는 인라인 알림 상자입니다.',
             description: [
-                '`Alert`는 `role="alert"`를 가진 `div`입니다. `1px` `border-border` 테두리에 왼쪽 변만 `4px`(`border-l-4`) 막대로 두껍게 그리고, 막대 색을 `variant`가 정합니다. 표면은 `bg-popover`, 반경은 컨트롤 반경(`var(--sp-radius-control)`)이며 그림자가 없습니다(`shadow-none`).',
+                '`Alert`는 `role="alert"`를 가진 `div`입니다. `1px` `border-border` 테두리에 시작 쪽 변만 `4px`(`border-s-4`, LTR 왼쪽 · RTL 오른쪽) 막대로 두껍게 그리고, 막대 색을 `variant`가 정합니다. 표면은 `bg-popover`, 반경은 컨트롤 반경(`var(--sp-radius-control)`)이며 그림자가 없습니다(`shadow-none`).',
                 '`AlertTitle`(`h5`)은 `text-xs font-semibold leading-none` 제목으로, 안에 둔 아이콘을 `14px`로 맞추고 `gap-1.5` 간격으로 글자와 세로 중앙을 맞춥니다. `AlertDescription`(`p`)은 `text-2xs` 보조 글자색 본문입니다. 둘은 `gap-1` 세로 배치로 쌓이며, 재시도 버튼 같은 동작도 그 아래에 이어 둘 수 있습니다.',
                 '`use client` 없이 작성된 컴포넌트라 Server Component에서 바로 렌더링할 수 있습니다. 변형 클래스는 `alertVariants`(cva)로도 export됩니다.',
             ],
             usageNotes: [
                 '데이터 화면의 오류 단계는 `variant="destructive"` `Alert`에 재시도 버튼을 더해 표시합니다. 로딩(`Skeleton`) -> 오류 -> 빈 상태(`Empty`) -> 결과의 네 단계 중 하나입니다.',
-                '상태는 왼쪽 막대 색으로 전달하고, 나머지 세 변은 `1px` `border-border` 그대로 둡니다. 테두리 전체를 의미 색으로 바꾸거나 그림자를 더하지 않습니다.',
+                '상태는 시작 쪽 막대 색으로 전달하고, 나머지 세 변은 `1px` `border-border` 그대로 둡니다. 테두리 전체를 의미 색으로 바꾸거나 그림자를 더하지 않습니다.',
                 '`Alert`는 문서 흐름 안에 자리를 차지하는 표면입니다. 화면 위에 잠시 떠올랐다 사라지는 알림은 `Toast`(`sonner`)를 씁니다.',
                 '제목에 아이콘을 넣을 때는 `AlertTitle` 안에서 글자 앞에 두면 크기(`14px`)와 정렬이 자동으로 맞습니다.',
             ],
@@ -4635,6 +4705,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -4866,7 +4943,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: 'true',
                         origin: 'own',
-                        description: '`false`이면 표면 오른쪽 위의 기본 닫기 버튼을 그리지 않습니다. 헤더에 직접 닫기 셀을 둘 때 끕니다.',
+                        description: '`false`이면 표면 끝 쪽 위의 기본 닫기 버튼을 그리지 않습니다. 헤더에 직접 닫기 셀을 둘 때 끕니다.',
                     },
                 ],
             },
@@ -4921,9 +4998,9 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             summary: '현재 화면 위에 모달 표면을 띄워 입력이나 확인을 받는 대화상자입니다.',
             description: [
                 'Radix `Dialog`를 감싼 합성 컴포넌트입니다. `Dialog`가 열림 상태를 갖고, `DialogTrigger`가 열며, `DialogContent`가 포털 · 배경(overlay) · 표면을 그립니다.',
-                '표면에는 바깥 패딩이 없습니다. `DialogHeader`(`p-4`, 아래 선, 기본 닫기 버튼이 있으면 오른쪽 `pr-11`로 `44px`를 비워 긴 제목이 버튼 아래로 들어가지 않음)와 `DialogFooter`(`p-3`, 위 선, 옅은 배경)가 각자 패딩을 가지므로 구분선이 표면 좌우 끝까지 닿습니다. 본문 영역에는 직접 `p-4`를 줍니다.',
+                '표면에는 바깥 패딩이 없습니다. `DialogHeader`(`p-4`, 아래 선, 기본 닫기 버튼이 있으면 줄 끝 쪽 `pe-11`로 `44px`를 비워 긴 제목이 버튼 아래로 들어가지 않음)와 `DialogFooter`(`p-3`, 위 선, 옅은 배경)가 각자 패딩을 가지므로 구분선이 표면 좌우 끝까지 닿습니다. 본문 영역에는 직접 `p-4`를 줍니다.',
                 '표면 폭은 `max-w-md`이고 자동 여백(`fixed inset-0 m-auto h-fit`)으로 화면 가운데에 놓여 `1px` 테두리와 글자가 반 픽셀 위치에서 번지지 않습니다. 높이는 `100dvh - 2rem`을 넘지 않고, 좌우에 `16px` 이상 여백이 남습니다.',
-                '`DialogContent`는 표면 오른쪽 위에 `24px` 기본 닫기 버튼(`aria-label="닫기"`)을 그립니다. 굵은 포인터에서는 이 버튼의 터치 영역이 `44px`로 넓어집니다.',
+                '`DialogContent`는 표면 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 위에 `24px` 기본 닫기 버튼(`aria-label="닫기"`)을 그립니다. 굵은 포인터에서는 이 버튼의 터치 영역이 `44px`로 넓어집니다.',
             ],
             usageNotes: [
                 '폼을 담을 때는 `DialogContent` 바로 안에 `<form>`을 두고 그 안에 `DialogHeader`, 본문, `DialogFooter`를 차례로 놓습니다. 실행 버튼은 `type="submit"`으로 둡니다.',
@@ -4969,6 +5046,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '`Dialog` · `AlertDialog` · `Sheet` · `Drawer`: `Trigger` 없이 `open` 상태로 연 경우에도 닫히면 연 요소로 포커스를 돌려줌. 소비자가 `onCloseAutoFocus`에서 `preventDefault`하면 관여하지 않음',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -5100,9 +5184,9 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             summary: '화면 아래에서 올라오고 위쪽 손잡이를 끌어내려 닫을 수 있는 모달 하단 패널입니다.',
             description: [
                 'Radix `Dialog`를 기반으로 한 하단 시트입니다. `Drawer`가 열림 상태를 갖고, `DrawerTrigger`가 열며, `DrawerContent`가 포털 · 배경(overlay) · 표면을 그립니다. `DrawerClose`로 감싼 요소는 누르면 닫습니다.',
-                '`DrawerContent`는 화면 아래 전폭에 붙고(`fixed inset-x-0 bottom-0`) 높이는 `85dvh`를 넘지 않습니다. 위 선(`border-t`) 하나만 가지며, 맨 위에 `40px` × `4px` 손잡이 막대를, 오른쪽 위에 `24px` 기본 닫기 버튼(`aria-label="닫기"`)을 그립니다.',
+                '`DrawerContent`는 화면 아래 전폭에 붙고(`fixed inset-x-0 bottom-0`) 높이는 `85dvh`를 넘지 않습니다. 위 선(`border-t`) 하나만 가지며, 맨 위에 `40px` × `4px` 손잡이 막대를, 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 위에 `24px` 기본 닫기 버튼(`aria-label="닫기"`)을 그립니다.',
                 '손잡이 영역을 아래로 끌면 표면이 포인터를 따라 내려가고(`setPointerCapture`), 놓았을 때 `64px` 이상 내려갔으면 닫히며 그보다 짧으면 제자리로 돌아갑니다.',
-                '`DrawerHeader`(`pl-4 pr-11 pb-3`, 아래 선)는 손잡이 영역 바로 아래에 이어지고 `DrawerTitle` · `DrawerDescription`을 담습니다. 오른쪽 `44px`은 기본 닫기 버튼 자리라 긴 제목도 버튼 밑으로 들어가지 않고 줄바꿈됩니다. `DrawerFooter`(`p-3`, 위 선, 옅은 배경)는 버튼을 오른쪽에 모읍니다. 그 사이 본문 영역에는 직접 패딩을 줍니다.',
+                '`DrawerHeader`(`ps-4 pe-11 pb-3`, 아래 선)는 손잡이 영역 바로 아래에 이어지고 `DrawerTitle` · `DrawerDescription`을 담습니다. 끝 쪽 `44px`은 기본 닫기 버튼 자리라 긴 제목도 버튼 밑으로 들어가지 않고 줄바꿈됩니다. `DrawerFooter`(`p-3`, 위 선, 옅은 배경)는 버튼을 오른쪽에 모읍니다. 그 사이 본문 영역에는 직접 패딩을 줍니다.',
             ],
             usageNotes: [
                 '아래에서 올라오는 패널에 씁니다. 왼쪽 · 오른쪽 · 위에서 여는 패널이나 끌어서 닫을 필요가 없는 패널은 `Sheet`를 씁니다.',
@@ -5135,6 +5219,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '`Dialog` · `AlertDialog` · `Sheet` · `Drawer`: `Trigger` 없이 `open` 상태로 연 경우에도 닫히면 연 요소로 포커스를 돌려줌. 소비자가 `onCloseAutoFocus`에서 `preventDefault`하면 관여하지 않음',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -5237,7 +5328,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: 'true',
                         origin: 'own',
-                        description: '`false`이면 표면 오른쪽 위의 기본 닫기 버튼을 그리지 않습니다. 헤더에 바 높이 닫기 셀을 직접 둘 때 끕니다.',
+                        description: '`false`이면 표면 끝 쪽 위의 기본 닫기 버튼을 그리지 않습니다. 헤더에 바 높이 닫기 셀을 직접 둘 때 끕니다.',
                     },
                 ],
             },
@@ -5296,7 +5387,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 'Radix `Dialog`를 기반으로 한 슬라이드 패널입니다. `Sheet`가 열림 상태를 갖고, `SheetTrigger`가 열며, `SheetContent`가 포털 · 배경(overlay) · 표면을 그립니다. `SheetClose`로 감싼 요소는 누르면 닫습니다.',
                 '`side`가 나오는 방향을 정합니다. `right` · `left`는 화면 전체 높이에 폭 `320px`(`w-80`, 최대 `90vw`), `top` · `bottom`은 화면 전폭에 높이 최대 `85dvh`이며, 화면 안쪽을 향한 한 변에만 선을 그립니다. 방향은 `data-side` 속성으로도 붙습니다.',
                 '`SheetHeader`(`p-4`, 아래 선)에 `SheetTitle` · `SheetDescription`을 두고, `SheetFooter`(`p-3`, 위 선, 옅은 배경)에 버튼을 오른쪽 정렬로 둡니다. 푸터는 `mt-auto`라 좌우 시트에서 표면 맨 아래에 붙습니다.',
-                '기본으로 표면 오른쪽 위에 `24px` 닫기 버튼(`aria-label="닫기"`)을 그리고, 굵은 포인터에서는 이 버튼의 터치 영역이 `44px`로 넓어집니다. 이때 `SheetHeader`는 오른쪽 패딩을 `44px`(`pr-11`)로 늘려 긴 제목이 버튼 밑으로 들어가지 않게 합니다. `hasCloseButton={false}`이면 버튼을 그리지 않고 헤더 오른쪽 패딩도 `16px`로 돌아갑니다(표면의 `data-has-close-button`).',
+                '기본으로 표면 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 위에 `24px` 닫기 버튼(`aria-label="닫기"`)을 그리고, 굵은 포인터에서는 이 버튼의 터치 영역이 `44px`로 넓어집니다. 이때 `SheetHeader`는 끝 쪽 패딩을 `44px`(`pe-11`)로 늘려 긴 제목이 버튼 밑으로 들어가지 않게 합니다. `hasCloseButton={false}`이면 버튼을 그리지 않고 헤더 끝 쪽 패딩도 `16px`로 돌아갑니다(표면의 `data-has-close-button`).',
             ],
             usageNotes: [
                 '목록에서 고른 항목의 상세 · 설정 같은 보조 패널과 모바일 사이드바 드로어에 씁니다. 화면 가운데에 띄우는 입력 폼은 `Dialog`, 끌어내려 닫는 하단 패널은 `Drawer`를 씁니다.',
@@ -5343,6 +5434,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: "`Sidebar` 모바일 시트: 기본 닫기 버튼 대신 헤더 오른쪽 끝의 바 높이 닫기 셀(`SheetClose` + `Button size='bar-icon'`)",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -5782,8 +5880,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             summary: '버튼으로 여는 동작 · 선택 메뉴로, 일반 항목 · 체크 항목 · 라디오 항목 · 라벨 · 구분선 · 단축키 표시를 지원합니다.',
             description: [
                 'Radix `DropdownMenu`를 감싼 합성 컴포넌트입니다. `DropdownMenu`가 열림 상태를 갖고, `DropdownMenuTrigger`가 메뉴를 열며, `DropdownMenuContent`가 포털 안에 표면을 그립니다. 표면은 최소 폭 `176px`(`min-w-44`), `p-1`, `1px` `border-border` 테두리, 구조 반경(`rounded-none`), 포털 오버레이용 그림자(`shadow-lg`)를 가지고 트리거에서 `4px` 떨어져 놓입니다.',
-                '행은 `DropdownMenuItem`(일반 동작), `DropdownMenuCheckboxItem`(켜고 끄는 선택, `Check` 표시), `DropdownMenuRadioGroup` 안의 `DropdownMenuRadioItem`(하나만 고르는 선택, 채운 사각 표시)입니다. 모든 행은 `h-7`(`28px`) `items-center leading-none`으로 높이가 같고, 체크 · 라디오 행은 왼쪽 `28px`(`pl-7`)에 선택 표시 자리를 둡니다.',
-                '`DropdownMenuLabel`은 `text-2xs` 대문자 보조 글자색 묶음 제목, `DropdownMenuSeparator`는 표면 좌우 끝까지 닿는 `1px` 선, `DropdownMenuGroup`은 항목 묶음입니다. `DropdownMenuShortcut`은 행 오른쪽 끝(`ml-auto`)에 고정폭 글꼴로 단축키를 표시합니다.',
+                '행은 `DropdownMenuItem`(일반 동작), `DropdownMenuCheckboxItem`(켜고 끄는 선택, `Check` 표시), `DropdownMenuRadioGroup` 안의 `DropdownMenuRadioItem`(하나만 고르는 선택, 채운 사각 표시)입니다. 모든 행은 `h-7`(`28px`) `items-center leading-none`으로 높이가 같고, 체크 · 라디오 행은 시작 쪽(LTR 왼쪽 · RTL 오른쪽) `28px`(`ps-7`)에 선택 표시 자리(`inset-s-2`)를 둡니다.',
+                '`DropdownMenuLabel`은 `text-2xs` 대문자 보조 글자색 묶음 제목, `DropdownMenuSeparator`는 표면 좌우 끝까지 닿는 `1px` 선, `DropdownMenuGroup`은 항목 묶음입니다. `DropdownMenuShortcut`은 행 끝(`ms-auto`)에 고정폭 글꼴로 단축키를 표시합니다.',
                 '`DropdownMenuItem` 안의 아이콘은 `14px`로 맞춰집니다. `disabled` 행은 `opacity-40`으로 흐려지고 포인터를 받지 않습니다.',
             ],
             usageNotes: [
@@ -5827,6 +5925,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -6102,6 +6207,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '수정',
                 text: '화면 끝 트리거의 `Tooltip`이 반올림으로 뷰포트 밖에 `0.140625px` 나가던 문제, 같은 메뉴 안에서 행 높이가 `24` · `28` · `32px`로 갈리고 라디오 · 체크 · `Select` 항목에 `leading-none`이 빠져 있던 문제, `Select` 목록이 트리거보다 `2px` 넓던 문제, 쌓인 토스트의 뒤쪽 글자가 앞 토스트 위로 비치던 문제(`unstyled`에서 sonner의 숨김 규칙이 빠짐)',
                 match: 'mention',
@@ -6150,8 +6262,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: 'true',
                         origin: 'override',
-                        description:
-                            '`false`이면 각 토스트 오른쪽의 닫기 버튼을 그리지 않습니다. 이 래퍼는 `sonner`와 달리 기본값을 `true`로 둡니다.',
+                        description: '`false`이면 각 토스트 끝 쪽의 닫기 버튼을 그리지 않습니다. 이 래퍼는 `sonner`와 달리 기본값을 `true`로 둡니다.',
                     },
                 ],
             },
@@ -6178,8 +6289,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: 'true',
                         origin: 'override',
-                        description:
-                            '`false`이면 각 토스트 오른쪽의 닫기 버튼을 그리지 않습니다. 이 래퍼는 `sonner`와 달리 기본값을 `true`로 둡니다.',
+                        description: '`false`이면 각 토스트 끝 쪽의 닫기 버튼을 그리지 않습니다. 이 래퍼는 `sonner`와 달리 기본값을 `true`로 둡니다.',
                     },
                 ],
             },
@@ -6200,8 +6310,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             summary: '작업 결과를 화면 모서리에 잠시 띄워 알리는 토스트로, `sonner`의 `Toaster`를 Sharpning 스타일로 감싼 컴포넌트입니다.',
             description: [
                 '`Toaster`는 `sonner`의 `Toaster`를 `unstyled` 모드로 감싸고 토스트 각 부분(`toast` · `icon` · `content` · `title` · `description` · `actionButton` · `cancelButton` · `closeButton`)에 클래스를 입힙니다. 토스트를 띄우는 함수는 컴포넌트가 아니라 `sonner`의 `toast`이므로 `import { toast } from "sonner"`로 가져와 호출합니다. `AppToaster`는 같은 컴포넌트의 별칭입니다.',
-                '토스트는 `1px` `border-border` 테두리와 왼쪽 `4px` 의미 색상 막대를 가지며 그림자가 없습니다. 막대 색은 기본 `primary`, `toast.success`는 `success`, `toast.error`는 `destructive`, `toast.warning`은 `warning`, `toast.info`는 `ring`입니다. 폭은 `w-80`(`320px`)이며 `sonner`의 모바일 규칙에 따라 뷰포트가 `600px` 이하이면 좌우 `16px` 여백만 남기고 화면 폭을 채웁니다. 반경은 컨트롤 반경(`var(--sp-radius-control)`)입니다.',
-                '아이콘과 본문은 세로가 아닌 가로(`flex-row items-center gap-2.5`)로 정렬되고, 닫기 버튼은 오른쪽 가운데에 고정됩니다. `description`은 제목 아래 `text-2xs` 보조 문구로, `action` · `cancel`은 `h-7` 버튼으로 그려집니다.',
+                '토스트는 `1px` `border-border` 테두리와 시작 쪽(LTR 왼쪽 · RTL 오른쪽) `4px` 의미 색상 막대를 가지며 그림자가 없습니다. 막대 색은 기본 `primary`, `toast.success`는 `success`, `toast.error`는 `destructive`, `toast.warning`은 `warning`, `toast.info`는 `ring`입니다. 폭은 `w-80`(`320px`)이며 `sonner`의 모바일 규칙에 따라 뷰포트가 `600px` 이하이면 좌우 `16px` 여백만 남기고 화면 폭을 채웁니다. 반경은 컨트롤 반경(`var(--sp-radius-control)`)입니다.',
+                '아이콘과 본문은 세로가 아닌 가로(`flex-row items-center gap-2.5`)로 정렬되고, 닫기 버튼은 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 가운데에 고정됩니다. `description`은 제목 아래 `text-2xs` 보조 문구로, `action` · `cancel`은 `h-7` 버튼으로 그려집니다.',
                 '토스트가 여러 개 쌓이면 최신 토스트만 내용을 보이고 이전 토스트는 위로 `14px`씩 올라가며 테두리 띠만 드러냅니다. 마우스를 올리면 겹치지 않게 펼쳐집니다.',
                 '`position`의 기본값은 `bottom-right`, `closeButton`의 기본값은 `true`입니다. 그 밖의 `sonner` `Toaster` props(`duration` · `visibleToasts` · `expand` 등)는 그대로 넘길 수 있습니다.',
             ],
@@ -6228,6 +6338,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '`Toaster`: 접힌 더미의 뒤쪽 토스트 내용에 `pointer-events: none`(`[&[data-expanded=false][data-front=false]>*]:pointer-events-none`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -7116,7 +7233,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: null,
                         origin: 'own',
-                        description: '파일 이름 오른쪽에 `font-mono tabular-nums`로 표시할 크기 문구이고, 없으면 그리지 않습니다.',
+                        description: '파일 이름 뒤에 `font-mono tabular-nums`로 표시할 크기 문구이고, 없으면 그리지 않습니다.',
                     },
                     {
                         name: 'mime',
@@ -7132,7 +7249,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: null,
                         origin: 'own',
-                        description: '넘기면 칩 오른쪽 끝에 제거 버튼이 나타나고, 누를 때 이 콜백을 호출합니다.',
+                        description: '넘기면 칩 끝에 제거 버튼이 나타나고, 누를 때 이 콜백을 호출합니다.',
                     },
                     {
                         name: 'className',
@@ -7151,7 +7268,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         content: {
             summary: '대화 입력에 붙은 파일을 이름과 크기로 보여 주는 칩이며, 제거 버튼을 선택적으로 제공합니다.',
             description: [
-                '`Attachment`는 `28px`(`h-7`) 높이의 칩 하나로, 왼쪽부터 아이콘, 파일 이름, 크기 라벨, 제거 버튼 순서로 놓입니다. 칩은 `1px` 테두리와 컨트롤 반경(`2px`)을 가지며 그림자가 없습니다.',
+                '`Attachment`는 `28px`(`h-7`) 높이의 칩 하나로, 시작 쪽부터 아이콘, 파일 이름, 크기 라벨, 제거 버튼 순서로 놓입니다. 칩은 `1px` 테두리와 컨트롤 반경(`2px`)을 가지며 그림자가 없습니다.',
                 '`mime`이 `text/`로 시작하면 문서 아이콘, 그 밖이거나 `mime`이 없으면 클립 아이콘을 그립니다. 파일 이름은 `500` 굵기이고 칩이 부모 폭을 넘으면 말줄임(`truncate`)으로 잘립니다.',
                 '`sizeLabel`은 `font-mono tabular-nums` 로 표시되고 줄어들지 않습니다. `onRemove`를 넘겼을 때만 `16px` 제거 버튼이 나오므로 읽기 전용 칩과 제거 가능한 칩을 같은 컴포넌트로 만듭니다.',
                 "`Attachment`는 `'use client'` 모듈입니다. 파일 목록 상태는 칩이 갖지 않으므로 호출하는 쪽이 목록을 들고 `onRemove`에서 항목을 제거합니다.",
@@ -7172,6 +7289,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
             {
                 version: 'Unreleased',
                 date: null,
@@ -7230,7 +7354,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: "'assistant'",
                         origin: 'own',
                         description:
-                            '발화 주체에 따라 표면을 고릅니다. `user`는 `bg-muted`, `assistant`는 `bg-card`, `system`은 `signal` 왼쪽 선과 `bg-sidebar`의 모노스페이스 보조 글자입니다.',
+                            '발화 주체에 따라 표면을 고릅니다. `user`는 `bg-muted`, `assistant`는 `bg-card`, `system`은 `signal` 시작 쪽 선과 `bg-sidebar`의 모노스페이스 보조 글자입니다.',
                     },
                 ],
             },
@@ -7251,7 +7375,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             summary: '대화 한 턴의 본문을 발화 주체별 표면으로 감싸는 말풍선입니다.',
             description: [
                 '`Bubble`은 `1px` 테두리, 컨트롤 반경(`2px`), `px-3 py-2` 안쪽 여백, `text-xs leading-relaxed` 본문을 가진 `div` 하나입니다. 말풍선 꼬리와 큰 반경, 장식 그라데이션, 그림자는 없습니다.',
-                '`roleVariant`가 표면을 정합니다. `user`는 `bg-muted`, `assistant`(기본)는 `bg-card`, `system`은 왼쪽에 `2px` `signal` 선을 두고 `bg-sidebar`에 `font-mono text-2xs` 보조 색 글자를 씁니다.',
+                '`roleVariant`가 표면을 정합니다. `user`는 `bg-muted`, `assistant`(기본)는 `bg-card`, `system`은 시작 쪽에 `2px` `signal` 선을 두고 `bg-sidebar`에 `font-mono text-2xs` 보조 색 글자를 씁니다.',
                 '`div`의 나머지 속성은 그대로 전달되고, 루트에는 `data-slot="bubble"`과 `data-role`(값은 `roleVariant`)이 붙습니다. Server Component라 훅이나 이벤트 없이 쓸 수 있습니다.',
             ],
             usageNotes: [
@@ -7389,6 +7513,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '`Command` 항목: `py-1.5`에서 `h-7 items-center leading-none` 고정 높이로(`Kbd`가 있는 행 `32px`에서 `28px`), 검색창 행에 `focus-within:border-ring`',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -7671,10 +7802,10 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         cssEquivalent: '`.sp-list-scroll`',
         usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
-            summary: '대화 목록을 세로로 스크롤하고 우하단 버튼으로 맨 아래 메시지까지 이동하는 영역입니다.',
+            summary: '대화 목록을 세로로 스크롤하고 끝 쪽 아래 모서리 버튼으로 맨 아래 메시지까지 이동하는 영역입니다.',
             description: [
                 '`MessageScroller`는 `relative flex min-h-0 flex-1 flex-col` 루트 안에 내부 스크롤 영역과 최신 메시지 이동 버튼을 둔 컴포넌트입니다. 스크롤 영역은 `overflow-y-auto`이고 자식 사이 간격은 `gap-3`, 안쪽 여백은 `p-3 pb-13`입니다.',
-                '이동 버튼은 우하단(`right-3 bottom-3`)에 떠 있는 `28px` 아이콘 버튼이며, 누르면 스크롤 영역을 맨 아래까지 부드럽게(`smooth`) 스크롤합니다. 이 버튼은 포털 오버레이 밖에서 그림자(`shadow-md`)를 가질 수 있는 예외 요소입니다.',
+                '이동 버튼은 끝 쪽 아래(`inset-e-3 bottom-3`, LTR 오른쪽 아래 · RTL 왼쪽 아래)에 떠 있는 `28px` 아이콘 버튼이며, 누르면 스크롤 영역을 맨 아래까지 부드럽게(`smooth`) 스크롤합니다. 이 버튼은 포털 오버레이 밖에서 그림자(`shadow-md`)를 가질 수 있는 예외 요소입니다.',
                 '아래 여백 `52px`(`pb-13`)는 버튼 오프셋 `12px`, 버튼 `28px`, 간격 `12px`의 합입니다. 끝까지 스크롤하면 마지막 내용이 버튼 위 `12px`에서 끝나고, 스크롤 도중에는 내용이 버튼 아래를 지나갑니다.',
                 "`flex-1`과 `min-h-0`만 있고 높이를 정하지 않으므로 높이가 정해진 flex 컬럼 부모 안에 놓아야 스크롤이 생깁니다. 클라이언트 훅(`useRef`)을 쓰는 `'use client'` 모듈입니다.",
             ],
@@ -7707,6 +7838,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '`MessageScroller` 스크롤 영역의 아래 패딩을 `pb-13`(`52px` = 버튼 오프셋 `12` + 버튼 `28` + 간격 `12`)으로 늘림. 목록 높이가 내용에 맞춰 늘어나는 배치(`/ai-workbench` `380` · `768px`)에서는 목록이 `40px` 길어집니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -7837,6 +7975,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '수정',
                 text: '`MessageScroller` 최신 메시지 이동 버튼과 굵은 포인터 터치 영역이 목록 끝 내용(`/ai-workbench` 마지막 `Questionnaire` 선택지)을 가려 탭이 스크롤로 가던 문제',
                 match: 'mention',
@@ -7914,8 +8059,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             summary: '요청이나 에이전트 실행의 스팬을 시작 위치와 길이로 보여 주는 워터폴 표입니다.',
             description: [
                 '`Trace`는 헤더 행과 스팬 행으로 이루어진 `div` 격자이며, 모든 행이 `Span | Timeline | Duration` 3열(`minmax(140px,1.2fr) 1fr 64px`)을 공유합니다. 헤더는 높이 `28px`(`h-7`)에 `bg-muted/45`의 `text-2xs uppercase` 보조 색 글자이고 `Timeline` 옆에 전체 길이를 `ms` 단위 그대로(대문자로 바뀌지 않게) 표시합니다.',
-                '각 스팬 행은 높이 `32px`(`h-8`)로 고정되고, 이름 앞에 `6px` 상태 점(`size-1.5`), 이름(`500` 굵기, 길면 말줄임), 이름 오른쪽에 `font-mono text-3xs` 서비스 이름을 놓고, 가운데 열의 `h-2.5` 트랙에서 `startMs`부터 `durationMs`만큼 막대를 그립니다. 막대 위치와 폭은 `totalDurationMs` 대비 백분율이며, 폭은 최소 `2%`입니다. 오른쪽 열에는 `<durationMs>ms`가 `font-mono tabular-nums`로 오른쪽 정렬됩니다.',
-                '`status`는 점과 막대 색을 정합니다. `ok`는 `success` 점과 `bg-foreground` 막대, `warn`은 `warning` 점과 `bg-warning` 막대, `error`는 `destructive` 점과 `bg-destructive` 막대입니다. `depth`는 이름 영역을 단계마다 `12px`씩 들여씁니다.',
+                '각 스팬 행은 높이 `32px`(`h-8`)로 고정되고, 이름 앞에 `6px` 상태 점(`size-1.5`), 이름(`500` 굵기, 길면 말줄임), 이름 오른쪽에 `font-mono text-3xs` 서비스 이름을 놓고, 가운데 열의 `h-2.5` 트랙에서 `startMs`부터 `durationMs`만큼 막대를 그립니다. 막대 위치와 폭은 `totalDurationMs` 대비 백분율이며, 폭은 최소 `2%`입니다. 마지막 열에는 `<durationMs>ms`가 `font-mono tabular-nums`로 줄 끝 쪽 정렬(`text-end`)됩니다.',
+                '`status`는 점과 막대 색을 정합니다. `ok`는 `success` 점과 `bg-foreground` 막대, `warn`은 `warning` 점과 `bg-warning` 막대, `error`는 `destructive` 점과 `bg-destructive` 막대입니다. `depth`는 이름 영역을 단계마다 `12px`씩 시작 쪽(`paddingInlineStart`)으로 들여씁니다.',
                 '표면은 `bg-card`에 `1px` 테두리이고 행 사이는 `border-b`이며 마지막 행 아래에는 선이 없습니다. 스팬 행은 호버 시 `bg-muted/40`으로 바뀝니다. Server Component입니다.',
             ],
             usageNotes: [
@@ -7935,6 +8080,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
             {
                 version: 'Unreleased',
                 date: null,
@@ -8576,6 +8728,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '수정',
                 text: '`GoToTop`: 숨은 버튼이 `Tab` 순서에 남던 문제(숨김 동안 `inert`)(`docs/bug/2026-12-04-go-to-top-hidden-tab-order.md`)',
                 match: 'mention',
@@ -8813,6 +8972,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '수정',
                 text: '스크린리더 문구: `BreadcrumbEllipsis`의 `생략됨`이 `aria-hidden` 안에 있어 읽히지 않던 문제(`aria-hidden` 제거), `PaginationEllipsis`(`aria-hidden`)의 읽히지 않는 `sr-only` 문구 제거, `Markdown` 체크리스트 항목에 완료 여부 문구(`sr-only`) 추가(`docs/bug/2026-12-04-breadcrumb-ellipsis-dead-sr-only.md`, `docs/bug/2026-12-04-pagination-ellipsis-flush-height-and-dead-sr-only.md`, `docs/bug/2026-12-04-markdown-checklist-state.md`)',
                 match: 'mention',
@@ -8891,7 +9057,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: "'Markdown 본문을 입력하세요...'",
                         origin: 'own',
-                        description: '원문이 비어 있을 때 편집 영역 왼쪽 위에 흐리게 보이는 안내 문구입니다.',
+                        description:
+                            '원문이 비어 있을 때 편집 영역 시작 쪽 위(LTR 왼쪽 · RTL 오른쪽, `inset-s-3 top-3`)에 흐리게 보이는 안내 문구입니다.',
                     },
                     {
                         name: 'defaultViewMode',
@@ -8983,6 +9150,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '한글 줄바꿈: `@sharpning/css/reset`이 `lang`이 한국어인 요소(`:where([lang]:lang(ko))`, 보통 `<html lang="ko">`)에 `word-break: keep-all`을 주고, 한국어가 아닌 `lang`을 가진 요소(`:where([lang]:not(:lang(ko)))`)에서는 `normal`로 되돌립니다. 한국어 문구는 띄어쓰기 자리에서만 줄이 바뀌어 단어 중간에서 끊기지 않고, 중국어 · 일본어처럼 띄어쓰기 없이 쓰는 언어는 `lang`만 맞으면 글자 사이 줄바꿈을 그대로 씁니다(`keep-all`은 CJK 글자 사이 줄바꿈을 모두 막음). `html`에는 언어와 관계없이 `overflow-wrap: break-word`를 둬 띄어쓰기 없는 긴 문자열(URL, 경로)이 넘칠 때만 꺾습니다. 겹치게 된 컴포넌트의 개별 지정(`Typography` `doc` 변형의 `break-keep`, `CommentThread` · `LogFeed` 본문과 `Editor` 입력의 `break-words`)은 지웠습니다. 마이그레이션: `reset`을 불러오고 `<html lang="ko">`를 선언합니다. `lang`이 없으면 한글이 음절 단위로 줄바꿈됩니다. `reset` 없이 쓰는 앱은 `CommentThread` · `LogFeed` 본문의 긴 URL이 상자를 넘지 않도록 상위에 `overflow-wrap: break-word`(`wrap-break-word`)를 둡니다. 한국어 화면 안의 중국어 · 일본어 영역에는 `lang="zh"` · `lang="ja"`를 붙입니다(`docs/bug/2026-12-05-hangul-midword-line-break.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             {
@@ -9289,10 +9463,10 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         content: {
             summary: '카테고리 셀 스트립, 다중 태그 콤보박스, 검색 입력을 한 바에 묶은 아티클 목록 필터입니다.',
             description: [
-                '왼쪽은 가로 `VirtualScroll` 안의 카테고리 셀 스트립(`nav`, 높이 `36px`)으로, 맨 앞 `전체` 셀과 `categories` 셀이 오른쪽 `1px` 선으로만 나뉘어 이어집니다. 선택된 셀은 반전 채움(`bg-foreground text-background`)이고, `count`가 있으면 라벨 옆에 `tabular-nums` 숫자로 표시되고, 선택되지 않은 셀의 `0`은 `text-muted-foreground`로 흐리게 고정됩니다. 셀이 넘치면 드래그 스와이프와 휠로 가로 스크롤됩니다.',
+                '왼쪽은 가로 `VirtualScroll` 안의 카테고리 셀 스트립(`nav`, 높이 `36px`)으로, 맨 앞 `전체` 셀과 `categories` 셀이 줄 끝 쪽 `1px` 선(`border-e`)으로만 나뉘어 이어집니다. 선택된 셀은 반전 채움(`bg-foreground text-background`)이고, `count`가 있으면 라벨 옆에 `tabular-nums` 숫자로 표시되고, 선택되지 않은 셀의 `0`은 `text-muted-foreground`로 흐리게 고정됩니다. 셀이 넘치면 드래그 스와이프와 휠로 가로 스크롤됩니다.',
                 '오른쪽은 태그 필터와 검색 폼입니다. `tags`가 있으면 `Popover` 콤보박스 트리거가 나타나고, 안에서 태그를 검색해 여러 개 고르거나, 일치하는 태그가 없을 때 `onCreateTag`로 새 태그를 만들 수 있습니다. 검색 폼은 `Input`과 `검색` 버튼을 같은 `32px` 높이로 맞추고, 제출하면 `onSearch`를 호출합니다.',
                 '선택된 태그가 있으면 바 아래에 `ACTIVE TAGS` 줄이 생기고, 태그마다 제거 버튼이 붙은 `Badge`로 표시됩니다.',
-                '`lg` 이상에서는 카테고리 스트립과 태그 · 검색 영역이 한 행에 놓이고 사이를 왼쪽 선 하나로 나눕니다. 그 아래에서는 두 영역이 간격 없이 위아래로 쌓이고 태그 · 검색 영역의 위쪽 선이 카테고리 스트립 바로 아래에 붙습니다. 태그 팝오버는 오른쪽 끝 정렬(`align="end"`, 폭 `256px`)이고 화면 가장자리에서 `8px` 안쪽으로 밀려 들어옵니다.',
+                '`lg` 이상에서는 카테고리 스트립과 태그 · 검색 영역이 한 행에 놓이고 사이를 시작 쪽 선(`border-s`) 하나로 나눕니다. 그 아래에서는 두 영역이 간격 없이 위아래로 쌓이고 태그 · 검색 영역의 위쪽 선이 카테고리 스트립 바로 아래에 붙습니다. 태그 팝오버는 오른쪽 끝 정렬(`align="end"`, 폭 `256px`)이고 화면 가장자리에서 `8px` 안쪽으로 밀려 들어옵니다.',
                 '선택 상태와 검색어는 모두 상위가 소유하는 제어 컴포넌트입니다. 태그 팝오버의 열림 상태와 태그 검색어만 내부 상태입니다.',
             ],
             usageNotes: [
@@ -9341,6 +9515,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: '떠 있는 표면의 `collisionPadding` 기본값 `8`: `PopoverContent` · `HoverCardContent` · `DropdownMenuContent` · `MenubarContent` · `ContextMenuContent`(이전 `0`)와 `SelectContent`(`position="popper"`, 이전 Radix 기본 `10`)가 화면 끝 트리거나 화면 끝 누름에서 뷰포트 끝과 `8px` 떨어집니다. `absolute`로 놓이는 `NavigationMenuContent`도 열릴 때 가로 위치를 뷰포트 양 끝 `8px` 안으로 보정합니다. `Combobox` · `DatePicker` · `ArticleFilter` 태그 필터의 팝오버도 함께 바뀝니다. 표면을 뷰포트 끝에 붙여야 하는 사용처는 `collisionPadding={0}`을 넘깁니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`, `docs/bug/2026-12-04-context-menu-overflows-viewport-edge.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
                 match: 'mention',
             },
             { version: 'Unreleased', date: null, category: '수정', text: '`ArticleFilter` 태그 필터 콤보박스의 접근성 이름 누락', match: 'mention' },
@@ -9724,6 +9905,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '패키지 컴포넌트의 한쪽 밀기 · 들여쓰기 · 상태색 강조선 · 표면 안 한쪽 배치와 기본 글자 정렬을 논리 방향으로 바꿨습니다. `dir="rtl"`에서만 바뀌는 동작 변경이고 LTR 계산값은 같습니다. 한쪽 밀기 · 들여쓰기: `CardAction` · `DropdownMenuShortcut` · `MenubarShortcut` `ml-auto` -> `ms-auto`, `Markdown` 목록 `pl-5` · 체크 항목 `-ml-5` -> `ps-5` · `-ms-5`, `Trace` 깊이 들여쓰기 `paddingLeft` -> `paddingInlineStart`, `ArticleFilter` `mr-1` · `pr-1` -> `me-1` · `pe-1`, `Attachment` 제거 버튼 `-mr-0.5` -> `-me-0.5`. 상태색 강조선(시작 쪽): `Alert` · `Toaster` · `Markdown` 인용과 콜아웃 `border-l-4` · `border-l-*` -> `border-s-4` · `border-s-*`, `.sp-alert` · `.sp-toast` `border-left-*` -> `border-inline-start-*`. 표면 안 한쪽 배치와 짝 패딩: `Dialog` · `Sheet` · `Drawer` 닫기 버튼 `right-3` -> `inset-e-3`과 헤더 `pr-11` -> `pe-11`(`DrawerHeader` `pl-4` -> `ps-4`), `Toaster` 닫기 `right-2` + `pr-10` -> `inset-e-2` + `pe-10`, `DropdownMenuCheckboxItem` · `DropdownMenuRadioItem` 표시 `left-2` + `pr-2 pl-7` -> `inset-s-2` + `ps-7 pe-2`, `SelectItem` 표시 `right-2` + `pr-7 pl-2` -> `inset-e-2` + `ps-2 pe-7`, `NativeSelect` 화살표 `right-2` + `pr-7 pl-2.5` -> `inset-e-2` + `ps-2.5 pe-7`, `ArticleFilter` 검색 아이콘 `left-2.5` + `pl-8` -> `inset-s-2.5` + `ps-8`, `Editor` 자리 표시 문구 `left-3` -> `inset-s-3`, `MessageScroller` 이동 버튼 `right-3` -> `inset-e-3`, `NavigationMenuContent` `left-0`과 가로 보정 `style.left` -> `inset-s-0`과 `style.insetInlineStart`(RTL 은 항목 오른쪽 끝 기준으로 뷰포트 양 끝 `8px` 안 보정). 글자 정렬: `TableHead` · `AccordionTrigger` · `Combobox` · `Command` 옵션 · `ArticleFilter` 옵션 · `Questionnaire` 선택지 `text-left` -> `text-start`, `Chart` 값 · `LogInfoList` 값 · `Trace` `Duration` `text-right` -> `text-end`, `.sp-table` 셀 `text-align: left` -> `start`, `DataTable` `align: \'right\'` 열 머리글 · 셀 `text-right` -> `text-end`(효과가 없던 정렬 버튼 `ml-auto`는 뺌, 표 셀 안 `inline-flex`의 자동 여백은 `0`). 마이그레이션: 이 기본 클래스를 물리 방향(`ml-*` · `pr-*` · `right-*` · `border-l-*` 등)으로 덮던 사용처는 LTR 결과가 같지만 RTL 에서 기본값과 섞이므로 `ms-*` · `pe-*` · `inset-e-*` · `border-s-*`로 바꿉니다. 사용처가 쪽을 고르는 API(`SheetContent` `side`, `Toaster` `position`, `Tooltip` `side`), GFM 표 열 정렬, 뷰포트 고정 `GoToTop`은 물리 방향 그대로입니다(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`)',
+                match: 'mention',
+            },
             {
                 version: 'Unreleased',
                 date: null,

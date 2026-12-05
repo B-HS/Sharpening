@@ -59,5 +59,5 @@ export const MenubarSeparator: FC<ComponentProps<typeof RadixMenubar.Separator>>
 )
 
 export const MenubarShortcut: FC<ComponentProps<'span'>> = ({ className, ...props }) => (
-    <span data-slot='menubar-shortcut' className={cn('ml-auto font-mono text-3xs tracking-widest text-muted-foreground', className)} {...props} />
+    <span data-slot='menubar-shortcut' className={cn('ms-auto font-mono text-3xs tracking-widest text-muted-foreground', className)} {...props} />
 )

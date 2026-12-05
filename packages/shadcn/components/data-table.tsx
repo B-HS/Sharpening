@@ -8,6 +8,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 export type DataTableColumn<T> = {
     key: keyof T & string
     header: string
+    /**
+     * Column text alignment. `'right'` aligns the header and cells to the inline end (right in LTR, left in RTL) with tabular numerals.
+     */
     align?: 'left' | 'right'
     isSortable?: boolean
     sortable?: boolean
@@ -64,7 +67,7 @@ export const DataTable = <T extends { id: string }>({ columns, data, emptyMessag
                                 <TableHead
                                     key={column.key}
                                     aria-sort={canSort ? ariaSortValue : undefined}
-                                    className={cn(column.align === 'right' && 'text-right tabular-nums')}>
+                                    className={cn(column.align === 'right' && 'text-end tabular-nums')}>
                                     {canSort ? (
                                         <button
                                             type='button'
@@ -72,7 +75,6 @@ export const DataTable = <T extends { id: string }>({ columns, data, emptyMessag
                                             className={cn(
                                                 'inline-flex items-center gap-1 text-2xs font-medium tracking-[0.025em] uppercase transition-colors hover:text-foreground',
                                                 isActiveSort ? 'text-foreground' : 'text-muted-foreground',
-                                                column.align === 'right' && 'ml-auto',
                                             )}>
                                             <span>{column.header}</span>
                                             {isActiveSort ? (
@@ -104,7 +106,7 @@ export const DataTable = <T extends { id: string }>({ columns, data, emptyMessag
                         sortedRows.map((row) => (
                             <TableRow key={row.id}>
                                 {columns.map((column) => (
-                                    <TableCell key={column.key} className={cn(column.align === 'right' && 'text-right tabular-nums')}>
+                                    <TableCell key={column.key} className={cn(column.align === 'right' && 'text-end tabular-nums')}>
                                         {column.render ? column.render(row) : String(row[column.key] ?? '')}
                                     </TableCell>
                                 ))}
