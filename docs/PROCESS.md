@@ -7,7 +7,7 @@
 - [x] 1. 패키지 RTL — 한쪽으로 미는 여백 · 들여쓰기, 상태색 강조선(inline-start), 표면 안 닫기 버튼 배치, 기본 글자 정렬을 논리 방향으로(`4c33605`)
 - [x] 2. 쇼케이스 RTL — 데모 · 사이트 셸 · 예시 화면의 남은 물리 방향 구분선 · 한쪽 패딩을 논리 방향으로(`43ee3c8`)
 - [x] 3. `ScrollbarToc` 넘침 — 트랙에 다 들어가지 않으면 이웃한 두 항목을 포개어 하나의 인디케이터로(`b6c9223`, 포갠 수는 `data-heading-count`)
-- [ ] 4. 통합 검증(RTL 거울 측정, macOS 전체 E2E, Docker Linux), 커밋 · 푸시 · CI — LTR 계산값 비교 360건 차이 0, RTL 거울 E2E 42건 추가(`24f73ea`, 수정 전 빌드에서 41건 실패), macOS 2545건 2회 연속 · Linux(Docker) 2057건 통과, 기준 이미지 36건 갱신(내용 문구 변경). 발견한 기존 결함: `toast.error` 강조선이 `destructive` 대신 `primary`(`docs/bug/2026-12-05-toast-error-accent-uses-primary.md`), sonner 모바일 RTL 토스트 좌우 여백 비대칭
+- [x] 4. 통합 검증(RTL 거울 측정, macOS 전체 E2E, Docker Linux), 커밋 · 푸시 · CI(`ace82d7` CI 통과, e2e 잡 약 18분) — LTR 계산값 비교 360건 차이 0, RTL 거울 E2E 42건 추가(`24f73ea`, 수정 전 빌드에서 41건 실패), macOS 2545건 2회 연속 · Linux(Docker) 2057건 통과, 기준 이미지 36건 갱신(내용 문구 변경). 발견한 기존 결함: `toast.error` 강조선이 `destructive` 대신 `primary`(`docs/bug/2026-12-05-toast-error-accent-uses-primary.md`), sonner 모바일 RTL 토스트 좌우 여백 비대칭
 
 ## 작업: 쇼케이스 사이트 구조 개편 — 컴포넌트 문서 페이지와 페이지 예시 통합 (완료)
 
