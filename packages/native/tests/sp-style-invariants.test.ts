@@ -123,7 +123,7 @@ describe('7종 프리미티브 공통 불변식', () => {
     })
 
     test('빈 상태를 제외한 6종은 실제로 hairlineWidth 선을 가진다', () => {
-        const lineKeys = ['borderWidth', 'borderBottomWidth', 'borderTopWidth', 'borderRightWidth']
+        const lineKeys = ['borderWidth', 'borderBottomWidth', 'borderTopWidth', 'borderEndWidth']
         const linedPrimitives = Object.entries(PRIMITIVE_STYLE_SAMPLES).filter(([name]) => name !== 'SpEmpty')
 
         linedPrimitives.forEach(([, createSamples]) => {
@@ -363,7 +363,7 @@ describe('SpTabs', () => {
         expect(indicator.backgroundColor).toBe(DEFAULT_THEME.colors.foreground)
     })
 
-    test('bar 는 마지막 탭의 우측 선을 유지하고 fitted 는 제거한다', () => {
+    test('bar 는 마지막 탭의 끝 쪽 선을 유지하고 fitted 는 제거한다', () => {
         const bar = createSpTabsStyles(DEFAULT_THEME, { variant: 'bar' }).createTriggerStyles({ isActive: false, isLast: true, count: undefined })
         const fitted = createSpTabsStyles(DEFAULT_THEME, { variant: 'fitted' }).createTriggerStyles({
             isActive: false,
@@ -371,8 +371,8 @@ describe('SpTabs', () => {
             count: undefined,
         })
 
-        expect(bar.trigger.borderRightWidth).toBe(TEST_HAIRLINE_WIDTH)
-        expect(fitted.trigger.borderRightWidth).toBe(0)
+        expect(bar.trigger.borderEndWidth).toBe(TEST_HAIRLINE_WIDTH)
+        expect(fitted.trigger.borderEndWidth).toBe(0)
         expect(fitted.trigger.flex).toBe(1)
     })
 

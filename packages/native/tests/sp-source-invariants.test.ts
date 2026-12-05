@@ -19,6 +19,7 @@ const RAW_COLOR_PATTERN = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(/
 const SHADOW_PROPERTY_PATTERN = /\b(?:shadow[A-Z]\w*|boxShadow|elevation)\s*:/
 const SPRING_MOTION_PATTERN = /\b(?:Animated\.spring|LayoutAnimation|withSpring)\b/
 const INLINE_STYLE_PROPERTY_PATTERN = /\b(?:borderWidth|border\w*Width|borderRadius|fontWeight|fontSize|color|backgroundColor|borderColor)\s*:/
+const PHYSICAL_DIRECTION_PATTERN = /\b(?:border(?:Left|Right)\w*|margin(?:Left|Right)|padding(?:Left|Right))\s*:/
 const FUNCTION_KEYWORD_PATTERN = /\bfunction\b/
 const LINE_COMMENT_PATTERN = /(?<![:'"])\/\/(?!\/ <reference)/
 const BLOCK_COMMENT_PATTERN = /\/\*(?!\*)/
@@ -53,6 +54,14 @@ describe('네이티브 소스 정적 불변식', () => {
         components.forEach(({ name, source }) => {
             expect({ name, hasInlineStyle: INLINE_STYLE_PROPERTY_PATTERN.test(source) }).toEqual({ name, hasInlineStyle: false })
             expect({ name, usesTheme: source.includes('useSpTheme()') }).toEqual({ name, usesTheme: true })
+        })
+    })
+
+    test('컴포넌트와 스타일 모듈에 좌우 물리 방향 선 · 여백 · 패딩 키가 없다', async () => {
+        const sources = [...(await readSources(COMPONENTS_DIR, '.tsx')), ...(await readSources(STYLES_DIR, '.ts'))]
+
+        sources.forEach(({ name, source }) => {
+            expect({ name, hasPhysicalDirection: PHYSICAL_DIRECTION_PATTERN.test(source) }).toEqual({ name, hasPhysicalDirection: false })
         })
     })
 

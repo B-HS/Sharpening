@@ -26,7 +26,7 @@ type SpTabsTriggerStyleOptions = {
 }
 
 /**
- * Builds SpTabs styles: gapless 36pt strip with hairline dividers, a hairline active indicator and context-aware trailing border.
+ * Builds SpTabs styles: gapless 36pt strip with hairline dividers on the logical end side, a hairline active indicator and context-aware trailing border.
  * The `bar` scroll view extends past the strip by the touch slop on both sides so its triggers keep a 44pt touch height.
  */
 export const createSpTabsStyles = (theme: SpTheme, { variant }: SpTabsStyleOptions) => {
@@ -63,8 +63,8 @@ export const createSpTabsStyles = (theme: SpTheme, { variant }: SpTabsStyleOptio
                 flex: isFitted ? 1 : undefined,
                 flexShrink: 0,
                 paddingHorizontal: TRIGGER_PADDING_X,
-                borderRightWidth: isFitted && isLast ? 0 : theme.hairlineWidth,
-                borderRightColor: theme.colors.border,
+                borderEndWidth: isFitted && isLast ? 0 : theme.hairlineWidth,
+                borderEndColor: theme.colors.border,
                 backgroundColor: isActive ? theme.colors.card : 'transparent',
             } satisfies ViewStyle,
             pressedTrigger: (isActive ? {} : { backgroundColor: theme.colors.card }) satisfies ViewStyle,

@@ -170,10 +170,28 @@
 - 스크롤 막대: `ScrollArea` 세로 막대의 투명 `border-l`, `VirtualScroll` 자체 막대(`right-0`, 항상 표시일 때 `pr-3`)와 가로 막대 위치 계산(RTL 의 `scrollLeft`는 음수).
 - `Trace` 타임라인 막대 위치(`style.left`, 시간 축).
 - `Bubble` `system` 강조선 굵기(`2px`, 위치는 이미 시작 쪽).
-- `packages/native` `SpTabs`의 `borderRightWidth`(React Native 는 `borderEndWidth`가 있음).
+- `packages/native` `SpTabs`의 `borderRightWidth`: 아래 '후속 수정 — React Native `SpTabs` 구분선'에서 `borderEndWidth`로 고쳤습니다.
 - `Progress` 채움 방향(`translateX`)도 진행 방향 범주입니다.
 - 모바일(`600px` 이하) RTL 토스트 배치: sonner 의 `[data-sonner-toaster][dir='rtl'] { left: calc(var(--mobile-offset-left) * -1) }` 때문에 토스트가 화면 왼쪽 `8px` · 오른쪽 `24px`에 놓입니다(LTR 은 양쪽 `16px`). 수정 전 빌드도 같아 이번 변경과 무관합니다.
 - `NavigationMenuContent` RTL 보정은 저장소 E2E 가 없습니다. 무대 `dir`로는 Radix 방향 컨텍스트를 바꿀 수 없어, `/components/direction` 데모에 `NavigationMenu`를 두거나 `DirectionProvider` 무대를 둘 때 고정합니다.
+
+## 후속 수정 (2026-12-05) — React Native `SpTabs` 구분선
+
+`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`의 후속 사용자 결정 4를 적용했습니다.
+
+### 증상
+
+- `SpTabs`의 탭 사이 구분선이 `borderRightWidth` · `borderRightColor`라, 방향이 오른쪽에서 왼쪽인 화면에서도 탭의 물리 오른쪽에 그려졌습니다. 웹 `TabsTrigger`(`border-e`)는 끝 쪽에 그려져 두 구현이 RTL 에서 어긋났습니다.
+
+### 원인
+
+- 구분선을 물리 방향 속성으로 썼습니다. React Native 는 방향 컨텍스트가 `rtl` 이면 `borderEndWidth`를 `borderLeftWidth`로 계산합니다(`react-native@0.88.1` `StyleSheetTypes`의 `borderEndWidth` · `borderEndColor`).
+
+### 해결
+
+- `packages/native/styles/create-sp-tabs-styles.ts`의 `borderRightWidth` · `borderRightColor`를 `borderEndWidth` · `borderEndColor`로 바꿨습니다. LTR 계산값은 같고, `fitted`의 마지막 탭은 여전히 선이 없습니다.
+- 같은 패키지의 다른 스타일 빌더와 컴포넌트에는 좌우 물리 방향 선 · 여백 · 패딩 키가 없었습니다(활성 막대의 `left: 0` · `right: 0`은 양쪽을 모두 채워 방향과 무관).
+- 재발 방지: `sp-source-invariants.test.ts`가 `border(Left|Right)*` · `margin(Left|Right)` · `padding(Left|Right)` 키를 금지하고, `sp-style-invariants.test.ts`가 `borderEndWidth`로 선 두께와 `fitted` 마지막 탭 제거를 검증합니다. 수정 전 코드에서 두 단언이 모두 실패했습니다.
 
 ## 적용 시점
 
