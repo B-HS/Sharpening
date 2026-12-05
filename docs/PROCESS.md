@@ -1,5 +1,15 @@
 # PROCESS
 
+## 작업: RTL 후속 결정 4건 (진행 중)
+
+사용자 결정(2026-12-05): `docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md` 의 후속 사용자 결정 절.
+
+- [ ] 1. React Native `SpTabs` 구분선을 `borderEnd*` 로
+- [ ] 2. `toast.error` 강조선을 `destructive` 로(종류별 색이 CSS 출력 순서에 기대지 않게)
+- [ ] 3. `600px` 이하 RTL 토스트 좌우 여백을 양쪽 `16px` 로
+- [x] 4. 포갠 `ScrollbarToc` 인디케이터는 지금 모양 유지(변경 없음)
+- [ ] 5. 검증(macOS 전체 E2E, 관련 기준 이미지), 커밋 · 푸시 · CI
+
 ## 작업: RTL 방향 정책과 ScrollbarToc 넘침 정책 (완료)
 
 사용자 결정(2026-12-05): 남은 정책 4건을 정한다. 결정 기록 `docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`.
