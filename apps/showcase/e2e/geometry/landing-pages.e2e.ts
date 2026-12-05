@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 import { COMPONENT_DOCS } from '../../src/entities/component-doc/component-doc.generated'
 import { COMPONENT_CATALOG } from '../../src/entities/component-doc/component-doc.constant'
 import { SHOWCASE_LIST } from '../../src/entities/showcase/showcase.constant'
-import { COMPONENT_CATEGORIES, COMPONENT_DOC_SLOT } from '../support/component-docs'
+import { COMPONENT_CATEGORIES, COMPONENT_CATEGORY_COUNT, COMPONENT_DOC_SLOT } from '../support/component-docs'
 import {
     BREAKPOINT_2XL_PX,
     BREAKPOINT_3XL_PX,
@@ -19,13 +19,11 @@ import { gotoStable } from '../support/navigation'
 import { applyViewport } from '../support/viewport'
 
 const OK_STATUS = 200
-const COMPONENT_CATEGORY_COUNT = 6
 const COMPONENT_CATEGORY_HREF_PATTERN = new RegExp(`^${COMPONENTS_PATH}#([a-z-]+)$`)
-const COMPONENT_CATEGORY_SELECTOR = 'section[data-slot="component-doc-category"]'
 const HOME_SPEC_GRID_SELECTOR = 'main section:first-child dl'
 const HOME_COMPONENTS_SECTION_SELECTOR = 'section[aria-labelledby="home-components"]'
 const HOME_COMPONENTS_GRID_SELECTOR = `${HOME_COMPONENTS_SECTION_SELECTOR} > ul`
-const HOME_DIRECTORY_GRID_SELECTOR = `${HOME_COMPONENTS_SECTION_SELECTOR} ${COMPONENT_CATEGORY_SELECTOR} ul`
+const HOME_DIRECTORY_GRID_SELECTOR = `${HOME_COMPONENTS_SECTION_SELECTOR} ${COMPONENT_DOC_SLOT.CATEGORY} ul`
 const HOME_EXAMPLES_GRID_SELECTOR = 'section[aria-labelledby="home-examples"] > ul'
 const PAGE_ROOT_SELECTOR = 'main > div'
 const EXAMPLES_GRID_NAME = '페이지 예시 목록'
@@ -139,7 +137,7 @@ for (const viewport of BREAKPOINT_SWEEP_VIEWPORTS) {
                 await expect(gridLocator).toHaveCount(1)
 
                 await expectHairlineGridTiling(gridLocator, HAIRLINE_WIDTH_PX)
-                await expect(page.locator(`${HOME_COMPONENTS_SECTION_SELECTOR} ${COMPONENT_CATEGORY_SELECTOR}`).first()).toBeHidden()
+                await expect(page.locator(`${HOME_COMPONENTS_SECTION_SELECTOR} ${COMPONENT_DOC_SLOT.CATEGORY}`).first()).toBeHidden()
             })
         } else {
             test(`${ROUTE_PATH.HOME} 넓은 화면에서는 카테고리 카드 대신 ${HOME_DIRECTORY_COLUMN_COUNT}열 칸 격자로 컴포넌트 ${COMPONENT_DOCS.length}종을 모두 보인다`, async ({
@@ -148,7 +146,7 @@ for (const viewport of BREAKPOINT_SWEEP_VIEWPORTS) {
                 await gotoStable(page, ROUTE_PATH.HOME)
                 await expect(page.locator(HOME_COMPONENTS_GRID_SELECTOR)).toBeHidden()
 
-                const sections = page.locator(`${HOME_COMPONENTS_SECTION_SELECTOR} ${COMPONENT_CATEGORY_SELECTOR}`)
+                const sections = page.locator(`${HOME_COMPONENTS_SECTION_SELECTOR} ${COMPONENT_DOC_SLOT.CATEGORY}`)
                 await expect(sections).toHaveCount(COMPONENT_CATEGORIES.length)
                 expect(await sections.evaluateAll((elements) => elements.map((element) => element.getAttribute('id')))).toEqual(
                     COMPONENT_CATEGORIES.map(() => null),
@@ -250,8 +248,8 @@ test.describe(`메인과 페이지 예시 목록 진입 링크 ${VIEWPORT.DESKTO
         expect(new Set(categoryIds).size).toBe(COMPONENT_CATEGORY_COUNT)
 
         await gotoStable(page, COMPONENTS_PATH)
-        await expect(page.locator(COMPONENT_CATEGORY_SELECTOR)).toHaveCount(COMPONENT_CATEGORY_COUNT)
-        expect(await page.locator(COMPONENT_CATEGORY_SELECTOR).evaluateAll((sections) => sections.map((section) => section.id))).toEqual(categoryIds)
+        await expect(page.locator(COMPONENT_DOC_SLOT.CATEGORY)).toHaveCount(COMPONENT_CATEGORY_COUNT)
+        expect(await page.locator(COMPONENT_DOC_SLOT.CATEGORY).evaluateAll((sections) => sections.map((section) => section.id))).toEqual(categoryIds)
     })
 
     test(`${ROUTE_PATH.HOME} 페이지 예시 카드가 예시 6종을 순서대로 가리킨다`, async ({ page }) => {

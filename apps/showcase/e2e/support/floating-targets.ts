@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test'
-import { CONTROL_HEIGHT_BAR_PX, CONTROL_HEIGHT_COMPACT_PX, CONTROL_HEIGHT_ROW_PX, ROUTE_PATH, SLOT, VIEWPORTS } from './constants'
+import { CONTROL_HEIGHT_BAR_PX, CONTROL_HEIGHT_COMPACT_PX, CONTROL_HEIGHT_ROW_PX, EDITOR_TAB_NAME, ROUTE_PATH, SLOT, VIEWPORTS } from './constants'
 import { openOverlay, type OverlayActivation, type OverlayFocusTarget } from './overlay'
 
 export const FLOATING_SIDE_OFFSET_PX = 4
@@ -11,7 +11,6 @@ export const MENU_ROW_HEIGHT_PX = CONTROL_HEIGHT_COMPACT_PX
 const TOOLTIP_DELAYED_OPEN_STATE = 'delayed-open'
 const MENU_ROW_SELECTOR = '[role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]'
 const OPTION_ROW_SELECTOR = '[role="option"]'
-const EDITOR_TAB_NAME = '실시간 Markdown Editor'
 const TAB_ACTIVE_STATE = 'active'
 export const EXAMPLES_MENU_TRIGGER_NAME = /^페이지 예시/
 

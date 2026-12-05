@@ -1,7 +1,7 @@
 import { expect, test, type Locator } from '@playwright/test'
 import { HAIRLINE_WIDTH_PX, ROUTE_PATH, SLOT, VIEWPORTS } from '../support/constants'
 import { CONTROL_RADIUS } from '../support/floating-targets'
-import { readRect } from '../support/geometry'
+import { CENTER_ALIGNMENT, readRect } from '../support/geometry'
 import { FLOATING_SCROLL_BUTTON_LABELS } from '../support/modal-targets'
 import { gotoStableWithPausedClock } from '../support/navigation'
 import { expectInsideViewport, readDropShadowOwners, readSurfaceStyle } from '../support/overlay'
@@ -20,7 +20,6 @@ const TOAST_DESKTOP_WIDTH_PX = 320
 const TOAST_SEMANTIC_BAR_WIDTH_PX = 4
 const TOAST_BORDER_WIDTHS = { top: HAIRLINE_WIDTH_PX, right: HAIRLINE_WIDTH_PX, bottom: HAIRLINE_WIDTH_PX, left: TOAST_SEMANTIC_BAR_WIDTH_PX }
 const ROW_DIRECTION = 'row'
-const CENTER_ALIGNMENT = 'center'
 const VISIBLE_OPACITY = '1'
 const HIDDEN_OPACITY = '0'
 const INTERACTIVE_POINTER_EVENTS = 'auto'

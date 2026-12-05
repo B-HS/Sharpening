@@ -19,6 +19,7 @@ import {
     readRect,
     readTextLineCount,
 } from '../support/geometry'
+import { STRUCTURE_RADIUS } from '../support/floating-targets'
 import {
     FLOATING_SCROLL_BUTTON_LABELS,
     LIGHTBOX_NEXT_BUTTON_NAME,
@@ -34,7 +35,6 @@ import { gotoStable } from '../support/navigation'
 import { expectInsideViewport, readBorderEdges, readDropShadowOwners, readEscapedControls, readSurfaceStyle } from '../support/overlay'
 import { applyViewport } from '../support/viewport'
 
-const STRUCTURE_RADIUS = '0px'
 const UNTRANSFORMED = 'none'
 const ABSOLUTE_POSITION = 'absolute'
 const SINGLE_LINE = 1

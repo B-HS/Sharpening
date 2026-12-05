@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import {
     BELOW_LG_VIEWPORTS,
     COARSE_POINTER_QUERY,
+    EDITOR_TAB_NAME,
     HEADER_HEIGHT_DESKTOP_PX,
     LG_UP_VIEWPORTS,
     ROUTE_PATH,
@@ -9,7 +10,7 @@ import {
     TOC_RAIL_WIDTH_PX,
     VIEWPORT,
 } from '../support/constants'
-import { findComponentDocPage } from '../support/component-docs'
+import { findComponentDocPage, readTokenColor } from '../support/component-docs'
 import { readDocumentOverflow, readRect } from '../support/geometry'
 import { installReactRenderCounter, readReactRenderStats, readWindowScroll, SERIES_STRIP_ALWAYS_VISIBLE_SWITCH_NAME } from '../support/interaction'
 import { gotoStable, waitForLayoutFrames } from '../support/navigation'
@@ -38,7 +39,6 @@ const TOC_ARIA_CURRENT_VALUE = 'location'
 const REPLACED_ITEM_MARKER_ATTRIBUTE = 'data-e2e-replaced'
 const RERENDER_ACTIVE_INDEX = 1
 const SCROLLBAR_TOC_PROP_KEYS = ['containerRef', 'contentKey']
-const EDITOR_TAB_NAME = '실시간 Markdown Editor'
 const READER_TAB_NAME = '아티클 리더 & Scrollbar TOC'
 const INACTIVE_TONE_HEADING_LEVEL = '2'
 const TOC_COLOR_TRANSITION_PROPERTIES = ['background-color', 'color']
@@ -158,17 +158,6 @@ const expectTocItemsReplaced = async (page: Page, itemCount: number) => {
     await expect(page.locator(`[${REPLACED_ITEM_MARKER_ATTRIBUTE}]`)).toHaveCount(0)
     await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(itemCount)
 }
-
-const readTokenColor = (page: Page, token: string) =>
-    page.evaluate((name) => {
-        const probe = document.createElement('span')
-        probe.style.color = `var(${name})`
-        document.body.append(probe)
-        const color = getComputedStyle(probe).color
-        probe.remove()
-
-        return color
-    }, token)
 
 const readTokenColors = async (page: Page) => ({
     foreground: await readTokenColor(page, '--sp-foreground'),

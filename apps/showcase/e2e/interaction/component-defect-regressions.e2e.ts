@@ -13,7 +13,7 @@ import {
 import { FLOATING_COLLISION_PADDING_PX } from '../support/floating-targets'
 import { expectTouchHitAreas, readRect, readTouchHitAreas } from '../support/geometry'
 import { gotoStable, waitForLayoutFrames } from '../support/navigation'
-import { waitForAnimationsFinished } from '../support/overlay'
+import { OVERLAY_OPEN_STATE, waitForAnimationsFinished } from '../support/overlay'
 import { applyViewport } from '../support/viewport'
 
 const DISABLED_OPACITY = '0.4'
@@ -21,7 +21,6 @@ const TRANSPARENT_COLOR = 'rgba(0, 0, 0, 0)'
 const INDETERMINATE_STATE = 'indeterminate'
 const CHECKED_STATE = 'checked'
 const UNCHECKED_STATE = 'unchecked'
-const OPEN_STATE = 'open'
 const HIDDEN_DISPLAY = 'none'
 const BLOCK_DISPLAY = 'block'
 const CHECK_ICON_SELECTOR = 'svg.lucide-check'
@@ -59,7 +58,6 @@ const OTP_REPLACED_AGAIN = '127456'
 const HOVER_CARD_MEMBER_TRIGGER_NAME = '김하린'
 const SHEET_BAR_TRIGGER_NAME = '탐색 메뉴'
 const SHEET_CONTENT_SELECTOR = '[data-slot="sheet-content"]'
-const SCROLLBAR_TOC_ITEM_SELECTOR = 'button[data-bscroll-toc]'
 const SCROLLBAR_TOC_DEMO_HEADING = '1. 배포 전 점검'
 const SCROLLBAR_TOC_DEMO_ON_NAME = '인디케이터 켜기'
 const SCROLLBAR_TOC_DEMO_OFF_NAME = '인디케이터 끄기'
@@ -278,7 +276,7 @@ test.describe(`날짜 · 선택 컴포넌트 결함 회귀 ${VIEWPORT.DESKTOP.id
         const trigger = locateStage(page).getByRole('button', { name: '마감일 · sm, 마감일 선택', exact: true })
         await expect(trigger).toHaveCount(1)
         await trigger.click()
-        const popover = page.locator(`${SLOT.POPOVER_CONTENT}[data-state="${OPEN_STATE}"]`)
+        const popover = page.locator(`${SLOT.POPOVER_CONTENT}[data-state="${OVERLAY_OPEN_STATE}"]`)
         await expect(popover).toBeVisible()
         await expect(popover.getByRole('grid')).toHaveAccessibleName('2027년 3월 달력')
         expect(consoleProblems).toEqual([])
@@ -295,7 +293,7 @@ test.describe(`날짜 · 선택 컴포넌트 결함 회귀 ${VIEWPORT.DESKTOP.id
             await expect(trigger).toBeDisabled()
             expect(await readOpacity(trigger)).toBe(DISABLED_OPACITY)
             await trigger.click({ force: true })
-            await expect(page.locator(`${SLOT.POPOVER_CONTENT}[data-state="${OPEN_STATE}"]`)).toHaveCount(0)
+            await expect(page.locator(`${SLOT.POPOVER_CONTENT}[data-state="${OVERLAY_OPEN_STATE}"]`)).toHaveCount(0)
         }
     })
 
@@ -303,7 +301,7 @@ test.describe(`날짜 · 선택 컴포넌트 결함 회귀 ${VIEWPORT.DESKTOP.id
         await gotoStable(page, docPath('combobox'))
         const trigger = locateStage(page).getByRole('combobox', { name: '리전 필터', exact: true })
         await trigger.click()
-        const popover = page.locator(`${SLOT.POPOVER_CONTENT}[data-state="${OPEN_STATE}"]`)
+        const popover = page.locator(`${SLOT.POPOVER_CONTENT}[data-state="${OVERLAY_OPEN_STATE}"]`)
         await expect(popover).toBeVisible()
         const search = popover.getByRole('combobox')
         await expect(search).toBeFocused()
@@ -565,7 +563,7 @@ test.describe(`포커스 · 숨김 결함 회귀 ${VIEWPORT.DESKTOP.id}`, () => 
     test('Sheet 기본 닫기 버튼이 있으면 머리 오른쪽 44px 을 비우고 닫기 버튼을 끈 시트는 그 표시가 없다', async ({ page }) => {
         await gotoStable(page, docPath('sheet'))
         await locateStage(page).getByRole('button', { name: 'right', exact: true }).click()
-        const sheet = page.locator(`[data-slot="sheet-content"][data-state="${OPEN_STATE}"]`)
+        const sheet = page.locator(`[data-slot="sheet-content"][data-state="${OVERLAY_OPEN_STATE}"]`)
         await expect(sheet).toBeVisible()
         await waitForAnimationsFinished(sheet)
         await expect(sheet).toHaveAttribute('data-has-close-button', 'true')
@@ -581,7 +579,7 @@ test.describe(`포커스 · 숨김 결함 회귀 ${VIEWPORT.DESKTOP.id}`, () => 
     test('PopoverContent 는 기본 바깥 패딩이 0 이다', async ({ page }) => {
         await gotoStable(page, docPath('popover'))
         await locateStage(page).getByRole('button', { name: '환경 변수 추가', exact: true }).click()
-        const popover = page.locator(`${SLOT.POPOVER_CONTENT}[data-state="${OPEN_STATE}"]`)
+        const popover = page.locator(`${SLOT.POPOVER_CONTENT}[data-state="${OVERLAY_OPEN_STATE}"]`)
         await expect(popover).toBeVisible()
         await expect(popover).toHaveCSS('padding', '0px')
     })
@@ -589,7 +587,7 @@ test.describe(`포커스 · 숨김 결함 회귀 ${VIEWPORT.DESKTOP.id}`, () => 
     test('HoverCardContent 는 기본 바깥 패딩이 0 이라 첫 구역의 아래 선이 표면 테두리 안쪽 좌우 끝에 닿는다', async ({ page }) => {
         await gotoStable(page, docPath('hover-card'))
         await locateStage(page).getByRole('button', { name: HOVER_CARD_MEMBER_TRIGGER_NAME, exact: true }).hover()
-        const card = page.locator(`${SLOT.HOVER_CARD_CONTENT}[data-state="${OPEN_STATE}"]`)
+        const card = page.locator(`${SLOT.HOVER_CARD_CONTENT}[data-state="${OVERLAY_OPEN_STATE}"]`)
         await expect(card).toBeVisible()
         await waitForAnimationsFinished(card)
         await expect(card).toHaveCSS('padding', '0px')
@@ -612,7 +610,7 @@ test.describe(`포커스 · 숨김 결함 회귀 ${VIEWPORT.DESKTOP.id}`, () => 
 
         await gotoStable(page, docPath('hover-card'))
         await locateStage(page).getByRole('button', { name: HOVER_CARD_MEMBER_TRIGGER_NAME, exact: true }).hover()
-        const card = page.locator(`${SLOT.HOVER_CARD_CONTENT}[data-state="${OPEN_STATE}"]`)
+        const card = page.locator(`${SLOT.HOVER_CARD_CONTENT}[data-state="${OVERLAY_OPEN_STATE}"]`)
         await expect(card).toBeVisible()
         await waitForAnimationsFinished(card)
         expect(await countEllipsisTexts(card)).toBeGreaterThan(1)
@@ -620,7 +618,7 @@ test.describe(`포커스 · 숨김 결함 회귀 ${VIEWPORT.DESKTOP.id}`, () => 
 
         await gotoStable(page, docPath('sheet'))
         await locateStage(page).getByRole('button', { name: SHEET_BAR_TRIGGER_NAME, exact: true }).click()
-        const sheet = page.locator(`${SHEET_CONTENT_SELECTOR}[data-state="${OPEN_STATE}"]`)
+        const sheet = page.locator(`${SHEET_CONTENT_SELECTOR}[data-state="${OVERLAY_OPEN_STATE}"]`)
         await expect(sheet).toBeVisible()
         await waitForAnimationsFinished(sheet)
         expect(await countEllipsisTexts(sheet)).toBeGreaterThan(0)
@@ -630,8 +628,8 @@ test.describe(`포커스 · 숨김 결함 회귀 ${VIEWPORT.DESKTOP.id}`, () => 
     test('ScrollbarToc 데모의 두 번째 인디케이터는 처음에 마운트되지 않고 켤 때만 나타났다가 끄면 사라진다', async ({ page }) => {
         await gotoStable(page, docPath('scrollbar-toc'))
         const toggle = locateStage(page).getByRole('button', { name: SCROLLBAR_TOC_DEMO_ON_NAME, exact: true })
-        const demoIndicator = page.locator(SCROLLBAR_TOC_ITEM_SELECTOR, { hasText: SCROLLBAR_TOC_DEMO_HEADING })
-        const pageIndicators = page.locator(SCROLLBAR_TOC_ITEM_SELECTOR)
+        const demoIndicator = page.locator(COMPONENT_DOC_SLOT.TOC_ITEM, { hasText: SCROLLBAR_TOC_DEMO_HEADING })
+        const pageIndicators = page.locator(COMPONENT_DOC_SLOT.TOC_ITEM)
 
         expect(await pageIndicators.count()).toBeGreaterThan(0)
         await expect(demoIndicator).toHaveCount(0)
@@ -659,7 +657,7 @@ test.describe(`좁은 화면 결함 회귀 ${VIEWPORT.MOBILE.id}`, () => {
         await lastRow.evaluate((element) => element.scrollIntoView({ block: 'end', behavior: 'instant' }))
         const rect = await readRect(lastRow)
         await page.mouse.click(rect.right - 1, rect.bottom - 1, { button: 'right' })
-        const menu = page.locator(`${SLOT.CONTEXT_MENU_CONTENT}[data-state="${OPEN_STATE}"]`)
+        const menu = page.locator(`${SLOT.CONTEXT_MENU_CONTENT}[data-state="${OVERLAY_OPEN_STATE}"]`)
         await expect(menu).toBeVisible()
         await waitForAnimationsFinished(menu)
         const menuRect = await readRect(menu)
@@ -682,7 +680,7 @@ test.describe(`좁은 화면 결함 회귀 ${VIEWPORT.MOBILE.id}`, () => {
         )
 
         await stage.getByRole('combobox', { name: '기술 태그', exact: true }).click()
-        const popover = page.locator(`${SLOT.POPOVER_CONTENT}[data-state="${OPEN_STATE}"]`)
+        const popover = page.locator(`${SLOT.POPOVER_CONTENT}[data-state="${OVERLAY_OPEN_STATE}"]`)
         await expect(popover).toBeVisible()
         await waitForAnimationsFinished(popover)
         const popoverRect = await readRect(popover)
@@ -698,7 +696,7 @@ test.describe(`좁은 화면 결함 회귀 ${VIEWPORT.MOBILE.id}`, () => {
             const trigger = locateStage(page).getByRole(edgeTrigger.role, { name: edgeTrigger.name })
             await expect(trigger).toHaveCount(1)
             await trigger.click()
-            const popover = page.locator(`${SLOT.POPOVER_CONTENT}[data-state="${OPEN_STATE}"]`)
+            const popover = page.locator(`${SLOT.POPOVER_CONTENT}[data-state="${OVERLAY_OPEN_STATE}"]`)
             await expect(popover).toBeVisible()
             await waitForAnimationsFinished(popover)
             const triggerRect = await readRect(trigger)

@@ -1,9 +1,8 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { ROUTE_PATH, VIEWPORT } from '../support/constants'
+import { EDITOR_TAB_NAME, ROUTE_PATH, VIEWPORT } from '../support/constants'
 import { gotoStable } from '../support/navigation'
 import { applyViewport } from '../support/viewport'
 
-const EDITOR_TAB_NAME = '실시간 Markdown Editor'
 const EDITOR_TEXTBOX_NAME = '마크다운 편집기'
 const UNDO_BUTTON_NAME = '실행 취소'
 const REDO_BUTTON_NAME = '다시 실행'

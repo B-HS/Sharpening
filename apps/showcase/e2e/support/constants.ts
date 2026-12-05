@@ -99,6 +99,7 @@ export const TOUCH_TARGET_MIN_PX = 44
 export const SMALL_ICON_BUTTON_MAX_PX = 28
 export const HIT_SCAN_LIMIT_PX = 64
 export const COARSE_POINTER_QUERY = '(pointer: coarse)'
+export const EDITOR_TAB_NAME = '실시간 Markdown Editor'
 
 export const SLOT = {
     THEME_BAR: '[data-slot="theme-bar"]',
