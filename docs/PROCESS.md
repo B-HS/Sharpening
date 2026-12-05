@@ -1,17 +1,18 @@
 # PROCESS
 
-## 작업: docs 최종 검증과 Sharpning skills 작성 (진행 중)
+## 작업: docs 최종 검증과 Sharpning skills 작성 (완료)
 
 사용자 지시(2026-12-05): `docs/` 를 마지막으로 검증한 뒤, `docs/` 를 기준으로 Sharpning skills(디자인 하니스)를 만든다. 주 대상은 Claude, 보조는 OpenCode, 예비는 Gemini 다. 배포 방식 논의는 skills 가 끝난 뒤에 한다.
 
 - [x] 1. docs 최종 검증 — AI 진입 문서(`AGENTS.md`, `docs/ai/*`, `docs/llms.txt`), 컴포넌트 · 토대 · 패턴 문서, 어댑터 · 변경 이력 · QA 문서, 문서 간 일관성과 경로를 코드와 대조하고 확인된 지적을 고친다 — 4관점 지적 90건을 코드와 다시 대조해 87건 수정(사실이 아닌 지적 0건), 3건은 넘김: `Tooltip` 루트 · 트리거의 `data-slot` 없음(코드 유지, 명세에 적힌 동작), 네이티브 `SpBadge` `0` 예외의 상위 규칙 채택(사용자 결정 대기), 이 문서의 옛 경로(아래 완료 절에 현재 경로 병기). 진입 순서와 검증 게이트의 정본을 `docs/ai/HARNESS-CONTRACT.md` 1절로 모음. `CATALOG.md` · `CHANGELOG.md` 수정으로 `component-doc.generated.ts` 재생성
 - [x] 2. 도구별 skills 형식 조사 — Claude Code(주), OpenCode(보조), Gemini CLI(예비)의 공식 문서 기준 — Claude Code 2.1.337 · OpenCode 2.4.3 은 로컬 CLI 로 확인, Gemini CLI 0.72.0 은 문서와 소스로 확인(미설치). 세 도구 모두 Agent Skills 형식(`<이름>/SKILL.md`)을 읽음: Claude 는 `.claude/skills`, OpenCode 는 `.claude/skills` · `.agents/skills` · `.opencode/skills`, Gemini 는 `.agents/skills` · `.gemini/skills`. Claude Code 는 `CLAUDE.md` 가 있으면 `AGENTS.md` 를 자동으로 읽지 않음(`@AGENTS.md` import 필요), Gemini 는 기본이 `GEMINI.md`
-- [ ] 3. skills 설계와 작성 — Claude 용을 기준으로 만들고 OpenCode · Gemini 는 같은 원본을 쓰는 얇은 연결로. 결정 기록 `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`
+- [x] 3. skills 설계와 작성 — Claude 용을 기준으로 만들고 OpenCode · Gemini 는 같은 원본을 쓰는 얇은 연결로. 결정 기록 `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`
     - [x] 3-1. 교훈 정제 초안 — 기록 152개에서 교훈 318건을 뽑아 208건으로 합침(규칙 문서에 있음 92 · 일부만 69 · 없음 47). 보완 제안 76건을 두 관점으로 다시 확인(그대로 통과 35, 범위를 좁힘 35, 결정과 어긋남 3, 제외 3)
     - [x] 3-2. 사용자 결정 6건(skills 가 `docs/` 를 직접 가리킴, skills 4개, 네이티브 `SpBadge` `0` 예외 확정, 교훈은 `docs/ai/PITFALLS.md` 에, 카드 목록 격자는 늘리지 않고 구역 격자는 `flex-1` 유지, `font-mono` 허용 목록을 코드에 맞춤)
     - [x] 3-3. `docs/ai/PITFALLS.md` 작성과 규칙 문서 결정 반영(`flex-1`, `font-mono`, `SpBadge`) — 함정 목록 80개 항목(화면 36 · 패키지 컴포넌트 20 · 테스트 12 · 작업 절차 8 · 결정 대기 4), `RULES.md` 2절 `font-mono` 쓰임새 목록(패키지 사용처 38곳 · 순수 CSS 4곳 모두 포함)과 6절 구역 격자 · 카드 목록 격자 경계, 미결 기록 2곳에 해소 표시. 독립 검토로 6건 수정. 드러난 코드 차이: `/components` 개요 카드 격자가 `3840x2160` 에서 행을 늘림(3-4 에서 수정), 함정 목록과 다른 현행 코드 4건(기록만)
-    - [ ] 3-4. skills 4개(`.claude/skills/sharpning-design` · `-review` · `-extend` · `-verify`), 도구별 연결(`CLAUDE.md` 의 `@AGENTS.md`, `GEMINI.md`, `.agents/skills` 링크), 색인 문서 갱신
-- [ ] 4. skills 검증(독립 리뷰, 실제 도구에서 인식 확인), 커밋 · 푸시
+    - [x] 3-4. skills 4개(`.claude/skills/sharpning-design` · `-review` · `-extend` · `-verify`), 도구별 연결(`CLAUDE.md` 의 `@AGENTS.md`, `GEMINI.md`, `.agents/skills` 링크), 색인 문서 갱신 — skill 본문 131 ~ 160줄, frontmatter 는 `name` · `description` 만. `docs/ai/HARNESS-CONTRACT.md` 3절(도구별 연결과 skills), 검사 테스트 `scripts/skills.test.ts` 28건. 독립 검토 두 관점(정확성, 처음 읽는 에이전트)의 지적 34건 중 33건 반영(1건은 정본과 일치해 유지). skill 경계는 고치는 위치로 나눔(`packages` 소스는 `sharpning-extend` 에서 시작)
+    - [x] 3-5. 규칙 결정과 달랐던 코드 정리 — `/components` 개요 카드 격자가 `3840x2160` 에서 행을 늘리던 문제 수정(`a73c571`, 회귀 단언 5건, 기준 이미지 4장, `docs/bug/2026-12-05-components-overview-cards-stretch-on-uhd.md`). 함정 목록과 다른 현행 코드 4건은 기록만(`docs/quality-assurance/2026-12-05-pitfalls-code-gaps.md`). 정본 문장 3곳 정리(`components:build -- --check` 는 계약 위반만 확인, darwin 은 `test:e2e` 하나, 새 무대 기준 이미지는 `--update-snapshots=missing`)
+- [x] 4. skills 검증(독립 리뷰, 실제 도구에서 인식 확인), 커밋 · 푸시 — 포맷 · 타입 · 린트 · verify · 단위 테스트 358건, macOS 전체 E2E 2553건 통과. Claude Code 는 skill 목록 4개와 `@AGENTS.md` import 로 `AGENTS.md` 가 로드되는 것을 새 세션에서 확인, OpenCode 2.4.3 은 격리 환경에서 `OPENCODE_DISABLE_PROJECT_CONFIG` 를 풀고 `GET /api/skill` 에 4개가 나오는 것을 확인, Gemini CLI 는 미설치라 미확인. 커밋 `a73c571` · `65156c7` · `baf2381`, CI(`baf2381`) verify · e2e 통과
 
 ## 작업: RTL 후속 결정 4건 (완료)
 
