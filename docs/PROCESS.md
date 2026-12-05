@@ -4,8 +4,8 @@
 
 사용자 지시(2026-12-05): `docs/` 를 마지막으로 검증한 뒤, `docs/` 를 기준으로 Sharpning skills(디자인 하니스)를 만든다. 주 대상은 Claude, 보조는 OpenCode, 예비는 Gemini 다. 배포 방식 논의는 skills 가 끝난 뒤에 한다.
 
-- [ ] 1. docs 최종 검증 — AI 진입 문서(`AGENTS.md`, `docs/ai/*`, `docs/llms.txt`), 컴포넌트 · 토대 · 패턴 문서, 어댑터 · 변경 이력 · QA 문서, 문서 간 일관성과 경로를 코드와 대조하고 확인된 지적을 고친다
-- [ ] 2. 도구별 skills 형식 조사 — Claude Code(주), OpenCode(보조), Gemini CLI(예비)의 공식 문서 기준
+- [x] 1. docs 최종 검증 — AI 진입 문서(`AGENTS.md`, `docs/ai/*`, `docs/llms.txt`), 컴포넌트 · 토대 · 패턴 문서, 어댑터 · 변경 이력 · QA 문서, 문서 간 일관성과 경로를 코드와 대조하고 확인된 지적을 고친다 — 4관점 지적 90건을 코드와 다시 대조해 87건 수정(사실이 아닌 지적 0건), 3건은 넘김: `Tooltip` 루트 · 트리거의 `data-slot` 없음(코드 유지, 명세에 적힌 동작), 네이티브 `SpBadge` `0` 예외의 상위 규칙 채택(사용자 결정 대기), 이 문서의 옛 경로(아래 완료 절에 현재 경로 병기). 진입 순서와 검증 게이트의 정본을 `docs/ai/HARNESS-CONTRACT.md` 1절로 모음. `CATALOG.md` · `CHANGELOG.md` 수정으로 `component-doc.generated.ts` 재생성
+- [x] 2. 도구별 skills 형식 조사 — Claude Code(주), OpenCode(보조), Gemini CLI(예비)의 공식 문서 기준 — Claude Code 2.1.337 · OpenCode 2.4.3 은 로컬 CLI 로 확인, Gemini CLI 0.72.0 은 문서와 소스로 확인(미설치). 세 도구 모두 Agent Skills 형식(`<이름>/SKILL.md`)을 읽음: Claude 는 `.claude/skills`, OpenCode 는 `.claude/skills` · `.agents/skills` · `.opencode/skills`, Gemini 는 `.agents/skills` · `.gemini/skills`. Claude Code 는 `CLAUDE.md` 가 있으면 `AGENTS.md` 를 자동으로 읽지 않음(`@AGENTS.md` import 필요), Gemini 는 기본이 `GEMINI.md`
 - [ ] 3. skills 설계와 작성 — Claude 용을 기준으로 만들고 OpenCode · Gemini 는 같은 원본을 쓰는 얇은 연결로
 - [ ] 4. skills 검증(독립 리뷰, 실제 도구에서 인식 확인), 커밋 · 푸시
 
@@ -78,7 +78,7 @@
 
 ## 작업: ROADMAP Phase 6 · 8 · 9 병렬 진행 (완료)
 
-`docs/ROADMAP.md`의 Phase 6(패키지 빌드·배포 파이프라인), Phase 8(Playwright 시각 회귀·기하 E2E), Phase 9(React Native 프리미티브)를 워크플로 병렬 트랙으로 진행한다. Phase 7(원본 3개 프로덕트 역이식)은 `bblog`(`vercel`)·`image-crop-scanner`(`prod`)·`R-BMS`(`dev`) 배포 브랜치를 수정하는 작업이라 이번 실행에서 제외했다. 작업을 마친 뒤 사용자가 현재 목적은 Sharpning 자체이며 원본 프로덕트 갱신이 아니라고 확정해 Phase 7은 범위 밖으로 보류한다(`docs/feedback/2026-12-04-sharpning-is-the-goal-not-source-product-update.md`).
+`docs/ROADMAP.md`(현재 `docs/history/2026-12-04-roadmap-phase-6-8-9.md`)의 Phase 6(패키지 빌드·배포 파이프라인), Phase 8(Playwright 시각 회귀·기하 E2E), Phase 9(React Native 프리미티브)를 워크플로 병렬 트랙으로 진행한다. Phase 7(원본 3개 프로덕트 역이식)은 `bblog`(`vercel`)·`image-crop-scanner`(`prod`)·`R-BMS`(`dev`) 배포 브랜치를 수정하는 작업이라 이번 실행에서 제외했다. 작업을 마친 뒤 사용자가 현재 목적은 Sharpning 자체이며 원본 프로덕트 갱신이 아니라고 확정해 Phase 7은 범위 밖으로 보류한다(`docs/feedback/2026-12-04-sharpning-is-the-goal-not-source-product-update.md`).
 
 트랙별 파일 소유권: 루트 `package.json`·`tsconfig.json`·`bun.lock`·`scripts/verify-system.ts`·공유 문서(`llms.txt`, `HANDOFF.md`, `ROADMAP.md`, `AGENTS.md`)는 메인 세션(통합 단계)만 수정한다.
 
@@ -90,7 +90,7 @@
 - [x] 5. Phase 6-3 `@sharpning/native` ESM + `.d.ts` 패키징 및 `exports` 검증 — `tsc` 빌드와 상대 import `.js` 보정, 서브패스 exports, 패키징 테스트 13건
 - [x] 6. Phase 6-4 SemVer 릴리스 스크립트 및 CI 워크플로 — `scripts/release.ts`(기본 dry-run, publish 미구현), `CHANGELOG.md`, `.github/workflows/ci.yml`(verify + e2e 잡)
 - [x] 7. Phase 8 Playwright 인프라, DOM 기하 단언, 뷰포트×프리셋 스냅샷, 인터랙션 E2E — 스냅샷 140·기하 144·하이드레이션 1·인터랙션 42건, 실제 결함 6건 수정(`docs/bug/2026-12-04-*`)
-- [x] 8. 통합 — 루트 스크립트·`tsconfig`·`.prettierignore` 연결, `verify-system.ts` 검사 대상에 `packages/native`·`apps/showcase/e2e` 추가, `scripts/editor-history.test.ts` 추가, 전 게이트 통과(`verify` 180개 파일 위반 0건, `bun test` 124 pass, `test:e2e` 327 pass)
+- [x] 8. 통합 — 루트 스크립트·`tsconfig`·`.prettierignore` 연결, `verify-system.ts` 검사 대상에 `packages/native`·`apps/showcase/e2e` 추가, `scripts/editor-history.test.ts`(현재 `packages/shadcn/tests/editor-history.test.ts`) 추가, 전 게이트 통과(`verify` 180개 파일 위반 0건, `bun test` 124 pass, `test:e2e` 327 pass)
 - [x] 9. 독립 리뷰 및 지적 사항 반영 — 5개 관점 리뷰와 반증 검증으로 지적 40건 중 확인 34 · 개연성 4 · 반증 2건 판정, 반증 2건을 뺀 38건과 사전 인지 2건(ArticleFilter 접근성 이름, fitted 탭 줄바꿈) 수정. 통합 단계에서 `theme.css` 토큰 import를 패키지 지정자로 변경(pkg-3), `.gitignore` vendor dist 예외(R1), `/developer-portal` 보조 바 내비게이션 라벨 줄바꿈 수정, `scripts/lib/is-record.ts` 공용화 처리
 - [x] 10. 문서 동기화 및 최종 게이트 — `ROADMAP.md`, `HANDOFF.md`, `llms.txt`, `AGENTS.md`, `CHANGELOG.md`, 컴포넌트 명세·`RULES.md`·`CHECKLIST.md`, `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`, `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/bug/2026-12-04-*` 14건 정리. 최종 통과: `tokens:build`(생성물 변화 없음), `format:check`, `typecheck`, `lint`, `verify`(컴포넌트 81종 · TS/TSX 186개 · CSS 8개 · 문서 61개 위반 0건), `bun test` 145 pass, `build:packages`, `test:e2e` 396 pass(프로덕션 빌드 포함), `test:e2e:ci` 256 pass
 
