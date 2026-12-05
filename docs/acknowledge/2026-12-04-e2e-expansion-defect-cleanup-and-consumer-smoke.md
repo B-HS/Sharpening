@@ -42,6 +42,7 @@
 2. **`Command` 항목과 `NavigationMenu` 드롭다운 링크도 같은 행**: 플로팅 단계는 이 둘을 범위 밖으로 두고(각각 모달 기준 이미지 4장과 드롭다운 기준 이미지 4장이 바뀌므로) 결정을 넘겼고, 일관성 단계에서 `Command` 항목을 `h-7 items-center leading-none`(`Kbd`가 있는 행 `32px` → `28px`)으로, 드롭다운 링크를 `h-7 justify-start`(가운데 정렬 · `32px` → 왼쪽 정렬 · `28px`)로 바꿨습니다. 쇼케이스 드롭다운의 `gap-1`과 링크 `px-2.5`는 유지했고, 바에 놓인 트리거 · 최상위 링크 셀은 그대로입니다.
 3. **행 높이 공용 단언** `expectFixedHeightRows`는 `e2e/support/geometry.ts`에 두었습니다(플로팅과 모달 스펙이 함께 씀).
 4. **`Tooltip`만 `collisionPadding` 기본값 `8`**(`TOOLTIP_COLLISION_PADDING_PX`): 화면 끝 트리거의 툴팁이 Floating UI의 소수 폭 반올림 때문에 뷰포트 밖으로 `0.140625px` 나갔습니다. 메뉴와 팝오버는 화면 끝 트리거와 표면 끝을 맞추는 배치(`align='end'`)가 의도이고 폭이 정수라 넘치지 않아 주지 않았습니다. 소비자는 prop으로 덮어쓸 수 있습니다.
+    - 이후 변경: `docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`(모든 떠 있는 표면 기본 `8`)
 5. **`Select`의 트리거 최소 폭은 테두리를 가진 표면에**: `min-w-(--radix-select-trigger-width)`가 테두리 안쪽 뷰포트에 걸려 목록이 트리거보다 `2px` 넓었습니다. `popper` 모드에서 `SelectContent` 표면으로 옮겼습니다. 목록 정렬 기대는 표면별로 다릅니다(`Select`는 트리거와 폭이 같아야 하고 `Combobox` · `DatePicker` · 태그 필터는 트리거보다 좁지 않으면 됨).
 6. **토스트 쌓임**: sonner는 `data-styled='true'`일 때만 뒤쪽 내용을 숨기는데 `Toaster`가 `unstyled`라 그 규칙이 빠져 뒤쪽 글자가 비쳤습니다. 같은 규칙(`[&[data-expanded=false][data-front=false]>*]:opacity-0`)을 토스트 클래스에 옮겼습니다.
 

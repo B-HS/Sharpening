@@ -29,7 +29,7 @@ cd <소비 앱 디렉터리> && bun add <출력 디렉터리>/sharpning-native-0
 - 해석 조건은 번들러마다 다릅니다. React Native CLI 기본 Metro 설정은 모든 플랫폼에서 `react-native` 조건을, Expo 기본 Metro 설정(`@expo/metro-config` 58.0.25 `unstable_conditionsByPlatform` 기준)은 iOS·Android에서 `react-native`, Expo Web에서 `browser` 조건을 씁니다. `./tokens`는 모든 조건이 같은 `dist/tokens.js`를 가리키므로 플랫폼과 관계없이 앱이 직접 임포트한 토큰과 컴포넌트 내부 토큰이 한 모듈로 묶입니다.
 - 타입 해석은 `moduleResolution: bundler`에서 검증했습니다. `./tokens`의 타입은 `dist/tokens.d.ts`에서 읽습니다.
 - 검증: `bun test packages/native/tests/package-build.test.ts`가 임시 디렉터리에 빌드해 `exports` 대상 존재, 상대 import 확장자, 외부 의존, `dist` 토큰 모듈 import를 확인합니다.
-- tarball 설치 검증: 저장소 루트의 `bun run pack:packages`가 세 패키지의 tarball을 `dist/packages/`에 만들고, `bun run test:consumer`가 그 tarball을 깨끗한 Next.js 앱(`fixtures/consumer-next`)에 설치해 서버 컴포넌트에서 `@sharpning/native/tokens`를 읽어 렌더링한 값을 확인합니다(`docs/adapters/nextjs-shadcn.md` 1-1절). 이 검증은 웹 번들러(webpack) 기준이며 Metro/Expo 번들은 여전히 미검증입니다. `react-native`가 peer라서 bun은 이 웹 소비자에도 `react-native`를 자동 설치합니다.
+- tarball 설치 검증: 저장소 루트의 `bun run pack:packages`가 네 패키지의 tarball을 `dist/packages/`에 만들고, `bun run test:consumer`가 그 tarball을 깨끗한 Next.js 앱(`fixtures/consumer-next`)에 설치해 서버 컴포넌트에서 `@sharpning/native/tokens`를 읽어 렌더링한 값을 확인합니다(`docs/adapters/nextjs-shadcn.md` 1-1절). 이 검증은 웹 번들러(webpack) 기준이며 Metro/Expo 번들은 여전히 미검증입니다. `react-native`가 peer라서 bun은 이 웹 소비자에도 `react-native`를 자동 설치합니다.
 
 ## 2. 웹 -> React Native 시각 규칙 변환표
 

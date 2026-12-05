@@ -66,7 +66,7 @@ AI 에이전트가 Sharpning 기반 UI를 생성하거나 수정할 때 예외 �
     - 한 바 영역에 여러 버튼·토글·탭이 놓일 때는 사이 간격 없이 **`gap-0` 단일 스트립**으로 통합하고 `1px` 수직선으로만 나눕니다.
     - 활성(`active` / `data-[state=on]`) 버튼이 좌우 비활성 버튼보다 위아래로 돌출되어 보이지 않도록 부모 바(`border-y border-border`) 또는 그룹 프레임(`border border-border`)의 상하 `1px` 보더 안쪽에 정확히 가둡니다.
     - **탭·버튼탭 마지막 요소의 `border-r`은 배치 장소(우측 인접 환경)에 따라 결정합니다**:
-        1. **오픈형 바 배치 (`border-r` 유지)**: 상단 헤더 내비게이션(`ShowcaseNav`), `Menubar`, `NavigationMenu`, 섹션 상단 오픈 탭 바(`TabsList variant='bar'`), 좌측 정렬 필터 스트립처럼 마지막 항목 오른쪽에 **빈 바 트랙 공간**이 이어지는 경우에는 마지막 요소도 **`border-r border-border`를 유지**해 셀의 끝 경계를 명확히 닫습니다.
+        1. **오픈형 바 배치 (`border-r` 유지)**: 상단 헤더 내비게이션(`SiteNav`), `Menubar`, `NavigationMenu`, 섹션 상단 오픈 탭 바(`TabsList variant='bar'`), 좌측 정렬 필터 스트립처럼 마지막 항목 오른쪽에 **빈 바 트랙 공간**이 이어지는 경우에는 마지막 요소도 **`border-r border-border`를 유지**해 셀의 끝 경계를 명확히 닫습니다.
         2. **컨테이너 내장·우측 밀착 배치 (`border-r` 제거)**: 보더로 감싸진 카드·인스펙터 내부에서 전체 폭을 채우는 탭(`TabsList variant='fitted'` -> `flex-1` + `last:border-r-0`), 외곽 보더를 가진 `ToggleGroup`/`ButtonGroup`, 또는 바의 우측 끝에 붙는 액션 클러스터처럼 마지막 항목 오른쪽이 **컨테이너 보더나 뷰포트 끝과 맞닿는 경우**에는 이중 보더 방지를 위해 **`last:border-r-0` / `border-r-0`으로 우측 보더를 제거**합니다.
     - 위 두 경우의 `border-r`은 줄 끝 쪽 선을 뜻합니다. 새 코드는 `border-e` · `last:border-e-0`으로 씁니다. `TabsTrigger`만 `scripts/verify-system.ts`의 검사 문자열(`last:border-r-0`) 때문에 `border-r` + `rtl:` 변형을 유지합니다.
     - `TabsList`는 항상 좌우 패딩 없는 `px-0 gap-0 h-9 items-stretch`를 유지합니다.
@@ -149,6 +149,6 @@ AI 에이전트가 Sharpning 기반 UI를 생성하거나 수정할 때 예외 �
 
 - 새 `data-*` 속성을 E2E 전용으로 앱에 늘리지 않는 것이 기본 정책입니다. 위 표의 속성은 이미 앱 동작이나 접근성에 쓰이거나 구조 앵커로 최소한만 추가된 것입니다.
 - 모달 안의 모양이 바뀌는 변경은 모달 영역 스냅샷 44건(`e2e/visual/modal-overlays.e2e.ts`) 중 해당 상태가 실패합니다.
-- 메뉴 · 팝오버 · 툴팁 · 토스트의 모양이 바뀌는 변경은 플로팅 영역 스냅샷 64건(`e2e/visual/floating-overlays.e2e.ts`) 중 해당 상태가 실패합니다.
-- 컨트롤 모서리 반경이나 `data-radius='sharp'` 모드가 바뀌는 변경은 sharp 전체 페이지 스냅샷 35건(`e2e/visual/sharp-radius.e2e.ts`)과 반경 기하 70건(`e2e/geometry/sharp-radius.e2e.ts`)이 실패합니다.
-- 화면에 보이는 모양이 바뀌는 변경은 스냅샷 140건 중 해당 라우트가 실패합니다. 의도한 변경이면 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`의 기준 이미지 갱신 절차를 따릅니다.
+- 메뉴 · 팝오버 · 툴팁 · 토스트의 모양이 바뀌는 변경은 플로팅 영역 스냅샷 80건(`e2e/visual/floating-overlays.e2e.ts`) 중 해당 상태가 실패합니다.
+- 컨트롤 모서리 반경이나 `data-radius='sharp'` 모드가 바뀌는 변경은 sharp 전체 페이지 스냅샷 40건(`e2e/visual/sharp-radius.e2e.ts`)과 반경 기하 80건(`e2e/geometry/sharp-radius.e2e.ts`)이 실패합니다.
+- 화면에 보이는 모양이 바뀌는 변경은 스냅샷 160건 중 해당 라우트가 실패합니다. 의도한 변경이면 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`의 기준 이미지 갱신 절차를 따릅니다.

@@ -4,14 +4,14 @@ UI 요구사항을 받았을 때 모호한 추측 없이 정확한 레이아웃,
 
 ## 1. 페이지 레이아웃 및 전 해상도(`380px ~ 3840px`) 밀도 선택 (`R-BMS` + `image-crop-scanner` 표준)
 
-| 화면 성격                                    | 레이아웃 및 고해상도(QHD/UHD) 확장 패턴                                                                                                | 기준 시안             |
-| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| 운영 콘솔 · 대시보드 · 인프라 · 목록         | 단일 헤더 + `Sidebar`(`256px`) + KPI 격자 + `2xl:`(`>=1536px`) 본문 표(`8열`) · 실시간 리소스 레일(`4열`) 병렬 배치                    | `/paas-console`       |
-| AI 채팅 · IDE · Trace 디버거 · 멀티 인스펙터 | `1px` `ResizableSplit` 전폭·전고 분할 (`Questionnaire`는 모바일 1열 / `md:` 2열 좌우 배치)                                             | `/ai-workbench`       |
-| 설정 · 보안 · 결제 · 프로필 폼               | 단일 좌측 `max-w-xl` 방치 금지 -> `grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-px bg-border flex-1` 다단 구역화                     | `/workspace-settings` |
-| 이미지·문서 편집 · 캔버스 도구               | 상단 단일 `Menubar`(`256px` 수직선 정렬) + 반응형 캔버스(`max-w-2xl 3xl:max-w-4xl`) + 우측 `p-0` 인스펙터 레일                         | `/media-studio`       |
-| 문서 · 개발자 포털 · 가이드 · FAQ            | 수직선 정렬 `NavigationMenu`(`h-sub-bar`) + 상단 `xl:grid-cols-12`(문서·코드 `7열` + FAQ `5열`) + 하단 `3xl:grid-cols-6` 매트릭스      | `/developer-portal`   |
-| 기술 블로그 · 마크다운 에디터 · 로그 피드    | `h-sub-bar` 보조 바 + 좌측 프로필·메타 레일(`256px`) + 2D 물리 가로 `VirtualScroll` + `Editor`/`Markdown` + `ScrollbarToc` + 댓글·로그 | `/tech-blog`          |
+| 화면 성격                                    | 레이아웃 및 고해상도(QHD/UHD) 확장 패턴                                                                                                | 기준 시안                      |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| 운영 콘솔 · 대시보드 · 인프라 · 목록         | 단일 헤더 + `Sidebar`(`256px`) + KPI 격자 + `2xl:`(`>=1536px`) 본문 표(`8열`) · 실시간 리소스 레일(`4열`) 병렬 배치                    | `/examples/paas-console`       |
+| AI 채팅 · IDE · Trace 디버거 · 멀티 인스펙터 | `1px` `ResizableSplit` 전폭·전고 분할 (`Questionnaire`는 모바일 1열 / `md:` 2열 좌우 배치)                                             | `/examples/ai-workbench`       |
+| 설정 · 보안 · 결제 · 프로필 폼               | 단일 좌측 `max-w-xl` 방치 금지 -> `grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-px bg-border flex-1` 다단 구역화                     | `/examples/workspace-settings` |
+| 이미지·문서 편집 · 캔버스 도구               | 상단 단일 `Menubar`(`256px` 수직선 정렬) + 반응형 캔버스(`max-w-2xl 3xl:max-w-4xl`) + 우측 `p-0` 인스펙터 레일                         | `/examples/media-studio`       |
+| 문서 · 개발자 포털 · 가이드 · FAQ            | 수직선 정렬 `NavigationMenu`(`h-sub-bar`) + 상단 `xl:grid-cols-12`(문서·코드 `7열` + FAQ `5열`) + 하단 `3xl:grid-cols-6` 매트릭스      | `/examples/developer-portal`   |
+| 기술 블로그 · 마크다운 에디터 · 로그 피드    | `h-sub-bar` 보조 바 + 좌측 프로필·메타 레일(`256px`) + 2D 물리 가로 `VirtualScroll` + `Editor`/`Markdown` + `ScrollbarToc` + 댓글·로그 | `/examples/tech-blog`          |
 
 ## 2. Next.js Server / Client 경계 선택
 
@@ -37,7 +37,7 @@ UI 요구사항을 받았을 때 모호한 추측 없이 정확한 레이아웃,
 - **가로·세로 스크롤 및 물리 스와이프(`VirtualScroll`)**: 전역 세로 인디케이터는 `VirtualScroll mode='window'`, 가로 카드 레일·시리즈 스트립은 `VirtualScroll orientation='horizontal'`(`enableWheelHorizontal`, `enableDragSwipe`, `alwaysVisible` 선택)을 사용합니다. 긴 기술 문서는 `Markdown` + `ScrollbarToc` + `GoToTop` 조합을 사용합니다.
 - **바(Bar) 내부 액션 통합, 이중 보더 방지 및 말단 `border-r` 판별**:
     - 같은 바 영역의 버튼·토글은 `gap-0` 단일 스트립으로 붙이고, 바 버튼(`size='bar*'`)은 기본 `border-0` 위 인접 분할 면(`border-l` 또는 `border-r`) 하나만 선언해 이중 보더를 차단합니다.
-    - 우측에 빈 바 트랙이 남는 오픈형 헤더·섹션 탭(`TabsList variant='bar'`, `Menubar`, `NavigationMenu`, `ShowcaseNav`)은 마지막 요소도 `border-r`을 **유지**하고, 카드·인스펙터 내부 전폭 탭(`TabsList variant='fitted'`)·외곽 보더 그룹(`ToggleGroup`/`ButtonGroup`)·우측 끝 액션 클러스터는 마지막 요소의 `border-r`을 **제거(`last:border-r-0`)**합니다.
+    - 우측에 빈 바 트랙이 남는 오픈형 헤더·섹션 탭(`TabsList variant='bar'`, `Menubar`, `NavigationMenu`, `SiteNav`)은 마지막 요소도 `border-r`을 **유지**하고, 카드·인스펙터 내부 전폭 탭(`TabsList variant='fitted'`)·외곽 보더 그룹(`ToggleGroup`/`ButtonGroup`)·우측 끝 액션 클러스터는 마지막 요소의 `border-r`을 **제거(`last:border-r-0`)**합니다.
     - Dark/Light 전환 등 보편 기능은 아이콘 클릭 순환 버튼(`size='bar-icon'`)으로, 다중 프리셋 설정은 `DropdownMenu`로 최소화합니다.
 - **모바일 상하 / 태블릿·PC 좌우 배치**: `Questionnaire`, `RadioGroup` 카드, 폼·모달 푸터 버튼은 모바일에서 상하 스택(`grid-cols-1` / `flex-col`), 태블릿·PC에서 좌우 배치(`md:grid-cols-2` / `sm:flex-row`)를 사용합니다.
 - **동일 행 복합 입력 + 실행 조합**: `[Input / InputGroup / InputOtp / Select / Combobox / DatePicker] + [Button]`은 전부 기본 `32px`(`h-8` / `size-8`)로 높이를 일치시키고, 포커스 아웃라인은 외부 `ring` 없이 `focus-visible:border-ring` `1px`만 사용합니다.
