@@ -1,5 +1,15 @@
 import { expect, test, type Page } from '@playwright/test'
-import { BELOW_LG_VIEWPORTS, HEADER_HEIGHT_DESKTOP_PX, LG_UP_VIEWPORTS, ROUTE_PATH, SLOT, TOC_RAIL_WIDTH_PX, VIEWPORT } from '../support/constants'
+import {
+    BELOW_LG_VIEWPORTS,
+    COARSE_POINTER_QUERY,
+    HEADER_HEIGHT_DESKTOP_PX,
+    LG_UP_VIEWPORTS,
+    ROUTE_PATH,
+    SLOT,
+    TOC_RAIL_WIDTH_PX,
+    VIEWPORT,
+} from '../support/constants'
+import { findComponentDocPage } from '../support/component-docs'
 import { readDocumentOverflow, readRect } from '../support/geometry'
 import { installReactRenderCounter, readReactRenderStats, readWindowScroll, SERIES_STRIP_ALWAYS_VISIBLE_SWITCH_NAME } from '../support/interaction'
 import { gotoStable, waitForLayoutFrames } from '../support/navigation'
@@ -35,6 +45,27 @@ const TOC_COLOR_TRANSITION_PROPERTIES = ['background-color', 'color']
 const TOC_TRANSITION_DURATION = '0.15s'
 const TOC_TRANSITION_TIMING_FUNCTION = 'cubic-bezier(0.2, 0, 0, 1)'
 const REDUCED_MOTION_TRANSITION_DURATION = '1e-05s'
+const ARTICLE_SELECTOR = '#markdown-article article'
+const TOC_GROUP_SELECTOR = `[data-slot="${TOC_GROUP_SLOT}"]`
+const DEFAULT_RIGHT_OFFSET_PX = 8
+const MAX_COLLAPSED_WIDTH_PX = 18
+const RIGHT_TO_LEFT = 'rtl'
+const SKIPPED_HEADINGS_HTML = '<h2 hidden>숨은 헤딩</h2><h2 style="display: none">감춘 헤딩</h2><h2>   </h2>'
+const LONG_DOCUMENT_HEADING_COUNT = 200
+const LONG_DOCUMENT_SECTION_HEIGHT_PX = 320
+const BUBBLED_CLICK_COUNT_KEY = '__scrollbarTocBubbledClicks'
+const FOCUS_RING_TOKEN = '--sp-ring'
+const IDLE_BORDER_TOKEN = '--sp-border'
+const OUTLINE_NONE = 'none'
+const SELECTOR_CONTAINER_DOC = findComponentDocPage('scrollbar-toc')
+const SELECTOR_CONTAINER_SELECTOR = '[data-slot="component-doc-sections"]'
+const REPLACED_CONTAINER_LABELS = ['교체된 본문 첫 절', '교체된 본문 둘째 절']
+const REPLACED_CONTAINER_SECTION_HEIGHT_PX = 1200
+const APPENDED_HEADING_LABEL = '교체 뒤 추가한 절'
+const DUPLICATE_HEADING_TEXT = '같은 제목의 절'
+const DUPLICATE_SECTION_HEIGHT_PX = 1200
+const DUPLICATE_HEADING_COUNT = 2
+const FOCUS_RESTORE_ITEM_INDEX = 1
 
 const readArticleHeadings = (page: Page) =>
     page
@@ -128,20 +159,21 @@ const expectTocItemsReplaced = async (page: Page, itemCount: number) => {
     await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(itemCount)
 }
 
-const readTokenColors = (page: Page) =>
-    page.evaluate(() => {
-        const readColor = (token: string) => {
-            const probe = document.createElement('span')
-            probe.style.color = `var(${token})`
-            document.body.append(probe)
-            const color = getComputedStyle(probe).color
-            probe.remove()
+const readTokenColor = (page: Page, token: string) =>
+    page.evaluate((name) => {
+        const probe = document.createElement('span')
+        probe.style.color = `var(${name})`
+        document.body.append(probe)
+        const color = getComputedStyle(probe).color
+        probe.remove()
 
-            return color
-        }
+        return color
+    }, token)
 
-        return { foreground: readColor('--sp-foreground'), mutedForeground: readColor('--sp-muted-foreground') }
-    })
+const readTokenColors = async (page: Page) => ({
+    foreground: await readTokenColor(page, '--sp-foreground'),
+    mutedForeground: await readTokenColor(page, '--sp-muted-foreground'),
+})
 
 const readTocItemAppearance = (page: Page, index: number) =>
     page
@@ -617,6 +649,273 @@ test.describe('ScrollbarToc 현재 위치 표시', () => {
                     expect(appearance.color).toBe(index === activeIndex ? colors.foreground : colors.mutedForeground)
                 }
             }
+        })
+    })
+})
+
+const readTocGroupRects = (page: Page) =>
+    page.locator(TOC_GROUP_SELECTOR).evaluateAll((groups) =>
+        groups.map((group) => {
+            const rect = group.getBoundingClientRect()
+
+            return { top: rect.top, left: rect.left, right: rect.right }
+        }),
+    )
+
+test.describe('ScrollbarToc 입력 방식과 방향', () => {
+    test.describe(`${VIEWPORT.DESKTOP.id} 굵은 포인터`, () => {
+        applyViewport(VIEWPORT.DESKTOP, { hasTouch: true, isMobile: true })
+
+        test('lg 이상이어도 굵은 포인터 기기에서는 인디케이터를 DOM 에 둔 채 숨긴다', async ({ page }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            expect(await page.evaluate((query) => window.matchMedia(query).matches, COARSE_POINTER_QUERY)).toBe(true)
+            expect(await page.evaluate(() => window.innerWidth)).toBe(VIEWPORT.DESKTOP.width)
+            const headingCount = (await readArticleHeadings(page)).length
+            const tocItems = page.locator(TOC_ITEM_SELECTOR)
+            expect(headingCount).toBeGreaterThan(1)
+
+            await expect(tocItems).toHaveCount(headingCount)
+            for (const index of Array.from({ length: headingCount }, (_, itemIndex) => itemIndex)) {
+                await expect(tocItems.nth(index)).toBeHidden()
+            }
+        })
+    })
+
+    test.describe(`${VIEWPORT.DESKTOP.id} 키보드`, () => {
+        applyViewport(VIEWPORT.DESKTOP)
+
+        test('키보드 포커스가 항목에 오면 모든 라벨이 펼쳐지고 포커스 항목은 바깥 아웃라인 없이 테두리 색 한 줄로 표시된다', async ({ page }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            const tocItems = page.locator(TOC_ITEM_SELECTOR)
+            const itemCount = (await readArticleHeadings(page)).length
+            expect(itemCount).toBeGreaterThan(1)
+            await expect(tocItems).toHaveCount(itemCount)
+            const [ringColor, idleBorderColor] = await Promise.all([readTokenColor(page, FOCUS_RING_TOKEN), readTokenColor(page, IDLE_BORDER_TOKEN)])
+            expect(ringColor).not.toBe(idleBorderColor)
+
+            await page.keyboard.press('Tab')
+            await tocItems.first().focus()
+            expect(await tocItems.first().evaluate((item) => item.matches(':focus-visible'))).toBe(true)
+
+            for (const index of Array.from({ length: itemCount }, (_, itemIndex) => itemIndex)) {
+                await expect(tocItems.nth(index)).toHaveCSS('width', TOC_EXPANDED_WIDTH_PX)
+                await expect(tocItems.nth(index)).toHaveCSS('height', TOC_EXPANDED_HEIGHT_PX)
+            }
+            await expect(tocItems.first()).toHaveCSS('outline-style', OUTLINE_NONE)
+            await expect(tocItems.first()).toHaveCSS('border-top-color', ringColor)
+            await expect(tocItems.nth(1)).toHaveCSS('border-top-color', idleBorderColor)
+        })
+
+        test('키보드 포커스가 항목에 있는 채 인디케이터를 다시 그려도 같은 헤딩의 새 항목에 포커스가 남고 라벨이 펼쳐진 채다', async ({ page }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            const tocItems = page.locator(TOC_ITEM_SELECTOR)
+            const headings = await readArticleHeadings(page)
+            expect(headings.length).toBeGreaterThan(FOCUS_RESTORE_ITEM_INDEX)
+            await expect(tocItems).toHaveCount(headings.length)
+            await page.keyboard.press('Tab')
+            await tocItems.nth(FOCUS_RESTORE_ITEM_INDEX).focus()
+            await markTocItemsReplaced(page)
+
+            await page.evaluate(() => window.dispatchEvent(new Event('resize')))
+
+            await expectTocItemsReplaced(page, headings.length)
+            const focusedItem = await page.evaluate((selector) => {
+                const activeElement = document.activeElement
+
+                return {
+                    isTocItem: activeElement instanceof HTMLElement && activeElement.matches(selector),
+                    label: activeElement?.textContent ?? null,
+                    isFocusVisible: activeElement instanceof HTMLElement && activeElement.matches(':focus-visible'),
+                }
+            }, TOC_ITEM_SELECTOR)
+            expect(focusedItem).toEqual({ isTocItem: true, label: headings[FOCUS_RESTORE_ITEM_INDEX]?.text ?? null, isFocusVisible: true })
+            for (const index of Array.from({ length: headings.length }, (_, itemIndex) => itemIndex)) {
+                await expect(tocItems.nth(index)).toHaveCSS('width', TOC_EXPANDED_WIDTH_PX)
+            }
+        })
+    })
+
+    test.describe(`${VIEWPORT.DESKTOP.id} 문서 방향`, () => {
+        applyViewport(VIEWPORT.DESKTOP)
+
+        test('오른쪽에서 왼쪽으로 쓰는 문서에서는 인디케이터를 왼쪽 가장자리에서 rightOffset 만큼 띄운다', async ({ page }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            const groupCount = (await readTocGroupRects(page)).length
+            expect(groupCount).toBeGreaterThan(0)
+
+            await page.evaluate((direction) => {
+                document.documentElement.dir = direction
+                window.dispatchEvent(new Event('resize'))
+            }, RIGHT_TO_LEFT)
+            await waitForLayoutFrames(page)
+            const groupRects = await readTocGroupRects(page)
+
+            expect(groupRects.length).toBe(groupCount)
+            expect(groupRects.filter((rect) => rect.left !== DEFAULT_RIGHT_OFFSET_PX)).toEqual([])
+            expect(groupRects.filter((rect) => rect.right > DEFAULT_RIGHT_OFFSET_PX + MAX_COLLAPSED_WIDTH_PX)).toEqual([])
+        })
+    })
+})
+
+test.describe('ScrollbarToc 이동과 헤딩 수집', () => {
+    test.describe(`${VIEWPORT.DESKTOP.id} 이동`, () => {
+        applyViewport(VIEWPORT.DESKTOP)
+
+        test('동작 줄이기 설정에서는 항목을 누른 같은 작업 안에서 목표 위치로 이동한다', async ({ page }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            await appendTrailingScrollRoom(page)
+            const targets = await readHeadingScrollTargets(page)
+            expectDistinctReachableTargets(targets)
+            await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(targets.length)
+
+            for (const [index, target] of targets.entries()) {
+                await scrollWindowTo(page, 0)
+                const scrollYAfterClick = await page
+                    .locator(TOC_ITEM_SELECTOR)
+                    .nth(index)
+                    .evaluate((item) => {
+                        if (item instanceof HTMLElement) {
+                            item.click()
+                        }
+
+                        return window.scrollY
+                    })
+                expect(scrollYAfterClick).toBe(readClampedScrollTarget(target))
+            }
+        })
+
+        test('인디케이터 클릭은 document 의 버블 단계 클릭 리스너에도 전달된다', async ({ page }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            await page.evaluate((key) => {
+                Reflect.set(window, key, 0)
+                document.addEventListener('click', () => Reflect.set(window, key, Number(Reflect.get(window, key)) + 1))
+            }, BUBBLED_CLICK_COUNT_KEY)
+
+            await page.locator(TOC_ITEM_SELECTOR).first().click()
+
+            expect(await page.evaluate((key) => Reflect.get(window, key), BUBBLED_CLICK_COUNT_KEY)).toBe(1)
+        })
+
+        test('제목이 같은 헤딩이 문서 순서와 화면 순서가 달라도 각 항목은 화면에서 같은 자리의 헤딩으로 이동한다', async ({ page }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            const headingCount = (await readArticleHeadings(page)).length
+            await page.locator(ARTICLE_SELECTOR).evaluate(
+                (article, { text, count, sectionHeight }) => {
+                    const reversedStack = document.createElement('div')
+                    reversedStack.style.display = 'flex'
+                    reversedStack.style.flexDirection = 'column-reverse'
+                    reversedStack.append(
+                        ...Array.from({ length: count }, () => {
+                            const section = document.createElement('section')
+                            const heading = document.createElement('h2')
+                            heading.textContent = text
+                            section.style.height = `${sectionHeight}px`
+                            section.append(heading)
+
+                            return section
+                        }),
+                    )
+                    article.append(reversedStack)
+                },
+                { text: DUPLICATE_HEADING_TEXT, count: DUPLICATE_HEADING_COUNT, sectionHeight: DUPLICATE_SECTION_HEIGHT_PX },
+            )
+            await appendTrailingScrollRoom(page)
+            await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(headingCount + DUPLICATE_HEADING_COUNT)
+            const duplicateTargets = (await readHeadingScrollTargets(page))
+                .filter((target) => target.text === DUPLICATE_HEADING_TEXT)
+                .sort((upper, lower) => upper.offsetTop - lower.offsetTop)
+            expectDistinctReachableTargets(duplicateTargets)
+            const duplicateItems = page.locator(TOC_ITEM_SELECTOR).getByText(DUPLICATE_HEADING_TEXT, { exact: true })
+            await expect(duplicateItems).toHaveCount(DUPLICATE_HEADING_COUNT)
+
+            for (const [index, target] of duplicateTargets.entries()) {
+                await scrollWindowTo(page, 0)
+                await duplicateItems.nth(index).click()
+                await expect.poll(async () => (await readWindowScroll(page)).scrollY).toBe(target.scrollY)
+            }
+        })
+    })
+
+    test.describe(`${VIEWPORT.DESKTOP.id} 헤딩 수집`, () => {
+        applyViewport(VIEWPORT.DESKTOP)
+
+        test('숨은 헤딩과 텍스트가 없는 헤딩은 인디케이터를 만들지 않는다', async ({ page }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            const headings = await readArticleHeadings(page)
+            await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(headings.length)
+            await markTocItemsReplaced(page)
+
+            await page.locator(ARTICLE_SELECTOR).evaluate((article, html) => article.insertAdjacentHTML('beforeend', html), SKIPPED_HEADINGS_HTML)
+
+            await expectTocItemsReplaced(page, headings.length)
+            expect(await page.locator(TOC_ITEM_SELECTOR).evaluateAll((items) => items.map((item) => item.textContent))).toEqual(
+                headings.map((heading) => heading.text),
+            )
+        })
+
+        test('헤딩이 많은 긴 문서에서도 모든 인디케이터 묶음이 뷰포트 안에서 시작한다', async ({ page }) => {
+            await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+            const headingCount = (await readArticleHeadings(page)).length
+
+            await page.locator(ARTICLE_SELECTOR).evaluate(
+                (article, { count, sectionHeight }) => {
+                    article.append(
+                        ...Array.from({ length: count }, (_, index) => {
+                            const section = document.createElement('section')
+                            const heading = document.createElement('h2')
+                            heading.textContent = `긴 문서 절 ${index + 1}`
+                            section.style.height = `${sectionHeight}px`
+                            section.append(heading)
+
+                            return section
+                        }),
+                    )
+                },
+                { count: LONG_DOCUMENT_HEADING_COUNT, sectionHeight: LONG_DOCUMENT_SECTION_HEIGHT_PX },
+            )
+
+            await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(headingCount + LONG_DOCUMENT_HEADING_COUNT)
+            await waitForLayoutFrames(page)
+            const groupRects = await readTocGroupRects(page)
+            expect(groupRects.length).toBeGreaterThan(1)
+            expect(groupRects.filter((rect) => rect.top < HEADER_HEIGHT_DESKTOP_PX || rect.top >= VIEWPORT.DESKTOP.height)).toEqual([])
+        })
+
+        test('containerSelector 로 찾은 본문 요소가 교체되면 새 요소의 헤딩으로 다시 그리고 새 요소의 변화를 따른다', async ({ page }) => {
+            await gotoStable(page, SELECTOR_CONTAINER_DOC.path)
+            const readItemLabels = () => page.locator(TOC_ITEM_SELECTOR).evaluateAll((items) => items.map((item) => item.textContent))
+            await expect(page.locator(TOC_ITEM_SELECTOR).first()).toBeAttached()
+            expect(await readItemLabels()).not.toEqual(REPLACED_CONTAINER_LABELS)
+
+            await page.locator(SELECTOR_CONTAINER_SELECTOR).evaluate(
+                (container, { labels, sectionHeight }) => {
+                    const replacement = document.createElement('div')
+                    replacement.setAttribute('data-slot', container.getAttribute('data-slot') ?? '')
+                    replacement.append(
+                        ...labels.map((label) => {
+                            const section = document.createElement('section')
+                            const heading = document.createElement('h2')
+                            heading.textContent = label
+                            section.style.height = `${sectionHeight}px`
+                            section.append(heading)
+
+                            return section
+                        }),
+                    )
+                    container.replaceWith(replacement)
+                },
+                { labels: REPLACED_CONTAINER_LABELS, sectionHeight: REPLACED_CONTAINER_SECTION_HEIGHT_PX },
+            )
+
+            await expect.poll(readItemLabels).toEqual(REPLACED_CONTAINER_LABELS)
+
+            await page.locator(SELECTOR_CONTAINER_SELECTOR).evaluate((container, label) => {
+                const heading = document.createElement('h2')
+                heading.textContent = label
+                container.append(heading)
+            }, APPENDED_HEADING_LABEL)
+
+            await expect.poll(readItemLabels).toEqual([...REPLACED_CONTAINER_LABELS, APPENDED_HEADING_LABEL])
         })
     })
 })
