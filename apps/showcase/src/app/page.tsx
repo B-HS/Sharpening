@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { FC, ReactNode } from 'react'
 import { COMPONENT_DOCS } from '@entities/component-doc/component-doc.generated'
-import { COMPONENT_CATALOG } from '@entities/showcase/component-catalog.constant'
+import { COMPONENT_CATALOG } from '@entities/component-doc/component-doc.constant'
 import { SHOWCASE_LIST } from '@entities/showcase/showcase.constant'
 import { Badge } from '@shared/ui/badge'
 import { Button } from '@shared/ui/button'

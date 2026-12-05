@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { FC } from 'react'
 import type { ComponentDoc } from '@entities/component-doc/component-doc.type'
-import type { COMPONENT_CATALOG } from '@entities/showcase/component-catalog.constant'
+import type { COMPONENT_CATALOG } from '@entities/component-doc/component-doc.constant'
 import { SHOWCASE_LIST } from '@entities/showcase/showcase.constant'
 import { cn } from '@shared/lib/cn'
 import { Badge } from '@shared/ui/badge'

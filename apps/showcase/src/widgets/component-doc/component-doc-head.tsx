@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 import type { ComponentDoc } from '@entities/component-doc/component-doc.type'
-import { COMPONENT_CATALOG } from '@entities/showcase/component-catalog.constant'
+import { COMPONENT_CATALOG } from '@entities/component-doc/component-doc.constant'
 import { Badge } from '@shared/ui/badge'
 import { Typography } from '@shared/ui/typography'
 import { ComponentDocRichText } from '@widgets/component-doc/component-doc-rich-text'

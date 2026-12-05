@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 import { COMPONENT_DOCS } from '@entities/component-doc/component-doc.generated'
-import { COMPONENT_CATALOG } from '@entities/showcase/component-catalog.constant'
+import { COMPONENT_CATALOG } from '@entities/component-doc/component-doc.constant'
 import { Typography } from '@shared/ui/typography'
 import { ComponentDocCategorySection } from '@widgets/component-doc/component-doc-category-section'
 

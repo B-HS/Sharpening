@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { COMPONENT_DOCS } from '../../src/entities/component-doc/component-doc.generated'
-import { COMPONENT_CATALOG } from '../../src/entities/showcase/component-catalog.constant'
+import { COMPONENT_CATALOG } from '../../src/entities/component-doc/component-doc.constant'
 import { SHOWCASE_LIST } from '../../src/entities/showcase/showcase.constant'
 import { COMPONENT_CATEGORIES, COMPONENT_DOC_SLOT } from '../support/component-docs'
 import {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
-import { COMPONENT_CATALOG } from '@entities/showcase/component-catalog.constant'
+import { COMPONENT_CATALOG } from '@entities/component-doc/component-doc.constant'
 import { ComponentDocShell } from '@features/component-doc/component-doc-shell.client'
 
 export const metadata: Metadata = {
