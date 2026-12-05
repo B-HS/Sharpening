@@ -16,7 +16,6 @@
       "dependencies": {
         "@hookform/resolvers": "^5.9.1",
         "@sharpning/css": "workspace:*",
-        "@sharpning/native": "workspace:*",
         "@sharpning/scrollbar-toc": "workspace:*",
         "@sharpning/shadcn": "workspace:*",
         "class-variance-authority": "^0.7.1",
