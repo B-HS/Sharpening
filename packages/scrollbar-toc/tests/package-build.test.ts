@@ -15,6 +15,7 @@ const CORE_SOURCE_DIR = path.join(PACKAGE_DIR, 'src', 'core')
 const BUILD_TIMEOUT_MS = 120_000
 const PACKAGE_NAME = '@sharpening/scrollbar-toc'
 const TARBALL_ROOT = 'package/'
+const TARBALL_ROOT_FILES = ['package.json', 'LICENSE', 'README.md']
 const DIST_PREFIX = './dist/'
 const WILDCARD = '*'
 const SOURCE_EXTENSION = '.ts'
@@ -88,17 +89,17 @@ afterAll(async () => {
 })
 
 describe('@sharpening/scrollbar-toc package.json', () => {
-    test('비공개 ESM 패키지이고 다른 패키지와 같은 버전이며 부수 효과가 없다고 선언한다', async () => {
+    test('공개 게시 대상 ESM 패키지이고 다른 패키지와 같은 버전이며 부수 효과가 없다고 선언한다', async () => {
         const packageJson = await readPackageJson()
         const shadcnPackageJson: unknown = JSON.parse(await readFile(path.join(PACKAGE_DIR, '..', 'shadcn', 'package.json'), 'utf8'))
 
-        expect(packageJson.isPrivate).toBe(true)
+        expect(packageJson.isPrivate).toBeUndefined()
         expect(packageJson.type).toBe('module')
         expect(packageJson.sideEffects).toBe(false)
         expect(packageJson.version).toBe(isRecord(shadcnPackageJson) ? shadcnPackageJson.version : undefined)
     })
 
-    test('원본 MIT 라이선스를 유지하고 배포 파일은 dist 와 LICENSE 뿐이다', async () => {
+    test('원본 MIT 라이선스를 유지하고 files 는 dist 와 LICENSE 뿐이다', async () => {
         const packageJson = await readPackageJson()
 
         expect(packageJson.license).toBe('MIT')
@@ -207,8 +208,7 @@ describe('@sharpening/scrollbar-toc tarball', () => {
 
         await Promise.all([mkdir(packDir, { recursive: true }), mkdir(tarballDir, { recursive: true }), mkdir(installDir, { recursive: true })])
         await Promise.all([
-            cp(path.join(PACKAGE_DIR, 'package.json'), path.join(packDir, 'package.json')),
-            cp(path.join(PACKAGE_DIR, 'LICENSE'), path.join(packDir, 'LICENSE')),
+            ...TARBALL_ROOT_FILES.map((fileName) => cp(path.join(PACKAGE_DIR, fileName), path.join(packDir, fileName))),
             cp(distDir, path.join(packDir, 'dist'), { recursive: true }),
         ])
 
@@ -219,14 +219,11 @@ describe('@sharpening/scrollbar-toc tarball', () => {
         await runCommand(['tar', '-xzf', tarballPath, '-C', installDir, '--strip-components', '1'], workDir)
     }, BUILD_TIMEOUT_MS)
 
-    test('tarball 에는 package.json, LICENSE, dist 만 들어 있다', () => {
-        const outside = tarballEntries.filter(
-            (entry) => entry !== `${TARBALL_ROOT}package.json` && entry !== `${TARBALL_ROOT}LICENSE` && !entry.startsWith(`${TARBALL_ROOT}dist/`),
-        )
+    test('tarball 에는 package.json, LICENSE, README.md, dist 만 들어 있다', () => {
+        const outsideDist = tarballEntries.filter((entry) => !entry.startsWith(`${TARBALL_ROOT}dist/`))
 
-        expect(tarballEntries).toContain(`${TARBALL_ROOT}LICENSE`)
         expect(tarballEntries).toContain(`${TARBALL_ROOT}dist/dom/create-scrollbar-toc.js`)
-        expect(outside).toEqual([])
+        expect(outsideDist.sort()).toEqual(TARBALL_ROOT_FILES.map((fileName) => `${TARBALL_ROOT}${fileName}`).sort())
     })
 
     test('DOM 이 없는 순수 Node 에서 dom 과 core 하위 경로를 import 해도 예외가 없고 core 계산이 동작한다', async () => {

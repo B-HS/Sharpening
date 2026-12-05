@@ -1,7 +1,26 @@
 {
     "name": "@sharpening/css",
     "version": "0.1.0",
-    "private": true,
+    "description": "Design tokens, reset, layout and component classes of the Sharpening design system as plain CSS",
+    "license": "MIT",
+    "keywords": [
+        "sharpening",
+        "design-system",
+        "design-tokens",
+        "css"
+    ],
+    "homepage": "https://github.com/B-HS/Sharpening#readme",
+    "bugs": {
+        "url": "https://github.com/B-HS/Sharpening/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/B-HS/Sharpening.git",
+        "directory": "packages/css"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
     "sideEffects": [
         "*.css"
     ],

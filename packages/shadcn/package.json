@@ -1,7 +1,30 @@
 {
     "name": "@sharpening/shadcn",
     "version": "0.1.0",
-    "private": true,
+    "description": "React components, Tailwind CSS v4 theme and shadcn registry of the Sharpening design system",
+    "license": "MIT",
+    "keywords": [
+        "sharpening",
+        "design-system",
+        "react",
+        "components",
+        "shadcn",
+        "shadcn-ui",
+        "tailwindcss",
+        "radix-ui"
+    ],
+    "homepage": "https://github.com/B-HS/Sharpening#readme",
+    "bugs": {
+        "url": "https://github.com/B-HS/Sharpening/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/B-HS/Sharpening.git",
+        "directory": "packages/shadcn"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
     "type": "module",
     "sideEffects": [
         "*.css"

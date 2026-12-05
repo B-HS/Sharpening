@@ -1,5 +1,9 @@
-import { describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { isRecord } from './lib/is-record'
+import { isStringArray, isStringRecord } from './lib/json-guards'
 import {
     countTarballFiles,
     formatByteSize,
@@ -9,9 +13,68 @@ import {
     selectTarballFileNames,
     toPackStages,
     toTarballFileName,
+    type PackManifest,
 } from './pack-packages'
 
 const ROOT_DIR = path.resolve(import.meta.dir, '..')
+const REPOSITORY_URL = 'git+https://github.com/B-HS/Sharpening.git'
+const HOMEPAGE_URL = 'https://github.com/B-HS/Sharpening#readme'
+const ISSUES_URL = 'https://github.com/B-HS/Sharpening/issues'
+const LICENSE_ID = 'MIT'
+const LICENSE_TITLE = 'MIT License'
+const COPYRIGHT_YEAR_PATTERN = /^Copyright \(c\) \d{4} /m
+const COPYRIGHT_YEAR_PLACEHOLDER = 'Copyright (c) <year> '
+const PUBLISH_ACCESS = 'public'
+const POSIX_SEPARATOR = '/'
+const PUBLISHED_PACKAGE_NAMES = ['@sharpening/css', '@sharpening/native', '@sharpening/scrollbar-toc', '@sharpening/shadcn']
+const SHADCN_PACKAGE_NAME = '@sharpening/shadcn'
+const SHADCN_WORKSPACE_PEER_NAMES = ['@sharpening/css', '@sharpening/scrollbar-toc'] as const
+const TARBALL_ROOT = 'package/'
+const TARBALL_ROOT_FILES = ['package.json', 'LICENSE', 'README.md']
+const DEPENDENCY_FIELDS = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'] as const
+const WORKSPACE_PROTOCOL = 'workspace:'
+const PACK_TIMEOUT_MS = 120_000
+
+const parseManifest = (source: string) => {
+    const parsed: unknown = JSON.parse(source)
+
+    if (!isRecord(parsed)) {
+        throw new Error('package.json 이 객체가 아닙니다')
+    }
+
+    return parsed
+}
+
+const readSourceManifests = async () =>
+    Promise.all(
+        (await readPackManifests()).map(async ({ directory, name }) => ({
+            directory,
+            name,
+            manifest: parseManifest(await readFile(path.join(directory, 'package.json'), 'utf8')),
+        })),
+    )
+
+const packWithoutScripts = async ({ directory, name }: Pick<PackManifest, 'directory' | 'name'>, outputDir: string) => {
+    const pack = Bun.spawn([process.execPath, 'pm', 'pack', '--ignore-scripts', '--quiet', '--destination', outputDir], {
+        cwd: directory,
+        stdout: 'pipe',
+        stderr: 'pipe',
+    })
+    const [exitCode, stdout, stderr] = await Promise.all([pack.exited, new Response(pack.stdout).text(), new Response(pack.stderr).text()])
+
+    if (exitCode !== 0) {
+        throw new Error(`${name} pack 실패 (exit ${exitCode})\n${stdout}${stderr}`)
+    }
+
+    const files = await new Bun.Archive(await Bun.file(stdout.trim()).bytes()).files()
+    const manifestFile = files.get(`${TARBALL_ROOT}package.json`)
+
+    if (manifestFile === undefined) {
+        throw new Error(`${name} tarball 에 package.json 이 없습니다`)
+    }
+
+    return { name, entryNames: [...files.keys()], manifest: parseManifest(await manifestFile.text()) }
+}
 
 describe('tarball 파일 이름', () => {
     test('스코프 패키지는 @ 를 빼고 / 를 - 로 바꾼 뒤 버전을 붙인다', () => {
@@ -117,5 +180,127 @@ describe('묶음 순서', () => {
             stageIndexByName.get('@sharpening/scrollbar-toc') ?? Number.POSITIVE_INFINITY,
         )
         expect(stageIndexByName.get('@sharpening/shadcn')).toBeGreaterThan(stageIndexByName.get('@sharpening/css') ?? Number.POSITIVE_INFINITY)
+    })
+})
+
+describe('게시 메타데이터', () => {
+    test('네 패키지 모두 private 이 아니고 MIT 라이선스, 공개 게시 설정, 저장소 위치를 선언한다', async () => {
+        const sources = await readSourceManifests()
+
+        expect(
+            sources.map(({ name, manifest }) => ({
+                name,
+                isPrivate: manifest.private,
+                license: manifest.license,
+                publishConfig: manifest.publishConfig,
+                repository: manifest.repository,
+                homepage: manifest.homepage,
+                bugs: manifest.bugs,
+            })),
+        ).toEqual(
+            sources.map(({ name, directory }) => ({
+                name,
+                isPrivate: undefined,
+                license: LICENSE_ID,
+                publishConfig: { access: PUBLISH_ACCESS },
+                repository: { type: 'git', url: REPOSITORY_URL, directory: path.relative(ROOT_DIR, directory).split(path.sep).join(POSIX_SEPARATOR) },
+                homepage: HOMEPAGE_URL,
+                bugs: { url: ISSUES_URL },
+            })),
+        )
+        expect(sources.map(({ name }) => name).sort()).toEqual(PUBLISHED_PACKAGE_NAMES)
+    })
+
+    test('네 패키지 모두 비어 있지 않은 설명과 키워드를 갖는다', async () => {
+        const incomplete = (await readSourceManifests())
+            .filter(
+                ({ manifest }) =>
+                    typeof manifest.description !== 'string' ||
+                    manifest.description.trim() === '' ||
+                    !isStringArray(manifest.keywords) ||
+                    manifest.keywords.length === 0,
+            )
+            .map(({ name }) => name)
+
+        expect(incomplete).toEqual([])
+    })
+
+    test('루트와 네 패키지의 LICENSE 는 연도만 다른 같은 MIT 전문이다', async () => {
+        const directories = [ROOT_DIR, ...(await readPackManifests()).map(({ directory }) => directory)]
+        const licenses = await Promise.all(
+            directories.map(async (directory) =>
+                (await readFile(path.join(directory, 'LICENSE'), 'utf8')).replace(COPYRIGHT_YEAR_PATTERN, COPYRIGHT_YEAR_PLACEHOLDER).trimEnd(),
+            ),
+        )
+
+        expect(licenses[0]?.startsWith(LICENSE_TITLE)).toBe(true)
+        expect(licenses[0]).toContain(COPYRIGHT_YEAR_PLACEHOLDER)
+        expect(new Set(licenses).size).toBe(1)
+    })
+
+    test('네 패키지의 README.md 는 패키지 이름을 제목으로 시작한다', async () => {
+        const titles = await Promise.all(
+            (await readPackManifests()).map(async ({ directory, name }) => ({
+                name,
+                title: (await readFile(path.join(directory, 'README.md'), 'utf8')).split('\n')[0],
+            })),
+        )
+
+        expect(titles).toEqual(titles.map(({ name }) => ({ name, title: `# ${name}` })))
+    })
+})
+
+describe('게시 대상 tarball', () => {
+    let workDir = ''
+    let tarballs: Awaited<ReturnType<typeof packWithoutScripts>>[] = []
+
+    beforeAll(async () => {
+        workDir = await mkdtemp(path.join(tmpdir(), 'sp-pack-metadata-'))
+        tarballs = await Promise.all((await readPackManifests()).map((manifest) => packWithoutScripts(manifest, workDir)))
+    }, PACK_TIMEOUT_MS)
+
+    afterAll(async () => {
+        if (workDir) await rm(workDir, { recursive: true, force: true })
+    })
+
+    test('네 패키지의 tarball 마다 package.json, LICENSE, README.md 가 들어 있다', () => {
+        expect(
+            tarballs.map(({ name, entryNames }) => ({
+                name,
+                rootFiles: TARBALL_ROOT_FILES.filter((fileName) => entryNames.includes(`${TARBALL_ROOT}${fileName}`)),
+            })),
+        ).toEqual(tarballs.map(({ name }) => ({ name, rootFiles: TARBALL_ROOT_FILES })))
+        expect(tarballs.map(({ name }) => name).sort()).toEqual(PUBLISHED_PACKAGE_NAMES)
+    })
+
+    test('tarball 의 package.json 에는 private 과 workspace: 범위가 없다', () => {
+        const privateNames = tarballs.filter(({ manifest }) => manifest.private !== undefined).map(({ name }) => name)
+        const workspaceRanges = tarballs.flatMap(({ name, manifest }) =>
+            DEPENDENCY_FIELDS.flatMap((field) => {
+                const dependencies = manifest[field]
+
+                return isStringRecord(dependencies)
+                    ? Object.entries(dependencies)
+                          .filter(([, range]) => range.startsWith(WORKSPACE_PROTOCOL))
+                          .map(([dependencyName, range]) => `${name} ${field} ${dependencyName}@${range}`)
+                    : []
+            }),
+        )
+
+        expect(privateNames).toEqual([])
+        expect(workspaceRanges).toEqual([])
+    })
+
+    test('@sharpening/shadcn tarball 은 워크스페이스 peer 를 자기 버전의 캐럿 범위로 싣는다', () => {
+        const shadcn = tarballs.find(({ name }) => name === SHADCN_PACKAGE_NAME)
+        const peerDependencies = shadcn?.manifest.peerDependencies
+
+        if (shadcn === undefined || !isStringRecord(peerDependencies) || typeof shadcn.manifest.version !== 'string') {
+            throw new Error('@sharpening/shadcn tarball 의 version 과 peerDependencies 를 읽지 못했습니다')
+        }
+
+        expect(SHADCN_WORKSPACE_PEER_NAMES.map((peerName) => peerDependencies[peerName])).toEqual(
+            SHADCN_WORKSPACE_PEER_NAMES.map(() => `^${shadcn.manifest.version}`),
+        )
     })
 })

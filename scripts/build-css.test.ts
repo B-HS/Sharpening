@@ -134,10 +134,10 @@ describe('@sharpening/css package.json', () => {
         expect(exports['./dist/sharpening.css']).toBe('./dist/sharpening.css')
     })
 
-    test('private 과 sideEffects 가 유지되고 build 스크립트가 선언돼 있다', async () => {
+    test('공개 게시 대상이고 sideEffects 가 유지되며 build 스크립트가 선언돼 있다', async () => {
         const { isPrivate, sideEffects, scripts } = await readPackageJson()
 
-        expect(isPrivate).toBe(true)
+        expect(isPrivate).toBeUndefined()
         expect(sideEffects).toEqual(['*.css'])
         expect(scripts.build).toContain('build-css.ts')
         expect(scripts.prepack).toBe('bun run build')

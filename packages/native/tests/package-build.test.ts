@@ -16,6 +16,7 @@ const WILDCARD = '*'
 const DIST_PREFIX = './dist/'
 const PACKAGE_NAME = '@sharpening/native'
 const TARBALL_ROOT = 'package/'
+const TARBALL_ROOT_FILES = ['package.json', 'LICENSE', 'README.md']
 const SOURCE_DIRECTORIES = { './components/*': ['components', '.tsx'], './theme/*': ['theme', '.ts'], './styles/*': ['styles', '.ts'] } as const
 const NODE_TOKENS_IMPORT_SCRIPT = `const { SHARPENING_NATIVE_TOKENS } = await import('${PACKAGE_NAME}/tokens'); process.stdout.write(JSON.stringify(SHARPENING_NATIVE_TOKENS))`
 
@@ -78,9 +79,9 @@ afterAll(async () => {
 })
 
 describe('@sharpening/native package.json', () => {
-    test('비공개이며 ESM이고 부수 효과가 없다고 선언한다', async () => {
+    test('공개 게시 대상이며 ESM이고 부수 효과가 없다고 선언한다', async () => {
         const packageJson = await readPackageJson()
-        expect(packageJson.isPrivate).toBe(true)
+        expect(packageJson.isPrivate).toBeUndefined()
         expect(packageJson.type).toBe('module')
         expect(packageJson.sideEffects).toBe(false)
     })
@@ -90,7 +91,7 @@ describe('@sharpening/native package.json', () => {
         expect(Object.keys(packageJson.peerDependencies).sort()).toEqual(['react', 'react-native'])
     })
 
-    test('배포 파일은 dist 뿐이며 소스, tests, scripts 는 포함하지 않는다', async () => {
+    test('files 는 dist 뿐이며 소스, tests, scripts 는 포함하지 않는다', async () => {
         const packageJson = await readPackageJson()
         expect(packageJson.files).toEqual(['dist'])
     })
@@ -199,7 +200,7 @@ describe('@sharpening/native tarball', () => {
 
         await Promise.all([mkdir(packDir, { recursive: true }), mkdir(tarballDir, { recursive: true }), mkdir(installDir, { recursive: true })])
         await Promise.all([
-            cp(path.join(PACKAGE_DIR, 'package.json'), path.join(packDir, 'package.json')),
+            ...TARBALL_ROOT_FILES.map((fileName) => cp(path.join(PACKAGE_DIR, fileName), path.join(packDir, fileName))),
             cp(distDir, path.join(packDir, 'dist'), { recursive: true }),
         ])
 
@@ -210,10 +211,10 @@ describe('@sharpening/native tarball', () => {
         await runCommand(['tar', '-xzf', tarballPath, '-C', installDir, '--strip-components', '1'], workDir)
     }, BUILD_TIMEOUT_MS)
 
-    test('tarball 에는 package.json 과 dist 만 들어 있다', () => {
-        const outsideDist = tarballEntries.filter((entry) => entry !== `${TARBALL_ROOT}package.json` && !entry.startsWith(`${TARBALL_ROOT}dist/`))
+    test('tarball 에는 package.json, LICENSE, README.md, dist 만 들어 있다', () => {
+        const outsideDist = tarballEntries.filter((entry) => !entry.startsWith(`${TARBALL_ROOT}dist/`))
         expect(tarballEntries).toContain(`${TARBALL_ROOT}dist/tokens.js`)
-        expect(outsideDist).toEqual([])
+        expect(outsideDist.sort()).toEqual(TARBALL_ROOT_FILES.map((fileName) => `${TARBALL_ROOT}${fileName}`).sort())
     })
 
     test('순수 Node 에서 react-native 조건 없이 @sharpening/native/tokens 를 import 하면 소스 토큰과 같다', async () => {
