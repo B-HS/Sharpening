@@ -1,5 +1,14 @@
 # PROCESS
 
+## 작업: docs 최종 검증과 Sharpning skills 작성 (진행 중)
+
+사용자 지시(2026-12-05): `docs/` 를 마지막으로 검증한 뒤, `docs/` 를 기준으로 Sharpning skills(디자인 하니스)를 만든다. 주 대상은 Claude, 보조는 OpenCode, 예비는 Gemini 다. 배포 방식 논의는 skills 가 끝난 뒤에 한다.
+
+- [ ] 1. docs 최종 검증 — AI 진입 문서(`AGENTS.md`, `docs/ai/*`, `docs/llms.txt`), 컴포넌트 · 토대 · 패턴 문서, 어댑터 · 변경 이력 · QA 문서, 문서 간 일관성과 경로를 코드와 대조하고 확인된 지적을 고친다
+- [ ] 2. 도구별 skills 형식 조사 — Claude Code(주), OpenCode(보조), Gemini CLI(예비)의 공식 문서 기준
+- [ ] 3. skills 설계와 작성 — Claude 용을 기준으로 만들고 OpenCode · Gemini 는 같은 원본을 쓰는 얇은 연결로
+- [ ] 4. skills 검증(독립 리뷰, 실제 도구에서 인식 확인), 커밋 · 푸시
+
 ## 작업: RTL 후속 결정 4건 (완료)
 
 사용자 결정(2026-12-05): `docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md` 의 후속 사용자 결정 절.
