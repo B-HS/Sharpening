@@ -104,7 +104,7 @@
 
 ## 11. 사용자 확인이 필요한 미결 항목
 
-이전 문서 6절의 항목 중 아래는 그대로 남아 있습니다(번호는 그 문서 기준). 1 공개 배포 여부와 라이선스, 2 레지스트리 호스팅 URL, 3 `CHANGELOG.md`의 `0.1.0` 날짜, 4 Git 저장소화와 원격(해소됨: 초기 커밋 `715ba60`, 원격 `https://github.com/B-HS/Sharpening`, 첫 CI `7560c24`, 기준 이미지는 LFS 없이 일반 추적. 아래는 해소 전 기록: 기준 이미지는 이제 `295`장 약 `33.54MiB`이고 `ci.yml`에 소비자 검증 단계가 늘었음), 5 CI의 시각 회귀 게이트(`@visual`은 이제 `295`건), 8 브라우저 지원 범위, 9 Expo 소비자 시뮬레이션, 10 배지 `0` 규칙 예외의 상위 규칙 반영. 아래는 이번 라운드에서 새로 생긴 항목입니다.
+이전 문서 6절의 항목 중 아래는 그대로 남아 있습니다(번호는 그 문서 기준). 1 공개 배포 여부와 라이선스, 2 레지스트리 호스팅 URL, 3 `CHANGELOG.md`의 `0.1.0` 날짜, 4 Git 저장소화와 원격(해소됨: 초기 커밋 `715ba60`, 원격 `https://github.com/B-HS/Sharpening`, 첫 CI `7560c24`, 기준 이미지는 LFS 없이 일반 추적. 아래는 해소 전 기록: 기준 이미지는 이제 `295`장 약 `33.54MiB`이고 `ci.yml`에 소비자 검증 단계가 늘었음), 5 CI의 시각 회귀 게이트(`@visual`은 이제 `295`건), 8 브라우저 지원 범위, 9 Expo 소비자 시뮬레이션, 10 배지 `0` 규칙 예외의 상위 규칙 반영(해소됨: 2026-12-05 사용자 결정으로 예외를 상위 규칙으로 확정, `docs/ai/RULES.md` 2절에 적혀 있음, `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md` 사용자 결정 3번). 아래는 이번 라운드에서 새로 생긴 항목입니다.
 
 1. **`@sharpning/native`의 `react-native` peer를 선택으로 바꿀지**: 필수 peer라 `@sharpning/native/tokens`만 읽는 웹 소비자에도 bun이 `react-native`와 의존 트리를 자동 설치합니다(설치와 빌드는 성공, 소비자 검증 템플릿 설치에서 확인). 웹 소비자를 지원 대상으로 본다면 `packages/native/package.json`에 `peerDependenciesMeta { "react-native": { "optional": true } }`를 두는 안이 있으나 React Native 사용자의 peer 계약이 바뀌므로 사용자 결정이 필요합니다. 어댑터 문서 두 곳에 현재 동작이 적혀 있습니다.
 2. **오류 필드의 포커스 표시 정책**: 5절 4번. 오류 필드는 포커스 동안 `ring` 테두리를 보입니다(라벨 · 오류 문구는 빨강 유지). 되돌리면 `destructive` 테두리를 복원하는 대신 오류 필드의 포커스 표시가 없어집니다. 이 라운드에서 기준 이미지 `workspace-settings/invite-dialog-invalid` 4장이 이 모습으로 바뀌었습니다.

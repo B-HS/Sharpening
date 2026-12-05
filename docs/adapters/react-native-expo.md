@@ -123,7 +123,7 @@ bunx tsc -p packages/native/tsconfig.json --noEmit
 - **모션**: 상태 전환(눌림, 탭 활성, 포커스)은 애니메이션 없이 즉시 바뀝니다. 탄성(spring)·`LayoutAnimation`을 쓰지 않습니다.
 - **반투명 혼합 색**: 웹의 `bg-destructive/15`, `bg-muted/35` 같은 혼합 색은 네이티브 토큰에 없으므로 상태 변형 배지·버튼은 `transparent` 배경 + 상태색 테두리·글자로, 카드 푸터·탭 스트립 배경은 `muted` 토큰으로 대체합니다.
 - **호버**: 터치 환경이므로 호버 대신 눌림 상태를 씁니다. 배경이 채워진 버튼(`default`·`secondary`·`signal`)은 불투명도 `0.9`, 투명 배경 버튼(`outline`·`ghost`·`destructive`)은 `border` 토큰 배경, 비활성 탭은 `card` 배경, `SpSectionRow`는 `muted` 배경입니다. 눌림 배경은 뒤 표면과 같은 색이면 보이지 않으므로, 어느 표면 위에도 놓일 수 있는 버튼은 4개 테마 모두에서 `background`·`card`·`muted`(카드 푸터)와 값이 다른 유일한 토큰인 `border`를 씁니다(어두운 테마에서는 반투명 흰색이라 웹의 `color-mix` 호버처럼 표면 위에 겹칩니다). `muted` 스트립 위의 탭은 웹 활성 탭과 같은 `card`를 씁니다. 테두리를 진하게 바꾸지 않습니다.
-- **숫자 0의 명도**: `0`을 `muted-foreground`로 낮추는 규칙은 `primary`로 채운 `SpBadge` `default` 변형에는 적용하지 않고 `primary-foreground`를 유지합니다. 4개 테마에서 `primary` 위 `muted-foreground` 대비가 2.2~3.1로 4.5에 못 미치기 때문입니다. `secondary` 배경 위 대비는 4.5 이상이라 `secondary` 변형은 규칙을 그대로 따릅니다.
+- **숫자 0의 명도**: `0`을 `muted-foreground`로 낮추는 규칙은 `primary`로 채운 `SpBadge` `default` 변형에는 적용하지 않고 `primary-foreground`를 유지합니다. 4개 테마에서 `primary` 위 `muted-foreground` 대비가 2.2~3.1로 4.5에 못 미치기 때문입니다. `secondary` 배경 위 대비는 4.5 이상이라 `secondary` 변형은 규칙을 그대로 따릅니다. 이 예외는 상위 규칙 `docs/ai/RULES.md` 2절에 적혀 있습니다.
 - **라벨 줄바꿈**: 웹의 `whitespace-nowrap`에 맞춰 고정 높이 컨트롤(버튼, 배지, 탭)의 라벨은 `numberOfLines={1}`과 `flexShrink: 1`로 한 줄에 두고 넘치면 말줄임합니다.
 - **제외 변형**: 웹 `Button`의 `link`와 `bar`·`bar-sm`·`bar-icon` 크기는 옮기지 않았습니다. 바 스트립은 `SpTabs`가 담당합니다. `Empty`의 `hasReticle` 장식도 CSS 의사 요소 기반이라 제외했습니다.
 - **터치 영역**: 보이는 높이는 유지하고 터치 영역만 44로 넓힙니다. 방식은 컴포넌트마다 다릅니다.

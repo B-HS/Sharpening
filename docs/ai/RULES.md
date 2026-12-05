@@ -15,7 +15,15 @@ AI 에이전트가 Sharpning 기반 UI를 생성하거나 수정할 때 예외 �
 - 금지: `font-bold`(700), `font-extrabold`(800), `font-black`(900).
 - 기본 UI 위계는 크기 남발 대신 `11px`(`text-2xs`), `12px`(`text-xs`), `14px`(`text-sm`) 세 크기와 명도(`text-foreground` / `text-muted-foreground`)로 만듭니다. `9px`(`text-3xs`)는 본문이 아닌 보조 표식에만 씁니다(`Kbd`, 메뉴 단축키, 코드 블록 언어 표시, `Typography` `eyebrow`, `Command` 그룹 제목, 달력 요일 머리, 시간 · 카운트 같은 `font-mono` 메타 표식).
 - 모든 숫자(통계, 시간, 지연시간, 카운트, 페이지 번호, OTP, 슬라이더 값)에는 `tabular-nums`를 적용하며, 값이 `0`일 때는 `text-muted-foreground`로 명도를 낮춥니다. 단, `primary`로 채워진 배경 위의 숫자(예: 네이티브 `SpBadge`의 `default` 변형)는 대비 `4.5:1` 확보가 우선이므로 그 표면의 `foreground`를 유지합니다.
-- 고정폭 폰트(`font-mono`)는 해시, 커밋 ID, 코드, 단축키(`Kbd`), 파일 크기·해상도, 인덱스 번호(`01`)에만 사용합니다.
+- 고정폭 폰트(`font-mono`)는 아래 쓰임새에만 씁니다. 목록에 없는 글자는 본문 글꼴로 둡니다.
+    - 코드와 원문: 인라인 코드와 코드 블록(`Typography` `code` 변형, `Markdown` 인라인 코드, `CodeBlock` 본문, 순수 CSS `.sp-code-block` · `.sp-prose`의 인라인 `code`), `CodeBlock` 머리의 언어 표시와 파일 이름, `Editor`의 마크다운 원문 입력 영역 · 그 자리 표시 문구 · 링크 URL 입력.
+    - 식별자: 해시, 커밋 ID, 버전, 계정 핸들(`UserCard` `handle`), 서비스 이름(`Trace`), 태그(`PostCard`의 `#태그`).
+    - 단축키: `Kbd`(순수 CSS `.sp-kbd`), 메뉴 단축키(`DropdownMenuShortcut` · `MenubarShortcut`), `Editor` 도구 툴팁의 단축키.
+    - 시간: 시각과 날짜(`Message` · `LogFeed` · `CommentThread` · `PostCard`, `DatePicker`의 선택 값), 읽는 시간(`PostCard`), 지연 시간(`Trace`의 `ms`).
+    - 수량: 카운트(`ArticleFilter` 카테고리 수, `CommentThread` 댓글 수, `Editor` · `LogFeed`의 줄 · 글자 수), 통계 값(`UserCard` `stats`, `Chart` 값), 위치 표시(`ImageLightbox`의 `1 / 3`, `Carousel`의 `01 / 03 · 라벨`), 파일 크기(`Attachment` `sizeLabel`) · 해상도, 인덱스 번호(`01`), OTP 숫자(`InputOtp`).
+    - 시스템 표식: `Bubble` `system` 변형 본문, 영문 대문자 형식 라벨(`Markdown` 콜아웃의 `NOTE` · `TIP` 등, `Editor` 상태 줄의 `MARKDOWN · GFM`), `AvatarFallback` 이니셜, `Questionnaire` 선택지의 `hint`.
+    - 사용처가 켜는 통로: `LogInfoList` 항목의 `isMono`와 순수 CSS `.sp-mono`는 값이 위 쓰임새일 때만 켭니다.
+    - 값과 한글 안내 문구가 번갈아 들어가는 트리거는 `font-mono`를 값 요소에만 줍니다. `DatePicker`는 날짜 `span`에만 `font-mono tabular-nums`를 주고 선택 전 문구는 본문 글꼴의 `text-muted-foreground`로 둡니다. 트리거 전체에 주면 한글 문구가 고정폭 대체 글꼴로 넓게 벌어집니다(`docs/bug/2026-12-04-date-picker-combobox-trigger-name-disabled.md`).
 - 한글 줄바꿈은 `@sharpning/css/reset`이 맡습니다. `lang`이 한국어인 요소(`<html lang='ko'>`)에 `word-break: keep-all`, 한국어가 아닌 `lang` 요소에 `normal`, `html`에 `overflow-wrap: break-word`를 줍니다. 컴포넌트에 `break-keep` · `break-words`를 두지 않고, 한국어 화면 안의 중국어 · 일본어 영역에는 `lang`을 붙입니다(`keep-all`은 CJK 글자 사이 줄바꿈을 모두 막음, `docs/bug/2026-12-05-hangul-midword-line-break.md`).
 
 ## 3. 색상과 3단 깊이
@@ -83,7 +91,11 @@ AI 에이전트가 Sharpning 기반 UI를 생성하거나 수정할 때 예외 �
 ## 6. 전 해상도(`380px ~ 3840px`) 밀도 최적화 및 반응형 방향 전환
 
 - **모바일 상하 스택 -> 태블릿·PC 좌우 병렬 배치**: `Questionnaire` 선택지, `RadioGroup` 카드, 폼·모달 푸터 액션 등 2개 이상의 선택/실행 버튼 묶음은 모바일(`< 640px/768px`)에서는 터치 정확도를 위해 상하(`grid-cols-1` / `flex-col`)로 쌓고, 태블릿·PC(`sm:` / `md:` 이상)에서는 좌우(`sm:flex-row` / `md:grid-cols-2`)로 배치합니다.
-- **`380px`(Mobile) ~ `2560px`(QHD) ~ `3840px`(4K UHD) 전 구간 공백 제어**: 단일 `max-w-xl` 컬럼만 좌측 상단에 두고 화면의 3/4을 비워두는 레이아웃을 금지합니다. 브레이크포인트(`xs: 380px`, `md: 768px`, `xl: 1280px`, `2xl: 1536px`, `3xl: 1920px`, `4xl: 2560px`, `5xl: 3840px`)에 맞춰 다단 헤어라인 격자(`grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3`, 콘솔 우측 실시간 쿼터 레일, 포털 `3xl:grid-cols-6` 매트릭스 등)와 `flex-1` 수직 채움을 적용해 고해상도에서도 균형 잡힌 정보 밀도를 유지합니다.
+- **`380px`(Mobile) ~ `2560px`(QHD) ~ `3840px`(4K UHD) 전 구간 공백 제어**: 단일 `max-w-xl` 컬럼만 좌측 상단에 두고 화면의 3/4을 비워두는 레이아웃을 금지합니다. 브레이크포인트(`xs: 380px`, `md: 768px`, `xl: 1280px`, `2xl: 1536px`, `3xl: 1920px`, `4xl: 2560px`, `5xl: 3840px`)에 맞춰 다단 헤어라인 격자(`grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3`, 콘솔 우측 실시간 쿼터 레일, 포털 `3xl:grid-cols-6` 매트릭스 등)를 적용해 고해상도에서도 균형 잡힌 정보 밀도를 유지합니다. 남는 화면 높이는 격자의 종류에 따라 다르게 다룹니다.
+    - **구역 격자는 `flex-1` 수직 채움**: 화면이나 섹션을 폼 · 표 · 레일 · 문서 섹션 같은 내용 구역으로 나누는 격자 가운데 남는 화면 높이를 받을 격자에 `flex-1`을 줍니다(`/examples/workspace-settings`의 설정 세 구역, `/examples/paas-console`의 배포 표와 쿼터 레일, `/components/[slug]`의 문서 섹션 격자와 그 안의 props 표 격자). 구역 아래 끝에 둘 묶음이 있으면 구역을 `flex flex-col justify-between`으로 둡니다(`/examples/workspace-settings`의 세 구역, `/examples/paas-console`의 쿼터 레일).
+    - **카드 목록 격자는 늘리지 않음**: 같은 종류의 카드를 나열하는 격자(컴포넌트 카드, 카테고리 카드, 예시 카드)는 카드 행의 높이가 그 행에서 가장 긴 카드의 내용 높이와 같아야 합니다. 페이지 루트에서 격자까지 `flex-1` · `grow`를 이어 남는 화면 높이를 카드 행으로 보내지 않습니다. 카드 안에 늘린 빈 공간을 두지 않습니다. 같은 행의 짧은 카드가 그 행 높이에 맞춰지는 것까지만 허용합니다.
+    - 카드 목록 화면은 넓은 화면을 열 수와 정보 밀도로 채웁니다. 메인(`/`)은 `3xl` 이상에서 카테고리 카드 대신 컴포넌트 전체를 카테고리별 칸 격자로 보입니다. `/examples`는 예시 카드 아래에 컴포넌트 사용 매트릭스를 둡니다. 그래도 내용이 뷰포트보다 짧으면 남는 높이는 페이지 바탕으로 둡니다.
+    - 검증: `apps/showcase/e2e/geometry/landing-pages.e2e.ts`가 `/` · `/examples`의 카드 격자마다 `readGridContentFit`으로 모든 행의 높이가 그 행에서 가장 긴 카드의 내용 높이와 같은지 잽니다(`docs/bug/2026-12-05-landing-cards-stretch-on-wide-screens.md`).
 
 - **풀블리드 화면의 뷰포트 고정 오버레이 레일**: `ScrollbarToc`처럼 `position: fixed`로 뷰포트 가장자리에 놓이는 인디케이터는 뷰포트 줄 끝 쪽(문서가 LTR이면 오른쪽, `html`이 `dir='rtl'`이면 왼쪽) `26px`(`rightOffset` 기본 `8px` + 최대 폭 `18px`) 띠를 문서 전체 높이로 가로지릅니다. 풀블리드 헤어라인 격자 화면에서는 `lg`(`1024px`) 이상에서 이 띠를 페이지 전체 높이의 줄 끝 쪽 레일(`/examples/tech-blog`의 `data-slot='scrollbar-toc-rail'`, `w-10` `40px`, `border-s border-border bg-sidebar`, `aria-hidden`)로 예약하고, 그 아래에 본문 컨트롤·날짜·태그를 두지 않습니다. 특정 영역에만 거터를 두면 스크롤에 따라 다른 영역이 인디케이터와 겹칩니다. 인디케이터가 숨는 `1024px` 미만에서는 레일도 렌더링하지 않습니다. 호버하거나 키보드 포커스가 올 때 `168px`로 펼쳐지는 라벨만 의도된 일시적 오버레이로 허용합니다.
 - **떠 있는 표면의 뷰포트 안 배치**: 팝오버 · 메뉴 · 툴팁은 `380px`에서도, 화면 끝 트리거에서도 네 변이 뷰포트 안에 있어야 합니다. Floating UI는 밀어 넣은 위치를 정수 픽셀로 반올림하므로 폭이 소수인 표면을 `collisionPadding` `0`으로 끝에 붙이면 `1px` 미만 넘칩니다. Popper 기반 표면(`PopoverContent`, `HoverCardContent`, `DropdownMenuContent`, `MenubarContent`, `ContextMenuContent`, `SelectContent`의 `popper` 배치, `TooltipContent`)은 모두 `collisionPadding` `8`을 기본으로 둬 화면 끝 트리거에서도 뷰포트 끝과 `8px` 떨어지게 합니다(사용처는 prop으로 덮어쓸 수 있음). `absolute`로 놓이는 `NavigationMenuContent`는 같은 `8px` 안으로 가로 위치를 보정합니다. Popper 기반 표면을 새로 감쌀 때도 기본값 `8`을 둡니다(`docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`). 트리거 폭에 맞추는 목록(`SelectContent`)은 최소 폭을 테두리를 가진 표면 요소에 줍니다.
