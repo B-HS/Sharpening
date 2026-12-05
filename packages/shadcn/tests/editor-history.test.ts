@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { computeChangedRange } from '../packages/shadcn/internal/editor-history'
+import { computeChangedRange } from '../internal/editor-history'
 
 describe('에디터 히스토리 변경 구간', () => {
     test('삭제를 되돌리면 복원된 구간 전체를 선택 영역으로 돌려준다', () => {

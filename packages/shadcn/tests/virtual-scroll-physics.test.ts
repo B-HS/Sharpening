@@ -1,10 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import {
-    computeReleaseVelocity,
-    computeThumbMetrics,
-    shouldTranslateWheelToHorizontal,
-    stepInertiaFrame,
-} from '../packages/shadcn/internal/virtual-scroll-physics'
+import { computeReleaseVelocity, computeThumbMetrics, shouldTranslateWheelToHorizontal, stepInertiaFrame } from '../internal/virtual-scroll-physics'
 
 describe('VirtualScroll 2D 물리 및 썸 기하 엔진', () => {
     test('스크롤 가능 영역이 없으면 썸을 비활성화하고 스크롤 가능 시 비례 크기와 오프셋을 계산한다', () => {

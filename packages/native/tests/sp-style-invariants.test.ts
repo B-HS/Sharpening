@@ -10,7 +10,7 @@ import { createSpSectionRowStyles } from '../styles/create-sp-section-row-styles
 import { createSpTabsStyles, SP_TABS_VARIANTS } from '../styles/create-sp-tabs-styles'
 import { getSpTouchSlop } from '../styles/get-sp-touch-slop'
 import { SP_DISABLED_OPACITY } from '../styles/sp-disabled-opacity'
-import { collectSpStyleViolations, TEST_HAIRLINE_WIDTH } from './collect-sp-style-violations'
+import { collectSpStyleViolations, TEST_HAIRLINE_WIDTH } from './support/collect-sp-style-violations'
 
 const BOOLEANS = [true, false] as const
 const VALUE_SAMPLES = [0, '0', 7, '1,204', '설정'] as const

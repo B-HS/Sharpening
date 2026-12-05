@@ -1,11 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import {
-    extractMarkdownToc,
-    parseMarkdownBlocks,
-    parseMarkdownInline,
-    sanitizeMarkdownUrl,
-    slugifyHeading,
-} from '../packages/shadcn/internal/markdown-parser'
+import { extractMarkdownToc, parseMarkdownBlocks, parseMarkdownInline, sanitizeMarkdownUrl, slugifyHeading } from '../internal/markdown-parser'
 
 describe('동기 SSR GFM Markdown 파서', () => {
     test('한글 및 영문 헤딩에서 결정적 슬러그와 중복 번호 TOC를 추출한다', () => {

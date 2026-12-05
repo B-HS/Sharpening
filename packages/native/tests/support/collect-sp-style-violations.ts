@@ -1,5 +1,5 @@
-import { SHARPNING_NATIVE_TOKENS } from '../tokens'
-import type { SpTheme } from '../theme/create-sp-theme'
+import { SHARPNING_NATIVE_TOKENS } from '../../tokens'
+import type { SpTheme } from '../../theme/create-sp-theme'
 
 export const TEST_HAIRLINE_WIDTH = 0.333
 
