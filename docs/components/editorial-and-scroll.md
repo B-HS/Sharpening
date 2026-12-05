@@ -56,13 +56,14 @@
 
 ### GoToTop (`@shared/ui/go-to-top`, `'use client'`)
 
-- **주요 Props**: `threshold?: number` (기본 `200`), `targetRef`, `isSmooth?: boolean`, `ariaLabel?: string`.
+- **주요 Props**: `threshold?: number` (기본 `200`), `targetRef`, `isSmooth?: boolean`, `className?: string`, `ariaLabel?: string`.
 - **고도화**: 전역 `window.onscroll` 덮어쓰기 대신 `{ passive: true }` `addEventListener` + `requestAnimationFrame` 스로틀링을 사용하며, `150ms` 페이드·리프트 애니메이션과 `44px` 터치 영역을 제공합니다.
+- **`GoToTopRail`**(같은 파일의 공개 export, `threshold?: number` 기본 `200`과 `div` props): 창 스크롤 문서의 끝에 두는 `60px`(`h-15`) 띠(`border-t border-border bg-sidebar`, `aria-hidden`, `data-slot='go-to-top-rail'`)로, 문서 끝에서 전역 버튼(`fixed right-4 bottom-4`)이 마지막 내용을 가리지 않게 합니다. 스크롤 가능 거리가 `threshold` 이하이면 버튼이 나타나지 않으므로 렌더링하지 않습니다. 문서가 스크롤되는 페이지는 스크롤 내용의 끝에 두고, 고정 `Sidebar`가 있는 화면은 본문 열 안 끝에, 데스크톱 높이가 고정된 워크벤치는 `lg:hidden`으로 둡니다(`docs/bug/2026-12-05-go-to-top-covers-end-of-document.md`).
 
 ### Paginator (`@shared/ui/paginator`, `'use client'`)
 
 - **주요 Props**: `currentPage`, `totalPages`, `windowSize?: number`, `variant?: 'default' | 'flush'`, `hasEdgeButtons?: boolean`, `onPageChange`, `getHref`.
-- **특징**: `1 ... p-1 p p+1 ... N` 스마트 윈도우 + `PaginationEllipsis` + `tabular-nums`, 클라이언트 제어와 URL 링크 방식을 모두 지원합니다. `variant='flush'`는 바 높이를 채우는 셀이라 링크의 터치 영역 확장 `::after`를 끕니다(`docs/ai/RULES.md` 7절).
+- **특징**: `windowSize`(기본 `5`)개 쪽을 현재 쪽 중심으로 보이는 `1 … p-2 … p+2 … N` 스마트 윈도우(전체가 `windowSize + 2` 이하이면 모두 표시) + `PaginationEllipsis` + `tabular-nums`, 클라이언트 제어와 URL 링크 방식을 모두 지원합니다. `variant='flush'`는 바 높이를 채우는 셀이라 링크의 터치 영역 확장 `::after`를 끕니다(`docs/ai/RULES.md` 7절).
 
 ## 2. 마크다운 · 에디터 · 코드
 

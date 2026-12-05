@@ -4,7 +4,7 @@
 
 - `packages/shadcn/components/scrollbar-toc.tsx` (`ScrollbarToc`)
 - 관련 스타일(수정하지 않음): `packages/css/components.css`의 `[data-bscroll-toc='true']` 규칙
-- 라이브러리(수정하지 않음): `vendor/scrollbar-toc` (`scrollbar-toc@1.0.3`)
+- 라이브러리(수정하지 않음): `vendor/scrollbar-toc`(2026-12-05 삭제, 현재 `packages/scrollbar-toc`) (`scrollbar-toc@1.0.3`)
 - 회귀 방지: `apps/showcase/e2e/interaction/scrollbar-toc.e2e.ts`
 
 ## 증상

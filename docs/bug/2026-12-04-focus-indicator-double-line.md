@@ -16,7 +16,7 @@
 - `packages/shadcn/components/checkbox.tsx`, `radio-group.tsx`, `switch.tsx` (선택된 상태)
 - `packages/shadcn/components/input.tsx`, `textarea.tsx` (`aria-invalid` 상태)
 - `packages/shadcn/components/command.tsx` (검색창 행)
-- `apps/showcase/src/features/showcase-nav/showcase-nav.client.tsx` (ThemeBar 라우트 링크)
+- `apps/showcase/src/features/showcase-nav/showcase-nav.client.tsx`(2026-12-05 사이트 개편 뒤 `apps/showcase/src/features/site-nav/site-nav.client.tsx`) (ThemeBar 라우트 링크)
 - `packages/css/components.css` (`.sp-btn` 바 크기 · 묶음, `.sp-segmented-item`, `.sp-tab`, `.sp-range`, `aria-invalid` 입력)
 - 회귀 방지: `apps/showcase/e2e/geometry/focus-indicator.e2e.ts`, 지원 모듈 `apps/showcase/e2e/support/focus.ts`
 

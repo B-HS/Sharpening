@@ -114,7 +114,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: "외부 소비자 검증 `scripts/consumer-smoke.ts`(`bun run test:consumer`)와 템플릿 `fixtures/consumer-next`: `.tgz` 3개를 OS 임시 디렉터리의 빈 Next.js 앱에 `bun add`로 설치해 타입체크(`next typegen` + `tsc`) → `next build --webpack` → 빌드 산출물 검사(`node_modules` 안 `@source` 스캔을 증명하는 패키지 전용 클래스 3개, `--sp-*` 토큰 정의, `data-radius='sharp'` 규칙, 서버 렌더링 `data-slot` 마크업, `@sharpning/native/tokens` 값) → `next start` HTTP 확인 → Playwright(`Button` · `.sp-btn` 높이 `32px` · 반경 `2px`, `--sp-primary` 색, `sharp` 전환 시 반경 `0px`, `Dialog` 하이드레이션, 콘솔 오류 `0`건)를 검증합니다. 저장소의 Playwright를 심볼릭 링크로 재사용해 새 의존성이 없고, 템플릿은 peer 의존성을 미리 선언하지 않아 `peerDependencies` 누락이 빌드 실패로 드러납니다. 단위 테스트 19건, `.github/workflows/ci.yml`의 `verify` 잡에 Chromium 설치와 이 검증 단계 추가",
+                text: "외부 소비자 검증 `scripts/consumer-smoke.ts`(`bun run test:consumer`)와 템플릿 `fixtures/consumer-next`: `.tgz` 4개를 OS 임시 디렉터리의 빈 Next.js 앱에 `bun add`로 설치해 타입체크(`next typegen` + `tsc`) → `next build --webpack` → 빌드 산출물 검사(`node_modules` 안 `@source` 스캔을 증명하는 패키지 전용 클래스 3개, `--sp-*` 토큰 정의, `data-radius='sharp'` 규칙, 서버 렌더링 `data-slot` 마크업, `@sharpning/native/tokens` 값) → `next start` HTTP 확인 → Playwright(`Button` · `.sp-btn` 높이 `32px` · 반경 `2px`, `--sp-primary` 색, `sharp` 전환 시 반경 `0px`, `Dialog` 하이드레이션, 콘솔 오류 `0`건, `ScrollbarToc` 인디케이터 클릭 이동과 활성)를 검증합니다. 저장소의 Playwright를 심볼릭 링크로 재사용해 새 의존성이 없고, 템플릿은 peer 의존성을 미리 선언하지 않아 `peerDependencies` 누락이 빌드 실패로 드러납니다. 단위 테스트 19건, `.github/workflows/ci.yml`의 `verify` 잡에 Chromium 설치와 이 검증 단계 추가",
                 match: 'mention',
             },
             {
@@ -299,6 +299,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
                 { id: 'developer-portal', href: '/examples/developer-portal' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'ai-workbench', href: '/examples/ai-workbench' },
+                { id: 'paas-console', href: '/examples/paas-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -1420,7 +1422,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(18개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
+                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(19개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
                 match: 'mention',
             },
             {
@@ -1616,7 +1618,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(18개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
+                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(19개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
                 match: 'mention',
             },
             {
@@ -1941,7 +1943,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(18개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
+                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(19개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
                 match: 'mention',
             },
             {
@@ -2436,6 +2438,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'developer-portal', href: '/examples/developer-portal' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'media-studio', href: '/examples/media-studio' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -2794,7 +2797,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         variants: [],
-        cssEquivalent: '`.sp-page-header` (`40px`) + `.sp-overlay`',
+        cssEquivalent: '`.sp-tabs`(`36px` 바) + `.sp-overlay`',
         usage: { examples: [{ id: 'media-studio', href: '/examples/media-studio' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '문서 편집기처럼 여러 명령 메뉴를 한 줄 바에 모아 두는 메뉴바입니다.',
@@ -2826,7 +2829,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(18개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
+                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(19개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
                 match: 'mention',
             },
             {
@@ -2967,7 +2970,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(18개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
+                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(19개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
                 match: 'mention',
             },
             {
@@ -3275,7 +3278,6 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         usage: {
             examples: [
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
-                { id: 'media-studio', href: '/examples/media-studio' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
@@ -3626,6 +3628,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'developer-portal', href: '/examples/developer-portal' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'ai-workbench', href: '/examples/ai-workbench' },
+                { id: 'workspace-settings', href: '/examples/workspace-settings' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -3870,6 +3874,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
                 { id: 'media-studio', href: '/examples/media-studio' },
+                { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -4307,7 +4312,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         variants: [],
-        cssEquivalent: "`.sp-card` + `.sp-btn[data-size='icon-sm']`",
+        cssEquivalent: "`.sp-card` + `.sp-btn[data-size='icon-xs']`",
         usage: { examples: [{ id: 'media-studio', href: '/examples/media-studio' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '여러 프레임 중 하나만 보여 주고 이전 · 다음 버튼과 좌우 방향키로 넘기는 캐러셀입니다.',
@@ -4683,6 +4688,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'developer-portal', href: '/examples/developer-portal' },
+                { id: 'workspace-settings', href: '/examples/workspace-settings' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -5038,7 +5044,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: "외부 소비자 검증 `scripts/consumer-smoke.ts`(`bun run test:consumer`)와 템플릿 `fixtures/consumer-next`: `.tgz` 3개를 OS 임시 디렉터리의 빈 Next.js 앱에 `bun add`로 설치해 타입체크(`next typegen` + `tsc`) → `next build --webpack` → 빌드 산출물 검사(`node_modules` 안 `@source` 스캔을 증명하는 패키지 전용 클래스 3개, `--sp-*` 토큰 정의, `data-radius='sharp'` 규칙, 서버 렌더링 `data-slot` 마크업, `@sharpning/native/tokens` 값) → `next start` HTTP 확인 → Playwright(`Button` · `.sp-btn` 높이 `32px` · 반경 `2px`, `--sp-primary` 색, `sharp` 전환 시 반경 `0px`, `Dialog` 하이드레이션, 콘솔 오류 `0`건)를 검증합니다. 저장소의 Playwright를 심볼릭 링크로 재사용해 새 의존성이 없고, 템플릿은 peer 의존성을 미리 선언하지 않아 `peerDependencies` 누락이 빌드 실패로 드러납니다. 단위 테스트 19건, `.github/workflows/ci.yml`의 `verify` 잡에 Chromium 설치와 이 검증 단계 추가",
+                text: "외부 소비자 검증 `scripts/consumer-smoke.ts`(`bun run test:consumer`)와 템플릿 `fixtures/consumer-next`: `.tgz` 4개를 OS 임시 디렉터리의 빈 Next.js 앱에 `bun add`로 설치해 타입체크(`next typegen` + `tsc`) → `next build --webpack` → 빌드 산출물 검사(`node_modules` 안 `@source` 스캔을 증명하는 패키지 전용 클래스 3개, `--sp-*` 토큰 정의, `data-radius='sharp'` 규칙, 서버 렌더링 `data-slot` 마크업, `@sharpning/native/tokens` 값) → `next start` HTTP 확인 → Playwright(`Button` · `.sp-btn` 높이 `32px` · 반경 `2px`, `--sp-primary` 색, `sharp` 전환 시 반경 `0px`, `Dialog` 하이드레이션, 콘솔 오류 `0`건, `ScrollbarToc` 인디케이터 클릭 이동과 활성)를 검증합니다. 저장소의 Playwright를 심볼릭 링크로 재사용해 새 의존성이 없고, 템플릿은 peer 의존성을 미리 선언하지 않아 `peerDependencies` 누락이 빌드 실패로 드러납니다. 단위 테스트 19건, `.github/workflows/ci.yml`의 `verify` 잡에 Chromium 설치와 이 검증 단계 추가",
                 match: 'mention',
             },
             {
@@ -5559,6 +5565,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'paas-console', href: '/examples/paas-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -5593,7 +5600,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(18개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
+                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(19개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
                 match: 'mention',
             },
             {
@@ -5724,7 +5731,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(18개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
+                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(19개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
                 match: 'mention',
             },
             {
@@ -5924,7 +5931,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(18개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
+                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(19개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
                 match: 'mention',
             },
             {
@@ -6074,7 +6081,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(18개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
+                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(19개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
                 match: 'mention',
             },
             {
@@ -6174,6 +6181,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'media-studio', href: '/examples/media-studio' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'ai-workbench', href: '/examples/ai-workbench' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -6208,7 +6216,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(18개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
+                text: '플로팅 계열 E2E(`DropdownMenu`, `ContextMenu`, `Menubar` 메뉴, `NavigationMenu` 드롭다운, 태그 필터 `Popover`, `HoverCard`, `Tooltip`, `Select`, `Combobox`, `DatePicker`, sonner 토스트): 대상 목록 `e2e/support/floating-targets.ts`(19개)와 `e2e/support/toast.ts`, `overlay.ts`의 바깥 클릭 닫기 · 테두리 색 측정 · 호버 표면 포커스 유지 · 여러 요소 합집합 캡처, `navigation.ts`의 `gotoStableWithPausedClock`, 스펙 `geometry/floating-overlays` · `geometry/toast-stack` · `interaction/floating-overlays` · `visual/floating-overlays`',
                 match: 'mention',
             },
             {
@@ -6488,6 +6496,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'media-studio', href: '/examples/media-studio' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'developer-portal', href: '/examples/developer-portal' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -6938,7 +6947,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: "`.sp-btn[data-size='bar']` + `.sp-tabular`",
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'paas-console', href: '/examples/paas-console' },
+                { id: 'tech-blog', href: '/examples/tech-blog' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary: '긴 목록을 나눈 페이지 사이를 이동하는 페이지네이션으로, 단독 배치용 `default`와 바 일체형 `flush` 두 가지를 제공합니다.',
             description: [
@@ -7540,7 +7556,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`) 1560건: 뷰포트 5종 x 프리셋 4종 x 라우트 7개 전체 페이지 스냅샷 140건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 76건, `data-radius='sharp'` 전체 페이지 스냅샷 35건(`@visual`), DOM 기하 985건(`sharp` · `micro` 컨트롤 반경 70건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 131건, `Command` 항목 행 높이 5건 포함), 하이드레이션 2건, 인터랙션 278건(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
+                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`, 건수와 구성은 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`): 뷰포트 5종 x 프리셋 4종 x 라우트 8개 전체 페이지 스냅샷 160건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 80건, `data-radius='sharp'` 전체 페이지 스냅샷 40건(`@visual`), DOM 기하(`sharp` · `micro` 컨트롤 반경 80건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 141건, `Command` 항목 행 높이 포함), 하이드레이션 2건, 인터랙션(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
                 match: 'mention',
             },
             {
@@ -7650,6 +7666,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'media-studio', href: '/examples/media-studio' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -7872,7 +7889,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`) 1560건: 뷰포트 5종 x 프리셋 4종 x 라우트 7개 전체 페이지 스냅샷 140건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 76건, `data-radius='sharp'` 전체 페이지 스냅샷 35건(`@visual`), DOM 기하 985건(`sharp` · `micro` 컨트롤 반경 70건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 131건, `Command` 항목 행 높이 5건 포함), 하이드레이션 2건, 인터랙션 278건(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
+                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`, 건수와 구성은 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`): 뷰포트 5종 x 프리셋 4종 x 라우트 8개 전체 페이지 스냅샷 160건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 80건, `data-radius='sharp'` 전체 페이지 스냅샷 40건(`@visual`), DOM 기하(`sharp` · `micro` 컨트롤 반경 80건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 141건, `Command` 항목 행 높이 포함), 하이드레이션 2건, 인터랙션(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
                 match: 'mention',
             },
             {
@@ -8322,7 +8339,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`) 1560건: 뷰포트 5종 x 프리셋 4종 x 라우트 7개 전체 페이지 스냅샷 140건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 76건, `data-radius='sharp'` 전체 페이지 스냅샷 35건(`@visual`), DOM 기하 985건(`sharp` · `micro` 컨트롤 반경 70건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 131건, `Command` 항목 행 높이 5건 포함), 하이드레이션 2건, 인터랙션 278건(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
+                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`, 건수와 구성은 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`): 뷰포트 5종 x 프리셋 4종 x 라우트 8개 전체 페이지 스냅샷 160건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 80건, `data-radius='sharp'` 전체 페이지 스냅샷 40건(`@visual`), DOM 기하(`sharp` · `micro` 컨트롤 반경 80건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 141건, `Command` 항목 행 높이 포함), 하이드레이션 2건, 인터랙션(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
                 match: 'mention',
             },
             {
@@ -8468,7 +8485,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`) 1560건: 뷰포트 5종 x 프리셋 4종 x 라우트 7개 전체 페이지 스냅샷 140건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 76건, `data-radius='sharp'` 전체 페이지 스냅샷 35건(`@visual`), DOM 기하 985건(`sharp` · `micro` 컨트롤 반경 70건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 131건, `Command` 항목 행 높이 5건 포함), 하이드레이션 2건, 인터랙션 278건(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
+                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`, 건수와 구성은 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`): 뷰포트 5종 x 프리셋 4종 x 라우트 8개 전체 페이지 스냅샷 160건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 80건, `data-radius='sharp'` 전체 페이지 스냅샷 40건(`@visual`), DOM 기하(`sharp` · `micro` 컨트롤 반경 80건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 141건, `Command` 항목 행 높이 포함), 하이드레이션 2건, 인터랙션(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
                 match: 'mention',
             },
             {
@@ -8476,6 +8493,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '추가',
                 text: "`ScrollbarToc` 현재 위치(활성) 표시: 화면 상단에서 `scrollOffset`만큼 내려온 기준선을 지난 마지막 헤딩의 인디케이터 버튼에 `data-active='true'`와 `aria-current='location'`을 둡니다(클릭 이동 목표와 같은 식이라 클릭한 항목이 활성이 됨, 첫 헤딩 이전에는 없음). 창 `scroll`을 `requestAnimationFrame`으로 묶어 DOM 속성만 고치므로 스크롤 중 React 리렌더는 0회이고, 인디케이터를 다시 그려도 같은 프레임에 활성을 다시 계산합니다. 시각 표현은 색 전환만 씁니다(접힌 막대 `--sp-foreground`, 펼친 라벨 글자 `--sp-foreground`, 기존 `150ms` 감속 전환, `prefers-reduced-motion`에서 즉시)",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: "외부 소비자 검증 `scripts/consumer-smoke.ts`(`bun run test:consumer`)와 템플릿 `fixtures/consumer-next`: `.tgz` 4개를 OS 임시 디렉터리의 빈 Next.js 앱에 `bun add`로 설치해 타입체크(`next typegen` + `tsc`) → `next build --webpack` → 빌드 산출물 검사(`node_modules` 안 `@source` 스캔을 증명하는 패키지 전용 클래스 3개, `--sp-*` 토큰 정의, `data-radius='sharp'` 규칙, 서버 렌더링 `data-slot` 마크업, `@sharpning/native/tokens` 값) → `next start` HTTP 확인 → Playwright(`Button` · `.sp-btn` 높이 `32px` · 반경 `2px`, `--sp-primary` 색, `sharp` 전환 시 반경 `0px`, `Dialog` 하이드레이션, 콘솔 오류 `0`건, `ScrollbarToc` 인디케이터 클릭 이동과 활성)를 검증합니다. 저장소의 Playwright를 심볼릭 링크로 재사용해 새 의존성이 없고, 템플릿은 peer 의존성을 미리 선언하지 않아 `peerDependencies` 누락이 빌드 실패로 드러납니다. 단위 테스트 19건, `.github/workflows/ci.yml`의 `verify` 잡에 Chromium 설치와 이 검증 단계 추가",
                 match: 'mention',
             },
             {
@@ -8510,7 +8534,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: '`ScrollbarToc` E2E 10건(`interaction/scrollbar-toc.e2e.ts`): 굵은 포인터 숨김, 키보드 포커스 펼침과 한 줄 포커스 표시, 키보드 포커스를 둔 채 다시 그린 뒤 포커스 · 펼침 유지, RTL 문서의 왼쪽 배치, 동작 줄이기에서 클릭 즉시 이동, `document` 버블 클릭 전달, 문서 순서와 화면 순서가 다른 같은 제목 헤딩의 이동, 숨은 · 빈 헤딩 제외, 헤딩 200개를 더한 긴 문서의 묶음 위치, `containerSelector`로 찾은 본문 요소가 교체된 뒤 새 요소의 헤딩과 변화를 따름',
+                text: '`ScrollbarToc` E2E 12건(`interaction/scrollbar-toc.e2e.ts`): 굵은 포인터 숨김, 키보드 포커스 펼침과 한 줄 포커스 표시, 키보드 포커스를 둔 채 다시 그린 뒤 포커스 · 펼침 유지, RTL 문서의 왼쪽 배치, 동작 줄이기에서 클릭 즉시 이동, `document` 버블 클릭 전달, 문서 순서와 화면 순서가 다른 같은 제목 헤딩의 이동, 숨은 · 빈 헤딩 제외, `containerSelector`로 찾은 본문 요소가 교체된 뒤 새 요소의 헤딩과 변화를 따름, 넘침 포개기(헤딩 200개를 더한 긴 문서에서 인디케이터가 트랙 안에서 겹치지 않음, 포갠 인디케이터의 이동과 활성, 다시 포갠 뒤 포커스 유지)',
                 match: 'mention',
             },
             {
@@ -9184,7 +9208,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`) 1560건: 뷰포트 5종 x 프리셋 4종 x 라우트 7개 전체 페이지 스냅샷 140건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 76건, `data-radius='sharp'` 전체 페이지 스냅샷 35건(`@visual`), DOM 기하 985건(`sharp` · `micro` 컨트롤 반경 70건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 131건, `Command` 항목 행 높이 5건 포함), 하이드레이션 2건, 인터랙션 278건(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
+                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`, 건수와 구성은 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`): 뷰포트 5종 x 프리셋 4종 x 라우트 8개 전체 페이지 스냅샷 160건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 80건, `data-radius='sharp'` 전체 페이지 스냅샷 40건(`@visual`), DOM 기하(`sharp` · `micro` 컨트롤 반경 80건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 141건, `Command` 항목 행 높이 포함), 하이드레이션 2건, 인터랙션(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
                 match: 'mention',
             },
             {
@@ -9542,7 +9566,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`) 1560건: 뷰포트 5종 x 프리셋 4종 x 라우트 7개 전체 페이지 스냅샷 140건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 76건, `data-radius='sharp'` 전체 페이지 스냅샷 35건(`@visual`), DOM 기하 985건(`sharp` · `micro` 컨트롤 반경 70건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 131건, `Command` 항목 행 높이 5건 포함), 하이드레이션 2건, 인터랙션 278건(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
+                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`, 건수와 구성은 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`): 뷰포트 5종 x 프리셋 4종 x 라우트 8개 전체 페이지 스냅샷 160건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 80건, `data-radius='sharp'` 전체 페이지 스냅샷 40건(`@visual`), DOM 기하(`sharp` · `micro` 컨트롤 반경 80건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 141건, `Command` 항목 행 높이 포함), 하이드레이션 2건, 인터랙션(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
                 match: 'mention',
             },
             {
@@ -10430,7 +10454,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '추가',
-                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`) 1560건: 뷰포트 5종 x 프리셋 4종 x 라우트 7개 전체 페이지 스냅샷 140건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 76건, `data-radius='sharp'` 전체 페이지 스냅샷 35건(`@visual`), DOM 기하 985건(`sharp` · `micro` 컨트롤 반경 70건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 131건, `Command` 항목 행 높이 5건 포함), 하이드레이션 2건, 인터랙션 278건(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
+                text: "Phase 8 Playwright E2E(`apps/showcase/e2e`, 건수와 구성은 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`): 뷰포트 5종 x 프리셋 4종 x 라우트 8개 전체 페이지 스냅샷 160건과 열린 모달 · 접힌 Sidebar 영역 스냅샷 44건, 열린 플로팅 표면 · 쌓인 토스트 영역 스냅샷 80건, `data-radius='sharp'` 전체 페이지 스냅샷 40건(`@visual`), DOM 기하(`sharp` · `micro` 컨트롤 반경 80건, `MessageScroller` 목록 끝 7건, 키보드 포커스 표시 141건, `Command` 항목 행 높이 포함), 하이드레이션 2건, 인터랙션(`VirtualScroll` 관성 · 터치 패스스루, `Editor` 되돌리기, `ScrollbarToc` 클릭 · 현재 위치 표시 · 문서 끝 헤딩 활성, `ImageLightbox`, `ArticleFilter`, 터치 뷰포트 넘침 · 아이콘 버튼 터치 영역 · 이웃 터치 영역 겹침 · 접힌 토스트 숨은 닫기 버튼, 모달 `Escape` · 포커스 복귀 · 레이아웃 안정성, 플로팅 표면 `Escape` · 바깥 클릭 · 포인터를 둔 채 바깥 누름 · 포커스 위치)",
                 match: 'mention',
             },
             {

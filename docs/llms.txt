@@ -5,8 +5,9 @@
 
 ## 상황별 필독 라우팅
 
-- 처음 진입하는 모든 AI 하네스 · 새 세션: `AGENTS.md` -> `docs/HANDOFF.md` -> `docs/PROCESS.md` -> `docs/ai/HARNESS-CONTRACT.md` -> `docs/ai/RULES.md`
-- 다음 단계 계획 · 후속 과제 확인: `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`(미결 사항 11절) -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`(미결 사항 6절)
+- 처음 진입하는 모든 AI 하네스 · 새 세션: `AGENTS.md` -> `docs/PROCESS.md` -> `docs/HANDOFF.md` -> 이 문서(필요한 범위만) -> `docs/ai/HARNESS-CONTRACT.md` -> `docs/ai/RULES.md` -> `docs/ai/DECISION-MATRIX.md`(정본은 `docs/ai/HARNESS-CONTRACT.md` 1절)
+- 다음 단계 계획 · 후속 과제 확인: `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`(미결 사항 11절) -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`(미결 사항 6절) -> `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`(미결 절: 배포 이름 · 라이선스 · npm 게시 · 레지스트리 소비자 처리)
+- 토큰 값 추가 · 변경: `docs/foundations/design-tokens.md` -> `tokens/*.json` -> `bun run tokens:build`(`scripts/build-tokens.ts`, 생성 파일 `packages/css/tokens.css` · `packages/shadcn/theme.css` · `packages/native/tokens.ts` · `docs/tokens.json`은 손으로 고치지 않음)
 - 설계 근거·출처 확인: `docs/foundations/PROVENANCE.md` -> `docs/tokens.json`
 - 새 페이지 설계 시: `docs/ai/DECISION-MATRIX.md` -> `docs/patterns/SHOWCASE-BLUEPRINTS.md`
 - Next.js App Router + shadcn/ui 프로젝트 (SSR/CSR 경계 필독): `docs/adapters/nextjs-shadcn.md` -> `docs/components/CATALOG.md`
@@ -15,14 +16,16 @@
 - React Native / Expo 프로젝트: `docs/adapters/react-native-expo.md` -> `packages/native/tokens.ts`(소비는 `@sharpning/native/tokens`, 빌드 산출물 `dist/tokens.js`)
 - 패키지 빌드 · tarball 설치 · 릴리스: `docs/adapters/nextjs-shadcn.md`(shadcn 레지스트리 · 패키지 설치), `docs/adapters/react-native-expo.md` 1-1절(`@sharpning/native` 패키징) -> `bun run build:packages` -> `scripts/release.ts`(`bun run release`) -> `CHANGELOG.md` -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 2~3절
 - 패키지 묶음(`.tgz`) · 외부 소비자 설치 검증: `bun run pack:packages`(`scripts/pack-packages.ts`, 산출물 `dist/packages/*.tgz`) -> `bun run test:consumer`(`scripts/consumer-smoke.ts`, 템플릿 `fixtures/consumer-next`) -> `docs/adapters/nextjs-shadcn.md` 패키지 방식 검증 절 -> 실패 원인은 `docs/bug/2026-12-04-consumer-fixture-masks-missing-peers.md`, 남은 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-1절
-- E2E(Playwright 스냅샷·기하·인터랙션) 검증 · 실패 분석: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` -> `bun run test:e2e:ci` / `bun run test:e2e` -> 관련 `docs/bug/*.md` -> 테스트 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`
+- E2E(Playwright 스냅샷·기하·인터랙션) 검증 · 실패 분석: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` -> `bun run test:e2e:ci` / `bun run test:e2e` -> 관련 `docs/bug/*.md` -> 테스트 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`, `docs/quality-assurance/2026-12-05-rtl-logical-direction-test-debt.md`
 - Linux CI(`ubuntu-latest`) E2E 재현 · 한국어 글꼴 전제: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 7.1절 -> `docs/acknowledge/2026-12-05-linux-ci-korean-font.md` -> `.github/workflows/ci.yml`
 - `@sharpning/scrollbar-toc` 패키지(`packages/scrollbar-toc`, 코어 `core` + DOM 컨트롤러 `dom`) 작업 · `ScrollbarToc` 래퍼 수정: `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md` -> `docs/components/editorial-and-scroll.md` -> `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`
-- 컴포넌트 문서(`/components/<slug>`) 생성기 · 새 컴포넌트 편입: `docs/ai/EXTENDING-SHADCN.md` 10단계 -> `bun run components:build -- --check` / `--strict`(`scripts/build-component-docs.ts`) -> `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 3.7절
+- 컴포넌트 문서(`/components/<slug>`) 생성기 · 새 컴포넌트 편입: `docs/ai/EXTENDING-SHADCN.md` 10단계 -> `bun run components:build -- --check` / `--strict`(`scripts/build-component-docs.ts`) -> `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 3.7절. 기존 컴포넌트 소스 · `docs/components/*.md` · `CHANGELOG.md` · 내용 · 데모 파일을 고쳐도 `bun run components:build`로 생성물을 갱신합니다(`docs/ai/HARNESS-CONTRACT.md` 1절 4번)
 - 향후 새 shadcn/ui 컴포넌트를 추가할 때: `docs/ai/EXTENDING-SHADCN.md`(이 저장소 안에서 `shadcn add`를 실행하지 않는 이유는 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 9절)
-- 구현 완료 전 자가 점검: `docs/ai/CHECKLIST.md` + `scripts/verify-system.ts`
+- 구현 완료 전 자가 점검: `docs/ai/CHECKLIST.md` + `docs/ai/HARNESS-CONTRACT.md` 1절 4번(검증 게이트 정본) + `scripts/verify-system.ts`
 
-## 전체 문서 목록
+## 문서 목록
+
+버그 기록(`docs/bug/`, 파일 이름은 `날짜-주제.md`)은 일부만 실려 있습니다. 전체 목록은 `docs/bug/` 디렉터리에서 확인합니다. 그 밖의 문서는 모두 실려 있습니다.
 
 - `AGENTS.md`: AI 에이전트 루트 진입점
 - `CLAUDE.md`: Claude Code 진입점 (`AGENTS.md` 및 `docs/llms.txt` 연결)
@@ -101,6 +104,12 @@
 - `docs/bug/2026-12-04-toast-stack-behind-content-visible.md`: `Toast` 접힌 더미에서 뒤쪽 토스트의 글자가 앞 토스트 위로 비치던 문제 기록
 - `docs/bug/2026-12-04-tooltip-overflows-viewport-edge.md`: `Tooltip`이 화면 가장자리 트리거에서 뷰포트 밖으로 `0.14px` 나가던 문제 기록
 - `docs/bug/2026-12-04-touch-target-expansion-horizontal-overflow.md`: 터치 영역 확장으로 굵은 포인터 기기에서 모든 라우트가 가로 8px 넘치는 문제 기록
+- `docs/bug/2026-12-05-hangul-midword-line-break.md`: 한글 문구가 단어 중간에서 줄바꿈되던 문제와 `lang` 기준 `keep-all` 결정 기록
+- `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`: RTL 전환 화면에 남아 있던 물리 방향 배치, 논리 방향 변환 범위와 결정 대기로 남긴 범위 기록
+- `docs/bug/2026-12-05-scroll-offset-mismatch-with-sticky-chrome.md`: 해시 · 인디케이터 · 포커스 이동 위치가 고정 크롬 높이와 어긋나던 문제와 `scroll-padding-block-start` · `data-sticky-chrome` 기록
+- `docs/bug/2026-12-05-focus-in-sticky-chrome-scrolls-page.md`: 고정 헤더 안 컨트롤에 포커스가 가면 문서가 반 화면 위로 튀던 문제 기록
+- `docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`: 화면 끝 트리거에서 팝오버 · 메뉴가 뷰포트 끝에 붙던 문제와 `collisionPadding` 기본 `8` 기록
+- `docs/bug/2026-12-05-go-to-top-covers-end-of-document.md`: 문서 끝에서 전역 `GoToTop` 버튼이 마지막 콘텐츠를 가리던 문제와 `GoToTopRail` 배치 규칙 기록
 - `docs/feedback/2026-12-03-resizer-hairline-width.md`: 리사이저 및 모든 구분선 `1px` 단일 두께 일원화 피드백
 - `docs/feedback/2026-12-03-same-row-control-height-parity.md`: 동일 행 이종 컨트롤 높이 일치 교정 피드백
 - `docs/feedback/2026-12-03-icon-text-center-and-toast-row.md`: 텍스트+SVG 중앙 정렬 및 토스트 수평 배치 교정 피드백

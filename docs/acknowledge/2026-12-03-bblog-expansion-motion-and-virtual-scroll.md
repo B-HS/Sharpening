@@ -1,7 +1,7 @@
 # 아키텍처 기록 — bblog · scrollbar-toc 15종 통합, 2D 물리 VirtualScroll 및 전사 마이크로 모션
 
 - **일자**: 2026-12-03
-- **범위**: `vendor/scrollbar-toc`, `tokens/layout.json`, `packages/css`, `packages/shadcn` (66종 -> 81종), `apps/showcase` (`06 /tech-blog` 추가)
+- **범위**: `vendor/scrollbar-toc`(2026-12-05 삭제, 현재 `packages/scrollbar-toc`), `tokens/layout.json`, `packages/css`, `packages/shadcn` (66종 -> 81종), `apps/showcase` (`06 /tech-blog` 추가)
 
 ## 핵심 설계 결정
 

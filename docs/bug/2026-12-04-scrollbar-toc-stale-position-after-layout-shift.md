@@ -3,7 +3,7 @@
 ## 대상 파일
 
 - `packages/shadcn/components/scrollbar-toc.tsx` (`ScrollbarToc`)
-- 라이브러리(수정하지 않음): `vendor/scrollbar-toc` (`scrollbar-toc@1.0.3`)
+- 라이브러리(수정하지 않음): `vendor/scrollbar-toc`(2026-12-05 삭제, 현재 `packages/scrollbar-toc`) (`scrollbar-toc@1.0.3`)
 - 회귀 방지: `apps/showcase/e2e/interaction/scrollbar-toc.e2e.ts`의 `본문 위쪽 레이아웃이 바뀌면 인디케이터 위치를 다시 계산한다`, `본문 위쪽 레이아웃이 바뀐 뒤 클릭해도 클릭 시점의 헤딩 위치로 이동한다`, `문서 높이가 그대로인 채 본문만 밀려 재계산이 일어나지 않아도 클릭 시점의 헤딩 위치로 이동한다`
 
 ## 증상

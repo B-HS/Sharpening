@@ -19,7 +19,7 @@ Sharpning의 네이티브 기준 구현 환경입니다. Next.js 16 App Router, 
 - 루트 `layout.tsx`의 `<html>`에는 기본 프리셋 속성과 `suppressHydrationWarning`, 그리고 Next.js 16에서 `scroll-behavior: smooth` 라우트 전환 경고를 차단하는 **`data-scroll-behavior='smooth'`** 를 반드시 함께 선언합니다.
 - `@sharpning/css/reset`이 앱에 기대하는 계약:
     - **`lang`**: 한글 어절 단위 줄바꿈(`word-break: keep-all`)은 `lang`이 한국어인 요소에만 걸립니다. 한국어 앱은 `<html lang='ko'>`를 선언합니다. 한국어가 아닌 `lang`을 가진 요소(`lang='ja'`, `lang='zh'` 등)는 `word-break: normal`로 돌아가므로, 한국어 화면 안의 중국어 · 일본어 영역에는 `lang`을 붙입니다(`keep-all`은 CJK 글자 사이 줄바꿈을 모두 막음). `overflow-wrap: break-word`는 언어와 관계없이 `html`에 걸립니다.
-    - **고정 크롬**: `html`의 `scroll-padding-block-start`가 모바일 `40px`, `768px` 이상 `44px`(주 헤더 높이)입니다. 직접 만든 고정 주 헤더에는 `data-sticky-chrome='header'`, `768px` 이상에서 고정되는 보조 헤더(`40px`)에는 `data-sticky-chrome='sub-bar'`를 붙입니다. 보조 헤더 표시가 있으면 스크롤 패딩이 `84px`가 되고, 두 표시는 크롬 안 컨트롤에 포커스가 돌아올 때 문서가 튀지 않게 합니다. 순수 CSS의 `.sp-page-header` · `.sp-sub-header`는 표시 없이 같은 규칙을 받습니다. 높이가 다른 고정 헤더는 앱에서 `scroll-padding-block-start`를 덮어씁니다.
+    - **고정 크롬**: `html`의 `scroll-padding-block-start`가 모바일 `40px`, `768px` 이상 `44px`(주 헤더 높이)입니다. 직접 만든 고정 주 헤더에는 `data-sticky-chrome='header'`, `768px` 이상에서 고정되는 보조 헤더(`40px`)에는 `data-sticky-chrome='sub-bar'`를 붙입니다. 보조 헤더 표시가 있으면 스크롤 패딩이 `84px`(44 + 40)가 되고, 두 표시는 크롬 안 컨트롤에 포커스가 돌아올 때 문서가 튀지 않게 합니다. 순수 CSS의 `.sp-page-header`는 `header` 표시와 같은 포커스 예외를 받고, `.sp-sub-header`는 `768px` 이상에서 스크롤 패딩 `68px`(44 + 24)와 포커스 예외를 받습니다. 높이가 다른 고정 헤더는 앱에서 `scroll-padding-block-start`를 덮어씁니다.
 
 ```tsx
 <html lang='ko' data-scroll-behavior='smooth' data-palette='neutral' data-theme='dark' data-radius='micro' className='dark' suppressHydrationWarning>
@@ -38,6 +38,7 @@ Sharpning의 네이티브 기준 구현 환경입니다. Next.js 16 App Router, 
 
 - 빌드 산출물: `packages/shadcn/dist/r/`에 81종 컴포넌트(`registry:ui`), 내부 모듈(`lib-cn`, `internal-*`, `registry:lib`), 테마(`theme`, `registry:theme`) 아이템 JSON과 인덱스 `registry.json`이 생성됩니다.
 - 아이템 간 의존은 `@sharpning/<name>` 네임스페이스로 기록되므로 소비자 `components.json`에 레지스트리를 등록합니다. `dist/r/`를 정적 호스팅(사내 CDN, 로컬 `http://localhost:<port>/r/` 등)한 URL을 씁니다.
+- 검증 상태: `shadcn add`의 URL · 로컬 파일 설치는 확인했고, 아래 네임스페이스(`registries`) 설치는 검증하지 않았습니다. 공개 호스팅 URL은 정하지 않았습니다(`docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md` 미결 절).
 
 ```json
 {
@@ -80,7 +81,7 @@ bun pm pack --cwd packages/native --destination /abs/path/tarballs
 bun add /abs/path/tarballs/sharpning-css-0.1.0.tgz /abs/path/tarballs/sharpning-scrollbar-toc-0.1.0.tgz /abs/path/tarballs/sharpning-shadcn-0.1.0.tgz /abs/path/tarballs/sharpning-native-0.1.0.tgz
 ```
 
-- pnpm(`pnpm add <tarball 4개>`)과 npm(`npm install <tarball 4개>`)도 같은 인자로 설치됩니다. pnpm은 파일 tarball로 설치한 `@sharpning/css` · `@sharpning/scrollbar-toc`를 semver 범위와 비교하지 못해 `unmet peer` 경고를 출력하지만 설치와 모듈 해석은 정상입니다.
+- pnpm(`pnpm add <tarball>`)과 npm(`npm install <tarball>`)은 tarball 3개 시점(2026-12-04)에 pnpm 12.6.0 · npm 11.20.0으로 한 번 손으로 확인했습니다. 그때 pnpm은 파일 tarball로 설치한 `@sharpning/css`를 semver 범위와 비교하지 못해 `unmet peer` 경고를 출력했지만 설치와 모듈 해석은 정상이었습니다. `@sharpning/scrollbar-toc`가 필수 peer로 더해진 뒤의 4개 설치는 검증하지 않았습니다(`docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md` 3절 2번).
 - `globals.css`는 위 1절과 같이 `@sharpning/shadcn/theme`을 불러옵니다. 테마는 토큰을 패키지 지정자 `@import '@sharpning/css/tokens.css'`로 불러오므로 peer로 설치된 `@sharpning/css`에서 해석되고, `@source './components'`, `@source './internal'`은 tarball에 포함된 소스를 스캔합니다.
 - 컴포넌트는 `@sharpning/shadcn/components/<name>`, 유틸은 `@sharpning/shadcn/lib/cn`으로 import합니다. `dist/`의 파일 단위 ESM(`.js`, 상대 import `.js` 확장자 포함)과 `.d.ts`로 해석되며 `'use client'` 디렉티브가 파일 첫 줄에 보존됩니다. `moduleResolution`은 `bundler`, `nodenext` 모두 지원합니다.
 - 소비 프로젝트에는 `transpilePackages`, `tsconfig` paths, 별도 `@source` 지정이 필요 없습니다. 서버 컴포넌트 페이지에서 `Card`, `Badge`, `Button` 같은 서버 렌더링 컴포넌트와 `Dialog` · `ScrollbarToc` 같은 `'use client'` 컴포넌트를 그대로 import해 렌더링할 수 있습니다. `ScrollbarToc`는 `@sharpning/scrollbar-toc/dom`을 import하며, 이 모듈은 import 시점 부작용이 없어 서버 렌더링 중에도 안전합니다.
@@ -112,7 +113,7 @@ bun run test:consumer
 src/
   app/          라우트 진입점 (layout.tsx, page.tsx — Server Component 유지)
   widgets/      화면 단위 조립 및 서버 데이터 결합 (Server Component 우선, 1파일 1컴포넌트)
-  features/     상호작용·상태 리프 모듈 (*.client.tsx, 비즈니스 fetch 금지, 엄격 1파일 1컴포넌트)
+  features/     상호작용·상태 리프 모듈 (*.client.tsx, 비즈니스 fetch 금지, 엄격 1파일 1컴포넌트; features/component-demo 는 서버 데모 *-demo.tsx 와 클라이언트 데모 *-demo.client.tsx 를 함께 둠)
   entities/     도메인 타입(*.type.ts), Zod 스키마(*.schema.ts), 상수(*.constant.ts), 쿼리(*.query.ts)
   shared/       공용 상수, 유틸, 전역 Provider 래퍼(providers/app-providers.client.tsx)
 ```

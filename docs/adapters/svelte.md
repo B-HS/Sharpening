@@ -2,6 +2,8 @@
 
 Svelte 5 / SvelteKit 환경에서도 단일 토큰과 동일한 시각 계약을 유지합니다.
 
+실제 SvelteKit 앱에서 `@sharpning/css`의 `.` · `./bundle` import 빌드는 검증하지 않았고, 아래 `<link>` 예시는 정적 자산 복사를 전제로 하며 실행해 보지 않았습니다(`docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 1-1절 4번).
+
 ## 방식 A — Non-shadcn 순수 CSS (`@sharpning/css`)
 
 `src/routes/+layout.svelte`에서 `@sharpning/css` 번들을 1회 import 하고, `src/app.html`에 기본 프리셋 속성을 선언합니다.
@@ -30,6 +32,6 @@ Svelte 5 / SvelteKit 환경에서도 단일 토큰과 동일한 시각 계약을
 1. `src/app.css` 최상단에 `@import 'tailwindcss';`와 `@import '@sharpning/shadcn/theme';`을 순서대로 추가합니다.
 2. `shadcn-svelte`(Bits UI) 컴포넌트 생성 후 `docs/ai/RULES.md` 불변식을 적용합니다.
     - `rounded-md` 이상 금지 -> `rounded-none` 또는 `rounded-[var(--sp-radius-control)]`
-    - `shadow-sm` 표면 제거 -> 오버레이(`Dialog`, `Popover`, `DropdownMenu`)만 `shadow-lg`
+    - 표면 `shadow`/`shadow-xs`/`shadow-sm` 제거(`shadow-none`). `shadow-md` 이상은 `docs/ai/RULES.md` 4절의 떠 있는 표면과 플로팅 스크롤 버튼에만 쓰고, 웹 대응 컴포넌트와 같은 단계를 씁니다(`Dialog` · `AlertDialog` · `Sheet` `shadow-xl`, `Drawer` `shadow-2xl`, `Popover` · `HoverCard` · `DropdownMenu` · `ContextMenu` · `Menubar` · `Select` · `NavigationMenu` 콘텐츠 `shadow-lg`, `Tooltip` `shadow-md`)
     - 굵기 `400 / 500 / 600` 제한, 숫자 `tabular-nums` 강제
 3. 상태 관리와 접근성은 Bits UI 프리미티브를 유지하고, 시각 토큰만 `docs/tokens.json` 기준으로 맞춥니다.

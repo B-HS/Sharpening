@@ -4,7 +4,9 @@ ROADMAP Phase 6(패키징 · 릴리스), Phase 8(Playwright E2E), Phase 9(네이
 
 Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`가 소유합니다. 이 문서는 같은 항목을 Phase 전체 관점에서 다시 모으고, 그 문서에 없는 항목(패키징 · 릴리스 · 네이티브)을 더합니다. 결정과 근거는 `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`와 그 뒤 라운드의 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`에 있습니다. 같은 날 후속 라운드(남은 결함 정리 · E2E 범위 확장 · 패키지 묶음과 외부 소비자 검증)에서 해소된 항목은 5절에, 그 라운드에서 새로 생긴 부채는 6절에 있고, 본문의 각 항목에는 해소 여부를 표시했습니다.
 
-## 0. 현재 기준선
+## 0. 2026-12-04 기준선
+
+아래는 2026-12-04 라운드 종료 시점의 값입니다. 최신 건수(단위 테스트, E2E, tarball 수)는 `docs/PROCESS.md`의 최근 완료 작업과 `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 머리말에 있습니다.
 
 - 단위 테스트: `bun test` 173건 통과(`packages/native` 77건, `scripts` 96건, 13개 파일). 후속 라운드에서 `scripts/pack-packages.test.ts` 8건, `scripts/consumer-smoke.test.ts` 19건과 `scripts/build-tokens.test.ts`의 `sharp` 회귀 테스트가 더해졌습니다.
 - E2E: `apps/showcase`에서 `bunx playwright test --list` 기준 1560건(27개 파일; 스냅샷 295, 기하 985, 하이드레이션 2, 인터랙션 278), `bun run test:e2e:ci`는 `@visual` 제외 1265건. 마지막 전체 실행은 새 프로덕션 빌드에서 1560건이 연속 2회 통과했습니다. 기준 이미지는 295장 35,171,716바이트(약 33.54MiB)입니다.
@@ -109,7 +111,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 생략 이유: 이번 수정이 이 경로를 바꾸지 않았고, 절차에서 먼저 `build:packages`를 돌리는 것으로 갈음했습니다. 지적 R3은 반증되었습니다.
     - 남은 위험: `dist`가 없을 때의 목록 불완전.
     - 필요 시점: 릴리스 절차를 처음 수행할 때.
-4. **`ci.yml`을 GitHub Actions에서 실행**(해소: 2026-12-05 `ubuntu-latest`(`ubuntu-26.04`)에서 실행했습니다. 커밋 `7560c24`에서 verify 잡은 약 2분에 통과했고, e2e 잡은 2003건 중 11건이 Linux 전제 차이로 실패해 한국어 글꼴 단계와 E2E 입력 · 경합 수정을 더했습니다. 수정 뒤 CI 재실행 결과는 다음 push 에서 확인합니다. 상세는 `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 7.1절)
+4. **`ci.yml`을 GitHub Actions에서 실행**(해소: 2026-12-05 `ubuntu-latest`(`ubuntu-26.04`)에서 실행했습니다. 커밋 `7560c24`에서 verify 잡은 약 2분에 통과했고, e2e 잡은 2003건 중 11건이 Linux 전제 차이로 실패해 한국어 글꼴 단계와 E2E 입력 · 경합 수정을 더했습니다. 수정 뒤 `73e391d` · `f29a659` · `8e15af4`의 CI 가 verify · e2e 모두 통과했습니다(`docs/PROCESS.md`). 상세는 `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 7.1절)
     - 재현 조건: Git 저장소와 원격을 만들고 첫 push.
     - 생략 이유: Git 저장소가 아니고 원격이 없습니다. YAML 구문만 확인했습니다.
     - 남은 위험: tokens 차이 확인 단계(생성 4개 파일이 커밋돼 있어야 통과), `bun` 1.4.5 설치, Playwright 의존성 설치(`--with-deps`), `--frozen-lockfile`, 그리고 후속 라운드에서 `verify` 잡에 추가한 소비자 검증 단계(Chromium 설치 + `bun run test:consumer`, 콜드 설치 시간과 Linux에서 심볼릭 링크 방식 Playwright 러너)가 실제로 통과하는지 모릅니다.
@@ -244,14 +246,14 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 생략 이유: 한 줄 유지와 세로 스크롤 없음만 단언했습니다.
     - 남은 위험: 넘친 탭 바는 스크롤바 없이 잘린 라벨로만 더 있음을 알려 발견하기 어렵습니다.
     - 필요 시점: 탭 바 넘침 표시를 넣기로 할 때.
-4. **프레임워크 무관 CSS의 `.sp-tab` 줄바꿈**
+4. **프레임워크 무관 CSS의 `.sp-tab` 줄바꿈**(해소: `packages/css/components.css`의 `.sp-tab`에 `white-space: nowrap`이 있습니다)
     - 재현 조건: `packages/css`의 `.sp-tab`에 `white-space: nowrap`이 있는지, 좁은 폭에서 줄바꿈되는지.
     - 생략 이유: 소유 경로 밖이었습니다.
     - 남은 위험: 웹 `TabsTrigger`와 동작이 어긋납니다.
     - 필요 시점: `.sp-tab`을 다음에 수정할 때.
 5. **터치 영역 확장 가로 넘침의 라우트 밖 배치**
     - 재현 조건: 다른 28px 이하 아이콘 버튼이 화면 가장자리에 붙는 배치.
-    - 생략 이유: 현재 7개 라우트 배치만 지킵니다(`touch-viewport.e2e.ts`가 라우트 단위로 잡음).
+    - 생략 이유: 현재 8개 라우트(`ROUTES`) 배치만 지킵니다(`touch-viewport.e2e.ts`가 라우트 단위로 잡음).
     - 남은 위험: 같은 8px 넘침 재발.
     - 필요 시점: 화면 가장자리에 아이콘 버튼을 새로 배치할 때.
 
@@ -297,7 +299,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
 
 1. `packages/native`의 `dist` 정리 단계 부재(트랙 보고의 `unresolved`): `packages/native/scripts/build-dist.ts`가 `dist`를 비우고 오래된 파일이 사라지는 것을 확인했습니다(지적 pkg-4).
 2. `.prettierignore`에 `dist`가 없어 `prettier --write`가 `packages/native/dist`를 덮어쓴 문제: 통합 단계에서 `.prettierignore`를 연결했습니다(`PROCESS.md` 8번).
-3. `computeChangedRange`의 `bun` 단위 테스트 부재: 통합 단계에서 `scripts/editor-history.test.ts`를 추가했습니다(`PROCESS.md` 8번).
+3. `computeChangedRange`의 `bun` 단위 테스트 부재: 통합 단계에서 `scripts/editor-history.test.ts`를 추가했습니다(`PROCESS.md` 8번). 이 테스트는 2026-12-05 폴더 정리에서 `packages/shadcn/tests/editor-history.test.ts`로 옮겼습니다.
 4. `MediaImage` 하이드레이션 전 `error` 경로 미검증 · 미수정: `src` 재대입으로 고쳤고 회귀 테스트가 있습니다(지적 E2E-02). 남은 부분은 위 4-5절입니다.
 5. `ScrollbarToc` 클릭 정확도가 3840x2160에서 검증되지 않던 문제: 문서 끝에 빈 공간을 덧붙여 해소했습니다(지적 E2E-05, 위 4-3절 3번).
 6. 터치 패스스루가 JS 드래그로 처리돼도 통과하던 문제: 이벤트 기록 단언으로 해소했습니다(지적 E2E-04, 위 4-2절 4번이 남은 부분).
@@ -308,7 +310,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
 11. `data-radius='sharp'` 시각 회귀(4-1절 3번): `neutral-dark` 전체 페이지 35장과 반경 기하 70건. 이 과정에서 기본 팔레트의 반경 토큰 명시도 결함을 찾아 `scripts/build-tokens.ts`에서 고쳤습니다. 나머지 조합은 6-4절입니다.
 12. 열린 오버레이 · 접힌 `Sidebar` 캡처(4-1절 5번): 모달 영역 44장, 플로팅 · 토스트 영역 76장과 기하 · 인터랙션 스펙. 모달 안 컨트롤 행 높이와 오버레이 안 작은 아이콘 버튼의 터치 영역도 같은 단계에서 측정합니다.
 13. `packages/shadcn/components.json`의 경로 문제: `tailwind.css`를 고치고 `paths`는 넣지 않기로 결정했습니다(새 문서 9절). 이 패키지 안에서 `add` · `info`가 실패하는 것은 의도된 상태이며 문서화했습니다.
-14. 굵은 포인터 터치 영역이 `44px`에 못 미치던 문제와 접힌 토스트 · `MessageScroller` · 첨부 칩의 겹침: 수정과 회귀 스펙(`touch-viewport.e2e.ts` 30건, `message-scroller.e2e.ts` 7건). 기본 변형 `Pagination` 겹침은 측정할 수 없어 6-3절에 남았습니다.
+14. 굵은 포인터 터치 영역이 `44px`에 못 미치던 문제와 접힌 토스트 · `MessageScroller` · 첨부 칩의 겹침: 수정과 회귀 스펙(`touch-viewport.e2e.ts` 30건, `message-scroller.e2e.ts` 7건). 기본 변형 `Pagination` 겹침은 측정할 수 없어 6-3절에 남았습니다(이후 해소, 6-3절 3번).
 15. 포커스 표시가 두 줄이거나 없던 문제와 `NavigationMenu` · `Command` 행 높이: 수정과 키보드 순회 스펙(`focus-indicator.e2e.ts` 131건). 사각지대는 6-2절입니다.
 
 ## 6. 후속 라운드의 새 테스트 부채
@@ -364,7 +366,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
 
 1. **`ScrollbarToc` 클릭 기억의 중단 경로**(해소: 2026-12-05 `scrollbar-toc` 패키지 통합 커밋 `3714a13`에서 사용자 입력으로 기억을 지우도록 구현했습니다. 현재 부채는 `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`에 있습니다. 아래는 해소 전 기록): 클릭한 항목의 부드러운 스크롤이 문서 끝에 닿기 전에 사용자가 다른 곳으로 가면 기억이 남아 나중에 문서 끝에서 마지막 헤딩 대신 그 항목이 활성일 수 있습니다. 스펙은 `reducedMotion: 'reduce'`에서만 돌려 이 경로를 재현하지 않았습니다. 사용자 입력으로 기억을 지우기로 할 때 필요합니다.
 2. **`ScrollbarToc` `contentKey` 변경 경로**: 다시 그린 뒤 유지는 `ResizeObserver`와 창 `resize` 경로로만 단언했고 이펙트 재실행 경로는 따로 단언하지 않았습니다. `contentKey`를 바꾸는 화면을 추가할 때 필요합니다.
-3. **기본 변형 `Pagination` 이웃 히트 영역**: 쇼케이스에 기본 변형(`28px` 링크, `gap-1`)이 없어 측정하지 못했습니다(중심 거리 `32px`이라 `44px` 확장이 겹침). 굵은 포인터에서 가장자리를 누르면 이웃 페이지로 갈 수 있습니다. 기본 변형을 화면에 쓸 때 필요합니다.
+3. **기본 변형 `Pagination` 이웃 히트 영역**(해소: 2026-12-05 기본 변형 묶음에 굵은 포인터 간격 `pointer-coarse:gap-4`를 두고 `interaction/component-defect-regressions.e2e.ts`의 굵은 포인터 터치 영역 2건이 `/components/pagination` · `/components/paginator` 무대에서 고정합니다, `docs/bug/2026-12-05-pagination-touch-targets.md`. 아래는 해소 전 기록): 쇼케이스에 기본 변형(`28px` 링크, `gap-1`)이 없어 측정하지 못했습니다(중심 거리 `32px`이라 `44px` 확장이 겹침). 굵은 포인터에서 가장자리를 누르면 이웃 페이지로 갈 수 있습니다. 기본 변형을 화면에 쓸 때 필요합니다.
 4. **히트 런 `1px` 과대 측정**: 반 픽셀 경계에서 `elementFromPoint`가 양쪽을 포함해 이웃 영역이 `1px` 겹치는 회귀를 놓칠 수 있습니다(`::after` 사용 크기 단언이 크기 부족은 잡음). 히트 측정 정밀도가 문제 될 때 필요합니다.
 5. **내보내기 툴팁**: `/media-studio` 내보내기 툴팁은 트리거가 문서를 불러오기 전 `disabled`라 열 수 없어 플로팅 대상에 없습니다. 같은 `TooltipContent`(`collisionPadding` `8`) 배치 prop 회귀를 놓칠 수 있고, 문서를 불러온 상태를 E2E로 만들 때 필요합니다.
 6. **Calendar 이동 버튼 터치 테스트의 판별력**: 열린 `Sheet` 안 `Calendar` 달 이동 버튼 테스트 2건은 범위 확장이라 수정 전 실패를 보지 않았습니다(같은 헬퍼의 판별력은 앞 단계에서 확인).

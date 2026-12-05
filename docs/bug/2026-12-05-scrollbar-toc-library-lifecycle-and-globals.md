@@ -2,7 +2,7 @@
 
 ## 대상 파일
 
-- 수정 전: `vendor/scrollbar-toc/dist/index.js`(원본 `B-HS/scrollbar-toc` `dev` 브랜치 `package/src/core/toc.ts`, `src/ui/button.ts`, `test/setup.ts`, npm `scrollbar-toc@1.0.3`과 같은 코드)
+- 수정 전: `vendor/scrollbar-toc/dist/index.js`(2026-12-05 삭제, 현재 `packages/scrollbar-toc`)(원본 `B-HS/scrollbar-toc` `dev` 브랜치 `package/src/core/toc.ts`, `src/ui/button.ts`, `test/setup.ts`, npm `scrollbar-toc@1.0.3`과 같은 코드)
 - 수정 후: `packages/scrollbar-toc/src/dom/create-scrollbar-toc.ts`(`createScrollbarToc`), `packages/scrollbar-toc/tests/support/dom-environment.ts`
 - 회귀 테스트: `packages/scrollbar-toc/tests/create-scrollbar-toc.test.ts`(`전역 history 를 바꾸지 않는다`, `변화가 없으면 requestAnimationFrame 을 예약하지 않는다`, `컨테이너에 헤딩이 추가되면 다음 프레임에 새 항목으로 다시 그린다`, `창 크기가 바뀌면 다음 프레임에 다시 그린다`, `body 를 컨테이너로 써도 자기 묶음을 붙이고 떼는 변화로는 다시 그리지 않는다`, `destroy 는 예약된 재계산을 취소한다`)
 

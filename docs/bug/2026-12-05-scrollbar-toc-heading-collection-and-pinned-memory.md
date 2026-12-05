@@ -2,7 +2,7 @@
 
 ## 대상 파일
 
-- 수정 전: `vendor/scrollbar-toc/dist/index.js`(원본 `src/utils/parse.ts`, `src/ui/button.ts`, `src/types/position.ts`), `packages/shadcn/components/scrollbar-toc.tsx`(`resolveActiveButton`, 클릭 기억)
+- 수정 전: `vendor/scrollbar-toc/dist/index.js`(2026-12-05 삭제, 현재 `packages/scrollbar-toc`)(원본 `src/utils/parse.ts`, `src/ui/button.ts`, `src/types/position.ts`), `packages/shadcn/components/scrollbar-toc.tsx`(`resolveActiveButton`, 클릭 기억)
 - 수정 후: `packages/scrollbar-toc/src/core/heading-levels.ts`, `src/dom/headings.ts`(`collectHeadings`), `src/core/active-heading.ts`(`resolveActiveHeading`, `pinNavigationTarget`), `src/dom/create-scrollbar-toc.ts`
 - 회귀 테스트: `packages/scrollbar-toc/tests/heading-levels.test.ts`, `headings.test.ts`, `active-heading.test.ts`, `create-scrollbar-toc.test.ts`(`활성 항목` 묶음), `apps/showcase/e2e/interaction/scrollbar-toc.e2e.ts`(`숨은 헤딩과 텍스트가 없는 헤딩은 인디케이터를 만들지 않는다`)
 

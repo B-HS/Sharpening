@@ -71,7 +71,7 @@ ROADMAP Phase 6(패키지 빌드 · 배포 파이프라인), Phase 8(Playwright 
 8. **파일 읽기 오류 처리 (지적 CONV-01)**: `.catch(() => undefined)` 대신 `readOptionalFile`이 `ENOENT`만 `undefined`로 돌려주고 `EACCES`, `EISDIR` 등은 다시 던집니다.
 9. **ReleaseOptions와 ReleasePlan**: 수기 타입 대신 `ReturnType`으로 유도합니다. 저장소가 `noUncheckedIndexedAccess`를 켜지 않아 `[0]?.slice`는 추론 타입을 `string`으로 좁히므로 `dateFlags.at(0)?.slice(...)`를 씁니다.
 10. **CI(`.github/workflows/ci.yml`)**: `verify` 잡과 `e2e` 잡으로 나눕니다. `verify`는 `setup-bun`(1.4.5 고정) → `bun install --frozen-lockfile` → `tokens:build` 후 생성 4개 파일 차이 없음 확인 → `format:check` → `typecheck` → `lint` → `verify` → `test` → `build:packages` → `build` 순서입니다. `e2e`는 Playwright Chromium 설치 → `test:e2e:ci`입니다. 시각 스냅샷은 darwin 기준 이미지라 `--grep-invert @visual`로 제외합니다. 권한은 `contents: read`이고 시크릿은 없으며, 같은 ref의 이전 실행은 `concurrency`로 취소합니다. 액션은 `actions/checkout@v7`, `oven-sh/setup-bun@v2`, `actions/upload-artifact@v7`입니다.
-11. **`.gitignore` 예외**: 루트 `dist` 규칙이 `vendor/scrollbar-toc/dist`까지 무시해 깨끗한 CI 체크아웃에서 벤더 빌드 산출물이 빠지므로 `!vendor/scrollbar-toc/dist` 예외를 추가했습니다(지적 R1).
+11. **`.gitignore` 예외**: 루트 `dist` 규칙이 `vendor/scrollbar-toc/dist`(2026-12-05 삭제, 현재 `packages/scrollbar-toc`)까지 무시해 깨끗한 CI 체크아웃에서 벤더 빌드 산출물이 빠지므로 `!vendor/scrollbar-toc/dist` 예외를 추가했습니다(지적 R1).
 12. **`theme.css`의 토큰 import (지적 pkg-3)**: `@import '../css/tokens.css'`는 디렉터리 배치에 의존해 npm이 `@sharpning/css`를 중첩 설치하면 깨질 수 있습니다. 패키지 지정자 `@sharpning/css/tokens.css`로 바꾸기로 했고, 생성 파일이므로 `scripts/build-tokens.ts`에서 처리합니다(반영 완료: `scripts/build-tokens.ts`가 `@import '@sharpning/css/tokens.css'`를 생성하며, 변경 뒤 프로덕션 빌드와 E2E 전체 통과로 쇼케이스에서의 해석을 확인했습니다).
 
 ## 4. 네이티브 프리미티브 결정 (Phase 9)

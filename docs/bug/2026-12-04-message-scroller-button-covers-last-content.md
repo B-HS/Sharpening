@@ -4,7 +4,7 @@
 
 - `packages/shadcn/components/message-scroller.tsx` (스크롤 영역 패딩)
 - 회귀 방지: `apps/showcase/e2e/geometry/message-scroller.e2e.ts`(뷰포트 5종, `380` · `768` 굵은 포인터)
-- 기준 이미지: `apps/showcase/e2e/__screenshots__/darwin/chromium/ai-workbench/{mobile-380x812,tablet-768x1024}--*.png` 10장
+- 기준 이미지: `apps/showcase/e2e/__screenshots__/darwin/chromium/ai-workbench/{mobile-380x812,tablet-768x1024}--*.png`(2026-12-05 사이트 개편 뒤 `apps/showcase/e2e/__screenshots__/darwin/chromium/examples/ai-workbench/`) 10장
 
 ## 증상
 

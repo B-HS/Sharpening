@@ -2,6 +2,8 @@
 
 Nuxt 3/4 환경에서는 두 가지 방식으로 Sharpning을 적용할 수 있습니다.
 
+실제 Nuxt 앱에서 `@sharpning/css`의 `.` · `./bundle` import 빌드는 검증하지 않았습니다(`docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 1-1절 4번).
+
 ## 방식 A — Non-shadcn 순수 CSS (`@sharpning/css`)
 
 의존성 없이 `nuxt.config.ts`의 `css` 배열에 번들(`@sharpning/css` 또는 `@sharpning/css/sharpning.css`)을 등록합니다.

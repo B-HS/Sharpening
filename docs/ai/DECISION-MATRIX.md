@@ -32,12 +32,12 @@ UI 요구사항을 받았을 때 모호한 추측 없이 정확한 레이아웃,
 
 ## 4. 오버레이, 바(Bar) 액션 및 입력 컨트롤 선택
 
-- **헤더 `sticky` 및 모바일 높이**: 최상단 헤더는 `sticky top-0 z-30 h-header-mobile md:h-header`(모바일 `40px` / 데스크톱 `44px`)를 적용합니다. 모바일에서는 주 헤더 1개만 `sticky`로 고정하고 서브 바·필터 바는 `static`으로 흘려 콘텐츠 가시 영역을 보호하며, 데스크톱 2단 `sticky` 시 서브 바에 `md:top-header`와 섹션 `scroll-mt-*`를 부여합니다.
+- **헤더 `sticky` 및 모바일 높이**: 최상단 헤더는 `sticky top-0 z-30 h-header-mobile md:h-header`(모바일 `40px` / 데스크톱 `44px`)를 적용합니다. 모바일에서는 주 헤더 1개만 `sticky`로 고정하고 서브 바·필터 바는 `static`으로 흘려 콘텐츠 가시 영역을 보호하며, 데스크톱 2단 `sticky` 시 서브 바에 `md:sticky md:top-header`와 `data-sticky-chrome='sub-bar'`를 붙이고, 섹션 · 헤딩에는 `scroll-mt-*`를 두지 않습니다(해시 · 포커스 이동 오프셋은 `@sharpning/css/reset`의 `html` `scroll-padding-block-start` 하나가 정함, `docs/ai/RULES.md` 5절).
 - **헤더 개수, 상하 바 정렬 및 2단 헤더==사이드바 헤더 높이**: 화면당 단일 헤더를 기본으로 설계하고, 상하 2개 바가 닿아야 하는 경우 좌측 `md:w-rail`(`256px`)·셀 `xl:w-bar-cell`(`232px`)·우측 `w-20`(`80px`) 열 폭을 맞춰 수직선이 `1자`로 뻗게 합니다. 좌측에 `Sidebar`가 있는 2단 헤더에서는 좌측 `Sidebar` 헤더와 우측 2단 헤더 높이를 모두 `h-sub-bar`(`40px`)로 통일해 수평 `border-b` 단차를 `0px`으로 유지합니다.
 - **가로·세로 스크롤 및 물리 스와이프(`VirtualScroll`)**: 전역 세로 인디케이터는 `VirtualScroll mode='window'`, 가로 카드 레일·시리즈 스트립은 `VirtualScroll orientation='horizontal'`(`enableWheelHorizontal`, `enableDragSwipe`, `alwaysVisible` 선택)을 사용합니다. 긴 기술 문서는 `Markdown` + `ScrollbarToc` + `GoToTop` 조합을 사용합니다.
 - **바(Bar) 내부 액션 통합, 이중 보더 방지 및 말단 `border-r` 판별**:
-    - 같은 바 영역의 버튼·토글은 `gap-0` 단일 스트립으로 붙이고, 바 버튼(`size='bar*'`)은 기본 `border-0` 위 인접 분할 면(`border-l` 또는 `border-r`) 하나만 선언해 이중 보더를 차단합니다.
-    - 우측에 빈 바 트랙이 남는 오픈형 헤더·섹션 탭(`TabsList variant='bar'`, `Menubar`, `NavigationMenu`, `SiteNav`)은 마지막 요소도 `border-r`을 **유지**하고, 카드·인스펙터 내부 전폭 탭(`TabsList variant='fitted'`)·외곽 보더 그룹(`ToggleGroup`/`ButtonGroup`)·우측 끝 액션 클러스터는 마지막 요소의 `border-r`을 **제거(`last:border-r-0`)**합니다.
+    - 같은 바 영역의 버튼·토글은 `gap-0` 단일 스트립으로 붙이고, 바 버튼(`size='bar*'`)은 기본 `border-0` 위 인접 분할 면(논리 방향 `border-s` 또는 `border-e`) 하나만 선언해 이중 보더를 차단합니다.
+    - 줄 끝 쪽에 빈 바 트랙이 남는 오픈형 헤더·섹션 탭(`TabsList variant='bar'`, `Menubar`, `NavigationMenu`, `SiteNav`)은 마지막 요소도 줄 끝 쪽 선을 **유지**하고, 카드·인스펙터 내부 전폭 탭(`TabsList variant='fitted'`)·외곽 보더 그룹(`ToggleGroup`/`ButtonGroup`)·줄 끝 액션 클러스터는 마지막 요소의 줄 끝 쪽 선을 **제거(`last:border-e-0`)**합니다. `TabsTrigger`만 `border-r` · `last:border-r-0` + `rtl:` 변형을 유지합니다(`docs/ai/RULES.md` 5절).
     - Dark/Light 전환 등 보편 기능은 아이콘 클릭 순환 버튼(`size='bar-icon'`)으로, 다중 프리셋 설정은 `DropdownMenu`로 최소화합니다.
 - **모바일 상하 / 태블릿·PC 좌우 배치**: `Questionnaire`, `RadioGroup` 카드, 폼·모달 푸터 버튼은 모바일에서 상하 스택(`grid-cols-1` / `flex-col`), 태블릿·PC에서 좌우 배치(`md:grid-cols-2` / `sm:flex-row`)를 사용합니다.
 - **동일 행 복합 입력 + 실행 조합**: `[Input / InputGroup / InputOtp / Select / Combobox / DatePicker] + [Button]`은 전부 기본 `32px`(`h-8` / `size-8`)로 높이를 일치시키고, 포커스 아웃라인은 외부 `ring` 없이 `focus-visible:border-ring` `1px`만 사용합니다.
@@ -46,8 +46,8 @@ UI 요구사항을 받았을 때 모호한 추측 없이 정확한 레이아웃,
 - 짧은 생성·초대 폼: `Dialog` (`max-w-md` + `react-hook-form` + `zodResolver`, 제출 성공 시 닫힘).
 - 보조 상세 패널 / 모바일 내비게이션: `Sheet` (`left` / `right` / `top` / `bottom`).
 - 드래그 닫기 지원 하단 이력 시트: `Drawer`.
-- 2~4개 즉시 전환 옵션: 본문 배치는 `ToggleGroup variant='default'`(`1px` `border-border`), 바 내부 배치는 `ToggleGroup variant='flush'`(`gap-0`, `last:border-r-0`). 헤더 유틸리티에서는 나열 대신 아이콘 순환 또는 `DropdownMenu`를 우선합니다.
-- 탭 전환(`Tabs`): 오픈형 섹션 바에서는 `TabsList variant='bar'`(기본값, 마지막 탭 `border-r` 유지)를, 보더로 감싸진 카드·인스펙터 내부에서는 `TabsList variant='fitted'`(`flex-1` 균등 분할 + 마지막 탭 `last:border-r-0`)를 선택합니다.
+- 2~4개 즉시 전환 옵션: 본문 배치는 `ToggleGroup variant='default'`(`1px` `border-border`), 바 내부 배치는 `ToggleGroup variant='flush'`(`gap-0`, 묶음의 시작 쪽 선 `border-s` 하나, 항목 사이 `border-e` · `last:border-e-0`). 헤더 유틸리티에서는 나열 대신 아이콘 순환 또는 `DropdownMenu`를 우선합니다.
+- 탭 전환(`Tabs`): 오픈형 섹션 바에서는 `TabsList variant='bar'`(기본값, 마지막 탭 `border-r` 유지)를, 보더로 감싸진 카드·인스펙터 내부에서는 `TabsList variant='fitted'`(`flex-1` 균등 분할 + 마지막 탭 `last:border-r-0`, RTL 은 `rtl:last:border-l-0`)를 선택합니다.
 - 단순 선택(모바일 친화): `NativeSelect` / 커스텀 옵션 선택: `Select` / 검색 포함 선택: `Combobox` (`PopoverContent p-0` + 풀블리드 검색창 하단 구분선).
 - 정밀 수치: `Slider` (`1px` 트랙 + `1px` 반경 시그널 썸, 무손실 `PNG` 등 불필요 조건에서는 컨트롤 자체를 조건부 생략).
 - 6자리 인증 코드: `InputOtp` (기본 `size='default'` `32px` 슬롯 + 인접 검증 `Button` `32px` 높이 일치 + `1px` 포커스 보더).

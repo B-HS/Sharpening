@@ -15,8 +15,9 @@
 - **2단 헤더와 좌측 `Sidebar` 헤더 높이 동기화**: 2단 헤더 구조에서 좌측에 `Sidebar`가 붙을 때는 `Sidebar` 상단 헤더와 우측 2단 헤더 모두 `h-sub-bar`(`40px` / `--sp-dim-sub-bar-height`)로 동일하게 맞춥니다.
 - **2D 물리 `VirtualScroll`**: 전역 세로 인디케이터(`mode='window'`)와 컨테이너 가로·세로·양방향(`orientation='horizontal' | 'vertical' | 'both'`)을 지원합니다. 모바일 터치는 네이티브 패스스루, 마우스 환경은 휠 가로 변환(양끝 경계에서는 문서 세로 스크롤 통과) 및 `4px` 데드존 + RAF 관성 감쇠 드래그 스와이프를 제공하며, `alwaysVisible` prop으로 스크롤바 상시 표시 여부를 제어합니다.
 - **모바일 (`< 768px`)**: 문서 전체 네이티브 스크롤을 사용하며 **주 헤더 1개만 `sticky`**로 고정합니다. 줄바꿈될 수 있는 필터 바·서브 메뉴바·탭 바는 `static`으로 흘려 작은 화면의 본문 가시 영역을 보호합니다.
-- **데스크톱 (`>= 768px`)**: 단일 행 서브 바(`Menubar`, `NavigationMenu` 바)에 한해 `md:sticky md:top-header md:z-20`으로 2단까지 중첩할 수 있으며 합산 높이는 `80px` 이하로 제한합니다. 서브 바는 상단 보더 없이 `border-b`만 소유해 주 헤더 하단 보더와 겹치지 않게 합니다.
-- **앵커 오프셋**: 해시 이동 대상 섹션에는 고정 헤더 합산 높이만큼 `scroll-mt-12 md:scroll-mt-24`(또는 `md:scroll-mt-20`)를 부여해 제목이 헤더 아래로 가려지지 않게 합니다.
+- **데스크톱 (`>= 768px`)**: 단일 행 서브 바(`Menubar`, `NavigationMenu` 바)에 한해 `md:sticky md:top-header md:z-20`으로 2단까지 중첩할 수 있으며 합산 높이는 `84px`(주 헤더 `44px` + `h-sub-bar` `40px`) 이하로 제한합니다. 고정되는 서브 바에는 `data-sticky-chrome='sub-bar'`를 붙입니다. 서브 바는 상단 보더 없이 `border-b`만 소유해 주 헤더 하단 보더와 겹치지 않게 합니다.
+- **앵커 오프셋**: 해시 · 포커스 · `ScrollbarToc` 이동 위치는 `@sharpning/css/reset`의 `html` `scroll-padding-block-start` 하나가 정합니다(모바일 `40px`, `768px` 이상 `44px`, 고정 서브 바 `[data-sticky-chrome='sub-bar']`가 있으면 `84px`, `.sp-sub-header`면 `68px`). 고정 주 헤더에 `data-sticky-chrome='header'`, `768px` 이상에서 고정되는 서브 바에 `data-sticky-chrome='sub-bar'`를 붙이고 섹션 · 헤딩에 `scroll-mt-*`를 두지 않습니다(더하면 오프셋이 두 번 들어감, `docs/ai/RULES.md` 5절).
+- **문서 끝 레일**: 문서가 창 스크롤되는 페이지는 스크롤 내용의 끝에 `GoToTopRail`을 둬 전역 `GoToTop` 버튼이 마지막 내용을 가리지 않게 합니다. 고정 `Sidebar`가 있으면 본문 열 안 끝에, 데스크톱 높이가 고정된 워크벤치는 `lg:hidden`으로 둡니다(`docs/bug/2026-12-05-go-to-top-covers-end-of-document.md`).
 
 ## 3. 상태 렌더링 순서
 
@@ -31,14 +32,14 @@
 
 1. **단일 헤더 우선 및 `1자` 수직선 정렬**: 화면당 헤더는 원칙적으로 **단 1개**만 둡니다. 상하 2개 바가 맞닿을 때는 좌측 `md:w-rail`(`256px`), 기본 셀 `xl:w-bar-cell`(`232px`), 우측 액션 `w-20`(`80px`) 열 트랙을 공유해 수직 `1px` 선이 뒤틀림 없이 일직선으로 이어지게 합니다.
 2. **외곽 무패딩(`p-0`) + 영역별 내부 패딩**: 카드(`Card`, `article`), 우측 인스펙터 레일, 설정 섹션, `PopoverContent` 내부에 구분선(`border-t`, `border-b`, `Separator`, `TabsList`)이 들어갈 때는 외곽 컨테이너에 `p-4`를 주지 않고 하위 영역별로 패딩을 부여합니다.
-3. **바(Bar) 무간격 통합(`gap-0`) · 활성 상하 보더 정합성**: 바 내부 버튼·토글은 `gap-0` 단일 스트립과 `h-full rounded-none border-0`(단방향 `border-l`/`border-r`만 추가)으로 결합하고, 활성 셀이 돌출되지 않도록 부모 바 상하 `1px` `border-border` 안에 수납합니다.
-4. **장소별 말단 `border-r` 판별표**:
+3. **바(Bar) 무간격 통합(`gap-0`) · 활성 상하 보더 정합성**: 바 내부 버튼·토글은 `gap-0` 단일 스트립과 `h-full rounded-none border-0`(분할선은 한쪽 `border-s` 또는 `border-e`만 추가)으로 결합하고, 활성 셀이 돌출되지 않도록 부모 바 상하 `1px` `border-border` 안에 수납합니다.
+4. **장소별 말단 줄 끝 쪽 선(`border-e`) 판별표**: 아래 '줄 끝 쪽'은 LTR 오른쪽 · RTL 왼쪽입니다. 새 코드는 논리 방향(`border-e`, `last:border-e-0`, `border-s`)으로 쓰고, `TabsTrigger`만 `border-r` · `last:border-r-0` + `rtl:border-l` · `rtl:last:border-l-0` 변형을 유지합니다(`docs/ai/RULES.md` 5절).
 
-| 배치 장소                                                                 | 마지막 요소 `border-r`  | 이유                                             |
-| ------------------------------------------------------------------------- | ----------------------- | ------------------------------------------------ |
-| 상단 헤더 내비게이션, `Menubar`, `NavigationMenu`, 섹션 오픈 탭 바(`bar`) | 유지                    | 우측에 빈 바 트랙이 이어지므로 셀 끝을 닫아야 함 |
-| 카드·인스펙터 내부 전폭 탭(`TabsList variant='fitted'`)                   | 제거                    | 컨테이너 우측 보더와 겹쳐 `2px`가 됨             |
-| 외곽 보더를 가진 `ToggleGroup` / `ButtonGroup`                            | 제거                    | 그룹 프레임 우측 보더가 경계를 소유함            |
-| 바 우측 끝 액션 클러스터(헤더 우측 아이콘, 페이지네이션, 툴바 우측 버튼)  | 제거(`border-l`만 사용) | 뷰포트·바 우측 끝과 맞닿음                       |
+| 배치 장소                                                                 | 마지막 요소 줄 끝 쪽 선         | 이유                                                 |
+| ------------------------------------------------------------------------- | ------------------------------- | ---------------------------------------------------- |
+| 상단 헤더 내비게이션, `Menubar`, `NavigationMenu`, 섹션 오픈 탭 바(`bar`) | 유지                            | 줄 끝 쪽에 빈 바 트랙이 이어지므로 셀 끝을 닫아야 함 |
+| 카드·인스펙터 내부 전폭 탭(`TabsList variant='fitted'`)                   | 제거                            | 컨테이너 줄 끝 쪽 보더와 겹쳐 `2px`가 됨             |
+| 외곽 보더를 가진 `ToggleGroup` / `ButtonGroup`                            | 제거(`last:border-e-0`)         | 그룹 프레임 보더가 경계를 소유함                     |
+| 바 줄 끝 액션 클러스터(헤더 끝 아이콘, 페이지네이션, 툴바 끝 버튼)        | 제거(시작 쪽 `border-s`만 사용) | 뷰포트·바 끝과 맞닿음                                |
 
-5. **이중 보더 금지 (단일 경계 소유)**: 한 경계선 좌표는 반드시 한 요소만 소유합니다. 행 목록은 `last:border-b-0`, 카드 매트릭스는 컨테이너 `border-t border-l` + 셀 `border-r border-b`, 테두리 있는 컨테이너 내부의 `CodeBlock`·`Trace`·`Empty`는 `border-0`로 둡니다.
+5. **이중 보더 금지 (단일 경계 소유)**: 한 경계선 좌표는 반드시 한 요소만 소유합니다. 행 목록은 `last:border-b-0`, 카드 매트릭스는 컨테이너 `border-t border-s` + 셀 `border-e border-b`, 테두리 있는 컨테이너 내부의 `CodeBlock`·`Trace`·`Empty`는 `border-0`로 둡니다.

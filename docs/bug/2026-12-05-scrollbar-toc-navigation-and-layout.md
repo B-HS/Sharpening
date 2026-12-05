@@ -2,7 +2,7 @@
 
 ## 대상 파일
 
-- 수정 전: `vendor/scrollbar-toc/dist/index.js`(원본 `src/ui/button.ts`, `src/utils/calculate.ts`), `packages/shadcn/components/scrollbar-toc.tsx`(라이브러리 한계를 메우던 래퍼)
+- 수정 전: `vendor/scrollbar-toc/dist/index.js`(2026-12-05 삭제, 현재 `packages/scrollbar-toc`)(원본 `src/ui/button.ts`, `src/utils/calculate.ts`), `packages/shadcn/components/scrollbar-toc.tsx`(라이브러리 한계를 메우던 래퍼)
 - 수정 후: `packages/scrollbar-toc/src/core/track-layout.ts`(`layoutTrack`), `src/core/scroll-target.ts`(`resolveScrollTarget`), `src/dom/render-groups.ts`(`renderGroups`), `src/dom/create-scrollbar-toc.ts`, `packages/shadcn/components/scrollbar-toc.tsx`
 - 회귀 테스트: `packages/scrollbar-toc/tests/track-layout.test.ts`, `scroll-target.test.ts`, `render-groups.test.ts`, `create-scrollbar-toc.test.ts`(`클릭 이동`, `배치` 묶음), `apps/showcase/e2e/interaction/scrollbar-toc.e2e.ts`(`ScrollbarToc 이동과 헤딩 수집`)
 
