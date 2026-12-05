@@ -10,7 +10,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     ],
     usageNotes: [
         '같은 행에 놓이는 `Input` · `Combobox` · `DatePicker` · `Button`과는 기본 높이 `32px`로 맞춥니다.',
-        '헤더 · 툴바 같은 바 안에서는 `SelectTrigger`에 `h-full rounded-none border-0`을 주고 이웃 셀과의 구분선은 `border-l` 또는 `border-r` 한쪽만 더합니다. 양쪽에 주면 이웃 셀의 선과 겹쳐 `2px` 이중 선이 됩니다.',
+        '헤더 · 툴바 같은 바 안에서는 `SelectTrigger`에 `h-full rounded-none border-0`을 주고 이웃 셀과의 구분선은 `border-s` 또는 `border-e` 한쪽만 더합니다. 양쪽에 주면 이웃 셀의 선과 겹쳐 `2px` 이중 선이 됩니다.',
         '보이는 라벨이 없으면 `SelectTrigger`에 `aria-label`을 줍니다. 선택 값이 바뀌어도 접근성 이름은 라벨로 고정됩니다. 폼에서는 `FieldLabel`의 `htmlFor`와 `SelectTrigger`의 `id`를 연결합니다.',
         '목록 행 높이는 `h-7`로 고정돼 있으므로 `SelectItem`에 세로 패딩을 더해 높이를 바꾸지 않습니다.',
         '필수 선택 오류는 `SelectTrigger`의 `aria-invalid`, `FieldLabel`의 `data-invalid`, `FieldError` 문구로 함께 알립니다.',

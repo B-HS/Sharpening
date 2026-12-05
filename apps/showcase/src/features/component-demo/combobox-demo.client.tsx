@@ -95,7 +95,7 @@ export const ComboboxDemo: FC = () => {
                         placeholder='리전 필터'
                         searchPlaceholder='리전 검색'
                         ariaLabel='리전 필터'
-                        className='w-44 shrink-0 border-l border-border'
+                        className='w-44 shrink-0 border-s border-border'
                     />
                 </div>
             </section>

@@ -10,7 +10,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     ],
     usageNotes: [
         '커밋 해시 · 시각 · 버전처럼 자릿수를 맞춰 읽어야 하는 값에는 `isMono`를 줍니다.',
-        '사이드바처럼 이미 테두리가 있는 패널 안에 넣을 때는 `className`으로 테두리를 한쪽만 남겨 이중 선을 피합니다. `/tech-blog`의 작성자 패널은 `border-0 border-b border-border`를 줍니다.',
+        '사이드바처럼 이미 테두리가 있는 패널 안에 넣을 때는 `className`으로 테두리를 한쪽만 남겨 이중 선을 피합니다. `/examples/tech-blog`의 작성자 패널은 `border-0 border-b border-border`를 줍니다.',
         '라벨 없이 아이콘과 값만 둘 수 있습니다. 이때 아이콘만으로 값의 뜻이 드러나지 않으면 라벨을 둡니다.',
     ],
     accessibility: [

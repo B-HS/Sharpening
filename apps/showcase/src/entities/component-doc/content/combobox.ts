@@ -10,7 +10,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     ],
     usageNotes: [
         '같은 행에 놓이는 `Input` · `Select` · `DatePicker` · `Button`과는 기본 크기(`default`, `32px`)로 높이를 맞춥니다.',
-        '헤더 · 필터 바 안에서는 `size="bar"`로 바 높이를 채우고, 이웃 셀과의 구분선은 `className`에 `border-l border-border` 또는 `border-r border-border` 한쪽만 더합니다.',
+        '헤더 · 필터 바 안에서는 `size="bar"`로 바 높이를 채우고, 이웃 셀과의 구분선은 `className`에 `border-s border-border` 또는 `border-e border-border` 한쪽만 더합니다.',
         '트리거의 보이는 문구는 선택에 따라 바뀌므로 `ariaLabel`로 접근성 이름을 고정합니다(예: `리전 필터`).',
         '`value`는 옵션 행의 `key`로도 쓰이므로 옵션마다 고유해야 합니다. 폭은 `className`으로 바꿉니다.',
     ],

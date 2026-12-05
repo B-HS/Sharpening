@@ -4,7 +4,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     summary: '이미지 목록을 화면 가득한 대화상자로 크게 보여 주고 좌우로 넘겨 보는 라이트박스입니다.',
     description: [
         '첨부 이미지, 스크린샷, 다이어그램을 썸네일에서 눌러 크게 확인할 때 씁니다. `Dialog` 기반 `use client` 컴포넌트이며, 트리거 없이 `isOpen` · `onOpenChange`로 열림을 제어합니다.',
-        '표면은 높이 `90dvh`, 폭 `100% - 2rem`(최대 `max-w-5xl`)이고 바깥 패딩이 없습니다. 맨 위 `h-sub-bar`(`40px`) 헤더에 `tabular-nums` 카운터(`n / total`)와 현재 이미지의 `caption`, 오른쪽 끝에 `border-l`로 나뉜 `bar-icon` 닫기 버튼을 둡니다. 기본 `Dialog` 닫기 버튼은 쓰지 않습니다.',
+        '표면은 높이 `90dvh`, 폭 `100% - 2rem`(최대 `max-w-5xl`)이고 바깥 패딩이 없습니다. 맨 위 `h-sub-bar`(`40px`) 헤더에 `tabular-nums` 카운터(`n / total`)와 현재 이미지의 `caption`, 줄 끝 쪽에 `border-s`로 나뉜 `bar-icon` 닫기 버튼을 둡니다. 기본 `Dialog` 닫기 버튼은 쓰지 않습니다.',
         '본문은 `MediaImage`로 현재 이미지를 비율 그대로(`object-contain`, 최대 높이 `70dvh`) 가운데에 보입니다. 이미지가 2장 이상이면 좌우 `12px` 안쪽에 `outline` `icon` 크기 이전 · 다음 버튼이 뜨고, 이미지 영역 좌우 패딩이 `px-14`(`56px`)가 되어 이미지가 버튼에 가려지지 않습니다. 1장이면 버튼 없이 `px-4 sm:px-8`입니다.',
         '이전 · 다음은 처음과 끝에서 순환합니다. 열릴 때마다, 그리고 열린 상태에서 `initialIndex`가 바뀔 때 `initialIndex`(목록 범위로 제한한 값)부터 보여 줍니다.',
     ],

@@ -50,7 +50,7 @@ export const EditorDemo: FC = () => {
                             size='bar-icon'
                             aria-label='초안 되돌리기'
                             onClick={() => setDraft(INITIAL_DRAFT)}
-                            className='border-l border-border'>
+                            className='border-s border-border'>
                             <RotateCcw />
                         </Button>
                         <Button
@@ -58,7 +58,7 @@ export const EditorDemo: FC = () => {
                             variant='ghost'
                             size='bar'
                             onClick={() => toast.success('초안을 저장했습니다.', { description: `${draft.length}자` })}
-                            className='border-l border-border'>
+                            className='border-s border-border'>
                             <Save />
                             저장
                         </Button>

@@ -7,7 +7,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '`AccordionItem`은 아래 `1px` 선(`border-b`)으로 나뉘고, 마지막 항목은 선을 지워(`last:border-b-0`) 감싸는 컨테이너의 테두리와 겹치지 않습니다.',
         '`AccordionTrigger`는 `12px` `500` 굵기 제목과 오른쪽 `ChevronDown`을 가진 전폭 버튼으로, 펼치면 아이콘이 `180`도 돌아가고 호버 시 배경만 옅게 바뀝니다(`hover:bg-muted/40`). 좌우 패딩이 없어 사용처가 정합니다. `AccordionItem`에 `disabled`를 주면 트리거가 `40%` 불투명도로 흐려지고 포인터 반응(호버 배경 포함)을 받지 않습니다.',
         '`AccordionContent`는 `12px` 보조 색 본문을 `pb-3`으로 감싸고, 열고 닫을 때 높이 애니메이션(`animate-sp-accordion-down` · `animate-sp-accordion-up`)을 씁니다. `className`은 바깥 Radix 요소가 아니라 안쪽 본문 래퍼에 붙습니다.',
-        '명시적 `FC` 래퍼라 Server Component에서 import해 정적 본문을 그대로 넘길 수 있습니다(`/developer-portal`, `/ai-workbench`).',
+        '명시적 `FC` 래퍼라 Server Component에서 import해 정적 본문을 그대로 넘길 수 있습니다(`/examples/developer-portal`, `/examples/ai-workbench`).',
     ],
     usageNotes: [
         '테두리가 있는 카드 안에 둘 때는 카드에 바깥 패딩을 주지 않고 `AccordionTrigger`와 `AccordionContent`에 `className="px-3"`처럼 좌우 패딩을 줍니다. 그래야 항목 구분선이 카드 좌우 끝까지 닿습니다.',

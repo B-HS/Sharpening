@@ -104,14 +104,14 @@ export const AlertDialogDemo: FC = () => {
                             ref={cancelScheduleButtonRef}
                             variant='ghost'
                             size='bar'
-                            className='border-l border-border'
+                            className='border-s border-border'
                             onClick={handleScheduleCancel}>
                             삭제 예약 취소
                         </Button>
                     ) : (
                         <AlertDialog open={isWorkspaceDialogOpen} onOpenChange={handleWorkspaceDialogOpenChange}>
                             <AlertDialogTrigger asChild>
-                                <Button ref={deleteWorkspaceButtonRef} variant='destructive' size='bar' className='border-l border-border'>
+                                <Button ref={deleteWorkspaceButtonRef} variant='destructive' size='bar' className='border-s border-border'>
                                     워크스페이스 삭제
                                 </Button>
                             </AlertDialogTrigger>

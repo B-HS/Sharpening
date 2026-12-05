@@ -92,7 +92,7 @@ export const SidebarDemo: FC = () => {
                             size='bar-icon'
                             aria-label='워크스페이스 메뉴 열기'
                             onClick={() => setIsMobileOpen(true)}
-                            className='border-r border-border md:hidden'>
+                            className='border-e border-border md:hidden'>
                             <Menu className='size-4' />
                         </Button>
                         <p className='min-w-0 self-center truncate px-3 text-xs leading-normal font-semibold text-foreground'>{activeItem.label}</p>

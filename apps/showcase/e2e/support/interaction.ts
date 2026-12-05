@@ -18,7 +18,7 @@ export const VIRTUAL_SCROLL_SLOT = {
 } as const
 
 /**
- * Computes the width left for the /tech-blog series strip after the author rail and the ScrollbarToc rail that appear from the lg breakpoint.
+ * Computes the width left for the /examples/tech-blog series strip after the author rail and the ScrollbarToc rail that appear from the lg breakpoint.
  * @param viewport - viewport the route is rendered in
  */
 export const readSeriesStripWidth = (viewport: (typeof VIEWPORTS)[number]) =>
@@ -43,8 +43,8 @@ export const waitForSidebarState = async (page: Page, isCollapsed: boolean) => {
 }
 
 /**
- * Locates the horizontal VirtualScroll viewport rendered inside the /tech-blog series strip.
- * @param page - page showing the /tech-blog route
+ * Locates the horizontal VirtualScroll viewport rendered inside the /examples/tech-blog series strip.
+ * @param page - page showing the /examples/tech-blog route
  */
 export const locateSeriesStripViewport = (page: Page) =>
     page.getByRole('region', { name: SERIES_STRIP_REGION_NAME }).locator(VIRTUAL_SCROLL_SLOT.VIEWPORT)

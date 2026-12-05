@@ -49,8 +49,6 @@ const INDICATOR_GAP_PX = 8
 
 const DEMO_RIGHT_OFFSET_PX = PAGE_INDICATOR_RIGHT_OFFSET_PX + EXPANDED_LABEL_WIDTH_PX + INDICATOR_GAP_PX
 
-const INDICATOR_COUNT = RUNBOOK_SECTIONS.reduce((total, section) => total + 1 + section.steps.length, 0)
-
 export const ScrollbarTocDemo: FC = () => {
     const articleRef = useRef<HTMLElement>(null)
     const [isTocVisible, setIsTocVisible] = useState(false)
@@ -64,7 +62,7 @@ export const ScrollbarTocDemo: FC = () => {
                 <div className='flex h-10 items-stretch border-b border-border'>
                     <span className='flex min-w-0 flex-1 items-center gap-2 truncate px-3 text-xs leading-normal font-semibold text-foreground'>
                         <span className='truncate font-mono'>runbook/deploy.md</span>
-                        <span className='font-normal text-muted-foreground tabular-nums'>항목 {INDICATOR_COUNT}</span>
+                        <span className='font-normal text-muted-foreground tabular-nums'>항목 {RUNBOOK_SECTIONS.length}</span>
                     </span>
                     <Button
                         type='button'
@@ -80,17 +78,17 @@ export const ScrollbarTocDemo: FC = () => {
                 <article ref={articleRef} className='flex flex-col gap-4 p-4'>
                     {RUNBOOK_SECTIONS.map((section) => (
                         <section key={section.id} className='flex flex-col gap-3'>
-                            <h2 className='text-sm font-semibold text-foreground'>{section.title}</h2>
+                            <h3 className='text-sm font-semibold text-foreground'>{section.title}</h3>
                             {section.steps.map((step) => (
                                 <div key={step.id} className='flex flex-col gap-1'>
-                                    <h3 className='text-xs font-semibold text-foreground'>{step.title}</h3>
+                                    <h4 className='text-xs font-semibold text-foreground'>{step.title}</h4>
                                     <p className='text-xs leading-relaxed text-muted-foreground'>{step.body}</p>
                                 </div>
                             ))}
                         </section>
                     ))}
                     <div className='flex flex-col gap-1'>
-                        <h4 className='text-2xs font-medium text-muted-foreground'>부록 · 비상 연락처</h4>
+                        <h5 className='text-2xs font-medium text-muted-foreground'>부록 · 비상 연락처</h5>
                         <p className='font-mono text-2xs text-muted-foreground'>#platform-oncall</p>
                     </div>
                 </article>

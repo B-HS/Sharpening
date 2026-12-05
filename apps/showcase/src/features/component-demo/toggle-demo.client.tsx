@@ -61,7 +61,7 @@ export const ToggleDemo: FC = () => {
                 <p className='text-2xs font-medium text-muted-foreground'>바 크기</p>
                 <div className='flex h-10 items-stretch border border-border bg-card'>
                     <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>배포 로그</span>
-                    <Toggle size='bar' pressed={isLive} onPressedChange={setIsLive} aria-label='실시간 스트림' className='border-l border-border'>
+                    <Toggle size='bar' pressed={isLive} onPressedChange={setIsLive} aria-label='실시간 스트림' className='border-s border-border'>
                         {isLive && <Spinner className='size-3 text-current' label='로그 수신 중' />}
                         LIVE
                     </Toggle>

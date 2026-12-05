@@ -80,6 +80,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '동작을 실행하는 기본 액션 컨트롤로, 7가지 변형과 폼 · 바 · 아이콘용 11가지 크기를 제공합니다.',
@@ -91,7 +92,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             ],
             usageNotes: [
                 '같은 행에 놓이는 `Input` · `Select` · `Combobox` 등과는 기본 크기(`default`, `32px`)로 높이를 맞추고, 바 안에서는 `bar` 계열 크기만 씁니다.',
-                '바 크기 버튼은 테두리가 없으므로 이웃 셀과의 구분선은 `className`에 `border-l border-border` 또는 `border-r border-border` 중 한쪽만 더합니다. 양쪽에 주면 이웃 셀의 선과 겹쳐 `2px` 이중 선이 됩니다.',
+                '바 크기 버튼은 테두리가 없으므로 이웃 셀과의 구분선은 `className`에 `border-s border-border`(시작 쪽) 또는 `border-e border-border`(줄 끝 쪽) 중 한쪽만 더합니다. 양쪽에 주면 이웃 셀의 선과 겹쳐 `2px` 이중 선이 됩니다.',
                 '아이콘만 있는 `icon` 계열 버튼에는 반드시 `aria-label`로 이름을 붙입니다.',
                 '`icon-xs` · `icon-sm` · `icon`은 굵은 포인터(터치)에서 버튼 중앙에 `44px` 터치 영역을 둡니다. `24px` 아이콘 버튼을 나란히 둘 때는 묶음에 `pointer-coarse:gap-5`를 주어 이웃 버튼의 터치 영역이 겹치지 않게 합니다.',
                 '호버는 배경만 살짝 바뀝니다(`hover:bg-muted/60` 등). 테두리를 진하게 바꾸는 호버 스타일을 `className`으로 더하지 않습니다.',
@@ -105,7 +106,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         demo: {
             fileName: 'button-demo.tsx',
-            source: "import type { FC } from 'react'\nimport { Download, Plus, RefreshCw, Settings, Trash2 } from 'lucide-react'\nimport { Button } from '@sharpning/shadcn/components/button'\n\nconst VARIANTS = ['default', 'outline', 'secondary', 'ghost', 'destructive', 'signal', 'link'] as const\n\nconst SIZES = ['xs', 'sm', 'default', 'lg'] as const\n\nexport const ButtonDemo: FC = () => (\n    <div className='flex flex-col gap-5'>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>변형</p>\n            <div className='flex flex-wrap items-center gap-2'>\n                {VARIANTS.map((variant) => (\n                    <Button key={variant} variant={variant}>\n                        {variant}\n                    </Button>\n                ))}\n            </div>\n        </section>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>크기</p>\n            <div className='flex flex-wrap items-center gap-2'>\n                {SIZES.map((size) => (\n                    <Button key={size} variant='outline' size={size}>\n                        {size}\n                    </Button>\n                ))}\n            </div>\n        </section>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>아이콘과 텍스트 · 아이콘 전용 · 비활성</p>\n            <div className='flex flex-wrap items-center gap-2'>\n                <Button>\n                    <Plus />새 배포\n                </Button>\n                <Button variant='outline'>\n                    <Download />\n                    내보내기\n                </Button>\n                <Button variant='destructive'>\n                    <Trash2 />\n                    삭제\n                </Button>\n                <Button variant='outline' size='icon' aria-label='새로고침'>\n                    <RefreshCw />\n                </Button>\n                <Button variant='ghost' size='icon' aria-label='설정'>\n                    <Settings />\n                </Button>\n                <Button disabled>저장</Button>\n                <Button variant='outline' disabled>\n                    취소\n                </Button>\n            </div>\n        </section>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>바 크기</p>\n            <div className='flex h-10 items-stretch border border-border bg-card'>\n                <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>배포 목록</span>\n                <Button variant='ghost' size='bar' className='border-l border-border'>\n                    <RefreshCw />\n                    새로고침\n                </Button>\n                <Button variant='ghost' size='bar' className='border-l border-border'>\n                    <Download />\n                    내보내기\n                </Button>\n                <Button variant='ghost' size='bar-icon' className='border-l border-border' aria-label='설정'>\n                    <Settings />\n                </Button>\n            </div>\n        </section>\n    </div>\n)\n",
+            source: "import type { FC } from 'react'\nimport { Download, Plus, RefreshCw, Settings, Trash2 } from 'lucide-react'\nimport { Button } from '@sharpning/shadcn/components/button'\n\nconst VARIANTS = ['default', 'outline', 'secondary', 'ghost', 'destructive', 'signal', 'link'] as const\n\nconst SIZES = ['xs', 'sm', 'default', 'lg'] as const\n\nexport const ButtonDemo: FC = () => (\n    <div className='flex flex-col gap-5'>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>변형</p>\n            <div className='flex flex-wrap items-center gap-2'>\n                {VARIANTS.map((variant) => (\n                    <Button key={variant} variant={variant}>\n                        {variant}\n                    </Button>\n                ))}\n            </div>\n        </section>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>크기</p>\n            <div className='flex flex-wrap items-center gap-2'>\n                {SIZES.map((size) => (\n                    <Button key={size} variant='outline' size={size}>\n                        {size}\n                    </Button>\n                ))}\n            </div>\n        </section>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>아이콘과 텍스트 · 아이콘 전용 · 비활성</p>\n            <div className='flex flex-wrap items-center gap-2'>\n                <Button>\n                    <Plus />새 배포\n                </Button>\n                <Button variant='outline'>\n                    <Download />\n                    내보내기\n                </Button>\n                <Button variant='destructive'>\n                    <Trash2 />\n                    삭제\n                </Button>\n                <Button variant='outline' size='icon' aria-label='새로고침'>\n                    <RefreshCw />\n                </Button>\n                <Button variant='ghost' size='icon' aria-label='설정'>\n                    <Settings />\n                </Button>\n                <Button disabled>저장</Button>\n                <Button variant='outline' disabled>\n                    취소\n                </Button>\n            </div>\n        </section>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>바 크기</p>\n            <div className='flex h-10 items-stretch border border-border bg-card'>\n                <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>배포 목록</span>\n                <Button variant='ghost' size='bar' className='border-s border-border'>\n                    <RefreshCw />\n                    새로고침\n                </Button>\n                <Button variant='ghost' size='bar' className='border-s border-border'>\n                    <Download />\n                    내보내기\n                </Button>\n                <Button variant='ghost' size='bar-icon' className='border-s border-border' aria-label='설정'>\n                    <Settings />\n                </Button>\n            </div>\n        </section>\n    </div>\n)\n",
             isClient: false,
         },
         history: [
@@ -207,7 +208,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             { exportName: 'ButtonGroup', prop: 'variant', values: ['default', 'flush'], defaultValue: "'default'", source: 'union', cvaName: null },
         ],
         cssEquivalent: '`.sp-btn-group`',
-        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary:
                 '관련된 `Button` 여러 개를 하나의 테두리 안에 붙여 묶는 컨테이너로, 테두리를 두른 `default`와 바 안에 들어가는 `flush` 두 변형을 제공합니다.',
@@ -300,6 +301,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '한 줄 텍스트를 입력받는 기본 입력 컨트롤로, 폼 기본 높이 `32px`에 맞춘 네이티브 `<input>`입니다.',
@@ -379,7 +381,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`display: flex` + `.sp-input`',
-        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '`Input` 앞뒤에 아이콘 · 고정 문구 · 개수 같은 보조 표시를 붙여 한 칸의 입력 컨트롤로 묶는 컨테이너입니다.',
             description: [
@@ -516,7 +518,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             { exportName: 'InputOtp', prop: 'size', values: ['default', 'sm', 'lg'], defaultValue: "'default'", source: 'union', cvaName: null },
         ],
         cssEquivalent: '`.sp-input` (고정폭 `size-8` + `.sp-tabular`)',
-        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '인증 코드 · PIN처럼 정해진 자릿수의 숫자를 한 칸에 한 자리씩 입력받는 제어 컴포넌트입니다.',
             description: [
@@ -598,6 +600,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '여러 줄 텍스트를 입력받는 기본 입력 컨트롤로, `Input`과 같은 테두리 · 포커스 · 오류 표현을 가진 네이티브 `<textarea>`입니다.',
@@ -665,7 +668,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-label`',
-        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '입력 · 체크박스 같은 폼 컨트롤에 이름을 붙이는 라벨로, Radix `Label`을 감싼 `<label>`입니다.',
             description: [
@@ -797,7 +800,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-field`, `.sp-field-hint`, `.sp-field-error`',
-        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '라벨 · 컨트롤 · 설명 · 오류 문구를 하나의 폼 필드로 묶고, 필드 여러 개를 묶음과 제목으로 정리하는 폼 레이아웃 합성입니다.',
             description: [
@@ -872,6 +875,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '하나의 설정을 켜고 끄거나 목록에서 여러 항목을 고르는 체크박스로, Radix `Checkbox`를 감싼 `16px` 직각 컨트롤입니다.',
@@ -959,7 +963,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: "`<input type='radio'>` + `.sp-row`",
-        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary:
                 '여러 선택지 중 하나만 고르게 하는 라디오 묶음으로, Radix `RadioGroup`을 `RadioGroup` · `RadioGroupItem` 두 컴포넌트로 감쌉니다.',
@@ -1036,6 +1040,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '설정 하나를 켜고 끄는 토글 스위치로, Radix `Switch`를 감싼 `36 × 20px` 컨트롤입니다.',
@@ -1136,6 +1141,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'media-studio', href: '/examples/media-studio' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '`1px` 트랙 위의 시그널 색 썸을 끌어 값 하나나 범위를 고르는 슬라이더입니다.',
@@ -1207,7 +1213,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-select`',
-        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '브라우저 기본 `<select>`에 컨트롤 모양과 펼침 아이콘을 입힌 선택 상자입니다.',
             description: [
@@ -1374,7 +1380,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-select`',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: 'Radix `Select` 기반 선택 목록으로, 트리거 아래에 트리거 폭에 맞춘 떠 있는 목록을 열어 값 하나를 고릅니다.',
             description: [
@@ -1385,7 +1391,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             ],
             usageNotes: [
                 '같은 행에 놓이는 `Input` · `Combobox` · `DatePicker` · `Button`과는 기본 높이 `32px`로 맞춥니다.',
-                '헤더 · 툴바 같은 바 안에서는 `SelectTrigger`에 `h-full rounded-none border-0`을 주고 이웃 셀과의 구분선은 `border-l` 또는 `border-r` 한쪽만 더합니다. 양쪽에 주면 이웃 셀의 선과 겹쳐 `2px` 이중 선이 됩니다.',
+                '헤더 · 툴바 같은 바 안에서는 `SelectTrigger`에 `h-full rounded-none border-0`을 주고 이웃 셀과의 구분선은 `border-s` 또는 `border-e` 한쪽만 더합니다. 양쪽에 주면 이웃 셀의 선과 겹쳐 `2px` 이중 선이 됩니다.',
                 '보이는 라벨이 없으면 `SelectTrigger`에 `aria-label`을 줍니다. 선택 값이 바뀌어도 접근성 이름은 라벨로 고정됩니다. 폼에서는 `FieldLabel`의 `htmlFor`와 `SelectTrigger`의 `id`를 연결합니다.',
                 '목록 행 높이는 `h-7`로 고정돼 있으므로 `SelectItem`에 세로 패딩을 더해 높이를 바꾸지 않습니다.',
                 '필수 선택 오류는 `SelectTrigger`의 `aria-invalid`, `FieldLabel`의 `data-invalid`, `FieldError` 문구로 함께 알립니다.',
@@ -1399,7 +1405,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         demo: {
             fileName: 'select-demo.tsx',
-            source: "import { Fragment, type FC } from 'react'\nimport { RefreshCw } from 'lucide-react'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { Field, FieldDescription, FieldError, FieldLabel } from '@sharpning/shadcn/components/field'\nimport { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from '@sharpning/shadcn/components/select'\n\nconst REGION_GROUPS = [\n    {\n        label: '아시아 태평양',\n        regions: [\n            { value: 'ap-northeast-2', label: '서울 · ap-northeast-2', isDisabled: false },\n            { value: 'ap-northeast-1', label: '도쿄 · ap-northeast-1', isDisabled: false },\n        ],\n    },\n    {\n        label: '미주',\n        regions: [\n            { value: 'us-east-1', label: '버지니아 · us-east-1', isDisabled: false },\n            { value: 'sa-east-1', label: '상파울루 · 준비 중', isDisabled: true },\n        ],\n    },\n] as const\n\nconst SORT_OPTIONS = [\n    { value: 'recent', label: '최근 배포순' },\n    { value: 'name', label: '이름순' },\n    { value: 'duration', label: '빌드 시간순' },\n] as const\n\nconst BILLING_OWNERS = [\n    { value: 'kim-haneul', label: '김하늘 · 재무팀' },\n    { value: 'park-jisu', label: '박지수 · 운영팀' },\n] as const\n\nconst ENVIRONMENTS = [\n    { value: 'all', label: '전체 환경' },\n    { value: 'production', label: 'Production' },\n    { value: 'staging', label: 'Staging' },\n    { value: 'preview', label: 'Preview' },\n] as const\n\nexport const SelectDemo: FC = () => (\n    <div className='grid max-w-4xl gap-x-8 gap-y-5 lg:grid-cols-2'>\n        <section className='flex min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>폼 필드 · 그룹 · 구분선 · 항목 비활성</p>\n            <Field>\n                <FieldLabel htmlFor='select-demo-region'>배포 리전</FieldLabel>\n                <Select name='region'>\n                    <SelectTrigger id='select-demo-region'>\n                        <SelectValue placeholder='리전 선택' />\n                    </SelectTrigger>\n                    <SelectContent>\n                        {REGION_GROUPS.map((group, groupIndex) => (\n                            <Fragment key={group.label}>\n                                {groupIndex > 0 && <SelectSeparator />}\n                                <SelectGroup>\n                                    <SelectLabel>{group.label}</SelectLabel>\n                                    {group.regions.map((region) => (\n                                        <SelectItem key={region.value} value={region.value} disabled={region.isDisabled}>\n                                            {region.label}\n                                        </SelectItem>\n                                    ))}\n                                </SelectGroup>\n                            </Fragment>\n                        ))}\n                    </SelectContent>\n                </Select>\n                <FieldDescription>선택하지 않으면 워크스페이스 기본 리전에 배포합니다.</FieldDescription>\n            </Field>\n        </section>\n        <section className='flex min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>같은 행 컨트롤 · 비활성</p>\n            <div className='flex flex-wrap items-center gap-2'>\n                <Select defaultValue='recent'>\n                    <SelectTrigger aria-label='배포 목록 정렬' className='w-36'>\n                        <SelectValue />\n                    </SelectTrigger>\n                    <SelectContent>\n                        {SORT_OPTIONS.map((option) => (\n                            <SelectItem key={option.value} value={option.value}>\n                                {option.label}\n                            </SelectItem>\n                        ))}\n                    </SelectContent>\n                </Select>\n                <Button variant='outline'>적용</Button>\n            </div>\n            <div className='flex flex-wrap items-center gap-2'>\n                <Select defaultValue='production' disabled>\n                    <SelectTrigger aria-label='보호된 배포 환경' className='w-36'>\n                        <SelectValue />\n                    </SelectTrigger>\n                    <SelectContent>\n                        {ENVIRONMENTS.map((environment) => (\n                            <SelectItem key={environment.value} value={environment.value}>\n                                {environment.label}\n                            </SelectItem>\n                        ))}\n                    </SelectContent>\n                </Select>\n                <span className='min-w-0 text-2xs text-muted-foreground'>보호된 환경은 관리자만 바꿀 수 있습니다.</span>\n            </div>\n        </section>\n        <section className='flex min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>오류 · 필수 선택</p>\n            <Field>\n                <FieldLabel htmlFor='select-demo-billing-owner' data-invalid='true'>\n                    청구 담당자\n                </FieldLabel>\n                <Select name='billing-owner' required>\n                    <SelectTrigger id='select-demo-billing-owner' aria-invalid='true'>\n                        <SelectValue placeholder='담당자 선택' />\n                    </SelectTrigger>\n                    <SelectContent>\n                        {BILLING_OWNERS.map((owner) => (\n                            <SelectItem key={owner.value} value={owner.value}>\n                                {owner.label}\n                            </SelectItem>\n                        ))}\n                    </SelectContent>\n                </Select>\n                <FieldError>청구서를 받을 담당자를 선택해야 합니다.</FieldError>\n            </Field>\n        </section>\n        <section className='flex min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>바 안 셀 · 한쪽 선만</p>\n            <div className='flex h-10 items-stretch border border-border bg-card'>\n                <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>배포 기록</span>\n                <Select defaultValue='all'>\n                    <SelectTrigger aria-label='배포 환경 선택' className='h-full w-36 shrink-0 rounded-none border-0 border-l border-border px-3'>\n                        <SelectValue />\n                    </SelectTrigger>\n                    <SelectContent>\n                        {ENVIRONMENTS.map((environment) => (\n                            <SelectItem key={environment.value} value={environment.value}>\n                                {environment.label}\n                            </SelectItem>\n                        ))}\n                    </SelectContent>\n                </Select>\n                <Button variant='ghost' size='bar-icon' className='border-l border-border' aria-label='배포 기록 새로고침'>\n                    <RefreshCw />\n                </Button>\n            </div>\n        </section>\n    </div>\n)\n",
+            source: "import { Fragment, type FC } from 'react'\nimport { RefreshCw } from 'lucide-react'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { Field, FieldDescription, FieldError, FieldLabel } from '@sharpning/shadcn/components/field'\nimport { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from '@sharpning/shadcn/components/select'\n\nconst REGION_GROUPS = [\n    {\n        label: '아시아 태평양',\n        regions: [\n            { value: 'ap-northeast-2', label: '서울 · ap-northeast-2', isDisabled: false },\n            { value: 'ap-northeast-1', label: '도쿄 · ap-northeast-1', isDisabled: false },\n        ],\n    },\n    {\n        label: '미주',\n        regions: [\n            { value: 'us-east-1', label: '버지니아 · us-east-1', isDisabled: false },\n            { value: 'sa-east-1', label: '상파울루 · 준비 중', isDisabled: true },\n        ],\n    },\n] as const\n\nconst SORT_OPTIONS = [\n    { value: 'recent', label: '최근 배포순' },\n    { value: 'name', label: '이름순' },\n    { value: 'duration', label: '빌드 시간순' },\n] as const\n\nconst BILLING_OWNERS = [\n    { value: 'kim-haneul', label: '김하늘 · 재무팀' },\n    { value: 'park-jisu', label: '박지수 · 운영팀' },\n] as const\n\nconst ENVIRONMENTS = [\n    { value: 'all', label: '전체 환경' },\n    { value: 'production', label: 'Production' },\n    { value: 'staging', label: 'Staging' },\n    { value: 'preview', label: 'Preview' },\n] as const\n\nexport const SelectDemo: FC = () => (\n    <div className='grid max-w-4xl gap-x-8 gap-y-5 lg:grid-cols-2'>\n        <section className='flex min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>폼 필드 · 그룹 · 구분선 · 항목 비활성</p>\n            <Field>\n                <FieldLabel htmlFor='select-demo-region'>배포 리전</FieldLabel>\n                <Select name='region'>\n                    <SelectTrigger id='select-demo-region'>\n                        <SelectValue placeholder='리전 선택' />\n                    </SelectTrigger>\n                    <SelectContent>\n                        {REGION_GROUPS.map((group, groupIndex) => (\n                            <Fragment key={group.label}>\n                                {groupIndex > 0 && <SelectSeparator />}\n                                <SelectGroup>\n                                    <SelectLabel>{group.label}</SelectLabel>\n                                    {group.regions.map((region) => (\n                                        <SelectItem key={region.value} value={region.value} disabled={region.isDisabled}>\n                                            {region.label}\n                                        </SelectItem>\n                                    ))}\n                                </SelectGroup>\n                            </Fragment>\n                        ))}\n                    </SelectContent>\n                </Select>\n                <FieldDescription>선택하지 않으면 워크스페이스 기본 리전에 배포합니다.</FieldDescription>\n            </Field>\n        </section>\n        <section className='flex min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>같은 행 컨트롤 · 비활성</p>\n            <div className='flex flex-wrap items-center gap-2'>\n                <Select defaultValue='recent'>\n                    <SelectTrigger aria-label='배포 목록 정렬' className='w-36'>\n                        <SelectValue />\n                    </SelectTrigger>\n                    <SelectContent>\n                        {SORT_OPTIONS.map((option) => (\n                            <SelectItem key={option.value} value={option.value}>\n                                {option.label}\n                            </SelectItem>\n                        ))}\n                    </SelectContent>\n                </Select>\n                <Button variant='outline'>적용</Button>\n            </div>\n            <div className='flex flex-wrap items-center gap-2'>\n                <Select defaultValue='production' disabled>\n                    <SelectTrigger aria-label='보호된 배포 환경' className='w-36'>\n                        <SelectValue />\n                    </SelectTrigger>\n                    <SelectContent>\n                        {ENVIRONMENTS.map((environment) => (\n                            <SelectItem key={environment.value} value={environment.value}>\n                                {environment.label}\n                            </SelectItem>\n                        ))}\n                    </SelectContent>\n                </Select>\n                <span className='min-w-0 text-2xs text-muted-foreground'>보호된 환경은 관리자만 바꿀 수 있습니다.</span>\n            </div>\n        </section>\n        <section className='flex min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>오류 · 필수 선택</p>\n            <Field>\n                <FieldLabel htmlFor='select-demo-billing-owner' data-invalid='true'>\n                    청구 담당자\n                </FieldLabel>\n                <Select name='billing-owner' required>\n                    <SelectTrigger id='select-demo-billing-owner' aria-invalid='true'>\n                        <SelectValue placeholder='담당자 선택' />\n                    </SelectTrigger>\n                    <SelectContent>\n                        {BILLING_OWNERS.map((owner) => (\n                            <SelectItem key={owner.value} value={owner.value}>\n                                {owner.label}\n                            </SelectItem>\n                        ))}\n                    </SelectContent>\n                </Select>\n                <FieldError>청구서를 받을 담당자를 선택해야 합니다.</FieldError>\n            </Field>\n        </section>\n        <section className='flex min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>바 안 셀 · 한쪽 선만</p>\n            <div className='flex h-10 items-stretch border border-border bg-card'>\n                <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>배포 기록</span>\n                <Select defaultValue='all'>\n                    <SelectTrigger aria-label='배포 환경 선택' className='h-full w-36 shrink-0 rounded-none border-0 border-s border-border px-3'>\n                        <SelectValue />\n                    </SelectTrigger>\n                    <SelectContent>\n                        {ENVIRONMENTS.map((environment) => (\n                            <SelectItem key={environment.value} value={environment.value}>\n                                {environment.label}\n                            </SelectItem>\n                        ))}\n                    </SelectContent>\n                </Select>\n                <Button variant='ghost' size='bar-icon' className='border-s border-border' aria-label='배포 기록 새로고침'>\n                    <RefreshCw />\n                </Button>\n            </div>\n        </section>\n    </div>\n)\n",
             isClient: false,
         },
         history: [
@@ -1564,7 +1570,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: '`.sp-input` + `.sp-overlay`',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '검색어로 옵션을 좁혀 하나를 고르는 검색형 선택 컨트롤로, `Popover` 안에 검색 입력과 옵션 목록을 둡니다.',
             description: [
@@ -1575,7 +1581,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             ],
             usageNotes: [
                 '같은 행에 놓이는 `Input` · `Select` · `DatePicker` · `Button`과는 기본 크기(`default`, `32px`)로 높이를 맞춥니다.',
-                '헤더 · 필터 바 안에서는 `size="bar"`로 바 높이를 채우고, 이웃 셀과의 구분선은 `className`에 `border-l border-border` 또는 `border-r border-border` 한쪽만 더합니다.',
+                '헤더 · 필터 바 안에서는 `size="bar"`로 바 높이를 채우고, 이웃 셀과의 구분선은 `className`에 `border-s border-border` 또는 `border-e border-border` 한쪽만 더합니다.',
                 '트리거의 보이는 문구는 선택에 따라 바뀌므로 `ariaLabel`로 접근성 이름을 고정합니다(예: `리전 필터`).',
                 '`value`는 옵션 행의 `key`로도 쓰이므로 옵션마다 고유해야 합니다. 폭은 `className`으로 바꿉니다.',
             ],
@@ -1588,7 +1594,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         demo: {
             fileName: 'combobox-demo.client.tsx',
-            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { Rocket } from 'lucide-react'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { Combobox } from '@sharpning/shadcn/components/combobox'\n\nconst SERVICE_OPTIONS = [\n    { value: 'api-gateway', label: 'api-gateway' },\n    { value: 'auth-service', label: 'auth-service' },\n    { value: 'billing-worker', label: 'billing-worker' },\n    { value: 'media-transcoder', label: 'media-transcoder' },\n    { value: 'notification-hub', label: 'notification-hub' },\n    { value: 'search-indexer', label: 'search-indexer' },\n] as const\n\nconst REGION_OPTIONS = [\n    { value: 'all', label: '전체 리전' },\n    { value: 'ap-northeast-2', label: '서울 · ap-northeast-2' },\n    { value: 'ap-northeast-1', label: '도쿄 · ap-northeast-1' },\n    { value: 'us-east-1', label: '버지니아 · us-east-1' },\n] as const\n\nconst OWNER_OPTIONS = [\n    { value: 'platform', label: '플랫폼팀' },\n    { value: 'payments', label: '결제팀' },\n    { value: 'growth', label: '그로스팀' },\n] as const\n\nconst LOCKED_SERVICE = 'api-gateway'\n\nconst SIZES = ['sm', 'default', 'lg'] as const\n\ntype ComboboxDemoSize = (typeof SIZES)[number]\n\nexport const ComboboxDemo: FC = () => {\n    const [service, setService] = useState('')\n    const [region, setRegion] = useState('all')\n    const [ownerBySize, setOwnerBySize] = useState<Record<ComboboxDemoSize, string>>({ sm: '', default: 'platform', lg: '' })\n\n    return (\n        <div className='grid max-w-4xl gap-x-8 gap-y-5 lg:grid-cols-2'>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>기본 · 같은 행 버튼</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    <Combobox\n                        options={SERVICE_OPTIONS}\n                        value={service}\n                        onChange={setService}\n                        placeholder='서비스 선택'\n                        searchPlaceholder='서비스 이름 검색'\n                        ariaLabel='배포할 서비스'\n                    />\n                    <Button disabled={service === ''}>\n                        <Rocket />\n                        배포\n                    </Button>\n                </div>\n                <p className='text-xs text-muted-foreground'>\n                    {service === '' ? '배포할 서비스를 선택하세요.' : <span className='font-mono text-foreground'>{service}</span>}\n                </p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>비활성</p>\n                <Combobox options={SERVICE_OPTIONS} value={LOCKED_SERVICE} onChange={() => undefined} ariaLabel='프로덕션 고정 서비스' disabled />\n                <p className='text-xs text-muted-foreground'>배포 잠금 중에는 서비스를 바꿀 수 없습니다.</p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>크기</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    {SIZES.map((size) => (\n                        <Combobox\n                            key={size}\n                            size={size}\n                            options={OWNER_OPTIONS}\n                            value={ownerBySize[size]}\n                            onChange={(nextOwner) => setOwnerBySize((previous) => ({ ...previous, [size]: nextOwner }))}\n                            placeholder='담당 팀'\n                            searchPlaceholder='팀 이름 검색'\n                            ariaLabel={`담당 팀 · ${size}`}\n                            className='w-36'\n                        />\n                    ))}\n                </div>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>바 안 셀 · 한쪽 선만</p>\n                <div className='flex h-10 items-stretch border border-border bg-card'>\n                    <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>배포 기록</span>\n                    <Combobox\n                        size='bar'\n                        options={REGION_OPTIONS}\n                        value={region}\n                        onChange={setRegion}\n                        placeholder='리전 필터'\n                        searchPlaceholder='리전 검색'\n                        ariaLabel='리전 필터'\n                        className='w-44 shrink-0 border-l border-border'\n                    />\n                </div>\n            </section>\n        </div>\n    )\n}\n",
+            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { Rocket } from 'lucide-react'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { Combobox } from '@sharpning/shadcn/components/combobox'\n\nconst SERVICE_OPTIONS = [\n    { value: 'api-gateway', label: 'api-gateway' },\n    { value: 'auth-service', label: 'auth-service' },\n    { value: 'billing-worker', label: 'billing-worker' },\n    { value: 'media-transcoder', label: 'media-transcoder' },\n    { value: 'notification-hub', label: 'notification-hub' },\n    { value: 'search-indexer', label: 'search-indexer' },\n] as const\n\nconst REGION_OPTIONS = [\n    { value: 'all', label: '전체 리전' },\n    { value: 'ap-northeast-2', label: '서울 · ap-northeast-2' },\n    { value: 'ap-northeast-1', label: '도쿄 · ap-northeast-1' },\n    { value: 'us-east-1', label: '버지니아 · us-east-1' },\n] as const\n\nconst OWNER_OPTIONS = [\n    { value: 'platform', label: '플랫폼팀' },\n    { value: 'payments', label: '결제팀' },\n    { value: 'growth', label: '그로스팀' },\n] as const\n\nconst LOCKED_SERVICE = 'api-gateway'\n\nconst SIZES = ['sm', 'default', 'lg'] as const\n\ntype ComboboxDemoSize = (typeof SIZES)[number]\n\nexport const ComboboxDemo: FC = () => {\n    const [service, setService] = useState('')\n    const [region, setRegion] = useState('all')\n    const [ownerBySize, setOwnerBySize] = useState<Record<ComboboxDemoSize, string>>({ sm: '', default: 'platform', lg: '' })\n\n    return (\n        <div className='grid max-w-4xl gap-x-8 gap-y-5 lg:grid-cols-2'>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>기본 · 같은 행 버튼</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    <Combobox\n                        options={SERVICE_OPTIONS}\n                        value={service}\n                        onChange={setService}\n                        placeholder='서비스 선택'\n                        searchPlaceholder='서비스 이름 검색'\n                        ariaLabel='배포할 서비스'\n                    />\n                    <Button disabled={service === ''}>\n                        <Rocket />\n                        배포\n                    </Button>\n                </div>\n                <p className='text-xs text-muted-foreground'>\n                    {service === '' ? '배포할 서비스를 선택하세요.' : <span className='font-mono text-foreground'>{service}</span>}\n                </p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>비활성</p>\n                <Combobox options={SERVICE_OPTIONS} value={LOCKED_SERVICE} onChange={() => undefined} ariaLabel='프로덕션 고정 서비스' disabled />\n                <p className='text-xs text-muted-foreground'>배포 잠금 중에는 서비스를 바꿀 수 없습니다.</p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>크기</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    {SIZES.map((size) => (\n                        <Combobox\n                            key={size}\n                            size={size}\n                            options={OWNER_OPTIONS}\n                            value={ownerBySize[size]}\n                            onChange={(nextOwner) => setOwnerBySize((previous) => ({ ...previous, [size]: nextOwner }))}\n                            placeholder='담당 팀'\n                            searchPlaceholder='팀 이름 검색'\n                            ariaLabel={`담당 팀 · ${size}`}\n                            className='w-36'\n                        />\n                    ))}\n                </div>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>바 안 셀 · 한쪽 선만</p>\n                <div className='flex h-10 items-stretch border border-border bg-card'>\n                    <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>배포 기록</span>\n                    <Combobox\n                        size='bar'\n                        options={REGION_OPTIONS}\n                        value={region}\n                        onChange={setRegion}\n                        placeholder='리전 필터'\n                        searchPlaceholder='리전 검색'\n                        ariaLabel='리전 필터'\n                        className='w-44 shrink-0 border-s border-border'\n                    />\n                </div>\n            </section>\n        </div>\n    )\n}\n",
             isClient: true,
         },
         history: [
@@ -1710,7 +1716,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-grid-hairline` (7열)',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '한 달을 일요일부터 시작하는 7열 격자로 보여 주고 날짜 하나를 고르는 달력입니다.',
             description: [
@@ -1884,7 +1890,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: "`.sp-btn[data-variant='outline']` + `.sp-overlay`",
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '`outline` 버튼 트리거를 누르면 `Popover` 안에 `Calendar`를 열어 날짜 하나를 고르는 컨트롤입니다.',
             description: [
@@ -1894,7 +1900,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             ],
             usageNotes: [
                 '같은 행에 놓이는 `Input` · `Select` · `Combobox` · `Button`과는 기본 크기(`default`, `32px`)로 높이를 맞춥니다.',
-                '헤더 · 필터 바 안에서는 `size="bar"`로 바 높이를 채우고, 이웃 셀과의 구분선은 `className`에 `border-l border-border` 또는 `border-r border-border` 한쪽만 더합니다.',
+                '헤더 · 필터 바 안에서는 `size="bar"`로 바 높이를 채우고, 이웃 셀과의 구분선은 `className`에 `border-s border-border` 또는 `border-e border-border` 한쪽만 더합니다.',
                 '트리거 폭은 날짜 문구에 맞춰 정해집니다. 같은 열의 다른 컨트롤과 폭을 맞춰야 하면 `className`으로 폭을 줍니다.',
                 '날짜 형식은 `YYYY-MM-DD`로 고정돼 있고 바꾸는 prop이 없습니다.',
                 '보이는 문구가 날짜뿐이라 어떤 날짜 필드인지 알 수 없으므로 `ariaLabel`로 필드 이름(예: `배포 예정일`)을 줍니다.',
@@ -1906,7 +1912,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         demo: {
             fileName: 'date-picker-demo.client.tsx',
-            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { DatePicker } from '@sharpning/shadcn/components/date-picker'\n\nconst INITIAL_DEPLOY_DATE = new Date(2026, 11, 18)\n\nconst INITIAL_LOG_DATE = new Date(2026, 11, 4)\n\nconst CONTRACT_END_DATE = new Date(2027, 2, 31)\n\nconst SIZES = ['sm', 'default', 'lg'] as const\n\ntype DatePickerDemoSize = (typeof SIZES)[number]\n\nexport const DatePickerDemo: FC = () => {\n    const [deployDate, setDeployDate] = useState(INITIAL_DEPLOY_DATE)\n    const [isScheduled, setIsScheduled] = useState(false)\n    const [dueDateBySize, setDueDateBySize] = useState<Partial<Record<DatePickerDemoSize, Date>>>({})\n    const [logDate, setLogDate] = useState(INITIAL_LOG_DATE)\n\n    return (\n        <div className='grid max-w-4xl gap-x-8 gap-y-5 lg:grid-cols-2'>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>기본 · 같은 행 버튼</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    <DatePicker\n                        ariaLabel='배포 예정일'\n                        value={deployDate}\n                        onChange={(nextDate) => {\n                            setDeployDate(nextDate)\n                            setIsScheduled(false)\n                        }}\n                    />\n                    <Button onClick={() => setIsScheduled(true)}>배포 예약</Button>\n                </div>\n                <p className='text-xs text-muted-foreground'>\n                    {isScheduled ? '선택한 날짜 오전 10시에 프로덕션 배포를 예약했습니다.' : '날짜를 고른 뒤 배포를 예약하세요.'}\n                </p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>비활성</p>\n                <DatePicker ariaLabel='계약 종료일' value={CONTRACT_END_DATE} disabled />\n                <p className='text-xs text-muted-foreground'>계약 종료일은 영업 담당자만 바꿀 수 있습니다.</p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>크기 · 선택 전 안내 문구</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    {SIZES.map((size) => (\n                        <DatePicker\n                            key={size}\n                            size={size}\n                            ariaLabel={`마감일 · ${size}`}\n                            value={dueDateBySize[size]}\n                            onChange={(nextDate) => setDueDateBySize((previous) => ({ ...previous, [size]: nextDate }))}\n                            placeholder='마감일 선택'\n                        />\n                    ))}\n                </div>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>바 안 셀 · 한쪽 선만</p>\n                <div className='flex h-10 items-stretch border border-border bg-card'>\n                    <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>감사 로그</span>\n                    <DatePicker\n                        size='bar'\n                        ariaLabel='감사 로그 기준일'\n                        value={logDate}\n                        onChange={setLogDate}\n                        className='shrink-0 border-l border-border'\n                    />\n                </div>\n            </section>\n        </div>\n    )\n}\n",
+            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { DatePicker } from '@sharpning/shadcn/components/date-picker'\n\nconst INITIAL_DEPLOY_DATE = new Date(2026, 11, 18)\n\nconst INITIAL_LOG_DATE = new Date(2026, 11, 4)\n\nconst CONTRACT_END_DATE = new Date(2027, 2, 31)\n\nconst SIZES = ['sm', 'default', 'lg'] as const\n\ntype DatePickerDemoSize = (typeof SIZES)[number]\n\nexport const DatePickerDemo: FC = () => {\n    const [deployDate, setDeployDate] = useState(INITIAL_DEPLOY_DATE)\n    const [isScheduled, setIsScheduled] = useState(false)\n    const [dueDateBySize, setDueDateBySize] = useState<Partial<Record<DatePickerDemoSize, Date>>>({})\n    const [logDate, setLogDate] = useState(INITIAL_LOG_DATE)\n\n    return (\n        <div className='grid max-w-4xl gap-x-8 gap-y-5 lg:grid-cols-2'>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>기본 · 같은 행 버튼</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    <DatePicker\n                        ariaLabel='배포 예정일'\n                        value={deployDate}\n                        onChange={(nextDate) => {\n                            setDeployDate(nextDate)\n                            setIsScheduled(false)\n                        }}\n                    />\n                    <Button onClick={() => setIsScheduled(true)}>배포 예약</Button>\n                </div>\n                <p className='text-xs text-muted-foreground'>\n                    {isScheduled ? '선택한 날짜 오전 10시에 프로덕션 배포를 예약했습니다.' : '날짜를 고른 뒤 배포를 예약하세요.'}\n                </p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>비활성</p>\n                <DatePicker ariaLabel='계약 종료일' value={CONTRACT_END_DATE} disabled />\n                <p className='text-xs text-muted-foreground'>계약 종료일은 영업 담당자만 바꿀 수 있습니다.</p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>크기 · 선택 전 안내 문구</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    {SIZES.map((size) => (\n                        <DatePicker\n                            key={size}\n                            size={size}\n                            ariaLabel={`마감일 · ${size}`}\n                            value={dueDateBySize[size]}\n                            onChange={(nextDate) => setDueDateBySize((previous) => ({ ...previous, [size]: nextDate }))}\n                            placeholder='마감일 선택'\n                        />\n                    ))}\n                </div>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>바 안 셀 · 한쪽 선만</p>\n                <div className='flex h-10 items-stretch border border-border bg-card'>\n                    <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>감사 로그</span>\n                    <DatePicker\n                        size='bar'\n                        ariaLabel='감사 로그 기준일'\n                        value={logDate}\n                        onChange={setLogDate}\n                        className='shrink-0 border-s border-border'\n                    />\n                </div>\n            </section>\n        </div>\n    )\n}\n",
             isClient: true,
         },
         history: [
@@ -2097,11 +2103,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-shell`, `.sp-sidebar`, `.sp-nav-item`',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '데스크톱에서는 접을 수 있는 왼쪽 레일로, 모바일에서는 왼쪽 시트로 열리는 주 내비게이션 사이드바입니다.',
             description: [
-                '`Sidebar`는 `768px` 이상에서 `aside`(`data-slot="sidebar"`)를 그리고 그 미만에서는 숨깁니다(`hidden md:flex`). 펼친 폭은 `256px`(`w-64`), 접힌 폭은 `48px`(`w-12`)이고 폭은 `180ms`로 전환됩니다. 배경은 가장 깊은 면인 `bg-sidebar`이며 오른쪽 `1px` 선(`border-r`)만 가집니다.',
+                '`Sidebar`는 `768px` 이상에서 `aside`(`data-slot="sidebar"`)를 그리고 그 미만에서는 숨깁니다(`hidden md:flex`). 펼친 폭은 `256px`(`w-64`), 접힌 폭은 `48px`(`w-12`)이고 폭은 `180ms`로 전환됩니다. 배경은 가장 깊은 면인 `bg-sidebar`이며 줄 끝 쪽 `1px` 선(`border-e`)만 가집니다.',
                 '위에서부터 `h-sub-bar`(`40px`) 헤더, `children`이 들어가는 세로 스크롤 `nav`, `footer`를 넘겼을 때만 그리는 `40px` 푸터로 구성됩니다. 헤더에는 `onToggle`이 있을 때 `32px` 접기 · 펼치기 버튼이 놓이고, 펼친 상태에서만 `brand`를 표시합니다.',
                 '`onMobileOpenChange`를 넘기면 같은 `children` · `brand` · `footer`를 왼쪽 `Sheet`(`288px`, `w-72`)에도 그립니다. 시트에는 기본 닫기 버튼 대신 헤더 오른쪽 끝에 바 높이 닫기 셀(`Button size="bar-icon"`)이 있고, 시트를 여는 버튼은 사용처가 둡니다.',
                 '`SidebarNavItem`은 `36px`(`h-9`) 높이의 항목 링크입니다. `icon`을 라벨 앞에 `16px`로 두고, 활성 항목은 `bg-sidebar-accent` 배경과 `600` 굵기로 표시합니다. `asChild`를 주면 `next/link`의 `Link` 같은 자식 요소가 루트가 되고 그 자식 문구가 라벨로 감싸집니다.',
@@ -2110,7 +2116,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             usageNotes: [
                 '2단 헤더 화면에서는 `Sidebar` 헤더와 오른쪽 보조 헤더가 같은 `h-sub-bar`(`40px`)를 써서 두 `border-b`가 한 높이에서 이어지게 합니다. `sidebar-header`의 높이 토큰은 바꾸지 않습니다.',
                 '접을 때는 `SidebarNavItem`에도 같은 `isCollapsed`를 넘겨 라벨을 숨기고 아이콘만 가운데 둡니다. `footer`는 접힌 상태에서도 그려지므로 `48px` 폭에 들어가는 형태를 호출부가 따로 줍니다(예: `Ctrl+B` 대신 `^B`).',
-                '`768px` 미만에서는 레일이 숨으므로 보조 헤더 왼쪽에 `md:hidden` 열기 버튼(`Button size="bar-icon"` + `aria-label`, `border-r`)을 두고 `isMobileOpen` · `onMobileOpenChange`로 시트를 제어합니다. 항목을 누르면 시트를 닫습니다.',
+                '`768px` 미만에서는 레일이 숨으므로 보조 헤더 시작 쪽에 `md:hidden` 열기 버튼(`Button size="bar-icon"` + `aria-label`, `border-e`)을 두고 `isMobileOpen` · `onMobileOpenChange`로 시트를 제어합니다. 항목을 누르면 시트를 닫습니다.',
                 'Next.js 경로로 이동하는 항목은 `SidebarNavItem asChild` 안에 `Link`를 두고, 현재 경로의 항목에만 `isActive`를 줍니다.',
                 '페이지 전체 높이를 차지하는 사이드바는 `className`에 `md:sticky md:top-header md:h-[calc(100dvh-var(--sp-dim-header-height))] md:self-start`를 주어 주 헤더 아래에 고정합니다.',
             ],
@@ -2125,7 +2131,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         demo: {
             fileName: 'sidebar-demo.client.tsx',
-            source: "'use client'\n\nimport { useState, type FC, type MouseEvent } from 'react'\nimport Link from 'next/link'\nimport { Activity, FileText, Menu, Rocket, Settings, Users } from 'lucide-react'\nimport { cn } from '@sharpning/shadcn/lib/cn'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { Kbd } from '@sharpning/shadcn/components/kbd'\nimport { Sidebar, SidebarNavItem } from '@sharpning/shadcn/components/sidebar'\n\nconst NAV_ITEMS = [\n    {\n        id: 'overview',\n        label: '워크스페이스 개요',\n        href: '#workspace-overview',\n        icon: Activity,\n        description: '최근 배포와 문서 변경을 한 화면에서 확인합니다.',\n    },\n    {\n        id: 'deployments',\n        label: '배포',\n        href: '#workspace-deployments',\n        icon: Rocket,\n        description: 'production과 preview 환경의 배포 기록을 관리합니다.',\n    },\n    {\n        id: 'documents',\n        label: '문서',\n        href: '#workspace-documents',\n        icon: FileText,\n        description: '팀이 함께 편집하는 운영 문서와 회고를 모아 둡니다.',\n    },\n    { id: 'members', label: '멤버', href: '#workspace-members', icon: Users, description: '멤버를 초대하고 역할별 권한을 조정합니다.' },\n    { id: 'settings', label: '설정', href: '#workspace-settings', icon: Settings, description: '워크스페이스 이름, 도메인, 결제 정보를 바꿉니다.' },\n] as const\n\ntype NavItemId = (typeof NAV_ITEMS)[number]['id']\n\nconst ENVIRONMENT_LABEL = 'prod-seoul-01'\nconst SHORTCUT_LABEL = 'Ctrl+B'\nconst SHORTCUT_COMPACT_LABEL = '^B'\n\nexport const SidebarDemo: FC = () => {\n    const [isCollapsed, setIsCollapsed] = useState(false)\n    const [isMobileOpen, setIsMobileOpen] = useState(false)\n    const [activeItemId, setActiveItemId] = useState<NavItemId>('deployments')\n\n    const activeItem = NAV_ITEMS.find((item) => item.id === activeItemId) ?? NAV_ITEMS[0]\n\n    const handleNavigate = (event: MouseEvent<HTMLAnchorElement>, itemId: NavItemId) => {\n        event.preventDefault()\n        setActiveItemId(itemId)\n        setIsMobileOpen(false)\n    }\n\n    return (\n        <section className='flex max-w-5xl min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>데스크톱 레일 · 접기와 Ctrl+B · 768px 미만 모바일 시트</p>\n            <div className='flex h-80 min-w-0 border border-border bg-background'>\n                <Sidebar\n                    isCollapsed={isCollapsed}\n                    onToggle={() => setIsCollapsed((prev) => !prev)}\n                    hasKeyboardShortcut\n                    isMobileOpen={isMobileOpen}\n                    onMobileOpenChange={setIsMobileOpen}\n                    brand='ACME 워크스페이스'\n                    footer={\n                        <div\n                            className={cn(\n                                'flex w-full items-center text-2xs text-muted-foreground',\n                                isCollapsed ? 'justify-center' : 'justify-between px-3',\n                            )}>\n                            {!isCollapsed && <span className='font-mono'>{ENVIRONMENT_LABEL}</span>}\n                            <Kbd title={isCollapsed ? SHORTCUT_LABEL : undefined}>{isCollapsed ? SHORTCUT_COMPACT_LABEL : SHORTCUT_LABEL}</Kbd>\n                        </div>\n                    }>\n                    {NAV_ITEMS.map((item) => {\n                        const Icon = item.icon\n                        return (\n                            <SidebarNavItem key={item.id} asChild isActive={item.id === activeItemId} isCollapsed={isCollapsed} icon={<Icon />}>\n                                <Link href={item.href} onClick={(event) => handleNavigate(event, item.id)}>\n                                    {item.label}\n                                </Link>\n                            </SidebarNavItem>\n                        )\n                    })}\n                </Sidebar>\n                <div className='flex min-w-0 flex-1 flex-col bg-card'>\n                    <div className='flex h-sub-bar shrink-0 items-stretch border-b border-border'>\n                        <Button\n                            variant='ghost'\n                            size='bar-icon'\n                            aria-label='워크스페이스 메뉴 열기'\n                            onClick={() => setIsMobileOpen(true)}\n                            className='border-r border-border md:hidden'>\n                            <Menu className='size-4' />\n                        </Button>\n                        <p className='min-w-0 self-center truncate px-3 text-xs leading-normal font-semibold text-foreground'>{activeItem.label}</p>\n                    </div>\n                    <div className='flex flex-col gap-2 p-3 text-xs leading-relaxed text-muted-foreground'>\n                        <p>{activeItem.description}</p>\n                        <p>\n                            레일 <span className='text-foreground tabular-nums'>{isCollapsed ? '접힘 48px' : '펼침 256px'}</span>\n                        </p>\n                    </div>\n                </div>\n            </div>\n        </section>\n    )\n}\n",
+            source: "'use client'\n\nimport { useState, type FC, type MouseEvent } from 'react'\nimport Link from 'next/link'\nimport { Activity, FileText, Menu, Rocket, Settings, Users } from 'lucide-react'\nimport { cn } from '@sharpning/shadcn/lib/cn'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { Kbd } from '@sharpning/shadcn/components/kbd'\nimport { Sidebar, SidebarNavItem } from '@sharpning/shadcn/components/sidebar'\n\nconst NAV_ITEMS = [\n    {\n        id: 'overview',\n        label: '워크스페이스 개요',\n        href: '#workspace-overview',\n        icon: Activity,\n        description: '최근 배포와 문서 변경을 한 화면에서 확인합니다.',\n    },\n    {\n        id: 'deployments',\n        label: '배포',\n        href: '#workspace-deployments',\n        icon: Rocket,\n        description: 'production과 preview 환경의 배포 기록을 관리합니다.',\n    },\n    {\n        id: 'documents',\n        label: '문서',\n        href: '#workspace-documents',\n        icon: FileText,\n        description: '팀이 함께 편집하는 운영 문서와 회고를 모아 둡니다.',\n    },\n    { id: 'members', label: '멤버', href: '#workspace-members', icon: Users, description: '멤버를 초대하고 역할별 권한을 조정합니다.' },\n    { id: 'settings', label: '설정', href: '#workspace-settings', icon: Settings, description: '워크스페이스 이름, 도메인, 결제 정보를 바꿉니다.' },\n] as const\n\ntype NavItemId = (typeof NAV_ITEMS)[number]['id']\n\nconst ENVIRONMENT_LABEL = 'prod-seoul-01'\nconst SHORTCUT_LABEL = 'Ctrl+B'\nconst SHORTCUT_COMPACT_LABEL = '^B'\n\nexport const SidebarDemo: FC = () => {\n    const [isCollapsed, setIsCollapsed] = useState(false)\n    const [isMobileOpen, setIsMobileOpen] = useState(false)\n    const [activeItemId, setActiveItemId] = useState<NavItemId>('deployments')\n\n    const activeItem = NAV_ITEMS.find((item) => item.id === activeItemId) ?? NAV_ITEMS[0]\n\n    const handleNavigate = (event: MouseEvent<HTMLAnchorElement>, itemId: NavItemId) => {\n        event.preventDefault()\n        setActiveItemId(itemId)\n        setIsMobileOpen(false)\n    }\n\n    return (\n        <section className='flex max-w-5xl min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>데스크톱 레일 · 접기와 Ctrl+B · 768px 미만 모바일 시트</p>\n            <div className='flex h-80 min-w-0 border border-border bg-background'>\n                <Sidebar\n                    isCollapsed={isCollapsed}\n                    onToggle={() => setIsCollapsed((prev) => !prev)}\n                    hasKeyboardShortcut\n                    isMobileOpen={isMobileOpen}\n                    onMobileOpenChange={setIsMobileOpen}\n                    brand='ACME 워크스페이스'\n                    footer={\n                        <div\n                            className={cn(\n                                'flex w-full items-center text-2xs text-muted-foreground',\n                                isCollapsed ? 'justify-center' : 'justify-between px-3',\n                            )}>\n                            {!isCollapsed && <span className='font-mono'>{ENVIRONMENT_LABEL}</span>}\n                            <Kbd title={isCollapsed ? SHORTCUT_LABEL : undefined}>{isCollapsed ? SHORTCUT_COMPACT_LABEL : SHORTCUT_LABEL}</Kbd>\n                        </div>\n                    }>\n                    {NAV_ITEMS.map((item) => {\n                        const Icon = item.icon\n                        return (\n                            <SidebarNavItem key={item.id} asChild isActive={item.id === activeItemId} isCollapsed={isCollapsed} icon={<Icon />}>\n                                <Link href={item.href} onClick={(event) => handleNavigate(event, item.id)}>\n                                    {item.label}\n                                </Link>\n                            </SidebarNavItem>\n                        )\n                    })}\n                </Sidebar>\n                <div className='flex min-w-0 flex-1 flex-col bg-card'>\n                    <div className='flex h-sub-bar shrink-0 items-stretch border-b border-border'>\n                        <Button\n                            variant='ghost'\n                            size='bar-icon'\n                            aria-label='워크스페이스 메뉴 열기'\n                            onClick={() => setIsMobileOpen(true)}\n                            className='border-e border-border md:hidden'>\n                            <Menu className='size-4' />\n                        </Button>\n                        <p className='min-w-0 self-center truncate px-3 text-xs leading-normal font-semibold text-foreground'>{activeItem.label}</p>\n                    </div>\n                    <div className='flex flex-col gap-2 p-3 text-xs leading-relaxed text-muted-foreground'>\n                        <p>{activeItem.description}</p>\n                        <p>\n                            레일 <span className='text-foreground tabular-nums'>{isCollapsed ? '접힘 48px' : '펼침 256px'}</span>\n                        </p>\n                    </div>\n                </div>\n            </div>\n        </section>\n    )\n}\n",
             isClient: true,
         },
         history: [
@@ -2289,6 +2295,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '현재 페이지까지 거쳐 온 단계를 `11px` 링크 경로로 보여 주는 내비게이션입니다.',
@@ -2410,6 +2417,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '같은 영역의 내용을 탭으로 전환하는 컴포넌트로, 오픈형 `bar`와 전폭 균등 분할 `fitted` 두 가지 탭 바를 제공합니다.',
@@ -2537,6 +2545,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '여러 섹션의 제목을 쌓아 두고 고른 섹션의 본문만 펼쳐 보여 주는 아코디언입니다.',
@@ -2545,7 +2554,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '`AccordionItem`은 아래 `1px` 선(`border-b`)으로 나뉘고, 마지막 항목은 선을 지워(`last:border-b-0`) 감싸는 컨테이너의 테두리와 겹치지 않습니다.',
                 '`AccordionTrigger`는 `12px` `500` 굵기 제목과 오른쪽 `ChevronDown`을 가진 전폭 버튼으로, 펼치면 아이콘이 `180`도 돌아가고 호버 시 배경만 옅게 바뀝니다(`hover:bg-muted/40`). 좌우 패딩이 없어 사용처가 정합니다. `AccordionItem`에 `disabled`를 주면 트리거가 `40%` 불투명도로 흐려지고 포인터 반응(호버 배경 포함)을 받지 않습니다.',
                 '`AccordionContent`는 `12px` 보조 색 본문을 `pb-3`으로 감싸고, 열고 닫을 때 높이 애니메이션(`animate-sp-accordion-down` · `animate-sp-accordion-up`)을 씁니다. `className`은 바깥 Radix 요소가 아니라 안쪽 본문 래퍼에 붙습니다.',
-                '명시적 `FC` 래퍼라 Server Component에서 import해 정적 본문을 그대로 넘길 수 있습니다(`/developer-portal`, `/ai-workbench`).',
+                '명시적 `FC` 래퍼라 Server Component에서 import해 정적 본문을 그대로 넘길 수 있습니다(`/examples/developer-portal`, `/examples/ai-workbench`).',
             ],
             usageNotes: [
                 '테두리가 있는 카드 안에 둘 때는 카드에 바깥 패딩을 주지 않고 `AccordionTrigger`와 `AccordionContent`에 `className="px-3"`처럼 좌우 패딩을 줍니다. 그래야 항목 구분선이 카드 좌우 끝까지 닿습니다.',
@@ -2625,7 +2634,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`<details>` + `.sp-panel-header`',
-        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '트리거 하나로 영역 하나를 펼치고 접는 펼침 컴포넌트입니다.',
             description: [
@@ -2636,7 +2645,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '명시적 `FC` 래퍼라 Server Component에서도 import할 수 있습니다.',
             ],
             usageNotes: [
-                '카드 안에 펼침 섹션을 쌓을 때는 각 `Collapsible`에 `border-b border-border last:border-b-0`을 주어 섹션 사이만 `1px`로 나누고 카드 테두리와 겹치지 않게 합니다(`/ai-workbench` 인스펙터).',
+                '카드 안에 펼침 섹션을 쌓을 때는 각 `Collapsible`에 `border-b border-border last:border-b-0`을 주어 섹션 사이만 `1px`로 나누고 카드 테두리와 겹치지 않게 합니다(`/examples/ai-workbench` 인스펙터).',
                 '직접 만든 트리거 `button`은 `outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring`으로 포커스를 안쪽 한 줄로 표시하고, 호버는 `hover:bg-muted/40` 같은 배경 변화만 씁니다.',
                 '회전할 아이콘은 트리거의 바로 아래 자식으로 둡니다. 다른 요소로 감싸면 열림 회전이 적용되지 않습니다.',
                 '트리거 문구를 열림 상태에 따라 바꾸거나(`5건 더 보기` · `접기`) 다른 화면 상태와 묶으려면 `open` · `onOpenChange`로 제어합니다.',
@@ -2758,19 +2767,19 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-page-header` (`40px`) + `.sp-overlay`',
-        usage: { examples: [{ id: 'media-studio', href: '/examples/media-studio' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'media-studio', href: '/examples/media-studio' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '문서 편집기처럼 여러 명령 메뉴를 한 줄 바에 모아 두는 메뉴바입니다.',
             description: [
                 'Radix `Menubar`를 감싼 합성입니다. `Menubar`가 바, `MenubarMenu`가 메뉴 하나, `MenubarTrigger`가 바의 셀, `MenubarContent`가 포털로 뜨는 메뉴 표면이고, `MenubarItem` · `MenubarSeparator` · `MenubarShortcut`이 메뉴 안을 채웁니다.',
-                '`Menubar`는 `36px`(`h-9`) `bg-card` 바로, 좌우 패딩과 간격 없이 아래 `1px` 선(`border-b`)만 가집니다. `MenubarTrigger`는 바 높이를 채우는 셀이고 오른쪽 `1px` 선(`border-r`)으로 이웃과 나뉘며, 메뉴가 열린 동안 `bg-muted`로 표시됩니다.',
+                '`Menubar`는 `36px`(`h-9`) `bg-card` 바로, 좌우 패딩과 간격 없이 아래 `1px` 선(`border-b`)만 가집니다. `MenubarTrigger`는 바 높이를 채우는 셀이고 줄 끝 쪽 `1px` 선(`border-e`)으로 이웃과 나뉘며, 메뉴가 열린 동안 `bg-muted`로 표시됩니다.',
                 '`MenubarContent`는 트리거 아래 `4px`(`sideOffset`)에 뜨는 최소 `176px` 폭의 표면입니다. 반경은 `0`이고 포털 오버레이라 `shadow-lg`를 가집니다. `MenubarItem`은 `28px`(`h-7`) 고정 행이며 `disabled`이면 `40%` 불투명도로 흐려집니다.',
                 '`MenubarShortcut`은 행 오른쪽 끝(`ml-auto`)에 단축키를 `font-mono`로 표시하는 문구입니다. 키 입력을 처리하지 않으므로 실제 단축키 동작은 사용처가 따로 연결합니다.',
             ],
             usageNotes: [
-                '`Menubar`는 오른쪽에 빈 트랙이 이어지는 오픈형 바라 마지막 트리거도 `border-r`을 유지해 셀 끝을 닫습니다.',
+                '`Menubar`는 줄 끝 쪽에 빈 트랙이 이어지는 오픈형 바라 마지막 트리거도 `border-e`를 유지해 셀 끝을 닫습니다.',
                 '테두리가 있는 카드 맨 위에 둘 때는 카드에 바깥 패딩을 주지 않아 `Menubar`의 아래 선이 카드 좌우 끝까지 닿게 합니다.',
-                '데스크톱에서 2단 보조 바로 고정할 때는 `md:sticky md:top-header`를 주고, 상위 바와 열 폭(`md:w-rail` 등)을 맞춰 세로선이 한 줄로 이어지게 합니다(`/media-studio`).',
+                '데스크톱에서 2단 보조 바로 고정할 때는 `md:sticky md:top-header`를 주고, 상위 바와 열 폭(`md:w-rail` 등)을 맞춰 세로선이 한 줄로 이어지게 합니다(`/examples/media-studio`).',
                 '메뉴 행 높이는 `h-7`로 고정돼 있으므로 `py-*`로 행 높이를 바꾸지 않습니다. 항목 동작은 `onSelect`로 연결합니다.',
             ],
             accessibility: [
@@ -2891,20 +2900,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`<nav>` + `.sp-nav-item` + `.sp-overlay`',
-        usage: { examples: [{ id: 'developer-portal', href: '/examples/developer-portal' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'developer-portal', href: '/examples/developer-portal' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '상단 바에 최상위 링크와 드롭다운 링크 묶음을 함께 두는 사이트 내비게이션입니다.',
             description: [
                 'Radix `NavigationMenu`를 감싼 합성입니다. `NavigationMenu`(`nav`) > `NavigationMenuList` > `NavigationMenuItem` 안에 바로 이동하는 `NavigationMenuLink`를 두거나, `NavigationMenuTrigger`와 `NavigationMenuContent`로 드롭다운을 둡니다.',
-                '바에 놓인 트리거와 최상위 링크는 부모 높이를 채우는(`h-full`) `12px` `500` 굵기 셀이고, 간격 없이 오른쪽 `1px` 선(`border-r`)으로만 나뉩니다. 라벨은 `whitespace-nowrap`으로 한 줄을 유지합니다. 트리거의 `ChevronDown`은 열리면 `180`도 돌아가고, 열린 트리거와 `active` 링크는 `bg-muted`로 표시됩니다.',
+                '바에 놓인 트리거와 최상위 링크는 부모 높이를 채우는(`h-full`) `12px` `500` 굵기 셀이고, 간격 없이 줄 끝 쪽 `1px` 선(`border-e`)으로만 나뉩니다. 라벨은 `whitespace-nowrap`으로 한 줄을 유지합니다. 트리거의 `ChevronDown`은 열리면 `180`도 돌아가고, 열린 트리거와 `active` 링크는 `bg-muted`로 표시됩니다.',
                 '`NavigationMenuContent`는 포털이 아니라 항목 바로 아래(`absolute top-full left-0`, `4px` 간격)에 뜨는 최소 `256px` 폭의 표면이고 `shadow-lg`를 가집니다. 항목이 화면 끝에 붙어 있으면 표면을 옆으로 밀어 뷰포트 좌우 끝에서 `8px` 안쪽에 둡니다. 그 안의 `NavigationMenuLink`는 다른 메뉴와 같은 `28px`(`h-7`) 왼쪽 정렬 메뉴 행으로 자동 전환됩니다.',
                 '루트는 `relative z-20 flex h-full max-w-max flex-1`이라 높이가 정해진 바(`h-sub-bar` 등) 안에 두어야 셀이 바 높이를 채웁니다.',
             ],
             usageNotes: [
-                '오른쪽에 빈 트랙이 이어지는 오픈형 바라 마지막 항목도 `border-r`을 유지합니다.',
+                '줄 끝 쪽에 빈 트랙이 이어지는 오픈형 바라 마지막 항목도 `border-e`를 유지합니다.',
                 '드롭다운이 잘리지 않도록 바를 가로 스크롤 래퍼로 감싸지 않습니다. 좁은 폭에서는 보조 항목의 `NavigationMenuItem`에 `hidden sm:flex`처럼 숨김 클래스를 주어 폭을 확보합니다.',
                 'Next.js 경로로 이동하는 링크는 `NavigationMenuLink asChild` 안에 `Link`를 두고, 현재 구역의 링크에 `active`를 줍니다.',
-                '상위 바와 세로선을 맞출 때는 트리거와 링크에 열 폭 클래스(`md:w-rail`, `xl:w-bar-cell`)를 줍니다(`/developer-portal`).',
+                '상위 바와 세로선을 맞출 때는 트리거와 링크에 열 폭 클래스(`md:w-rail`, `xl:w-bar-cell`)를 줍니다(`/examples/developer-portal`).',
             ],
             accessibility: [
                 '루트는 `nav` 랜드마크이고 기본 접근성 이름은 `Main`입니다. 화면에 내비게이션이 여럿이면 `aria-label`로 구분되는 이름을 붙입니다.',
@@ -3042,6 +3051,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'media-studio', href: '/examples/media-studio' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '두 패널 사이의 구분선을 끌거나 방향키로 움직여 좌우 비율을 바꾸는 분할 컴포넌트입니다.',
@@ -3055,7 +3065,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '분할 핸들은 항상 `1px`(`w-px`) 단일 두께를 씁니다. `2px` · `4px` 같은 굵은 핸들로 바꾸지 않습니다.',
                 '`lg` 미만에서는 구분선이 사라지고 패널이 위아래로 쌓이므로, 왼쪽 패널에 `border-b border-border lg:border-b-0`처럼 쌓였을 때만 아래 선이 생기게 해 이중 보더를 피합니다.',
                 '분할 패널 안에 자체 스크롤(`MessageScroller`, `ScrollArea`)이 있는 워크벤치 화면에서는 데스크톱에서 외곽 높이를 `lg:h-[calc(100dvh-var(--sp-dim-header-height))] lg:overflow-hidden`으로 묶어 화면 전체 스크롤이 이중으로 생기지 않게 합니다.',
-                '`className`에 `min-h-0 flex-1`을 주어 부모 높이를 채우게 하는 구성이 `/ai-workbench` 화면의 사용 방식입니다.',
+                '`className`에 `min-h-0 flex-1`을 주어 부모 높이를 채우게 하는 구성이 `/examples/ai-workbench` 화면의 사용 방식입니다.',
             ],
             accessibility: [
                 '구분선은 `role="separator"`, `aria-orientation="vertical"`, `aria-label="패널 크기 조절"`을 가지며 `tabIndex={0}`이라 `Tab`으로 포커스할 수 있습니다.',
@@ -3134,6 +3144,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'media-studio', href: '/examples/media-studio' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '네이티브 스크롤을 유지하면서 `1px` 직각 스크롤바로 바꿔 그리는 스크롤 영역 컴포넌트입니다.',
@@ -3219,6 +3230,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '영역 사이에 `1px` 선 하나를 긋는 가로 · 세로 구분선입니다.',
@@ -3279,7 +3291,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`aspect-ratio: 16 / 9`',
-        usage: { examples: [{ id: 'media-studio', href: '/examples/media-studio' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'media-studio', href: '/examples/media-studio' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '너비를 따라 높이가 정해지는 고정 가로세로 비율 상자입니다.',
             description: [
@@ -3290,7 +3302,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             usageNotes: [
                 '`className`은 비율 상자 안쪽 요소에 붙으므로 배경, 정렬(`grid place-items-center`), 테두리를 여기에 줍니다. 크기는 `ratio`와 부모 너비가 정하므로 높이를 따로 주지 않습니다.',
                 '`Card` 상단에 풀블리드 미디어를 둘 때는 `AspectRatio`에 `border-b border-border`를 주고 아래 영역에는 위쪽 선을 주지 않아 이중 선을 피합니다.',
-                '미디어 편집 화면(`/media-studio`)처럼 미리보기 칸을 `ratio={16 / 9}`로 고정하고 안쪽 내용을 가운데 정렬해 씁니다.',
+                '미디어 편집 화면(`/examples/media-studio`)처럼 미리보기 칸을 `ratio={16 / 9}`로 고정하고 안쪽 내용을 가운데 정렬해 씁니다.',
             ],
             accessibility: [],
         },
@@ -3352,13 +3364,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [{ exportName: 'DirectionProvider', prop: 'dir', values: ['ltr', 'rtl'], defaultValue: null, source: 'union', cvaName: null }],
         cssEquivalent: "`<div dir='ltr | rtl'>`",
-        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '하위 트리의 글자 방향을 `ltr` 또는 `rtl`로 정하고 Radix 컴포넌트에도 같은 방향을 알리는 공급자입니다.',
             description: [
                 '`DirectionProvider`는 Radix `Direction.Provider`와 `dir` 속성이 있는 `div`를 함께 렌더링합니다. `dir`을 하나만 받으므로 HTML 방향 속성과 Radix 내부의 방향 컨텍스트가 항상 같은 값을 갖습니다.',
                 '내부 `div`(`data-slot="direction"`)가 `dir`을 실제 DOM에 적용해 글자 흐름과 `flex` 행의 순서가 뒤집히고, Radix 프리미티브(예: `Tabs`)는 컨텍스트에서 방향을 읽어 씁니다.',
-                '`Tabs` · `ButtonGroup` · `InputGroup`의 셀 구분선은 방향을 따라 줄 끝 쪽에 놓이므로, `rtl`에서도 묶음 외곽선과 겹쳐 두 줄이 되지 않습니다.',
+                '`Tabs` · `ToggleGroup` · `ButtonGroup` · `InputGroup`의 셀 구분선은 방향을 따라 줄 끝 쪽에 놓이므로, `rtl`에서도 묶음 외곽선과 겹쳐 두 줄이 되지 않습니다.',
                 '`ai-workbench` 화면은 `direction` 상태를 두고 툴바에서 `ltr`과 `rtl`을 바꿔 가며 화면 전체를 이 공급자로 감쌉니다. `use client` 컴포넌트입니다.',
             ],
             usageNotes: [
@@ -3372,7 +3384,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         demo: {
             fileName: 'direction-demo.tsx',
-            source: "import type { FC } from 'react'\nimport { Avatar, AvatarFallback } from '@sharpning/shadcn/components/avatar'\nimport { Badge } from '@sharpning/shadcn/components/badge'\nimport { DirectionProvider } from '@sharpning/shadcn/components/direction'\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from '@sharpning/shadcn/components/tabs'\n\nconst DIRECTIONS = [\n    { dir: 'ltr', label: 'ltr · 왼쪽에서 오른쪽' },\n    { dir: 'rtl', label: 'rtl · 오른쪽에서 왼쪽' },\n] as const\n\nconst MEMBERS = [\n    { initials: 'KS', name: '김서연', role: 'OWNER', variant: 'signal' },\n    { initials: 'PJ', name: '박지훈', role: 'DEPLOY', variant: 'secondary' },\n] as const\n\nexport const DirectionDemo: FC = () => (\n    <div className='grid max-w-4xl gap-4 lg:grid-cols-2'>\n        {DIRECTIONS.map((direction) => (\n            <section key={direction.dir} className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>{direction.label}</p>\n                <DirectionProvider dir={direction.dir}>\n                    <Tabs defaultValue='members' className='border border-border bg-card'>\n                        <TabsList variant='fitted'>\n                            <TabsTrigger value='members'>구성원</TabsTrigger>\n                            <TabsTrigger value='deployments'>배포</TabsTrigger>\n                            <TabsTrigger value='settings'>설정</TabsTrigger>\n                        </TabsList>\n                        <TabsContent value='members'>\n                            {MEMBERS.map((member) => (\n                                <div key={member.initials} className='flex h-12 items-center gap-3 border-b border-border px-3 last:border-b-0'>\n                                    <Avatar>\n                                        <AvatarFallback>{member.initials}</AvatarFallback>\n                                    </Avatar>\n                                    <span className='min-w-0 flex-1 truncate text-xs'>{member.name}</span>\n                                    <Badge variant={member.variant}>{member.role}</Badge>\n                                </div>\n                            ))}\n                        </TabsContent>\n                        <TabsContent value='deployments' className='p-3 text-xs text-muted-foreground'>\n                            최근 배포 기록을 표시합니다.\n                        </TabsContent>\n                        <TabsContent value='settings' className='p-3 text-xs text-muted-foreground'>\n                            워크스페이스 이름과 기본 언어를 설정합니다.\n                        </TabsContent>\n                    </Tabs>\n                </DirectionProvider>\n            </section>\n        ))}\n    </div>\n)\n",
+            source: "import type { FC } from 'react'\nimport { Avatar, AvatarFallback } from '@sharpning/shadcn/components/avatar'\nimport { Badge } from '@sharpning/shadcn/components/badge'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { ButtonGroup } from '@sharpning/shadcn/components/button-group'\nimport { DirectionProvider } from '@sharpning/shadcn/components/direction'\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from '@sharpning/shadcn/components/tabs'\nimport { ToggleGroup, ToggleGroupItem } from '@sharpning/shadcn/components/toggle-group'\n\nconst DIRECTIONS = [\n    { dir: 'ltr', label: 'ltr · 왼쪽에서 오른쪽' },\n    { dir: 'rtl', label: 'rtl · 오른쪽에서 왼쪽' },\n] as const\n\nconst MEMBERS = [\n    { initials: 'KS', name: '김서연', role: 'OWNER', variant: 'signal' },\n    { initials: 'PJ', name: '박지훈', role: 'DEPLOY', variant: 'secondary' },\n] as const\n\nconst RANGES = ['1H', '24H', '7D'] as const\n\nconst DEFAULT_RANGE = '24H'\n\nconst MEMBER_ACTIONS = ['초대', '권한', '내보내기'] as const\n\nexport const DirectionDemo: FC = () => (\n    <div className='grid max-w-4xl gap-4 lg:grid-cols-2'>\n        {DIRECTIONS.map((direction) => (\n            <section key={direction.dir} className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>{direction.label}</p>\n                <DirectionProvider dir={direction.dir}>\n                    <div className='flex flex-col gap-2'>\n                        <Tabs defaultValue='members' className='border border-border bg-card'>\n                            <TabsList variant='fitted'>\n                                <TabsTrigger value='members'>구성원</TabsTrigger>\n                                <TabsTrigger value='deployments'>배포</TabsTrigger>\n                                <TabsTrigger value='settings'>설정</TabsTrigger>\n                            </TabsList>\n                            <TabsContent value='members'>\n                                {MEMBERS.map((member) => (\n                                    <div key={member.initials} className='flex h-12 items-center gap-3 border-b border-border px-3 last:border-b-0'>\n                                        <Avatar>\n                                            <AvatarFallback>{member.initials}</AvatarFallback>\n                                        </Avatar>\n                                        <span className='min-w-0 flex-1 truncate text-xs'>{member.name}</span>\n                                        <Badge variant={member.variant}>{member.role}</Badge>\n                                    </div>\n                                ))}\n                            </TabsContent>\n                            <TabsContent value='deployments' className='p-3 text-xs text-muted-foreground'>\n                                최근 배포 기록을 표시합니다.\n                            </TabsContent>\n                            <TabsContent value='settings' className='p-3 text-xs text-muted-foreground'>\n                                워크스페이스 이름과 기본 언어를 설정합니다.\n                            </TabsContent>\n                        </Tabs>\n                        <div className='flex flex-wrap items-center gap-2'>\n                            <ToggleGroup type='single' defaultValue={DEFAULT_RANGE} aria-label={`집계 구간 · ${direction.dir}`}>\n                                {RANGES.map((range) => (\n                                    <ToggleGroupItem key={range} value={range}>\n                                        {range}\n                                    </ToggleGroupItem>\n                                ))}\n                            </ToggleGroup>\n                            <ButtonGroup aria-label={`구성원 동작 · ${direction.dir}`}>\n                                {MEMBER_ACTIONS.map((action) => (\n                                    <Button key={action} variant='outline'>\n                                        {action}\n                                    </Button>\n                                ))}\n                            </ButtonGroup>\n                        </div>\n                    </div>\n                </DirectionProvider>\n            </section>\n        ))}\n    </div>\n)\n",
             isClient: false,
         },
         history: [
@@ -3470,6 +3482,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'developer-portal', href: '/examples/developer-portal' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '관련 내용을 테두리 있는 한 덩어리로 묶는 카드 컨테이너로, 머리글 · 본문 · 푸터 영역을 합성해 씁니다.',
@@ -3483,7 +3496,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             usageNotes: [
                 '외곽 `Card`에는 바깥 패딩을 주지 않고(`p-0`) 내부 영역마다 패딩을 줍니다. 그래야 `CardHeader` · `CardFooter`의 가로 구분선이 좌우 끝까지 닿습니다.',
                 '목록이나 표를 카드 본문에 풀블리드로 넣을 때는 `CardContent`에 `className="p-0"`을 주고 행마다 `border-b border-border last:border-b-0`을 둡니다.',
-                '높이가 고정된 바 머리글 · 푸터가 필요하면 `h-10`(머리글) · `h-9`(푸터)에 `items-stretch py-0 pr-0 pl-3`을 주고 오른쪽 셀은 `Button`의 `bar` 계열 크기와 `border-l border-border`로 둡니다.',
+                '높이가 고정된 바 머리글 · 푸터가 필요하면 `h-10`(머리글) · `h-9`(푸터)에 `items-stretch py-0 ps-3 pe-0`을 주고 줄 끝 쪽 셀은 `Button`의 `bar` 계열 크기와 `border-s border-border`로 둡니다.',
                 '카드를 격자로 놓을 때는 부모에 `grid gap-px border border-border bg-border`를 주고 자식 `Card`에 `className="border-0"`을 주어 이웃 카드끼리 선이 겹치지 않게 합니다.',
                 '숫자는 `tabular-nums`로 표시하고 값이 `0`이면 `text-muted-foreground`로 낮춥니다.',
             ],
@@ -3494,7 +3507,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         demo: {
             fileName: 'card-demo.tsx',
-            source: "import type { FC } from 'react'\nimport { Ellipsis } from 'lucide-react'\nimport { Avatar, AvatarFallback } from '@sharpning/shadcn/components/avatar'\nimport { Badge } from '@sharpning/shadcn/components/badge'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@sharpning/shadcn/components/card'\n\nconst MEMBERS = [\n    { initials: 'KS', name: '김서연', email: 'seoyeon@sharpning.dev', role: 'OWNER', variant: 'signal' },\n    { initials: 'PJ', name: '박지훈', email: 'jihun@sharpning.dev', role: 'DEPLOY', variant: 'secondary' },\n] as const\n\nconst STATS = [\n    { label: '이번 주 배포', value: 12 },\n    { label: '실패한 배포', value: 0 },\n    { label: '평균 빌드(초)', value: 57 },\n    { label: '활성 구성원', value: 8 },\n] as const\n\nexport const CardDemo: FC = () => (\n    <div className='flex flex-col gap-5'>\n        <div className='grid max-w-4xl gap-4 lg:grid-cols-2'>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>기본 구성 · Header · Content · Footer</p>\n                <Card className='flex-1'>\n                    <CardHeader>\n                        <CardTitle>프로덕션 배포</CardTitle>\n                        <CardDescription>main 브랜치의 최신 커밋을 프로덕션에 배포합니다.</CardDescription>\n                    </CardHeader>\n                    <CardContent className='flex-1 text-xs text-muted-foreground'>\n                        변경된 파일 <span className='text-foreground tabular-nums'>12</span>개 · 예상 소요 시간{' '}\n                        <span className='text-foreground tabular-nums'>57</span>초\n                    </CardContent>\n                    <CardFooter className='justify-end'>\n                        <Button variant='ghost' size='sm'>\n                            취소\n                        </Button>\n                        <Button size='sm'>배포</Button>\n                    </CardFooter>\n                </Card>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>바 헤더 · CardAction · 목록 · 바 푸터</p>\n                <Card className='flex-1'>\n                    <CardHeader className='h-10 flex-row items-stretch gap-2 py-0 pr-0 pl-3'>\n                        <div className='flex min-w-0 items-center gap-2'>\n                            <CardTitle>활성 구성원</CardTitle>\n                            <span className='font-mono text-2xs leading-none text-muted-foreground tabular-nums'>({MEMBERS.length})</span>\n                        </div>\n                        <CardAction className='items-stretch gap-0'>\n                            <Button variant='ghost' size='bar-icon' className='border-l border-border' aria-label='구성원 메뉴'>\n                                <Ellipsis />\n                            </Button>\n                        </CardAction>\n                    </CardHeader>\n                    <CardContent className='p-0'>\n                        {MEMBERS.map((member) => (\n                            <div key={member.email} className='flex h-12 items-center gap-3 border-b border-border px-3 last:border-b-0'>\n                                <Avatar>\n                                    <AvatarFallback>{member.initials}</AvatarFallback>\n                                </Avatar>\n                                <div className='flex min-w-0 flex-1 flex-col gap-0.5'>\n                                    <span className='truncate text-xs leading-4'>{member.name}</span>\n                                    <span className='truncate text-2xs leading-4 text-muted-foreground'>{member.email}</span>\n                                </div>\n                                <Badge variant={member.variant}>{member.role}</Badge>\n                            </div>\n                        ))}\n                    </CardContent>\n                    <CardFooter className='h-9 items-stretch justify-between py-0 pr-0 pl-3'>\n                        <span className='flex min-w-0 items-center truncate text-2xs leading-none text-muted-foreground'>\n                            권한은 실시간으로 동기화됩니다.\n                        </span>\n                        <Button variant='ghost' size='bar-sm' className='border-l border-border'>\n                            초대\n                        </Button>\n                    </CardFooter>\n                </Card>\n            </section>\n        </div>\n        <section className='flex min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>격자 · 부모 gap-px bg-border + 자식 border-0</p>\n            <div className='grid max-w-4xl grid-cols-2 gap-px border border-border bg-border lg:grid-cols-4'>\n                {STATS.map((stat) => (\n                    <Card key={stat.label} className='border-0'>\n                        <CardContent className='flex flex-col gap-1'>\n                            <span className='text-2xs text-muted-foreground'>{stat.label}</span>\n                            <span\n                                className={\n                                    stat.value === 0\n                                        ? 'text-lg font-semibold text-muted-foreground tabular-nums'\n                                        : 'text-lg font-semibold tabular-nums'\n                                }>\n                                {stat.value}\n                            </span>\n                        </CardContent>\n                    </Card>\n                ))}\n            </div>\n        </section>\n    </div>\n)\n",
+            source: "import type { FC } from 'react'\nimport { Ellipsis } from 'lucide-react'\nimport { Avatar, AvatarFallback } from '@sharpning/shadcn/components/avatar'\nimport { Badge } from '@sharpning/shadcn/components/badge'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@sharpning/shadcn/components/card'\n\nconst MEMBERS = [\n    { initials: 'KS', name: '김서연', email: 'seoyeon@sharpning.dev', role: 'OWNER', variant: 'signal' },\n    { initials: 'PJ', name: '박지훈', email: 'jihun@sharpning.dev', role: 'DEPLOY', variant: 'secondary' },\n] as const\n\nconst STATS = [\n    { label: '이번 주 배포', value: 12 },\n    { label: '실패한 배포', value: 0 },\n    { label: '평균 빌드(초)', value: 57 },\n    { label: '활성 구성원', value: 8 },\n] as const\n\nexport const CardDemo: FC = () => (\n    <div className='flex flex-col gap-5'>\n        <div className='grid max-w-4xl gap-4 lg:grid-cols-2'>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>기본 구성 · Header · Content · Footer</p>\n                <Card className='flex-1'>\n                    <CardHeader>\n                        <CardTitle>프로덕션 배포</CardTitle>\n                        <CardDescription>main 브랜치의 최신 커밋을 프로덕션에 배포합니다.</CardDescription>\n                    </CardHeader>\n                    <CardContent className='flex-1 text-xs text-muted-foreground'>\n                        변경된 파일 <span className='text-foreground tabular-nums'>12</span>개 · 예상 소요 시간{' '}\n                        <span className='text-foreground tabular-nums'>57</span>초\n                    </CardContent>\n                    <CardFooter className='justify-end'>\n                        <Button variant='ghost' size='sm'>\n                            취소\n                        </Button>\n                        <Button size='sm'>배포</Button>\n                    </CardFooter>\n                </Card>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>바 헤더 · CardAction · 목록 · 바 푸터</p>\n                <Card className='flex-1'>\n                    <CardHeader className='h-10 flex-row items-stretch gap-2 py-0 ps-3 pe-0'>\n                        <div className='flex min-w-0 items-center gap-2'>\n                            <CardTitle>활성 구성원</CardTitle>\n                            <span className='font-mono text-2xs leading-none text-muted-foreground tabular-nums'>({MEMBERS.length})</span>\n                        </div>\n                        <CardAction className='items-stretch gap-0'>\n                            <Button variant='ghost' size='bar-icon' className='border-s border-border' aria-label='구성원 메뉴'>\n                                <Ellipsis />\n                            </Button>\n                        </CardAction>\n                    </CardHeader>\n                    <CardContent className='p-0'>\n                        {MEMBERS.map((member) => (\n                            <div key={member.email} className='flex h-12 items-center gap-3 border-b border-border px-3 last:border-b-0'>\n                                <Avatar>\n                                    <AvatarFallback>{member.initials}</AvatarFallback>\n                                </Avatar>\n                                <div className='flex min-w-0 flex-1 flex-col gap-0.5'>\n                                    <span className='truncate text-xs leading-4'>{member.name}</span>\n                                    <span className='truncate text-2xs leading-4 text-muted-foreground'>{member.email}</span>\n                                </div>\n                                <Badge variant={member.variant}>{member.role}</Badge>\n                            </div>\n                        ))}\n                    </CardContent>\n                    <CardFooter className='h-9 items-stretch justify-between py-0 ps-3 pe-0'>\n                        <span className='flex min-w-0 items-center truncate text-2xs leading-none text-muted-foreground'>\n                            권한은 실시간으로 동기화됩니다.\n                        </span>\n                        <Button variant='ghost' size='bar-sm' className='border-s border-border'>\n                            초대\n                        </Button>\n                    </CardFooter>\n                </Card>\n            </section>\n        </div>\n        <section className='flex min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>격자 · 부모 gap-px bg-border + 자식 border-0</p>\n            <div className='grid max-w-4xl grid-cols-2 gap-px border border-border bg-border lg:grid-cols-4'>\n                {STATS.map((stat) => (\n                    <Card key={stat.label} className='border-0'>\n                        <CardContent className='flex flex-col gap-1'>\n                            <span className='text-2xs text-muted-foreground'>{stat.label}</span>\n                            <span\n                                className={\n                                    stat.value === 0\n                                        ? 'text-lg font-semibold text-muted-foreground tabular-nums'\n                                        : 'text-lg font-semibold tabular-nums'\n                                }>\n                                {stat.value}\n                            </span>\n                        </CardContent>\n                    </Card>\n                ))}\n            </div>\n        </section>\n    </div>\n)\n",
             isClient: false,
         },
         history: [
@@ -3559,6 +3572,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '상태나 개수를 짧게 알리는 `20px` 높이의 인라인 라벨로, 7가지 변형을 제공합니다.',
@@ -3642,6 +3656,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '사용자나 프로젝트를 이미지 또는 이니셜로 나타내는 사각 아바타입니다.',
@@ -3737,7 +3752,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-row-list` + `.sp-row`',
-        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '제목과 설명 한 줄, 앞뒤 슬롯을 가진 목록 행으로, 멤버 · 이벤트 · 설정 항목을 세로로 쌓아 보여 줍니다.',
             description: [
@@ -3801,6 +3816,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'media-studio', href: '/examples/media-studio' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '단축키와 키 이름을 작은 키캡 모양으로 표기하는 인라인 컴포넌트입니다.',
@@ -3920,6 +3936,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '네이티브 표 요소를 같은 시각 언어로 감싼 구조 표로, 정적인 데이터를 행과 열로 보여 줍니다.',
@@ -4024,7 +4041,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-table-wrap` + `.sp-table`',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '열 정의와 행 배열만 넘기면 열 머리글 정렬과 빈 상태까지 처리해 주는 클라이언트 데이터 표입니다.',
             description: [
@@ -4128,7 +4145,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-progress` + `.sp-tabular`',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '라벨별 값을 가로 막대로 비교해 보여 주는 의존성 없는 막대 차트입니다.',
             description: [
@@ -4214,7 +4231,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: "`.sp-card` + `.sp-btn[data-size='icon-sm']`",
-        usage: { examples: [{ id: 'media-studio', href: '/examples/media-studio' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'media-studio', href: '/examples/media-studio' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '여러 프레임 중 하나만 보여 주고 이전 · 다음 버튼과 좌우 방향키로 넘기는 캐러셀입니다.',
             description: [
@@ -4363,6 +4380,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '언어 라벨과 파일 이름 헤더, 줄 번호, 가벼운 구문 강조, 복사 버튼을 갖춘 코드 표시 블록입니다.',
@@ -4472,7 +4490,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: '`.sp-micro-label`, `.sp-eyebrow`, `.sp-tabular`',
-        usage: { examples: [{ id: 'developer-portal', href: '/examples/developer-portal' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'developer-portal', href: '/examples/developer-portal' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '제목 · 본문 · 수치 · 레이블 · 인라인 코드 12가지 글자 스타일을 한 컴포넌트로 제공하고 변형에 맞는 시맨틱 태그를 고릅니다.',
             description: [
@@ -4590,6 +4608,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'developer-portal', href: '/examples/developer-portal' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '왼쪽 `4px` 의미 색 막대로 상태를 구분하는, 그림자 없는 인라인 알림 상자입니다.',
@@ -4727,6 +4746,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '되돌릴 수 없는 작업 직전에 취소와 실행 중 하나를 고르게 하는 모달 확인 대화상자입니다.',
@@ -4741,7 +4761,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '푸터에는 `AlertDialogCancel`을 먼저, `AlertDialogAction`을 나중에 씁니다. `640px` 미만에서는 세로로 쌓여 실행 버튼이 위에 오고, 그 이상에서는 오른쪽 정렬로 취소가 왼쪽, 실행이 오른쪽에 놓입니다.',
                 '이름 입력 같은 추가 확인이 필요하면 `open` · `onOpenChange`로 열림 상태를 제어해 닫힐 때 입력을 비우고, 조건이 맞을 때까지 `AlertDialogAction`에 `disabled`를 줍니다.',
                 '실행 결과로 트리거가 사라지거나 비활성이 되면(삭제 뒤 복구 버튼으로 바뀌는 경우) 닫힐 때 돌아갈 곳이 없어 포커스가 `body`로 떨어집니다. `AlertDialogContent`의 `onCloseAutoFocus`에서 `preventDefault`를 호출하고 대신 나타난 버튼에 포커스를 줍니다. 반대로 그 버튼이 트리거를 되살릴 때는 `flushSync`로 상태를 반영한 뒤 트리거에 포커스를 줍니다.',
-                '바 안에서 여는 트리거는 `AlertDialogTrigger asChild`로 `Button size="bar"`를 감싸고, 이웃 셀과의 구분선은 한쪽(`border-l`)에만 둡니다.',
+                '바 안에서 여는 트리거는 `AlertDialogTrigger asChild`로 `Button size="bar"`를 감싸고, 이웃 셀과의 구분선은 한쪽(`border-s`)에만 둡니다.',
             ],
             accessibility: [
                 '표면은 `role="alertdialog"`이고, 열리면 포커스가 실행 버튼이 아니라 `AlertDialogCancel`로 갑니다.',
@@ -4752,7 +4772,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         demo: {
             fileName: 'alert-dialog-demo.client.tsx',
-            source: "'use client'\n\nimport { useRef, useState, type FC } from 'react'\nimport { flushSync } from 'react-dom'\nimport { GitBranch, RotateCcw, Trash2 } from 'lucide-react'\nimport {\n    AlertDialog,\n    AlertDialogAction,\n    AlertDialogCancel,\n    AlertDialogContent,\n    AlertDialogDescription,\n    AlertDialogFooter,\n    AlertDialogHeader,\n    AlertDialogTitle,\n    AlertDialogTrigger,\n} from '@sharpning/shadcn/components/alert-dialog'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { Field, FieldDescription, FieldLabel } from '@sharpning/shadcn/components/field'\nimport { Input } from '@sharpning/shadcn/components/input'\n\nconst BRANCH_NAME = 'preview/billing-v2'\n\nconst WORKSPACE_NAME = 'sharpning-console'\n\nexport const AlertDialogDemo: FC = () => {\n    const deleteBranchButtonRef = useRef<HTMLButtonElement>(null)\n    const restoreBranchButtonRef = useRef<HTMLButtonElement>(null)\n    const deleteWorkspaceButtonRef = useRef<HTMLButtonElement>(null)\n    const cancelScheduleButtonRef = useRef<HTMLButtonElement>(null)\n    const [isBranchDeleted, setIsBranchDeleted] = useState(false)\n    const [isWorkspaceDialogOpen, setIsWorkspaceDialogOpen] = useState(false)\n    const [confirmText, setConfirmText] = useState('')\n    const [isWorkspaceScheduledForDeletion, setIsWorkspaceScheduledForDeletion] = useState(false)\n\n    const handleWorkspaceDialogOpenChange = (isOpen: boolean) => {\n        setIsWorkspaceDialogOpen(isOpen)\n        setConfirmText('')\n    }\n\n    const focusReplacement = (event: Event, replacement: HTMLButtonElement | null) => {\n        if (!replacement) {\n            return\n        }\n\n        event.preventDefault()\n        replacement.focus()\n    }\n\n    const handleBranchRestore = () => {\n        flushSync(() => setIsBranchDeleted(false))\n        deleteBranchButtonRef.current?.focus()\n    }\n\n    const handleScheduleCancel = () => {\n        flushSync(() => setIsWorkspaceScheduledForDeletion(false))\n        deleteWorkspaceButtonRef.current?.focus()\n    }\n\n    return (\n        <div className='flex max-w-2xl flex-col gap-5'>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>기본 · 취소와 파괴적 실행 · 실행 뒤 포커스 이동</p>\n                <div className='flex min-w-0 items-center gap-3'>\n                    {isBranchDeleted ? (\n                        <Button ref={restoreBranchButtonRef} variant='outline' onClick={handleBranchRestore}>\n                            <RotateCcw />\n                            브랜치 복구\n                        </Button>\n                    ) : (\n                        <AlertDialog>\n                            <AlertDialogTrigger asChild>\n                                <Button ref={deleteBranchButtonRef} variant='destructive'>\n                                    <Trash2 />\n                                    브랜치 삭제\n                                </Button>\n                            </AlertDialogTrigger>\n                            <AlertDialogContent onCloseAutoFocus={(event) => focusReplacement(event, restoreBranchButtonRef.current)}>\n                                <AlertDialogHeader>\n                                    <AlertDialogTitle>브랜치를 삭제하시겠습니까?</AlertDialogTitle>\n                                    <AlertDialogDescription>\n                                        {BRANCH_NAME} 브랜치와 연결된 프리뷰 배포 4건이 함께 삭제되며 되돌릴 수 없습니다.\n                                    </AlertDialogDescription>\n                                </AlertDialogHeader>\n                                <AlertDialogFooter>\n                                    <AlertDialogCancel>취소</AlertDialogCancel>\n                                    <AlertDialogAction onClick={() => setIsBranchDeleted(true)}>삭제</AlertDialogAction>\n                                </AlertDialogFooter>\n                            </AlertDialogContent>\n                        </AlertDialog>\n                    )}\n                    <p className='inline-flex min-w-0 items-center gap-1.5 text-xs leading-none text-muted-foreground [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0'>\n                        <GitBranch />\n                        <span className='min-w-0 truncate font-mono leading-normal text-foreground'>{BRANCH_NAME}</span>\n                        <span className='shrink-0'>{isBranchDeleted ? '삭제됨' : '활성'}</span>\n                    </p>\n                </div>\n            </section>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>바 트리거 · 이름을 입력해야 실행 가능</p>\n                <div className='flex h-10 items-stretch border border-border bg-card'>\n                    <span className='flex min-w-0 flex-1 items-center truncate px-3 font-mono text-xs text-foreground'>{WORKSPACE_NAME}</span>\n                    {isWorkspaceScheduledForDeletion ? (\n                        <Button\n                            ref={cancelScheduleButtonRef}\n                            variant='ghost'\n                            size='bar'\n                            className='border-l border-border'\n                            onClick={handleScheduleCancel}>\n                            삭제 예약 취소\n                        </Button>\n                    ) : (\n                        <AlertDialog open={isWorkspaceDialogOpen} onOpenChange={handleWorkspaceDialogOpenChange}>\n                            <AlertDialogTrigger asChild>\n                                <Button ref={deleteWorkspaceButtonRef} variant='destructive' size='bar' className='border-l border-border'>\n                                    워크스페이스 삭제\n                                </Button>\n                            </AlertDialogTrigger>\n                            <AlertDialogContent onCloseAutoFocus={(event) => focusReplacement(event, cancelScheduleButtonRef.current)}>\n                                <AlertDialogHeader>\n                                    <AlertDialogTitle>워크스페이스를 삭제하시겠습니까?</AlertDialogTitle>\n                                    <AlertDialogDescription>모든 배포 기록과 API 토큰이 7일 뒤 영구적으로 폐기됩니다.</AlertDialogDescription>\n                                </AlertDialogHeader>\n                                <div className='p-4'>\n                                    <Field>\n                                        <FieldLabel htmlFor='alert-dialog-demo-confirm'>워크스페이스 이름</FieldLabel>\n                                        <Input\n                                            id='alert-dialog-demo-confirm'\n                                            value={confirmText}\n                                            onChange={(event) => setConfirmText(event.target.value)}\n                                            placeholder={WORKSPACE_NAME}\n                                            autoComplete='off'\n                                        />\n                                        <FieldDescription>확인을 위해 {WORKSPACE_NAME} 을 그대로 입력하세요.</FieldDescription>\n                                    </Field>\n                                </div>\n                                <AlertDialogFooter>\n                                    <AlertDialogCancel>취소</AlertDialogCancel>\n                                    <AlertDialogAction\n                                        disabled={confirmText !== WORKSPACE_NAME}\n                                        onClick={() => setIsWorkspaceScheduledForDeletion(true)}>\n                                        삭제 예약\n                                    </AlertDialogAction>\n                                </AlertDialogFooter>\n                            </AlertDialogContent>\n                        </AlertDialog>\n                    )}\n                </div>\n                <p className='text-xs text-muted-foreground'>\n                    상태 <span className='text-foreground'>{isWorkspaceScheduledForDeletion ? '7일 뒤 삭제 예약됨' : '운영 중'}</span>\n                </p>\n            </section>\n        </div>\n    )\n}\n",
+            source: "'use client'\n\nimport { useRef, useState, type FC } from 'react'\nimport { flushSync } from 'react-dom'\nimport { GitBranch, RotateCcw, Trash2 } from 'lucide-react'\nimport {\n    AlertDialog,\n    AlertDialogAction,\n    AlertDialogCancel,\n    AlertDialogContent,\n    AlertDialogDescription,\n    AlertDialogFooter,\n    AlertDialogHeader,\n    AlertDialogTitle,\n    AlertDialogTrigger,\n} from '@sharpning/shadcn/components/alert-dialog'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { Field, FieldDescription, FieldLabel } from '@sharpning/shadcn/components/field'\nimport { Input } from '@sharpning/shadcn/components/input'\n\nconst BRANCH_NAME = 'preview/billing-v2'\n\nconst WORKSPACE_NAME = 'sharpning-console'\n\nexport const AlertDialogDemo: FC = () => {\n    const deleteBranchButtonRef = useRef<HTMLButtonElement>(null)\n    const restoreBranchButtonRef = useRef<HTMLButtonElement>(null)\n    const deleteWorkspaceButtonRef = useRef<HTMLButtonElement>(null)\n    const cancelScheduleButtonRef = useRef<HTMLButtonElement>(null)\n    const [isBranchDeleted, setIsBranchDeleted] = useState(false)\n    const [isWorkspaceDialogOpen, setIsWorkspaceDialogOpen] = useState(false)\n    const [confirmText, setConfirmText] = useState('')\n    const [isWorkspaceScheduledForDeletion, setIsWorkspaceScheduledForDeletion] = useState(false)\n\n    const handleWorkspaceDialogOpenChange = (isOpen: boolean) => {\n        setIsWorkspaceDialogOpen(isOpen)\n        setConfirmText('')\n    }\n\n    const focusReplacement = (event: Event, replacement: HTMLButtonElement | null) => {\n        if (!replacement) {\n            return\n        }\n\n        event.preventDefault()\n        replacement.focus()\n    }\n\n    const handleBranchRestore = () => {\n        flushSync(() => setIsBranchDeleted(false))\n        deleteBranchButtonRef.current?.focus()\n    }\n\n    const handleScheduleCancel = () => {\n        flushSync(() => setIsWorkspaceScheduledForDeletion(false))\n        deleteWorkspaceButtonRef.current?.focus()\n    }\n\n    return (\n        <div className='flex max-w-2xl flex-col gap-5'>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>기본 · 취소와 파괴적 실행 · 실행 뒤 포커스 이동</p>\n                <div className='flex min-w-0 items-center gap-3'>\n                    {isBranchDeleted ? (\n                        <Button ref={restoreBranchButtonRef} variant='outline' onClick={handleBranchRestore}>\n                            <RotateCcw />\n                            브랜치 복구\n                        </Button>\n                    ) : (\n                        <AlertDialog>\n                            <AlertDialogTrigger asChild>\n                                <Button ref={deleteBranchButtonRef} variant='destructive'>\n                                    <Trash2 />\n                                    브랜치 삭제\n                                </Button>\n                            </AlertDialogTrigger>\n                            <AlertDialogContent onCloseAutoFocus={(event) => focusReplacement(event, restoreBranchButtonRef.current)}>\n                                <AlertDialogHeader>\n                                    <AlertDialogTitle>브랜치를 삭제하시겠습니까?</AlertDialogTitle>\n                                    <AlertDialogDescription>\n                                        {BRANCH_NAME} 브랜치와 연결된 프리뷰 배포 4건이 함께 삭제되며 되돌릴 수 없습니다.\n                                    </AlertDialogDescription>\n                                </AlertDialogHeader>\n                                <AlertDialogFooter>\n                                    <AlertDialogCancel>취소</AlertDialogCancel>\n                                    <AlertDialogAction onClick={() => setIsBranchDeleted(true)}>삭제</AlertDialogAction>\n                                </AlertDialogFooter>\n                            </AlertDialogContent>\n                        </AlertDialog>\n                    )}\n                    <p className='inline-flex min-w-0 items-center gap-1.5 text-xs leading-none text-muted-foreground [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0'>\n                        <GitBranch />\n                        <span className='min-w-0 truncate font-mono leading-normal text-foreground'>{BRANCH_NAME}</span>\n                        <span className='shrink-0'>{isBranchDeleted ? '삭제됨' : '활성'}</span>\n                    </p>\n                </div>\n            </section>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>바 트리거 · 이름을 입력해야 실행 가능</p>\n                <div className='flex h-10 items-stretch border border-border bg-card'>\n                    <span className='flex min-w-0 flex-1 items-center truncate px-3 font-mono text-xs text-foreground'>{WORKSPACE_NAME}</span>\n                    {isWorkspaceScheduledForDeletion ? (\n                        <Button\n                            ref={cancelScheduleButtonRef}\n                            variant='ghost'\n                            size='bar'\n                            className='border-s border-border'\n                            onClick={handleScheduleCancel}>\n                            삭제 예약 취소\n                        </Button>\n                    ) : (\n                        <AlertDialog open={isWorkspaceDialogOpen} onOpenChange={handleWorkspaceDialogOpenChange}>\n                            <AlertDialogTrigger asChild>\n                                <Button ref={deleteWorkspaceButtonRef} variant='destructive' size='bar' className='border-s border-border'>\n                                    워크스페이스 삭제\n                                </Button>\n                            </AlertDialogTrigger>\n                            <AlertDialogContent onCloseAutoFocus={(event) => focusReplacement(event, cancelScheduleButtonRef.current)}>\n                                <AlertDialogHeader>\n                                    <AlertDialogTitle>워크스페이스를 삭제하시겠습니까?</AlertDialogTitle>\n                                    <AlertDialogDescription>모든 배포 기록과 API 토큰이 7일 뒤 영구적으로 폐기됩니다.</AlertDialogDescription>\n                                </AlertDialogHeader>\n                                <div className='p-4'>\n                                    <Field>\n                                        <FieldLabel htmlFor='alert-dialog-demo-confirm'>워크스페이스 이름</FieldLabel>\n                                        <Input\n                                            id='alert-dialog-demo-confirm'\n                                            value={confirmText}\n                                            onChange={(event) => setConfirmText(event.target.value)}\n                                            placeholder={WORKSPACE_NAME}\n                                            autoComplete='off'\n                                        />\n                                        <FieldDescription>확인을 위해 {WORKSPACE_NAME} 을 그대로 입력하세요.</FieldDescription>\n                                    </Field>\n                                </div>\n                                <AlertDialogFooter>\n                                    <AlertDialogCancel>취소</AlertDialogCancel>\n                                    <AlertDialogAction\n                                        disabled={confirmText !== WORKSPACE_NAME}\n                                        onClick={() => setIsWorkspaceScheduledForDeletion(true)}>\n                                        삭제 예약\n                                    </AlertDialogAction>\n                                </AlertDialogFooter>\n                            </AlertDialogContent>\n                        </AlertDialog>\n                    )}\n                </div>\n                <p className='text-xs text-muted-foreground'>\n                    상태 <span className='text-foreground'>{isWorkspaceScheduledForDeletion ? '7일 뒤 삭제 예약됨' : '운영 중'}</span>\n                </p>\n            </section>\n        </div>\n    )\n}\n",
             isClient: true,
         },
         history: [
@@ -4895,6 +4915,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '현재 화면 위에 모달 표면을 띄워 입력이나 확인을 받는 대화상자입니다.',
@@ -5074,7 +5095,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-overlay` (하단 고정)',
-        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '화면 아래에서 올라오고 위쪽 손잡이를 끌어내려 닫을 수 있는 모달 하단 패널입니다.',
             description: [
@@ -5268,7 +5289,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: '`.sp-overlay` (좌/우 고정)',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '화면 네 가장자리 중 한쪽에서 밀려 나오는 모달 보조 패널입니다.',
             description: [
@@ -5428,6 +5449,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '트리거 옆에 떠서 짧은 정보나 작은 폼을 보여 주는 비모달 표면입니다.',
@@ -5559,6 +5581,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'media-studio', href: '/examples/media-studio' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '링크나 이름에 포인터를 올리거나 포커스하면 그 대상의 미리보기를 띄우는 표면입니다.',
@@ -5754,7 +5777,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-overlay`',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: true },
+        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: true, globalPlacements: ['header'] },
         content: {
             summary: '버튼으로 여는 동작 · 선택 메뉴로, 일반 항목 · 체크 항목 · 라디오 항목 · 라벨 · 구분선 · 단축키 표시를 지원합니다.',
             description: [
@@ -5900,6 +5923,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'media-studio', href: '/examples/media-studio' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '영역을 우클릭하거나 길게 누른 자리에 여는 동작 메뉴입니다.',
@@ -6033,6 +6057,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '포인터를 올리거나 포커스한 요소 옆에 짧은 이름이나 설명을 한 줄로 띄우는 말풍선입니다.',
@@ -6170,7 +6195,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: '`.sp-toast[data-variant]`',
-        usage: { examples: [], isUsedGlobally: true },
+        usage: { examples: [], isUsedGlobally: true, globalPlacements: ['providers'] },
         content: {
             summary: '작업 결과를 화면 모서리에 잠시 띄워 알리는 토스트로, `sonner`의 `Toaster`를 Sharpning 스타일로 감싼 컴포넌트입니다.',
             description: [
@@ -6313,12 +6338,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '목록이나 검색 결과가 비었을 때 이유를 알리고 다음 동작을 안내하는 빈 상태 표면입니다.',
             description: [
                 '`Empty`는 가운데 정렬된 세로 스택에 아이콘 · 제목 · 설명 · 동작을 차례로 놓는 Server Component입니다. 배경은 `bg-card`, 안쪽 패딩은 `p-6`, 최소 높이는 `min-h-44`이며 테두리와 그림자는 없습니다.',
-                '`title`은 필수이고 `text-sm` `600` 굵기로 그려집니다. `description`은 `text-xs` 보조 문구로 최대 폭 `max-w-xs`에서 줄바꿈되며, `@sharpning/css/reset`의 전역 어절 단위 줄바꿈(`word-break: keep-all`)으로 한글 단어 중간에서 끊기지 않습니다. `icon`은 `size-14` 칸 안에 `muted` 색으로 놓이고, `action`은 설명 아래 `mt-1` 간격으로 놓입니다. 넘기지 않은 부분은 그리지 않습니다.',
+                '`title`은 필수이고 `text-sm` `600` 굵기로 그려집니다. `description`은 `text-xs` 보조 문구로 최대 폭 `max-w-xs`에서 줄바꿈되며, `@sharpning/css/reset`이 한국어 `lang` 요소에 주는 어절 단위 줄바꿈(`word-break: keep-all`)으로 한글 단어 중간에서 끊기지 않습니다. `icon`은 `size-14` 칸 안에 `muted` 색으로 놓이고, `action`은 설명 아래 `mt-1` 간격으로 놓입니다. 넘기지 않은 부분은 그리지 않습니다.',
                 '`hasReticle`을 켜면 아이콘 칸이 `size-20`으로 커지고 `signal` 색의 4코너 프레임(`sp-reticle`)이 둘러집니다. 프레임은 `icon`이 있을 때만 나타납니다. `reticle`은 같은 동작의 이전 이름이며 `hasReticle`이 주어지면 `hasReticle`이 우선합니다.',
                 '나머지 `div` 속성과 `className`은 루트에 그대로 전달됩니다.',
             ],
@@ -6376,6 +6402,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '데이터가 도착하기 전에 결과가 놓일 자리를 같은 크기로 채워 보여 주는 로딩 자리표시자입니다.',
@@ -6447,6 +6474,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '짧은 대기나 진행 중임을 인라인으로 알리는 회전 아이콘입니다.',
@@ -6521,7 +6549,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-progress` + `.sp-progress-bar`',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '작업의 완료 비율을 가로 막대로 보여 주는 진행률 표시입니다.',
             description: [
@@ -6758,7 +6786,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: "`.sp-btn[data-size='bar']` + `.sp-tabular`",
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '긴 목록을 나눈 페이지 사이를 이동하는 페이지네이션으로, 단독 배치용 `default`와 바 일체형 `flush` 두 가지를 제공합니다.',
             description: [
@@ -6886,19 +6914,19 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: '`.sp-segmented-item[aria-pressed]`',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '켜짐과 꺼짐 두 상태를 누를 때마다 오가는 토글 버튼으로, 변형 2가지와 크기 4가지를 제공합니다.',
             description: [
                 'Radix `Toggle`을 `toggleVariants`(cva)로 꾸민 컴포넌트입니다. 꺼진 상태는 투명 배경에 `muted` 글자색이고, 켜진 상태(`data-state="on"`)는 `foreground` 배경 · `background` 글자색에 `1px` `border-border` 테두리를 유지해 크기가 변하지 않습니다.',
                 '`variant="outline"`(기본)은 꺼진 상태에서도 `border-border` 테두리를 그리고, `variant="default"`는 켜질 때만 테두리가 나타납니다. 둘 다 반경은 컨트롤 반경이며 그림자가 없습니다.',
-                '`size`는 `sm`(`h-7`) · `default`(`h-8`) · `lg`(`h-9`)와 바 전용 `bar`가 있습니다. `bar`는 바 높이를 채우고(`h-full`) 반경과 4면 테두리가 없으므로, 이웃과 나누는 한쪽 선(`border-l` 또는 `border-r`)은 `className`으로 직접 줍니다.',
+                '`size`는 `sm`(`h-7`) · `default`(`h-8`) · `lg`(`h-9`)와 바 전용 `bar`가 있습니다. `bar`는 바 높이를 채우고(`h-full`) 반경과 4면 테두리가 없으므로, 이웃과 나누는 한쪽 선(`border-s` 또는 `border-e`)은 `className`으로 직접 줍니다.',
                 '아이콘과 글자는 `gap-1.5`와 `leading-none`으로 세로 중앙을 맞추고 아이콘은 `size-3.5`로 고정됩니다. 비활성이면 불투명도가 낮아지고 포인터 이벤트를 받지 않습니다.',
                 '`use client` 컴포넌트이며 `pressed` · `defaultPressed` · `onPressedChange` 같은 Radix `Toggle` props를 그대로 받습니다.',
             ],
             usageNotes: [
                 '`pressed`와 `onPressedChange`를 주면 상태를 직접 제어하고, `defaultPressed`만 주면 비제어로 동작합니다.',
-                '헤더나 툴바 같은 고정 높이 바 안에서는 `size="bar"`를 쓰고 `border-l border-border`처럼 한쪽 선만 줍니다. 이웃 셀과 선이 겹쳐 이중 보더가 되지 않게 하기 위해서입니다.',
+                '헤더나 툴바 같은 고정 높이 바 안에서는 `size="bar"`를 쓰고 `border-s border-border`처럼 한쪽 선만 줍니다. 이웃 셀과 선이 겹쳐 이중 보더가 되지 않게 하기 위해서입니다.',
                 '아이콘 전용 토글에는 `aria-label`을 붙입니다.',
                 '같은 행의 다른 컨트롤과는 기본 크기(`h-8`, `32px`)로 높이를 맞춥니다. 서로 배타적이거나 한 묶음인 선택지는 `Toggle`을 늘어놓지 않고 `ToggleGroup`을 씁니다.',
             ],
@@ -6910,7 +6938,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         demo: {
             fileName: 'toggle-demo.client.tsx',
-            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { Bell, Pin, Star } from 'lucide-react'\nimport { Spinner } from '@sharpning/shadcn/components/spinner'\nimport { Toggle } from '@sharpning/shadcn/components/toggle'\n\nconst VARIANTS = ['default', 'outline'] as const\n\nconst SIZES = ['sm', 'default', 'lg'] as const\n\nexport const ToggleDemo: FC = () => {\n    const [isLive, setIsLive] = useState(true)\n    const [isNotified, setIsNotified] = useState(false)\n\n    return (\n        <div className='flex max-w-3xl flex-col gap-5'>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>변형 · 꺼짐과 켜짐</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    {VARIANTS.map((variant) => (\n                        <div key={variant} className='flex items-center gap-2'>\n                            <Toggle variant={variant}>{variant}</Toggle>\n                            <Toggle variant={variant} defaultPressed>\n                                {variant}\n                            </Toggle>\n                        </div>\n                    ))}\n                </div>\n            </section>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>크기</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    {SIZES.map((size) => (\n                        <Toggle key={size} size={size} defaultPressed>\n                            {size}\n                        </Toggle>\n                    ))}\n                </div>\n            </section>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>아이콘과 텍스트 · 아이콘 전용 · 비활성</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    <Toggle pressed={isNotified} onPressedChange={setIsNotified}>\n                        <Bell />\n                        배포 알림\n                    </Toggle>\n                    <Toggle defaultPressed aria-label='즐겨찾기'>\n                        <Star />\n                    </Toggle>\n                    <Toggle aria-label='상단에 고정'>\n                        <Pin />\n                    </Toggle>\n                    <Toggle disabled>고정됨</Toggle>\n                    <Toggle disabled defaultPressed>\n                        잠김\n                    </Toggle>\n                </div>\n            </section>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>바 크기</p>\n                <div className='flex h-10 items-stretch border border-border bg-card'>\n                    <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>배포 로그</span>\n                    <Toggle size='bar' pressed={isLive} onPressedChange={setIsLive} aria-label='실시간 스트림' className='border-l border-border'>\n                        {isLive && <Spinner className='size-3 text-current' label='로그 수신 중' />}\n                        LIVE\n                    </Toggle>\n                </div>\n            </section>\n        </div>\n    )\n}\n",
+            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { Bell, Pin, Star } from 'lucide-react'\nimport { Spinner } from '@sharpning/shadcn/components/spinner'\nimport { Toggle } from '@sharpning/shadcn/components/toggle'\n\nconst VARIANTS = ['default', 'outline'] as const\n\nconst SIZES = ['sm', 'default', 'lg'] as const\n\nexport const ToggleDemo: FC = () => {\n    const [isLive, setIsLive] = useState(true)\n    const [isNotified, setIsNotified] = useState(false)\n\n    return (\n        <div className='flex max-w-3xl flex-col gap-5'>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>변형 · 꺼짐과 켜짐</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    {VARIANTS.map((variant) => (\n                        <div key={variant} className='flex items-center gap-2'>\n                            <Toggle variant={variant}>{variant}</Toggle>\n                            <Toggle variant={variant} defaultPressed>\n                                {variant}\n                            </Toggle>\n                        </div>\n                    ))}\n                </div>\n            </section>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>크기</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    {SIZES.map((size) => (\n                        <Toggle key={size} size={size} defaultPressed>\n                            {size}\n                        </Toggle>\n                    ))}\n                </div>\n            </section>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>아이콘과 텍스트 · 아이콘 전용 · 비활성</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    <Toggle pressed={isNotified} onPressedChange={setIsNotified}>\n                        <Bell />\n                        배포 알림\n                    </Toggle>\n                    <Toggle defaultPressed aria-label='즐겨찾기'>\n                        <Star />\n                    </Toggle>\n                    <Toggle aria-label='상단에 고정'>\n                        <Pin />\n                    </Toggle>\n                    <Toggle disabled>고정됨</Toggle>\n                    <Toggle disabled defaultPressed>\n                        잠김\n                    </Toggle>\n                </div>\n            </section>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>바 크기</p>\n                <div className='flex h-10 items-stretch border border-border bg-card'>\n                    <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>배포 로그</span>\n                    <Toggle size='bar' pressed={isLive} onPressedChange={setIsLive} aria-label='실시간 스트림' className='border-s border-border'>\n                        {isLive && <Spinner className='size-3 text-current' label='로그 수신 중' />}\n                        LIVE\n                    </Toggle>\n                </div>\n            </section>\n        </div>\n    )\n}\n",
             isClient: true,
         },
         history: [
@@ -6965,7 +6993,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: "'default'",
                         origin: 'own',
                         description:
-                            '`default`는 테두리와 카드 배경을 가진 독립 프레임이고, `flush`는 부모 바 높이를 채우며 왼쪽 선만 가지는 바 일체형입니다.',
+                            '`default`는 테두리와 카드 배경을 가진 독립 프레임이고, `flush`는 부모 바 높이를 채우며 시작 쪽 선만 가지는 바 일체형입니다.',
                     },
                     {
                         name: 'size',
@@ -7000,13 +7028,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'media-studio', href: '/examples/media-studio' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '관련된 선택지를 한 줄로 묶어 하나 또는 여러 개를 고르게 하는 토글 그룹입니다.',
             description: [
                 'Radix `ToggleGroup`을 감싼 `ToggleGroup` · `ToggleGroupItem` 합성입니다. `type="single"`은 하나만, `type="multiple"`은 여러 항목을 켤 수 있고 `value` · `defaultValue` · `onValueChange`로 선택값을 다룹니다.',
-                '`variant="default"`는 `1px` `border-border` 테두리와 `bg-card` 배경의 독립 프레임이고 높이는 `size`로 정합니다(`sm` `28px`, `default` `32px`). 항목 사이는 `1px` 세로선(`border-r`)으로만 나뉘고 마지막 항목은 선을 지워 프레임 테두리와 겹치지 않습니다.',
-                '`variant="flush"`는 바 안에 넣는 형태로, 높이를 부모 바에서 받고(`h-full`) 반경 없이 왼쪽에만 `1px` 선을 둡니다. 나머지 면은 바 쪽 선과 맞닿게 비워 둡니다.',
+                '`variant="default"`는 `1px` `border-border` 테두리와 `bg-card` 배경의 독립 프레임이고 높이는 `size`로 정합니다(`sm` `28px`, `default` `32px`). 항목 사이는 줄 끝 쪽 `1px` 세로선(`border-e`)으로만 나뉘고 마지막 항목은 선을 지워(`last:border-e-0`) 프레임 테두리와 겹치지 않습니다. 논리 방향이라 `dir="rtl"`에서도 선이 이웃 쪽에 남습니다.',
+                '`variant="flush"`는 바 안에 넣는 형태로, 높이를 부모 바에서 받고(`h-full`) 반경 없이 시작 쪽(`border-s`, LTR에서 왼쪽)에만 `1px` 선을 둡니다. 나머지 면은 바 쪽 선과 맞닿게 비워 둡니다.',
                 '`ToggleGroupItem`은 그룹 높이를 채우고(`h-full`) 꺼진 상태는 `muted` 글자색, 켜진 상태는 `foreground` 배경 · `background` 글자색으로 표시합니다. 활성과 비활성 항목의 높이가 같아 줄이 흔들리지 않습니다.',
             ],
             usageNotes: [
@@ -7118,7 +7147,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: "`.sp-badge` + `.sp-btn[data-size='xs']`",
-        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '대화 입력에 붙은 파일을 이름과 크기로 보여 주는 칩이며, 제거 버튼을 선택적으로 제공합니다.',
             description: [
@@ -7217,7 +7246,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: '`.sp-bubble[data-role]`',
-        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '대화 한 턴의 본문을 발화 주체별 표면으로 감싸는 말풍선입니다.',
             description: [
@@ -7314,7 +7343,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-overlay` + `.sp-input` + `.sp-kbd`',
-        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '검색어로 명령과 화면을 걸러 키보드만으로 실행하는 명령 팔레트입니다.',
             description: [
@@ -7450,6 +7479,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
             ],
             isUsedGlobally: false,
+            globalPlacements: [],
         },
         content: {
             summary: '상태를 색 점과 짧은 라벨로 나타내는 인라인 표식입니다.',
@@ -7564,7 +7594,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: '`<article>` + `.sp-bubble`',
-        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '작성자와 시각 헤더 아래에 말풍선 본문과 선택적 하단 영역을 묶은 대화 메시지 한 건입니다.',
             description: [
@@ -7639,7 +7669,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-list-scroll`',
-        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '대화 목록을 세로로 스크롤하고 우하단 버튼으로 맨 아래 메시지까지 이동하는 영역입니다.',
             description: [
@@ -7778,7 +7808,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: "`<fieldset>` + `.sp-btn[data-variant='outline']`",
-        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '질문 하나에 대한 답을 선택 카드 목록에서 하나 고르게 하는 제어형 컴포넌트입니다.',
             description: [
@@ -7879,7 +7909,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-trace-row` + `.sp-marker`',
-        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '요청이나 에이전트 실행의 스팬을 시작 위치와 길이로 보여 주는 워터폴 표입니다.',
             description: [
@@ -8067,7 +8097,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: '`.sp-virtual-track[data-visible]`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: true },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: true, globalPlacements: ['providers'] },
         content: {
             summary: '네이티브 스크롤 위에 자동 숨김 오버레이 스크롤바와 마우스 드래그 스와이프 · 관성 · 휠 가로 변환을 얹는 스크롤 컨테이너입니다.',
             description: [
@@ -8207,7 +8237,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: "`[data-bscroll-toc='true']`",
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '본문 헤딩의 문서 위치를 뷰포트 오른쪽 가장자리에 짧은 막대로 표시하고, 누르면 그 헤딩으로 이동하는 스크롤바 목차입니다.',
             description: [
@@ -8231,7 +8261,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         demo: {
             fileName: 'scrollbar-toc-demo.client.tsx',
-            source: "'use client'\n\nimport { useRef, useState, type FC } from 'react'\nimport { Eye, EyeOff } from 'lucide-react'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { ScrollbarToc } from '@sharpning/shadcn/components/scrollbar-toc'\n\nconst RUNBOOK_SECTIONS = [\n    {\n        id: 'precheck',\n        title: '1. 배포 전 점검',\n        steps: [\n            {\n                id: 'env',\n                title: '환경 변수 확인',\n                body: '운영 워크스페이스의 환경 변수 변경 이력을 확인하고, 이번 릴리스에 필요한 키가 모두 등록됐는지 점검합니다.',\n            },\n            {\n                id: 'migration',\n                title: '마이그레이션 검토',\n                body: '스키마 변경이 있으면 되돌리기 스크립트를 함께 리뷰하고, 잠금 시간이 긴 작업은 점검 시간대로 미룹니다.',\n            },\n        ],\n    },\n    {\n        id: 'rollout',\n        title: '2. 단계 배포',\n        steps: [\n            { id: 'canary', title: '카나리 10%', body: '트래픽의 10%만 새 버전으로 보내고 15분 동안 오류율과 응답 지연을 관찰합니다.' },\n            { id: 'full', title: '전체 전환', body: '지표가 기준 안에 있으면 나머지 트래픽을 전환하고 배포 채널에 완료를 공유합니다.' },\n        ],\n    },\n    {\n        id: 'rollback',\n        title: '3. 롤백 절차',\n        steps: [\n            { id: 'revert', title: '이전 버전 복원', body: '대시보드에서 직전 운영 배포를 다시 승격하고, 원인 분석 문서를 24시간 안에 작성합니다.' },\n        ],\n    },\n] as const\n\nconst EXCLUDED_HEADING_LEVELS = [4, 5, 6]\n\nconst PAGE_INDICATOR_RIGHT_OFFSET_PX = 8\n\nconst EXPANDED_LABEL_WIDTH_PX = 168\n\nconst INDICATOR_GAP_PX = 8\n\nconst DEMO_RIGHT_OFFSET_PX = PAGE_INDICATOR_RIGHT_OFFSET_PX + EXPANDED_LABEL_WIDTH_PX + INDICATOR_GAP_PX\n\nconst INDICATOR_COUNT = RUNBOOK_SECTIONS.reduce((total, section) => total + 1 + section.steps.length, 0)\n\nexport const ScrollbarTocDemo: FC = () => {\n    const articleRef = useRef<HTMLElement>(null)\n    const [isTocVisible, setIsTocVisible] = useState(false)\n\n    return (\n        <div className='flex max-w-3xl min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>\n                containerRef · exceptLevel · rightOffset 184 · 문서 인디케이터 왼쪽 · lg 이상에서 표시\n            </p>\n            <div className='border border-border bg-card'>\n                <div className='flex h-10 items-stretch border-b border-border'>\n                    <span className='flex min-w-0 flex-1 items-center gap-2 truncate px-3 text-xs leading-normal font-semibold text-foreground'>\n                        <span className='truncate font-mono'>runbook/deploy.md</span>\n                        <span className='font-normal text-muted-foreground tabular-nums'>항목 {INDICATOR_COUNT}</span>\n                    </span>\n                    <Button\n                        type='button'\n                        variant='ghost'\n                        size='bar'\n                        aria-pressed={isTocVisible}\n                        onClick={() => setIsTocVisible((previous) => !previous)}\n                        className='border-l border-border'>\n                        {isTocVisible ? <EyeOff /> : <Eye />}\n                        {isTocVisible ? '인디케이터 끄기' : '인디케이터 켜기'}\n                    </Button>\n                </div>\n                <article ref={articleRef} className='flex flex-col gap-4 p-4'>\n                    {RUNBOOK_SECTIONS.map((section) => (\n                        <section key={section.id} className='flex flex-col gap-3'>\n                            <h2 className='text-sm font-semibold text-foreground'>{section.title}</h2>\n                            {section.steps.map((step) => (\n                                <div key={step.id} className='flex flex-col gap-1'>\n                                    <h3 className='text-xs font-semibold text-foreground'>{step.title}</h3>\n                                    <p className='text-xs leading-relaxed text-muted-foreground'>{step.body}</p>\n                                </div>\n                            ))}\n                        </section>\n                    ))}\n                    <div className='flex flex-col gap-1'>\n                        <h4 className='text-2xs font-medium text-muted-foreground'>부록 · 비상 연락처</h4>\n                        <p className='font-mono text-2xs text-muted-foreground'>#platform-oncall</p>\n                    </div>\n                </article>\n            </div>\n            {isTocVisible && <ScrollbarToc containerRef={articleRef} exceptLevel={EXCLUDED_HEADING_LEVELS} rightOffset={DEMO_RIGHT_OFFSET_PX} />}\n        </div>\n    )\n}\n",
+            source: "'use client'\n\nimport { useRef, useState, type FC } from 'react'\nimport { Eye, EyeOff } from 'lucide-react'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { ScrollbarToc } from '@sharpning/shadcn/components/scrollbar-toc'\n\nconst RUNBOOK_SECTIONS = [\n    {\n        id: 'precheck',\n        title: '1. 배포 전 점검',\n        steps: [\n            {\n                id: 'env',\n                title: '환경 변수 확인',\n                body: '운영 워크스페이스의 환경 변수 변경 이력을 확인하고, 이번 릴리스에 필요한 키가 모두 등록됐는지 점검합니다.',\n            },\n            {\n                id: 'migration',\n                title: '마이그레이션 검토',\n                body: '스키마 변경이 있으면 되돌리기 스크립트를 함께 리뷰하고, 잠금 시간이 긴 작업은 점검 시간대로 미룹니다.',\n            },\n        ],\n    },\n    {\n        id: 'rollout',\n        title: '2. 단계 배포',\n        steps: [\n            { id: 'canary', title: '카나리 10%', body: '트래픽의 10%만 새 버전으로 보내고 15분 동안 오류율과 응답 지연을 관찰합니다.' },\n            { id: 'full', title: '전체 전환', body: '지표가 기준 안에 있으면 나머지 트래픽을 전환하고 배포 채널에 완료를 공유합니다.' },\n        ],\n    },\n    {\n        id: 'rollback',\n        title: '3. 롤백 절차',\n        steps: [\n            { id: 'revert', title: '이전 버전 복원', body: '대시보드에서 직전 운영 배포를 다시 승격하고, 원인 분석 문서를 24시간 안에 작성합니다.' },\n        ],\n    },\n] as const\n\nconst EXCLUDED_HEADING_LEVELS = [4, 5, 6]\n\nconst PAGE_INDICATOR_RIGHT_OFFSET_PX = 8\n\nconst EXPANDED_LABEL_WIDTH_PX = 168\n\nconst INDICATOR_GAP_PX = 8\n\nconst DEMO_RIGHT_OFFSET_PX = PAGE_INDICATOR_RIGHT_OFFSET_PX + EXPANDED_LABEL_WIDTH_PX + INDICATOR_GAP_PX\n\nexport const ScrollbarTocDemo: FC = () => {\n    const articleRef = useRef<HTMLElement>(null)\n    const [isTocVisible, setIsTocVisible] = useState(false)\n\n    return (\n        <div className='flex max-w-3xl min-w-0 flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>\n                containerRef · exceptLevel · rightOffset 184 · 문서 인디케이터 왼쪽 · lg 이상에서 표시\n            </p>\n            <div className='border border-border bg-card'>\n                <div className='flex h-10 items-stretch border-b border-border'>\n                    <span className='flex min-w-0 flex-1 items-center gap-2 truncate px-3 text-xs leading-normal font-semibold text-foreground'>\n                        <span className='truncate font-mono'>runbook/deploy.md</span>\n                        <span className='font-normal text-muted-foreground tabular-nums'>항목 {RUNBOOK_SECTIONS.length}</span>\n                    </span>\n                    <Button\n                        type='button'\n                        variant='ghost'\n                        size='bar'\n                        aria-pressed={isTocVisible}\n                        onClick={() => setIsTocVisible((previous) => !previous)}\n                        className='border-l border-border'>\n                        {isTocVisible ? <EyeOff /> : <Eye />}\n                        {isTocVisible ? '인디케이터 끄기' : '인디케이터 켜기'}\n                    </Button>\n                </div>\n                <article ref={articleRef} className='flex flex-col gap-4 p-4'>\n                    {RUNBOOK_SECTIONS.map((section) => (\n                        <section key={section.id} className='flex flex-col gap-3'>\n                            <h3 className='text-sm font-semibold text-foreground'>{section.title}</h3>\n                            {section.steps.map((step) => (\n                                <div key={step.id} className='flex flex-col gap-1'>\n                                    <h4 className='text-xs font-semibold text-foreground'>{step.title}</h4>\n                                    <p className='text-xs leading-relaxed text-muted-foreground'>{step.body}</p>\n                                </div>\n                            ))}\n                        </section>\n                    ))}\n                    <div className='flex flex-col gap-1'>\n                        <h5 className='text-2xs font-medium text-muted-foreground'>부록 · 비상 연락처</h5>\n                        <p className='font-mono text-2xs text-muted-foreground'>#platform-oncall</p>\n                    </div>\n                </article>\n            </div>\n            {isTocVisible && <ScrollbarToc containerRef={articleRef} exceptLevel={EXCLUDED_HEADING_LEVELS} rightOffset={DEMO_RIGHT_OFFSET_PX} />}\n        </div>\n    )\n}\n",
             isClient: true,
         },
         history: [
@@ -8414,7 +8444,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: "`.sp-btn[data-size='icon']` (fixed)",
-        usage: { examples: [], isUsedGlobally: true },
+        usage: { examples: [], isUsedGlobally: true, globalPlacements: ['providers'] },
         content: {
             summary: '스크롤이 기준 거리를 넘으면 화면 오른쪽 아래에 나타나 맨 위로 되돌려 주는 플로팅 아이콘 버튼입니다.',
             description: [
@@ -8515,7 +8545,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: "'default'",
                         origin: 'own',
                         description:
-                            '배치 방식을 정합니다. `default`는 간격을 둔 `28px` 테두리 링크, `flush`는 바 높이를 채우고 왼쪽 선만 가진 셀입니다.',
+                            '배치 방식을 정합니다. `default`는 간격을 둔 `28px` 테두리 링크, `flush`는 바 높이를 채우고 시작 쪽 선만 가진 셀입니다.',
                     },
                     {
                         name: 'hasEdgeButtons',
@@ -8557,19 +8587,19 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             { exportName: 'Paginator', prop: 'variant', values: ['default', 'flush'], defaultValue: "'default'", source: 'union', cvaName: null },
         ],
         cssEquivalent: '`.sp-btn-group` + `.sp-tabular`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '현재 페이지 주변만 보여 주는 스마트 윈도우 페이지 이동 컴포넌트로, 클라이언트 전환과 URL 링크 방식을 모두 지원합니다.',
             description: [
                 '`Pagination` 합성(`Pagination` · `PaginationContent` · `PaginationItem` · `PaginationLink` · `PaginationPrevious` · `PaginationNext` · `PaginationEllipsis`)을 페이지 수에 맞게 조립한 컴포넌트입니다. 루트는 `nav`(`aria-label="페이지 이동"`)이고 `data-slot="paginator"`를 가집니다.',
                 '페이지 수가 `windowSize + 2` 이하이면 모든 페이지를 보여 주고, 그보다 많으면 `1 … p-2 p-1 p p+1 p+2 … N`처럼 첫 · 끝 페이지와 현재 페이지 주변 `windowSize`개만 남기고 나머지를 `PaginationEllipsis`로 줄입니다. 현재 페이지가 앞쪽이나 뒤쪽 끝에 가까우면 창을 끝에 붙여 개수를 유지합니다.',
                 '`hasEdgeButtons`이면 양끝에 첫 페이지 · 마지막 페이지 이동 아이콘 링크를 더합니다. 이전 · 다음 링크의 `이전` · `다음` 문구는 `sm` 이상에서만 보이고, 그 아래에서는 아이콘만 남습니다. 페이지 번호는 `tabular-nums`로 표시하고 현재 페이지는 채움(`default`) 스타일입니다.',
-                '`variant="flush"`는 바 높이를 채우는 셀 모드입니다. 링크가 `h-full` · `min-w-9`가 되고 테두리 대신 왼쪽 `1px` 선(`border-l`)만 가지며, 반경과 터치 영역 확장(`::after`)을 끕니다. 생략 표시도 같은 셀 모양(`h-full` · `min-w-9` · `border-l`)이라 바 높이를 채웁니다.',
+                '`variant="flush"`는 바 높이를 채우는 셀 모드입니다. 링크가 `h-full` · `min-w-9`가 되고 테두리 대신 시작 쪽 `1px` 선(`border-s`, LTR에서 왼쪽)만 가지며, 반경과 터치 영역 확장(`::after`)을 끕니다. 생략 표시도 같은 셀 모양(`h-full` · `min-w-9` · `border-s`)이라 바 높이를 채웁니다.',
             ],
             usageNotes: [
                 '`onPageChange`를 주면 링크 기본 이동을 막고 콜백만 호출하는 클라이언트 전환이 됩니다. 같은 페이지를 다시 누르면 호출하지 않습니다. 서버 라우팅만 쓸 때는 `onPageChange` 없이 `getHref`로 실제 주소를 만듭니다.',
                 '`getHref`와 `onPageChange`를 함께 주면 화면 전환은 콜백으로 하면서 링크에는 실제 주소가 남아, 새 탭 열기와 주소 복사가 그대로 동작합니다.',
-                '카드 푸터 · 툴바처럼 높이가 고정된 바 안에서는 `variant="flush"`를 쓰고 바에 바 높이를 줍니다. 첫 링크가 `border-l`을 가지므로 왼쪽 이웃 셀에는 오른쪽 선을 더하지 않습니다.',
+                '카드 푸터 · 툴바처럼 높이가 고정된 바 안에서는 `variant="flush"`를 쓰고 바에 바 높이를 줍니다. 첫 링크가 `border-s`를 가지므로 시작 쪽 이웃 셀에는 줄 끝 쪽 선을 더하지 않습니다.',
                 '기본 변형은 `windowSize` `5`와 양끝 버튼을 모두 켜면 `380px` 화면 폭보다 넓어질 수 있습니다. 좁은 영역에서는 `windowSize`를 줄이거나 `hasEdgeButtons={false}`를 주거나, 가로 스크롤 래퍼(`overflow-x-auto`) 안에 둡니다.',
             ],
             accessibility: [
@@ -8648,7 +8678,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-prose` + `.sp-code-block` + `.sp-table`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: 'GFM Markdown 문자열을 동기 파서로 해석해 Server Component에서 바로 렌더링하는 본문 컴포넌트입니다.',
             description: [
@@ -8806,7 +8836,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: '`.sp-panel` + `contenteditable` + `.sp-prose`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '서식 툴바, 실행 취소 히스토리, 이미지 업로드와 실시간 `Markdown` 미리보기를 갖춘 Markdown 원문 편집기입니다.',
             description: [
@@ -8834,7 +8864,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         demo: {
             fileName: 'editor-demo.client.tsx',
-            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { RotateCcw, Save } from 'lucide-react'\nimport { toast } from 'sonner'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { Editor } from '@sharpning/shadcn/components/editor'\n\nconst INITIAL_DRAFT = `## 배포 승인 정책 변경\n\n운영 배포는 **두 명의 승인**이 있어야 진행됩니다.\n\n- [x] 승인자 그룹 지정\n- [ ] 긴급 배포 예외 규칙 공유\n\n자세한 절차는 \\`docs/deploy.md\\`를 참고합니다.`\n\nconst PUBLISHED_NOTE = `### 워크스페이스 이전 안내\n\n12월 9일 오전 2시부터 30분 동안 *읽기 전용* 모드로 전환됩니다.\n\n> [!NOTE]\n> 진행 중인 배포는 이전이 끝난 뒤 자동으로 재개됩니다.`\n\nconst UPLOAD_DELAY_MS = 600\n\nconst COMPACT_MIN_HEIGHT_CLASS_NAME = 'min-h-32'\n\nexport const EditorDemo: FC = () => {\n    const [draft, setDraft] = useState(INITIAL_DRAFT)\n\n    const handleUploadImage = async (file: File) => {\n        await new Promise((resolve) => setTimeout(resolve, UPLOAD_DELAY_MS))\n        return URL.createObjectURL(file)\n    }\n\n    return (\n        <div className='flex max-w-6xl min-w-0 flex-col gap-5'>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>split · value · onChange 제어 · onUploadImage</p>\n                <div className='flex flex-col'>\n                    <div className='flex h-10 items-stretch border border-b-0 border-border bg-card'>\n                        <span className='flex min-w-0 flex-1 items-center gap-2 px-3 text-xs leading-normal'>\n                            <span className='truncate font-mono text-foreground'>notes/deploy-policy.md</span>\n                            <span className='shrink-0 text-2xs text-muted-foreground tabular-nums'>{draft.length}자</span>\n                        </span>\n                        <Button\n                            type='button'\n                            variant='ghost'\n                            size='bar-icon'\n                            aria-label='초안 되돌리기'\n                            onClick={() => setDraft(INITIAL_DRAFT)}\n                            className='border-l border-border'>\n                            <RotateCcw />\n                        </Button>\n                        <Button\n                            type='button'\n                            variant='ghost'\n                            size='bar'\n                            onClick={() => toast.success('초안을 저장했습니다.', { description: `${draft.length}자` })}\n                            className='border-l border-border'>\n                            <Save />\n                            저장\n                        </Button>\n                    </div>\n                    <Editor\n                        value={draft}\n                        onChange={setDraft}\n                        onUploadImage={handleUploadImage}\n                        defaultViewMode='split'\n                        minHeightClassName='min-h-56'\n                    />\n                </div>\n            </section>\n            <div className='grid gap-5 lg:grid-cols-2'>\n                <section className='flex min-w-0 flex-col gap-2'>\n                    <p className='text-2xs font-medium text-muted-foreground'>write · 빈 상태 · placeholder</p>\n                    <Editor\n                        defaultViewMode='write'\n                        placeholder='변경 사항을 Markdown으로 요약하세요...'\n                        minHeightClassName={COMPACT_MIN_HEIGHT_CLASS_NAME}\n                        className='flex-1'\n                    />\n                </section>\n                <section className='flex min-w-0 flex-col gap-2'>\n                    <p className='text-2xs font-medium text-muted-foreground'>preview · defaultValue 비제어</p>\n                    <Editor\n                        defaultValue={PUBLISHED_NOTE}\n                        defaultViewMode='preview'\n                        minHeightClassName={COMPACT_MIN_HEIGHT_CLASS_NAME}\n                        className='flex-1'\n                    />\n                </section>\n            </div>\n        </div>\n    )\n}\n",
+            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { RotateCcw, Save } from 'lucide-react'\nimport { toast } from 'sonner'\nimport { Button } from '@sharpning/shadcn/components/button'\nimport { Editor } from '@sharpning/shadcn/components/editor'\n\nconst INITIAL_DRAFT = `## 배포 승인 정책 변경\n\n운영 배포는 **두 명의 승인**이 있어야 진행됩니다.\n\n- [x] 승인자 그룹 지정\n- [ ] 긴급 배포 예외 규칙 공유\n\n자세한 절차는 \\`docs/deploy.md\\`를 참고합니다.`\n\nconst PUBLISHED_NOTE = `### 워크스페이스 이전 안내\n\n12월 9일 오전 2시부터 30분 동안 *읽기 전용* 모드로 전환됩니다.\n\n> [!NOTE]\n> 진행 중인 배포는 이전이 끝난 뒤 자동으로 재개됩니다.`\n\nconst UPLOAD_DELAY_MS = 600\n\nconst COMPACT_MIN_HEIGHT_CLASS_NAME = 'min-h-32'\n\nexport const EditorDemo: FC = () => {\n    const [draft, setDraft] = useState(INITIAL_DRAFT)\n\n    const handleUploadImage = async (file: File) => {\n        await new Promise((resolve) => setTimeout(resolve, UPLOAD_DELAY_MS))\n        return URL.createObjectURL(file)\n    }\n\n    return (\n        <div className='flex max-w-6xl min-w-0 flex-col gap-5'>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>split · value · onChange 제어 · onUploadImage</p>\n                <div className='flex flex-col'>\n                    <div className='flex h-10 items-stretch border border-b-0 border-border bg-card'>\n                        <span className='flex min-w-0 flex-1 items-center gap-2 px-3 text-xs leading-normal'>\n                            <span className='truncate font-mono text-foreground'>notes/deploy-policy.md</span>\n                            <span className='shrink-0 text-2xs text-muted-foreground tabular-nums'>{draft.length}자</span>\n                        </span>\n                        <Button\n                            type='button'\n                            variant='ghost'\n                            size='bar-icon'\n                            aria-label='초안 되돌리기'\n                            onClick={() => setDraft(INITIAL_DRAFT)}\n                            className='border-s border-border'>\n                            <RotateCcw />\n                        </Button>\n                        <Button\n                            type='button'\n                            variant='ghost'\n                            size='bar'\n                            onClick={() => toast.success('초안을 저장했습니다.', { description: `${draft.length}자` })}\n                            className='border-s border-border'>\n                            <Save />\n                            저장\n                        </Button>\n                    </div>\n                    <Editor\n                        value={draft}\n                        onChange={setDraft}\n                        onUploadImage={handleUploadImage}\n                        defaultViewMode='split'\n                        minHeightClassName='min-h-56'\n                    />\n                </div>\n            </section>\n            <div className='grid gap-5 lg:grid-cols-2'>\n                <section className='flex min-w-0 flex-col gap-2'>\n                    <p className='text-2xs font-medium text-muted-foreground'>write · 빈 상태 · placeholder</p>\n                    <Editor\n                        defaultViewMode='write'\n                        placeholder='변경 사항을 Markdown으로 요약하세요...'\n                        minHeightClassName={COMPACT_MIN_HEIGHT_CLASS_NAME}\n                        className='flex-1'\n                    />\n                </section>\n                <section className='flex min-w-0 flex-col gap-2'>\n                    <p className='text-2xs font-medium text-muted-foreground'>preview · defaultValue 비제어</p>\n                    <Editor\n                        defaultValue={PUBLISHED_NOTE}\n                        defaultViewMode='preview'\n                        minHeightClassName={COMPACT_MIN_HEIGHT_CLASS_NAME}\n                        className='flex-1'\n                    />\n                </section>\n            </div>\n        </div>\n    )\n}\n",
             isClient: true,
         },
         history: [
@@ -8988,7 +9018,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-card` + `.sp-badge` + `.sp-tabular`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '카테고리 · 날짜 · 제목 · 요약 · 태그를 한 장에 담는 `0px` 반경의 아티클 목록 카드입니다.',
             description: [
@@ -9159,7 +9189,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-tabs` + `.sp-input` + `.sp-btn`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '카테고리 셀 스트립, 다중 태그 콤보박스, 검색 입력을 한 바에 묶은 아티클 목록 필터입니다.',
             description: [
@@ -9341,19 +9371,19 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-card` + `.sp-grid-hairline`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '아바타 · 이름 · 역할 배지 · 소개에 통계 격자와 링크 바를 더한 프로필 카드입니다.',
             description: [
                 '작성자 · 멤버 · 담당자처럼 한 사람의 정보를 묶어 보여 줄 때 씁니다. `use client` 없이 작성된 Server Component이고, 외곽 `section`은 `border border-border bg-card p-0`이라 바깥 패딩 없이 영역마다 자기 패딩을 가집니다.',
                 '머리 영역(`p-4`)에는 `44px`(`size-11`) `Avatar`, `600` 굵기 이름(`h2`), `roleLabel`이 있으면 `outline` `Badge`, 모노 글꼴 `handle`, `bio`가 차례로 놓입니다. 이름 줄은 폭이 모자라면 `roleLabel` 배지를 다음 줄로 내리고, 그래도 넘치는 이름과 `handle`은 말줄임됩니다.',
-                '`stats`가 있으면 위 선 아래에 `dl`을 한 줄로 그리고, 항목 수만큼 같은 폭의 칸(`grid-flow-col auto-cols-fr`)으로 나눕니다. 칸 사이는 `border-l`(첫 칸 제외) `1px` 선 하나이고, 각 칸은 `sp-eyebrow` 라벨(`dt`)과 모노 · `tabular-nums` 값(`dd`)입니다. 값이 숫자 `0`이면 `text-muted-foreground`로 흐리게 표시하고, 칸이 좁으면 라벨과 값을 말줄임합니다.',
+                '`stats`가 있으면 위 선 아래에 `dl`을 한 줄로 그리고, 항목 수만큼 같은 폭의 칸(`grid-flow-col auto-cols-fr`)으로 나눕니다. 칸 사이는 `border-s`(첫 칸은 `first:border-s-0`) `1px` 선 하나이고, 각 칸은 `sp-eyebrow` 라벨(`dt`)과 모노 · `tabular-nums` 값(`dd`)입니다. 값이 숫자 `0`이면 `text-muted-foreground`로 흐리게 표시하고, 칸이 좁으면 라벨과 값을 말줄임합니다.',
                 '`links`가 있으면 맨 아래 `36px`(`h-9`) 바에 `LinkGroup variant="flush"`를 그려 아이콘 링크를 바 폭에 균등 분할합니다. 링크 라벨은 툴팁으로 보입니다.',
                 '`avatarSrc`가 없거나 이미지를 불러오기 전 · 실패한 경우에는 `AvatarFallback`이 보입니다. 내용은 `avatarFallback`, 없으면 `name`을 공백으로 나눈 단어의 첫 글자를 최대 두 글자까지 대문자로 이은 값입니다.',
             ],
             usageNotes: [
                 '통계는 항목 수와 관계없이 한 줄에 놓이므로 빈 칸이 생기지 않습니다. 카드 폭이 `300px` 안팎이면 세 개, 넓어도 네 개 정도로 두어 칸마다 라벨과 값이 잘리지 않게 합니다.',
-                '사이드바처럼 이미 테두리가 있는 패널 안에 넣을 때는 `className`으로 테두리를 한쪽만 남겨 이중 선을 피합니다. `/tech-blog`의 작성자 패널은 `border-0 border-b border-border`를 줍니다.',
+                '사이드바처럼 이미 테두리가 있는 패널 안에 넣을 때는 `className`으로 테두리를 한쪽만 남겨 이중 선을 피합니다. `/examples/tech-blog`의 작성자 패널은 `border-0 border-b border-border`를 줍니다.',
                 '이름은 `h2`로 렌더링되므로 페이지의 제목 계층에 맞는 위치에 둡니다.',
                 '`links`의 항목은 `LinkGroup`과 같은 `LinkGroupItem`(`id`, `label`, `href`, `icon`, `isExternal`) 형식입니다. 링크 바가 아이콘 전용이므로 `icon`과 뜻이 분명한 `label`을 함께 줍니다.',
             ],
@@ -9454,11 +9484,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             { exportName: 'LinkGroup', prop: 'variant', values: ['bordered', 'flush'], defaultValue: "'bordered'", source: 'union', cvaName: null },
         ],
         cssEquivalent: '`.sp-btn-group` + `<a>`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '저장소 · 문서 · 연락처 같은 링크를 1px 선으로 나뉜 한 묶음으로 보여 주는 링크 그룹입니다.',
             description: [
-                '프로필 카드 하단, 사이드바, 헤더처럼 관련 링크 몇 개를 나란히 둘 때 씁니다. `use client` 없이 작성된 Server Component이며, `nav` 안에 항목마다 `<a>`를 하나씩 그립니다. 링크 사이는 `border-r`로 나뉘고 마지막 링크는 `last:border-r-0`으로 선을 지웁니다.',
+                '프로필 카드 하단, 사이드바, 헤더처럼 관련 링크 몇 개를 나란히 둘 때 씁니다. `use client` 없이 작성된 Server Component이며, `nav` 안에 항목마다 `<a>`를 하나씩 그립니다. 링크 사이는 줄 끝 쪽 선(`border-e`)으로 나뉘고 마지막 링크는 `last:border-e-0`으로 선을 지웁니다.',
                 '`variant="bordered"`(기본)는 묶음 바깥에 `1px` 테두리와 `bg-card`를 둡니다. 링크는 `32px` 정사각형(`size-8`)이고, `showLabels`이면 `h-8 px-3` 셀에 아이콘과 라벨을 함께 그립니다.',
                 '`variant="flush"`는 테두리 없이 부모의 높이와 폭을 채우고(`h-full w-full`) 링크를 `flex-1`로 균등 분할합니다. 높이가 고정된 바나 카드 하단 셀 안에 넣는 용도입니다.',
                 '`showLabels`가 `false`이면 각 링크를 `Tooltip`으로 감싸 마우스를 올리거나 포커스할 때 `label`을 보여 줍니다. 항목에 `icon`이 없으면 `ExternalLink` 아이콘을 씁니다.',
@@ -9466,7 +9496,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '항목의 `isExternal`이 `true`이거나, 지정하지 않았을 때 `href`가 `http://` · `https://`로 시작하면 `target="_blank"`와 `rel="noopener noreferrer"`로 새 탭에서 엽니다.',
             ],
             usageNotes: [
-                '`flush`는 바깥 테두리가 없으므로 테두리와 고정 높이(`h-9` 등)를 가진 부모 안에 둡니다. 부모 안에서 다른 셀과 맞닿는 쪽에는 한쪽 선(`border-l` 또는 `border-r`)만 둡니다.',
+                '`flush`는 바깥 테두리가 없으므로 테두리와 고정 높이(`h-9` 등)를 가진 부모 안에 둡니다. 부모 안에서 다른 셀과 맞닿는 쪽에는 한쪽 선(`border-s` 또는 `border-e`)만 둡니다.',
                 '아이콘 전용 모드는 `Tooltip`을 쓰므로 앱 상위에 `TooltipProvider`가 있어야 합니다.',
                 '아이콘 전용 모드에서는 `label`이 링크의 유일한 이름이므로 링크 대상을 분명히 알 수 있게 씁니다.',
                 '`mailto:` · 상대 경로처럼 `http(s)`가 아닌 주소는 같은 탭에서 열립니다. 새 탭으로 열어야 하면 `isExternal`을 직접 지정합니다.',
@@ -9481,7 +9511,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         demo: {
             fileName: 'link-group-demo.tsx',
-            source: "import type { FC } from 'react'\nimport { Activity, BookOpen, GitBranch, LayoutGrid } from 'lucide-react'\nimport { LinkGroup } from '@sharpning/shadcn/components/link-group'\n\nconst PROJECT_LINKS = [\n    { id: 'repository', label: '저장소', href: 'https://git.example.com/platform/console', icon: <GitBranch /> },\n    { id: 'docs', label: '문서', href: 'https://docs.example.com/console', icon: <BookOpen /> },\n    { id: 'status', label: '상태 페이지', href: 'https://status.example.com', icon: <Activity /> },\n] as const\n\nconst MIXED_LINKS = [\n    { id: 'catalog', label: '컴포넌트 목록', href: '/components', icon: <LayoutGrid />, isExternal: false },\n    { id: 'repository', label: '저장소', href: 'https://git.example.com/platform/console', icon: <GitBranch /> },\n    { id: 'changelog', label: '변경 기록', href: 'https://docs.example.com/changelog' },\n] as const\n\nexport const LinkGroupDemo: FC = () => (\n    <div className='flex max-w-xl flex-col gap-5'>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>bordered · 아이콘 전용(툴팁) · 라벨 표시</p>\n            <div className='flex flex-wrap items-center gap-2'>\n                <LinkGroup links={PROJECT_LINKS} aria-label='프로젝트 링크' />\n                <LinkGroup links={PROJECT_LINKS} showLabels aria-label='프로젝트 링크 · 라벨' />\n            </div>\n        </section>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>내부 링크 · 기본 아이콘</p>\n            <div className='flex flex-wrap items-center gap-2'>\n                <LinkGroup links={MIXED_LINKS} aria-label='바로가기' />\n                <LinkGroup links={MIXED_LINKS} showLabels aria-label='바로가기 · 라벨' />\n            </div>\n        </section>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>flush · 바 높이 채움</p>\n            <div className='flex h-10 items-stretch border border-border bg-card'>\n                <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>sharpning-console</span>\n                <div className='w-36 shrink-0 border-l border-border'>\n                    <LinkGroup links={PROJECT_LINKS} variant='flush' aria-label='콘솔 링크' />\n                </div>\n            </div>\n            <div className='h-9 border border-border bg-card'>\n                <LinkGroup links={PROJECT_LINKS} variant='flush' showLabels aria-label='콘솔 링크 · 라벨' />\n            </div>\n        </section>\n    </div>\n)\n",
+            source: "import type { FC } from 'react'\nimport { Activity, BookOpen, GitBranch, LayoutGrid } from 'lucide-react'\nimport { LinkGroup } from '@sharpning/shadcn/components/link-group'\n\nconst PROJECT_LINKS = [\n    { id: 'repository', label: '저장소', href: 'https://git.example.com/platform/console', icon: <GitBranch /> },\n    { id: 'docs', label: '문서', href: 'https://docs.example.com/console', icon: <BookOpen /> },\n    { id: 'status', label: '상태 페이지', href: 'https://status.example.com', icon: <Activity /> },\n] as const\n\nconst MIXED_LINKS = [\n    { id: 'catalog', label: '컴포넌트 목록', href: '/components', icon: <LayoutGrid />, isExternal: false },\n    { id: 'repository', label: '저장소', href: 'https://git.example.com/platform/console', icon: <GitBranch /> },\n    { id: 'changelog', label: '변경 기록', href: 'https://docs.example.com/changelog' },\n] as const\n\nexport const LinkGroupDemo: FC = () => (\n    <div className='flex max-w-xl flex-col gap-5'>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>bordered · 아이콘 전용(툴팁) · 라벨 표시</p>\n            <div className='flex flex-wrap items-center gap-2'>\n                <LinkGroup links={PROJECT_LINKS} aria-label='프로젝트 링크' />\n                <LinkGroup links={PROJECT_LINKS} showLabels aria-label='프로젝트 링크 · 라벨' />\n            </div>\n        </section>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>내부 링크 · 기본 아이콘</p>\n            <div className='flex flex-wrap items-center gap-2'>\n                <LinkGroup links={MIXED_LINKS} aria-label='바로가기' />\n                <LinkGroup links={MIXED_LINKS} showLabels aria-label='바로가기 · 라벨' />\n            </div>\n        </section>\n        <section className='flex flex-col gap-2'>\n            <p className='text-2xs font-medium text-muted-foreground'>flush · 바 높이 채움</p>\n            <div className='flex h-10 items-stretch border border-border bg-card'>\n                <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>sharpning-console</span>\n                <div className='w-36 shrink-0 border-s border-border'>\n                    <LinkGroup links={PROJECT_LINKS} variant='flush' aria-label='콘솔 링크' />\n                </div>\n            </div>\n            <div className='h-9 border border-border bg-card'>\n                <LinkGroup links={PROJECT_LINKS} variant='flush' showLabels aria-label='콘솔 링크 · 라벨' />\n            </div>\n        </section>\n    </div>\n)\n",
             isClient: false,
         },
         history: [
@@ -9573,7 +9603,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-row-list` + `.sp-row` + `.sp-tabular`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '아이콘과 라벨, 값 또는 링크를 한 행씩 1px 선으로 나눠 보여 주는 메타 정보 목록입니다.',
             description: [
@@ -9584,7 +9614,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             ],
             usageNotes: [
                 '커밋 해시 · 시각 · 버전처럼 자릿수를 맞춰 읽어야 하는 값에는 `isMono`를 줍니다.',
-                '사이드바처럼 이미 테두리가 있는 패널 안에 넣을 때는 `className`으로 테두리를 한쪽만 남겨 이중 선을 피합니다. `/tech-blog`의 작성자 패널은 `border-0 border-b border-border`를 줍니다.',
+                '사이드바처럼 이미 테두리가 있는 패널 안에 넣을 때는 `className`으로 테두리를 한쪽만 남겨 이중 선을 피합니다. `/examples/tech-blog`의 작성자 패널은 `border-0 border-b border-border`를 줍니다.',
                 '라벨 없이 아이콘과 값만 둘 수 있습니다. 이때 아이콘만으로 값의 뜻이 드러나지 않으면 라벨을 둡니다.',
             ],
             accessibility: [
@@ -9734,7 +9764,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-card` + `.sp-textarea` + `.sp-row`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '댓글 작성 · 인라인 수정 · 삭제 확인 · 비밀글 마스킹을 갖춘 댓글 스레드입니다.',
             description: [
@@ -9903,7 +9933,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-card` + `.sp-row` + `.sp-textarea`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '짧은 작업 로그를 작성하고 첨부 이미지와 함께 시간순으로 보여 주는 마이크로 로그 피드입니다.',
             description: [
@@ -9917,7 +9947,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '항목 목록 상태는 사용처가 가집니다. `onCreateEntry`는 앞뒤 공백을 지운 본문을, `onDeleteEntry`는 항목 `id`를 알려 주므로 사용처가 목록을 갱신해 `entries`로 다시 내려 줍니다. 작성 콜백을 부른 직후 입력란이 비워집니다.',
                 '무한 스크롤은 `hasMore`가 `true`이고 `isLoadingMore`가 `false`이며 `onLoadMore`가 있을 때만 관찰합니다. 불러오는 동안 `isLoadingMore`를 `true`로 두어야 같은 요청이 겹치지 않고, 더 불러올 항목이 없으면 `hasMore`를 `false`로 둡니다.',
                 '본문이 공백뿐이면 `로그 기록` 버튼이 비활성화됩니다.',
-                '이미 테두리가 있는 패널 안에 넣을 때는 `className`으로 외곽 테두리를 지웁니다. `/tech-blog`는 `border-0`을 줍니다.',
+                '이미 테두리가 있는 패널 안에 넣을 때는 `className`으로 외곽 테두리를 지웁니다. `/examples/tech-blog`는 `border-0`을 줍니다.',
             ],
             accessibility: [
                 '첨부 썸네일은 `button`이고 `aria-label`은 이미지의 `caption`(없으면 `alt`, 둘 다 없으면 `이미지`)에 `크게 보기`를 붙인 문구입니다. 아이콘 전용 삭제 버튼의 이름은 `로그 삭제`입니다.',
@@ -10035,12 +10065,12 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-overlay` + `<img>` + `.sp-tabular`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '이미지 목록을 화면 가득한 대화상자로 크게 보여 주고 좌우로 넘겨 보는 라이트박스입니다.',
             description: [
                 '첨부 이미지, 스크린샷, 다이어그램을 썸네일에서 눌러 크게 확인할 때 씁니다. `Dialog` 기반 `use client` 컴포넌트이며, 트리거 없이 `isOpen` · `onOpenChange`로 열림을 제어합니다.',
-                '표면은 높이 `90dvh`, 폭 `100% - 2rem`(최대 `max-w-5xl`)이고 바깥 패딩이 없습니다. 맨 위 `h-sub-bar`(`40px`) 헤더에 `tabular-nums` 카운터(`n / total`)와 현재 이미지의 `caption`, 오른쪽 끝에 `border-l`로 나뉜 `bar-icon` 닫기 버튼을 둡니다. 기본 `Dialog` 닫기 버튼은 쓰지 않습니다.',
+                '표면은 높이 `90dvh`, 폭 `100% - 2rem`(최대 `max-w-5xl`)이고 바깥 패딩이 없습니다. 맨 위 `h-sub-bar`(`40px`) 헤더에 `tabular-nums` 카운터(`n / total`)와 현재 이미지의 `caption`, 줄 끝 쪽에 `border-s`로 나뉜 `bar-icon` 닫기 버튼을 둡니다. 기본 `Dialog` 닫기 버튼은 쓰지 않습니다.',
                 '본문은 `MediaImage`로 현재 이미지를 비율 그대로(`object-contain`, 최대 높이 `70dvh`) 가운데에 보입니다. 이미지가 2장 이상이면 좌우 `12px` 안쪽에 `outline` `icon` 크기 이전 · 다음 버튼이 뜨고, 이미지 영역 좌우 패딩이 `px-14`(`56px`)가 되어 이미지가 버튼에 가려지지 않습니다. 1장이면 버튼 없이 `px-4 sm:px-8`입니다.',
                 '이전 · 다음은 처음과 끝에서 순환합니다. 열릴 때마다, 그리고 열린 상태에서 `initialIndex`가 바뀔 때 `initialIndex`(목록 범위로 제한한 값)부터 보여 줍니다.',
             ],
@@ -10194,13 +10224,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-skeleton` + `<img>`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false },
+        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '불러오는 동안 스켈레톤을, 실패하면 보조 주소와 직각 플레이스홀더를 보여 주는 이미지 프리미티브입니다.',
             description: [
                 '본문 이미지, 썸네일, 라이트박스처럼 불러오기 실패 가능성이 있는 이미지를 그릴 때 `<img>` 대신 씁니다. `use client` 컴포넌트이며 `ImageLightbox`와 `LogFeed` 썸네일도 이 컴포넌트를 씁니다.',
                 '`<img>`는 `relative overflow-hidden bg-muted/30` 컨테이너(`containerClassName`) 안에 놓이고, 불러오기 전에는 투명한 채로 그 위에 `Skeleton`이 컨테이너를 덮습니다. 불러오면 스켈레톤을 걷고 이미지를 `150ms` 페이드로 보입니다.',
-                '`src`를 불러오지 못하면 `subSrc`가 있을 때 한 번 그 주소로 바꿔 다시 불러옵니다. 그래도 실패하면 이미지 대신 `ImageOff` 아이콘과 `alt`(비어 있으면 `fallbackLabel`)를 담은 `bg-muted/40` 플레이스홀더(`min-h-24`, 안쪽 여백 `p-3`, `role="img"`)를 그리고 `onError`를 호출합니다. 플레이스홀더는 자체 테두리를 갖지 않아 성공 상태와 같은 상자입니다. 문구는 `leading-4`이고, `@sharpning/css/reset`의 전역 어절 단위 줄바꿈(`word-break: keep-all`)을 따르므로 `128x96` 썸네일에서도 단어 중간에서 끊기지 않습니다.',
+                '`src`를 불러오지 못하면 `subSrc`가 있을 때 한 번 그 주소로 바꿔 다시 불러옵니다. 그래도 실패하면 이미지 대신 `ImageOff` 아이콘과 `alt`(비어 있으면 `fallbackLabel`)를 담은 `bg-muted/40` 플레이스홀더(`min-h-24`, 안쪽 여백 `p-3`, `role="img"`)를 그리고 `onError`를 호출합니다. 플레이스홀더는 자체 테두리를 갖지 않아 성공 상태와 같은 상자입니다. 문구는 `leading-4`이고, `@sharpning/css/reset`이 한국어 `lang` 요소에 주는 어절 단위 줄바꿈(`word-break: keep-all`)을 따르므로 `128x96` 썸네일에서도 단어 중간에서 끊기지 않습니다.',
                 '`src`가 바뀌면 로딩 상태로 되돌아갑니다. 서버 렌더링된 이미지가 하이드레이션 전에 이미 불러와졌으면 스켈레톤만 걷고 `onLoad`는 호출하지 않으며, 결과를 알 수 없으면 같은 주소를 한 번 더 요청해 로드 · 오류 경로를 다시 탑니다.',
             ],
             usageNotes: [

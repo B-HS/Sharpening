@@ -9,7 +9,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     ],
     usageNotes: [
         '같은 행에 놓이는 `Input` · `Select` · `Combobox` · `Button`과는 기본 크기(`default`, `32px`)로 높이를 맞춥니다.',
-        '헤더 · 필터 바 안에서는 `size="bar"`로 바 높이를 채우고, 이웃 셀과의 구분선은 `className`에 `border-l border-border` 또는 `border-r border-border` 한쪽만 더합니다.',
+        '헤더 · 필터 바 안에서는 `size="bar"`로 바 높이를 채우고, 이웃 셀과의 구분선은 `className`에 `border-s border-border` 또는 `border-e border-border` 한쪽만 더합니다.',
         '트리거 폭은 날짜 문구에 맞춰 정해집니다. 같은 열의 다른 컨트롤과 폭을 맞춰야 하면 `className`으로 폭을 줍니다.',
         '날짜 형식은 `YYYY-MM-DD`로 고정돼 있고 바꾸는 prop이 없습니다.',
         '보이는 문구가 날짜뿐이라 어떤 날짜 필드인지 알 수 없으므로 `ariaLabel`로 필드 이름(예: `배포 예정일`)을 줍니다.',

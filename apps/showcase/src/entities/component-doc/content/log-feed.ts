@@ -13,7 +13,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '항목 목록 상태는 사용처가 가집니다. `onCreateEntry`는 앞뒤 공백을 지운 본문을, `onDeleteEntry`는 항목 `id`를 알려 주므로 사용처가 목록을 갱신해 `entries`로 다시 내려 줍니다. 작성 콜백을 부른 직후 입력란이 비워집니다.',
         '무한 스크롤은 `hasMore`가 `true`이고 `isLoadingMore`가 `false`이며 `onLoadMore`가 있을 때만 관찰합니다. 불러오는 동안 `isLoadingMore`를 `true`로 두어야 같은 요청이 겹치지 않고, 더 불러올 항목이 없으면 `hasMore`를 `false`로 둡니다.',
         '본문이 공백뿐이면 `로그 기록` 버튼이 비활성화됩니다.',
-        '이미 테두리가 있는 패널 안에 넣을 때는 `className`으로 외곽 테두리를 지웁니다. `/tech-blog`는 `border-0`을 줍니다.',
+        '이미 테두리가 있는 패널 안에 넣을 때는 `className`으로 외곽 테두리를 지웁니다. `/examples/tech-blog`는 `border-0`을 줍니다.',
     ],
     accessibility: [
         '첨부 썸네일은 `button`이고 `aria-label`은 이미지의 `caption`(없으면 `alt`, 둘 다 없으면 `이미지`)에 `크게 보기`를 붙인 문구입니다. 아이콘 전용 삭제 버튼의 이름은 `로그 삭제`입니다.',

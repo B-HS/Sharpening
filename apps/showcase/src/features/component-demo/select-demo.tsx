@@ -127,7 +127,7 @@ export const SelectDemo: FC = () => (
             <div className='flex h-10 items-stretch border border-border bg-card'>
                 <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>배포 기록</span>
                 <Select defaultValue='all'>
-                    <SelectTrigger aria-label='배포 환경 선택' className='h-full w-36 shrink-0 rounded-none border-0 border-l border-border px-3'>
+                    <SelectTrigger aria-label='배포 환경 선택' className='h-full w-36 shrink-0 rounded-none border-0 border-s border-border px-3'>
                         <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -138,7 +138,7 @@ export const SelectDemo: FC = () => (
                         ))}
                     </SelectContent>
                 </Select>
-                <Button variant='ghost' size='bar-icon' className='border-l border-border' aria-label='배포 기록 새로고침'>
+                <Button variant='ghost' size='bar-icon' className='border-s border-border' aria-label='배포 기록 새로고침'>
                     <RefreshCw />
                 </Button>
             </div>

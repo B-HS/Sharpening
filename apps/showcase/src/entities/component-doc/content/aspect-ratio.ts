@@ -10,7 +10,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     usageNotes: [
         '`className`은 비율 상자 안쪽 요소에 붙으므로 배경, 정렬(`grid place-items-center`), 테두리를 여기에 줍니다. 크기는 `ratio`와 부모 너비가 정하므로 높이를 따로 주지 않습니다.',
         '`Card` 상단에 풀블리드 미디어를 둘 때는 `AspectRatio`에 `border-b border-border`를 주고 아래 영역에는 위쪽 선을 주지 않아 이중 선을 피합니다.',
-        '미디어 편집 화면(`/media-studio`)처럼 미리보기 칸을 `ratio={16 / 9}`로 고정하고 안쪽 내용을 가운데 정렬해 씁니다.',
+        '미디어 편집 화면(`/examples/media-studio`)처럼 미리보기 칸을 `ratio={16 / 9}`로 고정하고 안쪽 내용을 가운데 정렬해 씁니다.',
     ],
     accessibility: [],
     props: {},

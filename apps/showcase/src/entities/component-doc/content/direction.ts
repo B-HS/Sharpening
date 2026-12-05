@@ -5,7 +5,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     description: [
         '`DirectionProvider`는 Radix `Direction.Provider`와 `dir` 속성이 있는 `div`를 함께 렌더링합니다. `dir`을 하나만 받으므로 HTML 방향 속성과 Radix 내부의 방향 컨텍스트가 항상 같은 값을 갖습니다.',
         '내부 `div`(`data-slot="direction"`)가 `dir`을 실제 DOM에 적용해 글자 흐름과 `flex` 행의 순서가 뒤집히고, Radix 프리미티브(예: `Tabs`)는 컨텍스트에서 방향을 읽어 씁니다.',
-        '`Tabs` · `ButtonGroup` · `InputGroup`의 셀 구분선은 방향을 따라 줄 끝 쪽에 놓이므로, `rtl`에서도 묶음 외곽선과 겹쳐 두 줄이 되지 않습니다.',
+        '`Tabs` · `ToggleGroup` · `ButtonGroup` · `InputGroup`의 셀 구분선은 방향을 따라 줄 끝 쪽에 놓이므로, `rtl`에서도 묶음 외곽선과 겹쳐 두 줄이 되지 않습니다.',
         '`ai-workbench` 화면은 `direction` 상태를 두고 툴바에서 `ltr`과 `rtl`을 바꿔 가며 화면 전체를 이 공급자로 감쌉니다. `use client` 컴포넌트입니다.',
     ],
     usageNotes: [

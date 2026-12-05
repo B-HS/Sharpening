@@ -156,7 +156,7 @@ export const AgentSessionPanel: FC<AgentSessionPanelProps> = ({
                                             aria-label='에이전트 실행 프롬프트'
                                             value={prompt}
                                             onChange={(event: ChangeEvent<HTMLInputElement>) => setPrompt(event.target.value)}
-                                            placeholder='예: /workspace-settings 폼에 Zod 검증 추가'
+                                            placeholder='예: /examples/workspace-settings 폼에 Zod 검증 추가'
                                         />
                                     </InputGroup>
                                     <Button type='submit' variant='signal' size='default'>

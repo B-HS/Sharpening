@@ -3,7 +3,7 @@ import type { ComponentDocContent } from '@entities/component-doc/component-doc.
 export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     summary: '데스크톱에서는 접을 수 있는 왼쪽 레일로, 모바일에서는 왼쪽 시트로 열리는 주 내비게이션 사이드바입니다.',
     description: [
-        '`Sidebar`는 `768px` 이상에서 `aside`(`data-slot="sidebar"`)를 그리고 그 미만에서는 숨깁니다(`hidden md:flex`). 펼친 폭은 `256px`(`w-64`), 접힌 폭은 `48px`(`w-12`)이고 폭은 `180ms`로 전환됩니다. 배경은 가장 깊은 면인 `bg-sidebar`이며 오른쪽 `1px` 선(`border-r`)만 가집니다.',
+        '`Sidebar`는 `768px` 이상에서 `aside`(`data-slot="sidebar"`)를 그리고 그 미만에서는 숨깁니다(`hidden md:flex`). 펼친 폭은 `256px`(`w-64`), 접힌 폭은 `48px`(`w-12`)이고 폭은 `180ms`로 전환됩니다. 배경은 가장 깊은 면인 `bg-sidebar`이며 줄 끝 쪽 `1px` 선(`border-e`)만 가집니다.',
         '위에서부터 `h-sub-bar`(`40px`) 헤더, `children`이 들어가는 세로 스크롤 `nav`, `footer`를 넘겼을 때만 그리는 `40px` 푸터로 구성됩니다. 헤더에는 `onToggle`이 있을 때 `32px` 접기 · 펼치기 버튼이 놓이고, 펼친 상태에서만 `brand`를 표시합니다.',
         '`onMobileOpenChange`를 넘기면 같은 `children` · `brand` · `footer`를 왼쪽 `Sheet`(`288px`, `w-72`)에도 그립니다. 시트에는 기본 닫기 버튼 대신 헤더 오른쪽 끝에 바 높이 닫기 셀(`Button size="bar-icon"`)이 있고, 시트를 여는 버튼은 사용처가 둡니다.',
         '`SidebarNavItem`은 `36px`(`h-9`) 높이의 항목 링크입니다. `icon`을 라벨 앞에 `16px`로 두고, 활성 항목은 `bg-sidebar-accent` 배경과 `600` 굵기로 표시합니다. `asChild`를 주면 `next/link`의 `Link` 같은 자식 요소가 루트가 되고 그 자식 문구가 라벨로 감싸집니다.',
@@ -12,7 +12,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     usageNotes: [
         '2단 헤더 화면에서는 `Sidebar` 헤더와 오른쪽 보조 헤더가 같은 `h-sub-bar`(`40px`)를 써서 두 `border-b`가 한 높이에서 이어지게 합니다. `sidebar-header`의 높이 토큰은 바꾸지 않습니다.',
         '접을 때는 `SidebarNavItem`에도 같은 `isCollapsed`를 넘겨 라벨을 숨기고 아이콘만 가운데 둡니다. `footer`는 접힌 상태에서도 그려지므로 `48px` 폭에 들어가는 형태를 호출부가 따로 줍니다(예: `Ctrl+B` 대신 `^B`).',
-        '`768px` 미만에서는 레일이 숨으므로 보조 헤더 왼쪽에 `md:hidden` 열기 버튼(`Button size="bar-icon"` + `aria-label`, `border-r`)을 두고 `isMobileOpen` · `onMobileOpenChange`로 시트를 제어합니다. 항목을 누르면 시트를 닫습니다.',
+        '`768px` 미만에서는 레일이 숨으므로 보조 헤더 시작 쪽에 `md:hidden` 열기 버튼(`Button size="bar-icon"` + `aria-label`, `border-e`)을 두고 `isMobileOpen` · `onMobileOpenChange`로 시트를 제어합니다. 항목을 누르면 시트를 닫습니다.',
         'Next.js 경로로 이동하는 항목은 `SidebarNavItem asChild` 안에 `Link`를 두고, 현재 경로의 항목에만 `isActive`를 줍니다.',
         '페이지 전체 높이를 차지하는 사이드바는 `className`에 `md:sticky md:top-header md:h-[calc(100dvh-var(--sp-dim-header-height))] md:self-start`를 주어 주 헤더 아래에 고정합니다.',
     ],

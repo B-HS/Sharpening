@@ -5,7 +5,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     description: [
         '본문 이미지, 썸네일, 라이트박스처럼 불러오기 실패 가능성이 있는 이미지를 그릴 때 `<img>` 대신 씁니다. `use client` 컴포넌트이며 `ImageLightbox`와 `LogFeed` 썸네일도 이 컴포넌트를 씁니다.',
         '`<img>`는 `relative overflow-hidden bg-muted/30` 컨테이너(`containerClassName`) 안에 놓이고, 불러오기 전에는 투명한 채로 그 위에 `Skeleton`이 컨테이너를 덮습니다. 불러오면 스켈레톤을 걷고 이미지를 `150ms` 페이드로 보입니다.',
-        '`src`를 불러오지 못하면 `subSrc`가 있을 때 한 번 그 주소로 바꿔 다시 불러옵니다. 그래도 실패하면 이미지 대신 `ImageOff` 아이콘과 `alt`(비어 있으면 `fallbackLabel`)를 담은 `bg-muted/40` 플레이스홀더(`min-h-24`, 안쪽 여백 `p-3`, `role="img"`)를 그리고 `onError`를 호출합니다. 플레이스홀더는 자체 테두리를 갖지 않아 성공 상태와 같은 상자입니다. 문구는 `leading-4`이고, `@sharpning/css/reset`의 전역 어절 단위 줄바꿈(`word-break: keep-all`)을 따르므로 `128x96` 썸네일에서도 단어 중간에서 끊기지 않습니다.',
+        '`src`를 불러오지 못하면 `subSrc`가 있을 때 한 번 그 주소로 바꿔 다시 불러옵니다. 그래도 실패하면 이미지 대신 `ImageOff` 아이콘과 `alt`(비어 있으면 `fallbackLabel`)를 담은 `bg-muted/40` 플레이스홀더(`min-h-24`, 안쪽 여백 `p-3`, `role="img"`)를 그리고 `onError`를 호출합니다. 플레이스홀더는 자체 테두리를 갖지 않아 성공 상태와 같은 상자입니다. 문구는 `leading-4`이고, `@sharpning/css/reset`이 한국어 `lang` 요소에 주는 어절 단위 줄바꿈(`word-break: keep-all`)을 따르므로 `128x96` 썸네일에서도 단어 중간에서 끊기지 않습니다.',
         '`src`가 바뀌면 로딩 상태로 되돌아갑니다. 서버 렌더링된 이미지가 하이드레이션 전에 이미 불러와졌으면 스켈레톤만 걷고 `onLoad`는 호출하지 않으며, 결과를 알 수 없으면 같은 주소를 한 번 더 요청해 로드 · 오류 경로를 다시 탑니다.',
     ],
     usageNotes: [

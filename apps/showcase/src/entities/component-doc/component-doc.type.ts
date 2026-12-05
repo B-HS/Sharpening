@@ -75,9 +75,12 @@ export type ComponentDocVariant = {
     cvaName: string | null
 }
 
+export type ComponentDocGlobalPlacement = 'providers' | 'header'
+
 export type ComponentDocUsage = {
     examples: readonly ComponentDocExample[]
     isUsedGlobally: boolean
+    globalPlacements: readonly ComponentDocGlobalPlacement[]
 }
 
 export type ComponentDocDemo = {

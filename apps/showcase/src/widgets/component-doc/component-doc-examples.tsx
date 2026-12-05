@@ -1,12 +1,15 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { FC } from 'react'
-import type { ComponentDoc } from '@entities/component-doc/component-doc.type'
+import type { ComponentDoc, ComponentDocGlobalPlacement } from '@entities/component-doc/component-doc.type'
 import { SHOWCASE_LIST } from '@entities/showcase/showcase.constant'
 import { ComponentDocRichText } from '@widgets/component-doc/component-doc-rich-text'
 import { ComponentDocSection } from '@widgets/component-doc/component-doc-section'
 
-const GLOBAL_USAGE_NOTE = '쇼케이스 전역 프로바이더(`shared/providers`)에 배치돼 모든 페이지에서 동작합니다.'
+const GLOBAL_PLACEMENT_NOTE = {
+    providers: '쇼케이스 전역 프로바이더(`shared/providers`)에 배치돼 모든 페이지에서 동작합니다.',
+    header: '쇼케이스 상단 헤더(`ThemeBar`)에 배치돼 모든 페이지에서 동작합니다.',
+} as const satisfies Record<ComponentDocGlobalPlacement, string>
 
 type ComponentDocExamplesProps = {
     doc: ComponentDoc
@@ -20,11 +23,11 @@ export const ComponentDocExamples: FC<ComponentDocExamplesProps> = ({ doc }) => 
             section='examples'
             aside={<span className='font-mono text-2xs text-muted-foreground tabular-nums'>{examples.length}</span>}
             className='xl:col-span-4 4xl:col-span-6'>
-            {doc.usage.isUsedGlobally && (
-                <p className='border-b border-border px-4 py-3 text-xs leading-relaxed text-foreground last:border-b-0'>
-                    <ComponentDocRichText text={GLOBAL_USAGE_NOTE} />
+            {doc.usage.globalPlacements.map((placement) => (
+                <p key={placement} className='border-b border-border px-4 py-3 text-xs leading-relaxed text-foreground last:border-b-0'>
+                    <ComponentDocRichText text={GLOBAL_PLACEMENT_NOTE[placement]} />
                 </p>
-            )}
+            ))}
             {examples.length === 0 && !doc.usage.isUsedGlobally && (
                 <p className='px-4 py-3 text-xs text-muted-foreground'>이 컴포넌트를 배치한 페이지 예시가 없습니다.</p>
             )}

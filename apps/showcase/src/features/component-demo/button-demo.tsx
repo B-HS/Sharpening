@@ -58,15 +58,15 @@ export const ButtonDemo: FC = () => (
             <p className='text-2xs font-medium text-muted-foreground'>바 크기</p>
             <div className='flex h-10 items-stretch border border-border bg-card'>
                 <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>배포 목록</span>
-                <Button variant='ghost' size='bar' className='border-l border-border'>
+                <Button variant='ghost' size='bar' className='border-s border-border'>
                     <RefreshCw />
                     새로고침
                 </Button>
-                <Button variant='ghost' size='bar' className='border-l border-border'>
+                <Button variant='ghost' size='bar' className='border-s border-border'>
                     <Download />
                     내보내기
                 </Button>
-                <Button variant='ghost' size='bar-icon' className='border-l border-border' aria-label='설정'>
+                <Button variant='ghost' size='bar-icon' className='border-s border-border' aria-label='설정'>
                     <Settings />
                 </Button>
             </div>

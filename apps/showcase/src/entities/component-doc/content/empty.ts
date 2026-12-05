@@ -4,7 +4,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     summary: '목록이나 검색 결과가 비었을 때 이유를 알리고 다음 동작을 안내하는 빈 상태 표면입니다.',
     description: [
         '`Empty`는 가운데 정렬된 세로 스택에 아이콘 · 제목 · 설명 · 동작을 차례로 놓는 Server Component입니다. 배경은 `bg-card`, 안쪽 패딩은 `p-6`, 최소 높이는 `min-h-44`이며 테두리와 그림자는 없습니다.',
-        '`title`은 필수이고 `text-sm` `600` 굵기로 그려집니다. `description`은 `text-xs` 보조 문구로 최대 폭 `max-w-xs`에서 줄바꿈되며, `@sharpning/css/reset`의 전역 어절 단위 줄바꿈(`word-break: keep-all`)으로 한글 단어 중간에서 끊기지 않습니다. `icon`은 `size-14` 칸 안에 `muted` 색으로 놓이고, `action`은 설명 아래 `mt-1` 간격으로 놓입니다. 넘기지 않은 부분은 그리지 않습니다.',
+        '`title`은 필수이고 `text-sm` `600` 굵기로 그려집니다. `description`은 `text-xs` 보조 문구로 최대 폭 `max-w-xs`에서 줄바꿈되며, `@sharpning/css/reset`이 한국어 `lang` 요소에 주는 어절 단위 줄바꿈(`word-break: keep-all`)으로 한글 단어 중간에서 끊기지 않습니다. `icon`은 `size-14` 칸 안에 `muted` 색으로 놓이고, `action`은 설명 아래 `mt-1` 간격으로 놓입니다. 넘기지 않은 부분은 그리지 않습니다.',
         '`hasReticle`을 켜면 아이콘 칸이 `size-20`으로 커지고 `signal` 색의 4코너 프레임(`sp-reticle`)이 둘러집니다. 프레임은 `icon`이 있을 때만 나타납니다. `reticle`은 같은 동작의 이전 이름이며 `hasReticle`이 주어지면 `hasReticle`이 우선합니다.',
         '나머지 `div` 속성과 `className`은 루트에 그대로 전달됩니다.',
     ],

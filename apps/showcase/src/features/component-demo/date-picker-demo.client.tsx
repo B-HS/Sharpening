@@ -68,7 +68,7 @@ export const DatePickerDemo: FC = () => {
                         ariaLabel='감사 로그 기준일'
                         value={logDate}
                         onChange={setLogDate}
-                        className='shrink-0 border-l border-border'
+                        className='shrink-0 border-s border-border'
                     />
                 </div>
             </section>

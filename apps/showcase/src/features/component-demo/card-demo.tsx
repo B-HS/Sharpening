@@ -42,13 +42,13 @@ export const CardDemo: FC = () => (
             <section className='flex min-w-0 flex-col gap-2'>
                 <p className='text-2xs font-medium text-muted-foreground'>바 헤더 · CardAction · 목록 · 바 푸터</p>
                 <Card className='flex-1'>
-                    <CardHeader className='h-10 flex-row items-stretch gap-2 py-0 pr-0 pl-3'>
+                    <CardHeader className='h-10 flex-row items-stretch gap-2 py-0 ps-3 pe-0'>
                         <div className='flex min-w-0 items-center gap-2'>
                             <CardTitle>활성 구성원</CardTitle>
                             <span className='font-mono text-2xs leading-none text-muted-foreground tabular-nums'>({MEMBERS.length})</span>
                         </div>
                         <CardAction className='items-stretch gap-0'>
-                            <Button variant='ghost' size='bar-icon' className='border-l border-border' aria-label='구성원 메뉴'>
+                            <Button variant='ghost' size='bar-icon' className='border-s border-border' aria-label='구성원 메뉴'>
                                 <Ellipsis />
                             </Button>
                         </CardAction>
@@ -67,11 +67,11 @@ export const CardDemo: FC = () => (
                             </div>
                         ))}
                     </CardContent>
-                    <CardFooter className='h-9 items-stretch justify-between py-0 pr-0 pl-3'>
+                    <CardFooter className='h-9 items-stretch justify-between py-0 ps-3 pe-0'>
                         <span className='flex min-w-0 items-center truncate text-2xs leading-none text-muted-foreground'>
                             권한은 실시간으로 동기화됩니다.
                         </span>
-                        <Button variant='ghost' size='bar-sm' className='border-l border-border'>
+                        <Button variant='ghost' size='bar-sm' className='border-s border-border'>
                             초대
                         </Button>
                     </CardFooter>

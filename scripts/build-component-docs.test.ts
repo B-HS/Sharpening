@@ -3,9 +3,10 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import {
     buildComponentDocs,
+    checkContentExampleRoutes,
     checkDemoSource,
     checkPropDescriptions,
-    findComponentReleaseEntry,
+    findComponentIntroduction,
     formatViolations,
     linkComponentHistory,
     parseCatalogUsage,
@@ -22,13 +23,45 @@ import {
 } from './build-component-docs'
 import { collectInlineCodeIdentifiers, parseChangelog } from './lib/changelog-parser'
 import { createComponentProgram, extractComponentApi, type ExtractedExport } from './lib/component-api-extractor'
+import { collectModuleSpecifiers } from './lib/module-specifiers'
 
 const ROOT_DIR = path.resolve(import.meta.dir, '..')
 const COMPONENT_DIR = path.join(ROOT_DIR, 'packages', 'shadcn', 'components')
+const SHOWCASE_SRC_DIR = path.join(ROOT_DIR, 'apps', 'showcase', 'src')
+const CHANGELOG_PATH = path.join(ROOT_DIR, 'CHANGELOG.md')
 const BASELINE_SLUGS = ['button', 'dialog', 'tabs', 'tooltip', 'toast'] as const
 const ALLOWED_PACKAGES = new Set(['react', 'lucide-react'])
+const EXAMPLE_IDS = ['paas-console', 'ai-workbench', 'workspace-settings', 'media-studio', 'developer-portal', 'tech-blog'] as const
+const FEATURES_ALIAS = '@features/'
+const SHARED_UI_ALIAS = '@shared/ui/'
+const GLOBAL_PLACEMENT_ENTRY_FILES = {
+    providers: 'shared/providers/app-providers.client.tsx',
+    header: 'widgets/theme-bar/theme-bar.tsx',
+} as const
+const UNRELEASED_VERSION = 'Unreleased'
 
 const toComponentPath = (slug: string) => path.join(COMPONENT_DIR, `${slug}.tsx`)
+
+const readShowcaseSpecifiers = async (relativePath: string) => {
+    const filePath = path.join(SHOWCASE_SRC_DIR, relativePath)
+
+    return collectModuleSpecifiers(await readFile(filePath, 'utf8'), filePath).map(({ specifier }) => specifier)
+}
+
+const readPlacedUiSlugs = async (entryPath: string) => {
+    const entrySpecifiers = await readShowcaseSpecifiers(entryPath)
+    const featureSpecifiers = await Promise.all(
+        entrySpecifiers
+            .filter((specifier) => specifier.startsWith(FEATURES_ALIAS))
+            .map((specifier) => readShowcaseSpecifiers(`features/${specifier.slice(FEATURES_ALIAS.length)}.tsx`)),
+    )
+
+    return new Set(
+        [...entrySpecifiers, ...featureSpecifiers.flat()]
+            .filter((specifier) => specifier.startsWith(SHARED_UI_ALIAS))
+            .map((specifier) => specifier.slice(SHARED_UI_ALIAS.length)),
+    )
+}
 
 let apis = new Map<string, readonly ExtractedExport[]>()
 let build: Awaited<ReturnType<typeof buildComponentDocs>>
@@ -164,10 +197,10 @@ describe('CHANGELOG 파싱과 버전 히스토리 연결', () => {
 
     test('export 이름과 하이픈 slug 언급, 최초 릴리스 항목만 연결하고 한 단어 slug 는 연결하지 않는다', () => {
         const entries = parseChangelog(SAMPLE)
-        const release = findComponentReleaseEntry(entries, 3)
+        const release = findComponentIntroduction(entries, 'tabs')
 
         expect(release?.index).toBe(2)
-        expect(findComponentReleaseEntry(entries, 81)).toBeNull()
+        expect(findComponentIntroduction(parseChangelog(SAMPLE.replace('`@sharpning/shadcn` 컴포넌트', '컴포넌트')), 'tabs')).toBeNull()
         expect(linkComponentHistory(entries, toHistoryIdentifiers('tabs', ['Tabs', 'TabsTrigger']), release).map((change) => change.text)).toEqual([
             '`TabsTrigger`에 `whitespace-nowrap` 추가',
             '`@sharpning/shadcn` 컴포넌트 3종',
@@ -177,12 +210,56 @@ describe('CHANGELOG 파싱과 버전 히스토리 연결', () => {
         expect(linkComponentHistory(entries, toHistoryIdentifiers('dialog', ['Dialog']), null)).toEqual([])
     })
 
-    test('실제 CHANGELOG 에서 TabsList 변경과 81종 최초 릴리스를 tabs 에 연결한다', () => {
+    test('컴포넌트가 늘어도 수 · 문구와 상관없이 기존 컴포넌트는 최초 릴리스에 남고, 새 컴포넌트는 자기 slug 를 적은 도입 항목에 연결된다', () => {
+        const entries = parseChangelog(
+            [
+                '## [Unreleased]',
+                '',
+                '### 추가',
+                '',
+                '- `@sharpning/shadcn` 컴포넌트 `chat-input`',
+                '- `ChatInput` 문서와 `Tabs` 키보드 안내',
+                '',
+                '## [0.2.0] - 2026-12-10',
+                '',
+                '### 추가',
+                '',
+                '- `@sharpning/shadcn` 컴포넌트 1종: `stepper`',
+                '',
+                SAMPLE.slice(SAMPLE.indexOf('## [0.1.0]')),
+            ].join('\n'),
+        )
+        const toReleases = (slug: string, exportNames: readonly string[]) =>
+            linkComponentHistory(entries, toHistoryIdentifiers(slug, exportNames), findComponentIntroduction(entries, slug))
+                .filter((change) => change.match === 'release')
+                .map((change) => `${change.version} ${change.text}`)
+
+        expect(toReleases('tabs', ['Tabs'])).toEqual(['0.1.0 `@sharpning/shadcn` 컴포넌트 3종'])
+        expect(toReleases('card', ['Card'])).toEqual(['0.1.0 `@sharpning/shadcn` 컴포넌트 3종'])
+        expect(toReleases('stepper', ['Stepper'])).toEqual(['0.2.0 `@sharpning/shadcn` 컴포넌트 1종: `stepper`'])
+        expect(toReleases('chat-input', ['ChatInput'])).toEqual([])
+        expect(
+            linkComponentHistory(entries, toHistoryIdentifiers('chat-input', ['ChatInput']), findComponentIntroduction(entries, 'chat-input')).map(
+                (change) => [change.version, change.match, change.text],
+            ),
+        ).toEqual([
+            [UNRELEASED_VERSION, 'mention', '`@sharpning/shadcn` 컴포넌트 `chat-input`'],
+            [UNRELEASED_VERSION, 'mention', '`ChatInput` 문서와 `Tabs` 키보드 안내'],
+        ])
+    })
+
+    test('실제 CHANGELOG 에서 TabsList 변경과 최초 릴리스를 tabs 에 연결하고, 모든 문서는 도입 항목이 릴리스됐을 때만 SINCE 를 가진다', async () => {
+        const changelog = parseChangelog(await readFile(CHANGELOG_PATH, 'utf8'))
         const tabs = build.docs.find((doc) => doc.slug === 'tabs')
+        const introductions = build.docs.map((doc) => ({ slug: doc.slug, introduction: findComponentIntroduction(changelog, doc.slug) }))
 
         expect(tabs?.history.find((change) => change.match === 'release')).toMatchObject({ version: '0.1.0', date: '2026-12-03', category: '추가' })
         expect(tabs?.history.some((change) => change.version === '0.1.0' && change.text.includes('`TabsList`'))).toBe(true)
-        expect(build.docs.every((doc) => doc.history.some((change) => change.match === 'release'))).toBe(true)
+        expect(introductions.length).toBeGreaterThan(0)
+        expect(introductions.filter(({ introduction }) => introduction === null).map(({ slug }) => slug)).toEqual([])
+        expect(build.docs.filter((doc) => !doc.history.some((change) => change.match === 'release')).map((doc) => doc.slug)).toEqual(
+            introductions.filter(({ introduction }) => introduction?.version === UNRELEASED_VERSION).map(({ slug }) => slug),
+        )
     })
 })
 
@@ -198,13 +275,55 @@ describe('문서 원천 파싱', () => {
         expect(() => parseCategoryDocument('# 컴포넌트 명세 — 폼 (3종)\n\n대상: `button`.', 'forms-and-actions')).toThrow()
     })
 
-    test('카탈로그 예시 열을 새 /examples 경로와 전역 사용 여부로 바꾼다', () => {
-        expect(parseCatalogUsage('`/workspace-settings` 외 전체').examples).toHaveLength(6)
-        expect(parseCatalogUsage('`/tech-blog`, `/`')).toEqual({
+    test('카탈로그 예시 열의 /examples 경로와 전역 배치 위치를 읽고, 예전 경로 · 오타 · 알 수 없는 표시는 조용히 버리지 않고 실패한다', () => {
+        expect(parseCatalogUsage('`/examples/workspace-settings` 외 전체').examples.map((example) => example.id)).toEqual([
+            'workspace-settings',
+            'paas-console',
+            'ai-workbench',
+            'media-studio',
+            'developer-portal',
+            'tech-blog',
+        ])
+        expect(parseCatalogUsage('`/examples/tech-blog`, `/`')).toEqual({
             examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }],
             isUsedGlobally: false,
+            globalPlacements: [],
         })
-        expect(parseCatalogUsage('`apps/showcase/src/shared/providers` (전역)').isUsedGlobally).toBe(true)
+        expect(parseCatalogUsage('`apps/showcase/src/shared/providers` (전역)')).toEqual({
+            examples: [],
+            isUsedGlobally: true,
+            globalPlacements: ['providers'],
+        })
+        expect(parseCatalogUsage('`/examples/paas-console`, `ThemeBar`')).toEqual({
+            examples: [{ id: 'paas-console', href: '/examples/paas-console' }],
+            isUsedGlobally: true,
+            globalPlacements: ['header'],
+        })
+
+        for (const cell of [
+            '`/paas-console`',
+            '`/examples/paas-consol`',
+            '`/examples/`',
+            '`apps/showcase/src/shared`',
+            '`/examples/tech-blog`, `Header`',
+        ]) {
+            expect(() => parseCatalogUsage(cell)).toThrow('docs/components/CATALOG.md 시안 경로 열에 알 수 없는 항목이 있습니다')
+        }
+    })
+
+    test('실제 카탈로그는 81종 모두 /examples 경로로 읽히고 전역 배치 표시는 그 자리에서 실제로 import 하는 컴포넌트에만 붙는다', async () => {
+        const placedSlugs = {
+            providers: await readPlacedUiSlugs(GLOBAL_PLACEMENT_ENTRY_FILES.providers),
+            header: await readPlacedUiSlugs(GLOBAL_PLACEMENT_ENTRY_FILES.header),
+        }
+        const claims = build.docs.flatMap((doc) => doc.usage.globalPlacements.map((placement) => ({ slug: doc.slug, placement })))
+
+        expect(build.docs.filter((doc) => doc.usage.examples.length === 0 && !doc.usage.isUsedGlobally).map((doc) => doc.slug)).toEqual([])
+        expect(build.docs.flatMap((doc) => doc.usage.examples).every((example) => example.href === `/examples/${example.id}`)).toBe(true)
+        expect(new Set(build.docs.flatMap((doc) => doc.usage.examples.map((example) => example.id)))).toEqual(new Set(EXAMPLE_IDS))
+        expect(build.docs.filter((doc) => doc.usage.isUsedGlobally !== doc.usage.globalPlacements.length > 0)).toEqual([])
+        expect(new Set(claims.map((claim) => claim.placement))).toEqual(new Set(['providers', 'header']))
+        expect(claims.filter((claim) => !placedSlugs[claim.placement].has(claim.slug))).toEqual([])
     })
 
     test('81종을 6개 카테고리 순서와 카탈로그 표시 이름으로 모두 싣는다', () => {
@@ -268,6 +387,23 @@ describe('내용 · 데모 계약 검사', () => {
         expect(
             checkDemoSource('alert-dialog', 'alert-dialog-demo.tsx', valid.replace('FC = ()', 'FC<{ id: string }> = ()'), ALLOWED_PACKAGES),
         ).toHaveLength(1)
+    })
+
+    test('내용 문장의 예전 예시 경로(/<id>)를 찾고 /examples 경로와 다른 경로는 통과시킨다', () => {
+        const content = {
+            summary: '`/tech-blog#comments` 와 `/examples/tech-blog` 를 봅니다.',
+            description: ['`/ai-workbench` 화면, `/components/tabs`, `/tech-blogger`'],
+            usageNotes: ['`/` 메인'],
+            accessibility: [],
+            props: { Tabs: { variant: '`/media-studio`의 바 탭' } },
+        }
+
+        expect(checkContentExampleRoutes('tabs', 'tabs.ts', content).map((violation) => [violation.code, violation.message])).toEqual([
+            ['legacy-example-route', '예전 예시 경로: `/tech-blog#comments` (`/examples/tech-blog#comments` 로 적습니다)'],
+            ['legacy-example-route', '예전 예시 경로: `/ai-workbench` (`/examples/ai-workbench` 로 적습니다)'],
+            ['legacy-example-route', '예전 예시 경로: `/media-studio` (`/examples/media-studio` 로 적습니다)'],
+        ])
+        expect(build.violations.filter((violation) => violation.code === 'legacy-example-route')).toEqual([])
     })
 
     test('표시용 데모 소스는 쇼케이스 별칭을 패키지 경로로 바꾸고 나머지 바이트는 그대로 둔다', () => {

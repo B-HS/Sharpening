@@ -10,7 +10,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     ],
     usageNotes: [
         '같은 행에 놓이는 `Input` · `Select` · `Combobox` 등과는 기본 크기(`default`, `32px`)로 높이를 맞추고, 바 안에서는 `bar` 계열 크기만 씁니다.',
-        '바 크기 버튼은 테두리가 없으므로 이웃 셀과의 구분선은 `className`에 `border-l border-border` 또는 `border-r border-border` 중 한쪽만 더합니다. 양쪽에 주면 이웃 셀의 선과 겹쳐 `2px` 이중 선이 됩니다.',
+        '바 크기 버튼은 테두리가 없으므로 이웃 셀과의 구분선은 `className`에 `border-s border-border`(시작 쪽) 또는 `border-e border-border`(줄 끝 쪽) 중 한쪽만 더합니다. 양쪽에 주면 이웃 셀의 선과 겹쳐 `2px` 이중 선이 됩니다.',
         '아이콘만 있는 `icon` 계열 버튼에는 반드시 `aria-label`로 이름을 붙입니다.',
         '`icon-xs` · `icon-sm` · `icon`은 굵은 포인터(터치)에서 버튼 중앙에 `44px` 터치 영역을 둡니다. `24px` 아이콘 버튼을 나란히 둘 때는 묶음에 `pointer-coarse:gap-5`를 주어 이웃 버튼의 터치 영역이 겹치지 않게 합니다.',
         '호버는 배경만 살짝 바뀝니다(`hover:bg-muted/60` 등). 테두리를 진하게 바꾸는 호버 스타일을 `className`으로 더하지 않습니다.',

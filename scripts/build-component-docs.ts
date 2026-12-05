@@ -13,6 +13,7 @@ import type {
     ComponentDocDemo,
     ComponentDocExampleId,
     ComponentDocExport,
+    ComponentDocGlobalPlacement,
     ComponentDocUsage,
     ComponentDocVariant,
 } from '../apps/showcase/src/entities/component-doc/component-doc.type'
@@ -33,6 +34,7 @@ export type ContractViolationCode =
     | 'content-shape'
     | 'missing-prop-description'
     | 'unknown-prop-description'
+    | 'legacy-example-route'
     | 'duplicate-demo'
     | 'demo-export'
     | 'demo-directive'
@@ -126,7 +128,7 @@ const NON_REGISTRY_NPM_PACKAGES = new Set(['react', 'react-dom'])
 const MISSING_VIOLATION_CODES = new Set<ContractViolationCode>(['missing-content', 'missing-demo'])
 const UNRELEASED_VERSION = 'Unreleased'
 const RELEASE_ADDITION_CATEGORY = '추가'
-const RELEASE_COMPONENT_COUNT_PATTERN = /`@sharpning\/shadcn`\s*컴포넌트\s*(\d+)종/
+const COMPONENT_ANNOUNCEMENT_PATTERN = /^`@sharpning\/shadcn`\s*컴포넌트/
 const CATEGORY_TITLE_PATTERN = /^#\s+컴포넌트 명세\s+—\s+(.+?)\s*\(?(\d+)종\)?\s*$/m
 const CATEGORY_TARGET_PATTERN = /^대상:\s*(.+)$/m
 const CATEGORY_HEADING_SLUG_PATTERN = /^###\s+.+?\(`@shared\/ui\/([a-z0-9-]+)`/gm
@@ -134,8 +136,14 @@ const INLINE_CODE_PATTERN = /`([^`]+)`/g
 const TABLE_CELL_SEPARATOR = /(?<!\\)\|/
 const CATALOG_ROW_NUMBER_PATTERN = /^\d+$/
 const CATALOG_ALL_EXAMPLES_MARKER = '외 전체'
-const GLOBAL_USAGE_MARKERS = ['apps/showcase/src/shared', 'ThemeBar'] as const
-const EXAMPLES_ROUTE_PREFIX = '/examples/'
+const CATALOG_HOME_ROUTE = '/'
+const GLOBAL_PLACEMENT_BY_CATALOG_MARKER = new Map<string, ComponentDocGlobalPlacement>([
+    ['apps/showcase/src/shared/providers', 'providers'],
+    ['ThemeBar', 'header'],
+])
+const EXAMPLES_ROUTE_BASE = '/examples'
+const EXAMPLES_ROUTE_PREFIX = `${EXAMPLES_ROUTE_BASE}/`
+const LEGACY_EXAMPLE_ROUTE_PATTERN = new RegExp(`^/(?:${EXAMPLE_IDS.join('|')})(?:$|[/#?\\s])`)
 
 const toPosix = (filePath: string) => filePath.split(path.sep).join('/')
 
@@ -180,17 +188,37 @@ export const parseCategoryDocument = (markdown: string, id: ComponentDocCategory
     return { id, title: titleMatch[1], slugs }
 }
 
+const toCatalogExampleId = (route: string) => {
+    const id = route.startsWith(EXAMPLES_ROUTE_PREFIX) ? route.slice(EXAMPLES_ROUTE_PREFIX.length) : ''
+
+    return isExampleId(id) ? id : null
+}
+
 /**
- * Parses which showcase examples use a component from the catalog's example column.
+ * Parses which showcase examples (`/examples/<id>`) and global placements (shared providers, `ThemeBar` header) use a component from the
+ * catalog's example column. The home route `/` is accepted and not recorded; any other inline code throws, so a stale or misspelled route
+ * cannot silently drop usage data.
  */
 export const parseCatalogUsage = (cell: string): ComponentDocUsage => {
-    const routes = collectInlineCode(cell)
-    const listed = routes.map((route) => route.replace(/^\//, '')).filter(isExampleId)
+    const entries = collectInlineCode(cell)
+    const unknownEntries = entries.filter(
+        (entry) => entry !== CATALOG_HOME_ROUTE && !GLOBAL_PLACEMENT_BY_CATALOG_MARKER.has(entry) && toCatalogExampleId(entry) === null,
+    )
+
+    if (unknownEntries.length > 0) {
+        throw new Error(
+            `docs/components/CATALOG.md 시안 경로 열에 알 수 없는 항목이 있습니다: ${unknownEntries.map((entry) => `\`${entry}\``).join(', ')} (허용: \`${EXAMPLES_ROUTE_PREFIX}<${EXAMPLE_IDS.join(' | ')}>\`, \`${CATALOG_HOME_ROUTE}\`, ${[...GLOBAL_PLACEMENT_BY_CATALOG_MARKER.keys()].map((marker) => `\`${marker}\``).join(', ')})`,
+        )
+    }
+
+    const listed = entries.flatMap((entry) => toCatalogExampleId(entry) ?? [])
     const ids = cell.includes(CATALOG_ALL_EXAMPLES_MARKER) ? [...listed, ...EXAMPLE_IDS.filter((id) => !listed.includes(id))] : listed
+    const globalPlacements = entries.flatMap((entry) => GLOBAL_PLACEMENT_BY_CATALOG_MARKER.get(entry) ?? [])
 
     return {
         examples: ids.map((id) => ({ id, href: `${EXAMPLES_ROUTE_PREFIX}${id}` })),
-        isUsedGlobally: routes.some((route) => GLOBAL_USAGE_MARKERS.some((marker) => route.startsWith(marker))),
+        isUsedGlobally: globalPlacements.length > 0,
+        globalPlacements,
     }
 }
 
@@ -227,13 +255,19 @@ export const parseCatalog = (markdown: string) =>
     )
 
 /**
- * Finds the oldest released `추가` entry that announces the shadcn component set, but only when its count matches the registry.
+ * Finds the changelog entry that introduced a component. Component announcements are `추가` entries that start with
+ * `` `@sharpning/shadcn` 컴포넌트 ``. The oldest announcement naming the slug in inline code introduced that component (it may still be in
+ * `[Unreleased]`); every other component belongs to the oldest released announcement. Neither the component count nor its wording matters.
  */
-export const findComponentReleaseEntry = (entries: readonly ChangelogEntry[], componentCount: number) =>
-    entries
-        .filter((entry) => entry.version !== UNRELEASED_VERSION && entry.category === RELEASE_ADDITION_CATEGORY)
-        .filter((entry) => Number(RELEASE_COMPONENT_COUNT_PATTERN.exec(entry.text)?.[1]) === componentCount)
-        .at(-1) ?? null
+export const findComponentIntroduction = (entries: readonly ChangelogEntry[], slug: string) => {
+    const announcements = entries.filter((entry) => entry.category === RELEASE_ADDITION_CATEGORY && COMPONENT_ANNOUNCEMENT_PATTERN.test(entry.text))
+
+    return (
+        announcements.filter((entry) => collectInlineCode(entry.text).includes(slug)).at(-1) ??
+        announcements.filter((entry) => entry.version !== UNRELEASED_VERSION).at(-1) ??
+        null
+    )
+}
 
 /**
  * Returns the identifiers whose inline-code mention links a changelog entry to a component: every export name, plus the slug when it is
@@ -242,15 +276,16 @@ export const findComponentReleaseEntry = (entries: readonly ChangelogEntry[], co
 export const toHistoryIdentifiers = (slug: string, exportNames: readonly string[]) => new Set([...exportNames, ...(slug.includes('-') ? [slug] : [])])
 
 /**
- * Links changelog entries to a component: the release entry that introduced the component set, and entries mentioning the component in inline code.
+ * Links changelog entries to a component: the entry that introduced it (marked `release` once its version is released) and entries mentioning
+ * the component in inline code.
  */
 export const linkComponentHistory = (
     entries: readonly ChangelogEntry[],
     identifiers: ReadonlySet<string>,
-    releaseEntry: ChangelogEntry | null,
+    introduction: ChangelogEntry | null,
 ): readonly ComponentDocChange[] =>
     entries
-        .filter((entry) => entry.index === releaseEntry?.index || [...collectInlineCodeIdentifiers(entry.text)].some((name) => identifiers.has(name)))
+        .filter((entry) => entry.index === introduction?.index || [...collectInlineCodeIdentifiers(entry.text)].some((name) => identifiers.has(name)))
         .map((entry) => {
             if (!isChangeCategory(entry.category)) {
                 throw new Error(`CHANGELOG.md 의 알 수 없는 분류: ${entry.category}`)
@@ -261,7 +296,7 @@ export const linkComponentHistory = (
                 date: entry.date,
                 category: entry.category,
                 text: entry.text,
-                match: entry.index === releaseEntry?.index ? 'release' : 'mention',
+                match: entry.index === introduction?.index && entry.version !== UNRELEASED_VERSION ? 'release' : 'mention',
             }
         })
 
@@ -410,6 +445,26 @@ export const checkPropDescriptions = (
 
     return [...missing, ...unknown]
 }
+
+/**
+ * Flags inline code in content text that names a showcase example by its old route (`/<id>`), which now only redirects to `/examples/<id>`.
+ */
+export const checkContentExampleRoutes = (slug: string, file: string, content: ComponentDocContent): readonly ContractViolation[] =>
+    [
+        content.summary,
+        ...content.description,
+        ...content.usageNotes,
+        ...content.accessibility,
+        ...Object.values(content.props).flatMap((descriptions) => Object.values(descriptions)),
+    ]
+        .flatMap((text) => collectInlineCode(text))
+        .filter((code) => LEGACY_EXAMPLE_ROUTE_PATTERN.test(code))
+        .map((code) => ({
+            slug,
+            code: 'legacy-example-route',
+            file,
+            message: `예전 예시 경로: \`${code}\` (\`${EXAMPLES_ROUTE_BASE}${code}\` 로 적습니다)`,
+        }))
 
 const isAllowedDemoImport = (specifier: string, allowedPackages: ReadonlySet<string>) =>
     (specifier.startsWith(SHOWCASE_UI_ALIAS) && specifier.length > SHOWCASE_UI_ALIAS.length) ||
@@ -613,7 +668,10 @@ const loadContent = async (slug: string, exports: readonly ExtractedExport[]) =>
         return { content: null, violations: problems.map((message) => ({ slug, code: 'content-shape' as const, file, message })) }
     }
 
-    return { content, violations: checkPropDescriptions(slug, file, exports, content.props) }
+    return {
+        content,
+        violations: [...checkPropDescriptions(slug, file, exports, content.props), ...checkContentExampleRoutes(slug, file, content)],
+    }
 }
 
 const loadDemo = async (slug: string, allowedPackages: ReadonlySet<string>) => {
@@ -711,7 +769,6 @@ export const buildComponentDocs = async ({ slugs = [] }: { slugs?: readonly stri
     const placement = indexComponentPlacement(categories, registryNames)
     const catalog = parseCatalog(catalogRaw)
     const changelog = parseChangelog(changelogRaw)
-    const releaseEntry = findComponentReleaseEntry(changelog, registryNames.length)
     const allowedPackages = new Set([
         ...FRAMEWORK_PACKAGES,
         ...Object.keys(input.peerDependencies).filter((name) => !EXCLUDED_PEER_PACKAGES.has(name)),
@@ -775,7 +832,7 @@ export const buildComponentDocs = async ({ slugs = [] }: { slugs?: readonly stri
                         slug,
                         exports.map((entry) => entry.name),
                     ),
-                    releaseEntry,
+                    findComponentIntroduction(changelog, slug),
                 ),
                 isDocumented: validContent !== null && demoResult.demo !== null,
             }

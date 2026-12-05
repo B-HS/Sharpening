@@ -13,7 +13,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '푸터에는 `AlertDialogCancel`을 먼저, `AlertDialogAction`을 나중에 씁니다. `640px` 미만에서는 세로로 쌓여 실행 버튼이 위에 오고, 그 이상에서는 오른쪽 정렬로 취소가 왼쪽, 실행이 오른쪽에 놓입니다.',
         '이름 입력 같은 추가 확인이 필요하면 `open` · `onOpenChange`로 열림 상태를 제어해 닫힐 때 입력을 비우고, 조건이 맞을 때까지 `AlertDialogAction`에 `disabled`를 줍니다.',
         '실행 결과로 트리거가 사라지거나 비활성이 되면(삭제 뒤 복구 버튼으로 바뀌는 경우) 닫힐 때 돌아갈 곳이 없어 포커스가 `body`로 떨어집니다. `AlertDialogContent`의 `onCloseAutoFocus`에서 `preventDefault`를 호출하고 대신 나타난 버튼에 포커스를 줍니다. 반대로 그 버튼이 트리거를 되살릴 때는 `flushSync`로 상태를 반영한 뒤 트리거에 포커스를 줍니다.',
-        '바 안에서 여는 트리거는 `AlertDialogTrigger asChild`로 `Button size="bar"`를 감싸고, 이웃 셀과의 구분선은 한쪽(`border-l`)에만 둡니다.',
+        '바 안에서 여는 트리거는 `AlertDialogTrigger asChild`로 `Button size="bar"`를 감싸고, 이웃 셀과의 구분선은 한쪽(`border-s`)에만 둡니다.',
     ],
     accessibility: [
         '표면은 `role="alertdialog"`이고, 열리면 포커스가 실행 버튼이 아니라 `AlertDialogCancel`로 갑니다.',

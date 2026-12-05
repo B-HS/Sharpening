@@ -10,7 +10,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '명시적 `FC` 래퍼라 Server Component에서도 import할 수 있습니다.',
     ],
     usageNotes: [
-        '카드 안에 펼침 섹션을 쌓을 때는 각 `Collapsible`에 `border-b border-border last:border-b-0`을 주어 섹션 사이만 `1px`로 나누고 카드 테두리와 겹치지 않게 합니다(`/ai-workbench` 인스펙터).',
+        '카드 안에 펼침 섹션을 쌓을 때는 각 `Collapsible`에 `border-b border-border last:border-b-0`을 주어 섹션 사이만 `1px`로 나누고 카드 테두리와 겹치지 않게 합니다(`/examples/ai-workbench` 인스펙터).',
         '직접 만든 트리거 `button`은 `outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring`으로 포커스를 안쪽 한 줄로 표시하고, 호버는 `hover:bg-muted/40` 같은 배경 변화만 씁니다.',
         '회전할 아이콘은 트리거의 바로 아래 자식으로 둡니다. 다른 요소로 감싸면 열림 회전이 적용되지 않습니다.',
         '트리거 문구를 열림 상태에 따라 바꾸거나(`5건 더 보기` · `접기`) 다른 화면 상태와 묶으려면 `open` · `onOpenChange`로 제어합니다.',

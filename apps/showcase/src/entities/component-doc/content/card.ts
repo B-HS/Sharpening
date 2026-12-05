@@ -12,7 +12,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     usageNotes: [
         '외곽 `Card`에는 바깥 패딩을 주지 않고(`p-0`) 내부 영역마다 패딩을 줍니다. 그래야 `CardHeader` · `CardFooter`의 가로 구분선이 좌우 끝까지 닿습니다.',
         '목록이나 표를 카드 본문에 풀블리드로 넣을 때는 `CardContent`에 `className="p-0"`을 주고 행마다 `border-b border-border last:border-b-0`을 둡니다.',
-        '높이가 고정된 바 머리글 · 푸터가 필요하면 `h-10`(머리글) · `h-9`(푸터)에 `items-stretch py-0 pr-0 pl-3`을 주고 오른쪽 셀은 `Button`의 `bar` 계열 크기와 `border-l border-border`로 둡니다.',
+        '높이가 고정된 바 머리글 · 푸터가 필요하면 `h-10`(머리글) · `h-9`(푸터)에 `items-stretch py-0 ps-3 pe-0`을 주고 줄 끝 쪽 셀은 `Button`의 `bar` 계열 크기와 `border-s border-border`로 둡니다.',
         '카드를 격자로 놓을 때는 부모에 `grid gap-px border border-border bg-border`를 주고 자식 `Card`에 `className="border-0"`을 주어 이웃 카드끼리 선이 겹치지 않게 합니다.',
         '숫자는 `tabular-nums`로 표시하고 값이 `0`이면 `text-muted-foreground`로 낮춥니다.',
     ],

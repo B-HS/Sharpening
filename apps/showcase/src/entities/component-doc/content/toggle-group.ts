@@ -4,8 +4,8 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     summary: '관련된 선택지를 한 줄로 묶어 하나 또는 여러 개를 고르게 하는 토글 그룹입니다.',
     description: [
         'Radix `ToggleGroup`을 감싼 `ToggleGroup` · `ToggleGroupItem` 합성입니다. `type="single"`은 하나만, `type="multiple"`은 여러 항목을 켤 수 있고 `value` · `defaultValue` · `onValueChange`로 선택값을 다룹니다.',
-        '`variant="default"`는 `1px` `border-border` 테두리와 `bg-card` 배경의 독립 프레임이고 높이는 `size`로 정합니다(`sm` `28px`, `default` `32px`). 항목 사이는 `1px` 세로선(`border-r`)으로만 나뉘고 마지막 항목은 선을 지워 프레임 테두리와 겹치지 않습니다.',
-        '`variant="flush"`는 바 안에 넣는 형태로, 높이를 부모 바에서 받고(`h-full`) 반경 없이 왼쪽에만 `1px` 선을 둡니다. 나머지 면은 바 쪽 선과 맞닿게 비워 둡니다.',
+        '`variant="default"`는 `1px` `border-border` 테두리와 `bg-card` 배경의 독립 프레임이고 높이는 `size`로 정합니다(`sm` `28px`, `default` `32px`). 항목 사이는 줄 끝 쪽 `1px` 세로선(`border-e`)으로만 나뉘고 마지막 항목은 선을 지워(`last:border-e-0`) 프레임 테두리와 겹치지 않습니다. 논리 방향이라 `dir="rtl"`에서도 선이 이웃 쪽에 남습니다.',
+        '`variant="flush"`는 바 안에 넣는 형태로, 높이를 부모 바에서 받고(`h-full`) 반경 없이 시작 쪽(`border-s`, LTR에서 왼쪽)에만 `1px` 선을 둡니다. 나머지 면은 바 쪽 선과 맞닿게 비워 둡니다.',
         '`ToggleGroupItem`은 그룹 높이를 채우고(`h-full`) 꺼진 상태는 `muted` 글자색, 켜진 상태는 `foreground` 배경 · `background` 글자색으로 표시합니다. 활성과 비활성 항목의 높이가 같아 줄이 흔들리지 않습니다.',
     ],
     usageNotes: [
@@ -23,7 +23,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     ],
     props: {
         ToggleGroup: {
-            variant: '`default`는 테두리와 카드 배경을 가진 독립 프레임이고, `flush`는 부모 바 높이를 채우며 왼쪽 선만 가지는 바 일체형입니다.',
+            variant: '`default`는 테두리와 카드 배경을 가진 독립 프레임이고, `flush`는 부모 바 높이를 채우며 시작 쪽 선만 가지는 바 일체형입니다.',
             size: '`default` 변형에서 프레임 높이를 정합니다. `sm`은 `28px`, `default`는 `32px`이며 `flush`에서는 부모 바 높이가 우선합니다.',
         },
     },

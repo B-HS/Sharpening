@@ -12,7 +12,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '분할 핸들은 항상 `1px`(`w-px`) 단일 두께를 씁니다. `2px` · `4px` 같은 굵은 핸들로 바꾸지 않습니다.',
         '`lg` 미만에서는 구분선이 사라지고 패널이 위아래로 쌓이므로, 왼쪽 패널에 `border-b border-border lg:border-b-0`처럼 쌓였을 때만 아래 선이 생기게 해 이중 보더를 피합니다.',
         '분할 패널 안에 자체 스크롤(`MessageScroller`, `ScrollArea`)이 있는 워크벤치 화면에서는 데스크톱에서 외곽 높이를 `lg:h-[calc(100dvh-var(--sp-dim-header-height))] lg:overflow-hidden`으로 묶어 화면 전체 스크롤이 이중으로 생기지 않게 합니다.',
-        '`className`에 `min-h-0 flex-1`을 주어 부모 높이를 채우게 하는 구성이 `/ai-workbench` 화면의 사용 방식입니다.',
+        '`className`에 `min-h-0 flex-1`을 주어 부모 높이를 채우게 하는 구성이 `/examples/ai-workbench` 화면의 사용 방식입니다.',
     ],
     accessibility: [
         '구분선은 `role="separator"`, `aria-orientation="vertical"`, `aria-label="패널 크기 조절"`을 가지며 `tabIndex={0}`이라 `Tab`으로 포커스할 수 있습니다.',
