@@ -150,6 +150,20 @@
 - LTR 동일성: 바뀐 줄마다 수정 전 · 후 클래스를 Tailwind 4.3.5(`@tailwindcss/node` `compile` + `optimize`, 쇼케이스 테마)로 컴파일하고, 규칙 순서대로 선언을 쌓아 LTR 물리 속성으로 풀어 비교했습니다. 71쌍 중 차이는 `DataTable` `ml-auto` 제거 1건(효과 없음)뿐이고, RTL 결과는 모든 쌍에서 LTR 거울상입니다. `tailwind-merge` 3.7.3을 거치는 조합(`Input` + `ps-8`, `Badge` + `pe-1`, `TableHead` + `text-end`)도 같습니다. 스크립트: `/private/tmp/claude-501/s/266993026106/scratchpad/rtl-package/ltr-identity.ts`(임시 경로, 저장소 밖).
 - 브라우저 측정(RTL 거울 위치, LTR 기준 이미지)은 통합 단계에서 합니다.
 
+### 확인 (통합 단계, macOS Chromium 프로덕션 빌드)
+
+- LTR 동일성: 수정 전(`c917406`) 빌드와 수정 후 빌드를 나란히 띄워 라우트 9개(`/`, `/examples`, `/components`, 예시 6개)는 `body` 전체, 컴포넌트 문서 81종은 무대 · 상단 바 · 사이드바 · 머리 · 이전/다음 영역의 모든 요소를 폭 `380` · `768` · `1440` · `1536`에서 비교했습니다(상자 위치 · 크기와 테두리 폭 · 색 · 모양, 패딩, 여백, 위치, 반경, `float`, 글자 정렬. LTR 에서 `start`는 `left`로 봄). 360건 중 차이는 `Alert` 요약 문구(내용 파일 서술 변경)로 머리 높이가 바뀐 8건뿐이고 스타일 차이는 `0`건입니다. 열린 표면(모달 · 플로팅 · 토스트)의 LTR 동일성은 전체 E2E 기준 이미지로 확인했습니다.
+- RTL 무대: 컴포넌트 무대 40종(이번에 바뀐 패키지 컴포넌트와 쇼케이스 데모)의 `dir`을 `rtl`로 바꿔 `380` · `1440`에서 상자 · 글 · 세로선을 LTR 거울과 비교했습니다. 맞닿은 평행선은 `0`건이고, 남는 차이는 정책상 물리 방향인 GFM 표 열 정렬 · `Trace` 타임라인 막대 · `VirtualScroll` 막대와 숫자 · 구두점의 양방향 재배열로 글 폭이 `1px` 달라지는 것뿐입니다.
+- 메뉴 표면(열린 표면의 `dir`을 `rtl`로): `DropdownMenu` 체크 · 라디오 표시가 행 오른쪽 `8px`, 행 패딩 오른쪽 `28px` · 왼쪽 `8px`, `DropdownMenuShortcut` · `MenubarShortcut`이 행 왼쪽 끝, `SelectItem` 표시가 행 왼쪽 `8px` · 패딩 왼쪽 `28px`입니다. 거울과의 차이 `0`건.
+- `NavigationMenuContent`: 콘텐츠의 `dir` 속성은 Radix 방향 컨텍스트 값이라 무대 `dir`만 바꾸면 `ltr`로 남습니다. 컨텍스트가 `rtl`인 경우를 흉내 내 측정하면 `1440`에서 표면 오른쪽 끝이 항목 오른쪽 끝과 같고, `320`에서 넘치는 항목의 표면 왼쪽 끝이 뷰포트 왼쪽에서 `8px`입니다(LTR 은 오른쪽 끝이 `312px`).
+- 포털 표면(`html` `dir='rtl'`): `Dialog` · `Drawer` 닫기 버튼이 표면 왼쪽 위 `12px`(테두리 안쪽), 머리글 패딩이 왼쪽 `44px` · 오른쪽 `16px`(`Drawer` 아래 `12px`)이고 내부 거울 차이 `0`건입니다. `Sheet` `side='right'`는 화면 오른쪽 그대로이며, 바깥 경계선이 `side`를 따르는 물리 방향(왼쪽 `1px`)이라 내부가 `1px` 어긋나는 것 외에는 같습니다.
+- 토스트(`html` `dir='rtl'`): `1440`에서 화면 오른쪽 아래 그대로, `4px` 막대는 오른쪽 변(종류 색), 닫기 버튼은 왼쪽 `8px` 세로 가운데, 패딩은 왼쪽 `40px` · 오른쪽 `12px`입니다.
+- 페이지 전체(`html` `dir='rtl'` 뒤 `resize`): 라우트 11개 x 폭 4개에서 맞닿은 평행선 `0`건입니다. 남는 차이는 뷰포트 고정 `GoToTop`, `VirtualScroll` 막대, `Trace` 타임라인, `Progress` 채움, `Slider` · `Switch` 손잡이(무대 `dir`만 바꾼 측정이라 Radix 컨텍스트가 `ltr`인 것 포함), GFM 표 정렬입니다. `ScrollbarToc` 인디케이터는 `resize` 뒤 왼쪽 끝으로 옮겨 가 레일(`border-s`)과 같은 쪽입니다.
+- `DirectionProvider` 실제 전환: `/examples/ai-workbench`(`380` · `768` · `1440`)의 차이는 `Trace` 타임라인 4건뿐이고, `MessageScroller` 이동 버튼이 왼쪽 `12px` · 아래 `12px`, `Attachment` 제거 버튼이 `margin-left: -2px`입니다. `/components/direction`의 `ltr` · `rtl` 두 묶음은 거울 차이 `0`건입니다.
+- 순수 CSS: `packages/css/dist/sharpning.css`의 LTR 계산값이 `c917406` 빌드와 같고, RTL `.sp-alert` · `.sp-toast`(변형 4종)는 오른쪽 `4px`(변형 색) · 왼쪽 `1px`, `.sp-table` 셀은 `text-align: start`입니다.
+- 저장소 E2E `apps/showcase/e2e/geometry/rtl-logical-direction.e2e.ts` 42건으로 고정했습니다. 수정 전 빌드에서는 41건이 실패합니다(토스트 화면 쪽 유지 확인 1건은 원래 통과).
+- 측정 스크립트: `/private/tmp/claude-501/s/266993026106/scratchpad/rtl-integrate/verify/`(임시 경로, 저장소 밖).
+
 ### 남은 범위
 
 - 방향 아이콘 · 화살표 키 · 진행 방향: `Breadcrumb` 구분 `ChevronRight`, `Pagination` · `Carousel` · `Calendar` · `ImageLightbox`의 이전 · 다음 아이콘과 `ArrowLeft` · `ArrowRight` 처리, `ImageLightbox` 이전 · 다음 버튼 `left-3` · `right-3`, `InputOTP` · `ResizableSplit` 화살표 키, `Switch` 손잡이 `translate-x-4`. 아이콘 뒤집기와 키 매핑을 함께 정해야 해서 이번 결정(여백 · 강조선 · 표면 안 배치) 밖입니다.
@@ -157,6 +171,9 @@
 - `Trace` 타임라인 막대 위치(`style.left`, 시간 축).
 - `Bubble` `system` 강조선 굵기(`2px`, 위치는 이미 시작 쪽).
 - `packages/native` `SpTabs`의 `borderRightWidth`(React Native 는 `borderEndWidth`가 있음).
+- `Progress` 채움 방향(`translateX`)도 진행 방향 범주입니다.
+- 모바일(`600px` 이하) RTL 토스트 배치: sonner 의 `[data-sonner-toaster][dir='rtl'] { left: calc(var(--mobile-offset-left) * -1) }` 때문에 토스트가 화면 왼쪽 `8px` · 오른쪽 `24px`에 놓입니다(LTR 은 양쪽 `16px`). 수정 전 빌드도 같아 이번 변경과 무관합니다.
+- `NavigationMenuContent` RTL 보정은 저장소 E2E 가 없습니다. 무대 `dir`로는 Radix 방향 컨텍스트를 바꿀 수 없어, `/components/direction` 데모에 `NavigationMenu`를 두거나 `DirectionProvider` 무대를 둘 때 고정합니다.
 
 ## 적용 시점
 
