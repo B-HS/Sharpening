@@ -35,11 +35,11 @@ const ExamplesPage = () => (
                         <p className='text-xs leading-relaxed text-muted-foreground'>{showcase.summary}</p>
                         <p className='font-mono text-3xs text-muted-foreground'>{showcase.sourceOrigin}</p>
                     </div>
-                    <div className='flex h-9 items-stretch justify-between border-t border-border bg-muted/20 pr-0 pl-4'>
+                    <div className='flex h-9 items-stretch justify-between border-t border-border bg-muted/20 pe-0 ps-4'>
                         <span className='flex min-w-0 items-center truncate font-mono text-2xs leading-none text-muted-foreground'>
                             {showcase.dnaFocus}
                         </span>
-                        <Button asChild size='bar' variant='outline' className='border-l border-border'>
+                        <Button asChild size='bar' variant='outline' className='border-s border-border'>
                             <Link href={showcase.route}>예시 열기</Link>
                         </Button>
                     </div>

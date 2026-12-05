@@ -142,10 +142,10 @@ export const DeploymentExplorer: FC<DeploymentExplorerProps> = ({ records }) => 
                     }}
                     placeholder='리전 필터'
                     ariaLabel='리전 필터'
-                    className='h-9 w-44 border-r border-border'
+                    className='h-9 w-44 border-e border-border'
                 />
                 <Select value={environment} onValueChange={handleEnvironmentChange}>
-                    <SelectTrigger aria-label='배포 환경 선택' className='h-9 w-36 rounded-none border-0 border-r border-border px-3 text-xs'>
+                    <SelectTrigger aria-label='배포 환경 선택' className='h-9 w-36 rounded-none border-0 border-e border-border px-3 text-xs'>
                         <SelectValue placeholder='환경' />
                     </SelectTrigger>
                     <SelectContent>
@@ -172,13 +172,13 @@ export const DeploymentExplorer: FC<DeploymentExplorerProps> = ({ records }) => 
                     value={selectedDate}
                     onChange={setSelectedDate}
                     ariaLabel='배포 기준일'
-                    className='h-9 border-r border-border'
+                    className='h-9 border-e border-border'
                 />
 
-                <div className='ml-auto flex h-9 items-stretch'>
+                <div className='ms-auto flex h-9 items-stretch'>
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                            <Button variant='outline' size='bar' aria-label='상태 시뮬레이션' className='h-9 border-l border-border'>
+                            <Button variant='outline' size='bar' aria-label='상태 시뮬레이션' className='h-9 border-s border-border'>
                                 <MoreHorizontal className='size-3.5' />
                                 <span>상태 점검</span>
                             </Button>
@@ -199,7 +199,7 @@ export const DeploymentExplorer: FC<DeploymentExplorerProps> = ({ records }) => 
                     <Button
                         size='bar'
                         variant='signal'
-                        className='h-9 border-l border-border'
+                        className='h-9 border-s border-border'
                         onClick={() =>
                             toast.info('새 배포 파이프라인이 대기열에 등록되었습니다.', {
                                 description: `${selectedDate.toISOString().slice(0, 10)} 기준`,
@@ -215,14 +215,14 @@ export const DeploymentExplorer: FC<DeploymentExplorerProps> = ({ records }) => 
                     <div className='flex h-8 items-center gap-3 border-b border-border bg-muted/45 px-3'>
                         <Skeleton className='h-3 w-24' />
                         <Skeleton className='h-3 w-28' />
-                        <Skeleton className='ml-auto h-3 w-16' />
+                        <Skeleton className='ms-auto h-3 w-16' />
                     </div>
                     {[1, 2, 3, 4].map((rowNumber) => (
                         <div key={`skeleton-row-${rowNumber}`} className='flex h-9 items-center gap-3 border-b border-border px-3 last:border-b-0'>
                             <Skeleton className='h-3.5 w-32' />
                             <Skeleton className='h-3.5 w-28' />
                             <Skeleton className='h-4 w-16' />
-                            <Skeleton className='ml-auto h-3.5 w-14' />
+                            <Skeleton className='ms-auto h-3.5 w-14' />
                         </div>
                     ))}
                 </div>
@@ -269,11 +269,11 @@ export const DeploymentExplorer: FC<DeploymentExplorerProps> = ({ records }) => 
                 </ContextMenu>
             )}
 
-            <div className='flex min-h-9 flex-wrap items-stretch justify-between gap-2 border-b border-border bg-card pr-0 pl-3'>
+            <div className='flex min-h-9 flex-wrap items-stretch justify-between gap-2 border-b border-border bg-card pe-0 ps-3'>
                 <span className='flex items-center py-1 text-2xs leading-none text-muted-foreground tabular-nums'>
                     전체 {records.length}개 중 {filteredRows.length}개 일치 · 페이지 {currentPage}/{totalPages}
                 </span>
-                <Pagination variant='flush' className='ml-auto h-9'>
+                <Pagination variant='flush' className='ms-auto h-9'>
                     <PaginationContent>
                         <PaginationItem>
                             <PaginationPrevious

@@ -34,8 +34,8 @@ export const MarkerDemo: FC = () => (
                         <span
                             className={
                                 row.count === 0
-                                    ? 'w-6 shrink-0 text-right font-mono text-2xs text-muted-foreground tabular-nums'
-                                    : 'w-6 shrink-0 text-right font-mono text-2xs text-foreground tabular-nums'
+                                    ? 'w-6 shrink-0 text-end font-mono text-2xs text-muted-foreground tabular-nums'
+                                    : 'w-6 shrink-0 text-end font-mono text-2xs text-foreground tabular-nums'
                             }>
                             {row.count}
                         </span>
@@ -49,10 +49,10 @@ export const MarkerDemo: FC = () => (
                 <span className='flex min-w-0 flex-1 items-center px-3 text-xs font-semibold text-foreground'>
                     <span className='truncate'>작업 큐</span>
                 </span>
-                <span className='flex shrink-0 items-center border-l border-border px-3'>
+                <span className='flex shrink-0 items-center border-s border-border px-3'>
                     <Marker tone='signal' label={`실행 중 ${RUNNING_COUNT}`} />
                 </span>
-                <span className='flex shrink-0 items-center border-l border-border px-3'>
+                <span className='flex shrink-0 items-center border-s border-border px-3'>
                     <Marker tone='neutral' label={`대기 ${PENDING_COUNT}`} className='text-muted-foreground' />
                 </span>
             </div>

@@ -58,11 +58,11 @@ export const AvatarDemo: FC = () => (
             <p className='text-2xs font-medium text-muted-foreground'>겹친 그룹 · 선 하나만 유지</p>
             <div className='flex items-center'>
                 {MEMBERS.map((member) => (
-                    <Avatar key={member.initials} className='-ml-px first:ml-0'>
+                    <Avatar key={member.initials} className='-ms-px first:ms-0'>
                         <AvatarFallback>{member.initials}</AvatarFallback>
                     </Avatar>
                 ))}
-                <Avatar className='-ml-px'>
+                <Avatar className='-ms-px'>
                     <AvatarFallback className='tabular-nums'>+{HIDDEN_MEMBER_COUNT}</AvatarFallback>
                 </Avatar>
             </div>

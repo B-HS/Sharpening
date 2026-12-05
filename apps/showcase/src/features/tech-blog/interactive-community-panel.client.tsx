@@ -73,7 +73,7 @@ export const InteractiveCommunityPanel: FC<InteractiveCommunityPanelProps> = ({ 
             </div>
 
             <div className='flex flex-col bg-card'>
-                <div className='flex h-10 items-stretch justify-between border-b border-border pr-0 pl-4'>
+                <div className='flex h-10 items-stretch justify-between border-b border-border pe-0 ps-4'>
                     <div className='flex items-center gap-2'>
                         <span className='text-xs font-semibold text-foreground'>마이크로 로그 피드</span>
                         <span className='font-mono text-2xs text-muted-foreground tabular-nums'>{logs.length}</span>
@@ -83,7 +83,7 @@ export const InteractiveCommunityPanel: FC<InteractiveCommunityPanelProps> = ({ 
                         variant='ghost'
                         size='bar-sm'
                         onClick={() => setIsLightboxOpen(true)}
-                        className='border-l border-border text-muted-foreground hover:text-foreground'>
+                        className='border-s border-border text-muted-foreground hover:text-foreground'>
                         <Expand className='size-3' />
                         <span>아키텍처 갤러리</span>
                     </Button>

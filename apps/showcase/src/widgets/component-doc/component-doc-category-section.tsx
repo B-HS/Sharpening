@@ -60,9 +60,9 @@ export const ComponentDocCategorySection: FC<ComponentDocCategorySectionProps> =
                 <span className='font-mono text-2xs text-muted-foreground tabular-nums'>{category.docs.length}</span>
             </div>
             <div className='flex flex-1 flex-col overflow-hidden border-b border-border bg-card group-last/category:border-b-0'>
-                <ul className={cn('-mr-px -mb-px grid flex-1', gridClassName)}>
+                <ul className={cn('-me-px -mb-px grid flex-1', gridClassName)}>
                     {category.docs.map((doc) => (
-                        <li key={doc.slug} className='flex min-w-0 border-r border-b border-border'>
+                        <li key={doc.slug} className='flex min-w-0 border-e border-b border-border'>
                             <Link
                                 href={`/components/${doc.slug}`}
                                 data-slot='component-doc-card'

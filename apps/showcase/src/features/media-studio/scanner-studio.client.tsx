@@ -107,7 +107,7 @@ export const ScannerStudio: FC<ScannerStudioProps> = ({ inspectorHeaderSlot, her
                     <div
                         style={{ filter: previewFilter, transform: `rotate(${adjustments.rotation}deg)` }}
                         className='sp-reticle relative h-40 w-64 border border-border bg-card p-4 transition-transform duration-180'>
-                        <span className='absolute top-1.5 right-2 font-mono text-3xs text-signal tabular-nums'>LOUPE x3</span>
+                        <span className='absolute inset-e-2 top-1.5 font-mono text-3xs text-signal tabular-nums'>LOUPE x3</span>
                         <div className='text-center'>
                             <p className='sp-eyebrow'>{uploadedFileName ?? 'SCAN FRAME 01'}</p>
                             <p className='mt-2 font-mono text-xs text-foreground tabular-nums'>
@@ -179,8 +179,8 @@ export const ScannerStudio: FC<ScannerStudioProps> = ({ inspectorHeaderSlot, her
                         </MenubarItem>
                     </MenubarContent>
                 </MenubarMenu>
-                <div className='ml-auto flex h-full items-stretch gap-0'>
-                    <div className='hidden items-center border-l border-border px-3 font-mono text-2xs text-muted-foreground tabular-nums sm:flex'>
+                <div className='ms-auto flex h-full items-stretch gap-0'>
+                    <div className='hidden items-center border-s border-border px-3 font-mono text-2xs text-muted-foreground tabular-nums sm:flex'>
                         {hasDocument ? `${scanMode.toUpperCase()} · ${adjustments.rotation}deg` : 'IDLE'}
                     </div>
                     <Tooltip>
@@ -190,7 +190,7 @@ export const ScannerStudio: FC<ScannerStudioProps> = ({ inspectorHeaderSlot, her
                                 variant='outline'
                                 disabled={!hasDocument}
                                 aria-label='현재 보정값으로 내보내기'
-                                className='w-20 justify-center border-r-0 border-l border-border px-2'
+                                className='w-20 justify-center border-e-0 border-s border-border px-2'
                                 onClick={() =>
                                     toast.success(`${exportFormat.toUpperCase()} 내보내기를 완료했습니다.`, {
                                         description: `${scanMode.toUpperCase()} · 회전 ${adjustments.rotation}deg`,

@@ -70,7 +70,7 @@ export const PaasConsole: FC = () => (
 
             <TabsContent value='deployments' className='flex flex-1 flex-col'>
                 <div className='grid flex-1 grid-cols-1 2xl:grid-cols-12'>
-                    <div className='flex flex-col 2xl:col-span-8 2xl:border-r 2xl:border-border'>
+                    <div className='flex flex-col 2xl:col-span-8 2xl:border-e 2xl:border-border'>
                         <DeploymentExplorer records={DEPLOYMENT_RECORDS} />
                     </div>
                     <aside aria-label='실시간 리소스 할당 요약' className='hidden flex-col justify-between bg-card 2xl:col-span-4 2xl:flex'>
@@ -83,9 +83,9 @@ export const PaasConsole: FC = () => (
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead>Resource</TableHead>
-                                        <TableHead className='text-right'>Used</TableHead>
-                                        <TableHead className='text-right'>Limit</TableHead>
-                                        <TableHead className='text-right'>Unit</TableHead>
+                                        <TableHead className='text-end'>Used</TableHead>
+                                        <TableHead className='text-end'>Limit</TableHead>
+                                        <TableHead className='text-end'>Unit</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -95,13 +95,13 @@ export const PaasConsole: FC = () => (
                                             <TableCell
                                                 className={
                                                     quota.used === 0
-                                                        ? 'text-right font-mono text-muted-foreground tabular-nums'
-                                                        : 'text-right font-mono tabular-nums'
+                                                        ? 'text-end font-mono text-muted-foreground tabular-nums'
+                                                        : 'text-end font-mono tabular-nums'
                                                 }>
                                                 {quota.used}
                                             </TableCell>
-                                            <TableCell className='text-right font-mono tabular-nums'>{quota.limit}</TableCell>
-                                            <TableCell className='text-right font-mono text-muted-foreground'>{quota.unit}</TableCell>
+                                            <TableCell className='text-end font-mono tabular-nums'>{quota.limit}</TableCell>
+                                            <TableCell className='text-end font-mono text-muted-foreground'>{quota.unit}</TableCell>
                                         </TableRow>
                                     ))}
                                 </TableBody>
@@ -119,9 +119,9 @@ export const PaasConsole: FC = () => (
                     <TableHeader>
                         <TableRow>
                             <TableHead>Resource</TableHead>
-                            <TableHead className='text-right'>Used</TableHead>
-                            <TableHead className='text-right'>Limit</TableHead>
-                            <TableHead className='text-right'>Unit</TableHead>
+                            <TableHead className='text-end'>Used</TableHead>
+                            <TableHead className='text-end'>Limit</TableHead>
+                            <TableHead className='text-end'>Unit</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -130,14 +130,12 @@ export const PaasConsole: FC = () => (
                                 <TableCell className='font-medium'>{quota.resource}</TableCell>
                                 <TableCell
                                     className={
-                                        quota.used === 0
-                                            ? 'text-right font-mono text-muted-foreground tabular-nums'
-                                            : 'text-right font-mono tabular-nums'
+                                        quota.used === 0 ? 'text-end font-mono text-muted-foreground tabular-nums' : 'text-end font-mono tabular-nums'
                                     }>
                                     {quota.used}
                                 </TableCell>
-                                <TableCell className='text-right font-mono tabular-nums'>{quota.limit}</TableCell>
-                                <TableCell className='text-right font-mono text-muted-foreground'>{quota.unit}</TableCell>
+                                <TableCell className='text-end font-mono tabular-nums'>{quota.limit}</TableCell>
+                                <TableCell className='text-end font-mono text-muted-foreground'>{quota.unit}</TableCell>
                             </TableRow>
                         ))}
                     </TableBody>

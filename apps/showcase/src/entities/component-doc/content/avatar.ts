@@ -10,7 +10,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     ],
     usageNotes: [
         '`AvatarImage`와 `AvatarFallback`을 함께 두는 것이 기본입니다. 이미지 로딩이 끝나기 전이나 실패했을 때도 빈 칸이 되지 않습니다.',
-        '아바타를 겹쳐 놓는 그룹은 `-ml-px`로 이웃 테두리를 한 줄로 겹쳐 `2px` 이중 선이 생기지 않게 합니다.',
+        '아바타를 겹쳐 놓는 그룹은 `-ms-px`로 이웃 테두리를 한 줄로 겹쳐 `2px` 이중 선이 생기지 않게 합니다.',
         '구성원 목록처럼 행 안에서는 아바타 옆에 이름과 이메일, 오른쪽에 `Badge`로 역할을 두는 구성이 `workspace-settings` 화면의 사용 방식입니다.',
         '숫자가 들어가는 대체 텍스트(예: `+5`)에는 `tabular-nums`를 적용합니다.',
     ],

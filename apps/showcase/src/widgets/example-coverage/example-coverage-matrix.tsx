@@ -46,7 +46,7 @@ export const ExampleCoverageMatrix: FC = () => (
                             </span>
                         </TableHead>
                     ))}
-                    <TableHead scope='col' className='text-right md:w-16'>
+                    <TableHead scope='col' className='text-end md:w-16'>
                         사용
                     </TableHead>
                 </TableRow>
@@ -90,7 +90,7 @@ export const ExampleCoverageMatrix: FC = () => (
                             )}
                             <TableCell
                                 className={cn(
-                                    'text-right font-mono tabular-nums',
+                                    'text-end font-mono tabular-nums',
                                     doc.usage.examples.length === 0 ? 'text-muted-foreground' : 'text-foreground',
                                 )}>
                                 {doc.usage.examples.length}

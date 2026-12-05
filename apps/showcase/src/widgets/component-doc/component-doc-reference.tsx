@@ -61,7 +61,7 @@ export const ComponentDocReference: FC<ComponentDocReferenceProps> = ({ doc }) =
                                     </TableCell>
                                     <TableCell className='align-top text-2xs text-muted-foreground'>
                                         {VARIANT_SOURCE_LABEL[variant.source]}
-                                        {variant.cvaName && <span className='ml-1 font-mono text-foreground'>{variant.cvaName}</span>}
+                                        {variant.cvaName && <span className='ms-1 font-mono text-foreground'>{variant.cvaName}</span>}
                                     </TableCell>
                                 </TableRow>
                             ))}

@@ -70,7 +70,7 @@ export const ScrollbarTocDemo: FC = () => {
                         size='bar'
                         aria-pressed={isTocVisible}
                         onClick={() => setIsTocVisible((previous) => !previous)}
-                        className='border-l border-border'>
+                        className='border-s border-border'>
                         {isTocVisible ? <EyeOff /> : <Eye />}
                         {isTocVisible ? '인디케이터 끄기' : '인디케이터 켜기'}
                     </Button>

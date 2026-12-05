@@ -28,7 +28,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             hasEdgeButtons: '`true`이면 양끝에 첫 페이지 · 마지막 페이지로 가는 아이콘 링크를 더합니다.',
             onPageChange: '페이지 링크를 누르면 링크 이동 대신 대상 페이지 번호로 호출되는 콜백으로, 현재 페이지를 다시 누르면 호출하지 않습니다.',
             getHref: '페이지 번호로 각 링크의 `href`를 만드는 함수로, 없으면 `#page-<번호>`를 씁니다.',
-            className: '루트 `nav`에 더할 클래스로, 바 안에서 높이나 정렬(`ml-auto` 등)을 맞출 때 씁니다.',
+            className: '루트 `nav`에 더할 클래스로, 바 안에서 높이나 정렬(`ms-auto` 등)을 맞출 때 씁니다.',
         },
     },
 }

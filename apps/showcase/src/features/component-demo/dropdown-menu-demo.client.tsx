@@ -58,7 +58,7 @@ export const DropdownMenuDemo: FC = () => {
                     <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>api-gateway #128</span>
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                            <Button variant='ghost' size='bar-icon' className='border-l border-border' aria-label='배포 작업'>
+                            <Button variant='ghost' size='bar-icon' className='border-s border-border' aria-label='배포 작업'>
                                 <MoreHorizontal />
                             </Button>
                         </DropdownMenuTrigger>

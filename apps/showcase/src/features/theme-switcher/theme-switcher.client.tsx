@@ -47,7 +47,7 @@ export const ThemeSwitcher: FC = () => {
                         size='bar-icon'
                         aria-label={isLight ? '다크 모드로 전환' : '라이트 모드로 전환'}
                         onClick={handleToggleTheme}
-                        className='border-r-0 border-l border-border'>
+                        className='border-e-0 border-s border-border'>
                         {isLight ? <Sun className='size-3.5' /> : <Moon className='size-3.5' />}
                     </Button>
                 </TooltipTrigger>
@@ -62,7 +62,7 @@ export const ThemeSwitcher: FC = () => {
                                 variant='outline'
                                 size='bar-icon'
                                 aria-label='팔레트 및 반경 프리셋 설정'
-                                className='border-r-0 border-l border-border'>
+                                className='border-e-0 border-s border-border'>
                                 <SlidersHorizontal className='size-3.5' />
                             </Button>
                         </DropdownMenuTrigger>

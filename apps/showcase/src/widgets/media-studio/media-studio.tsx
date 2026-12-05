@@ -15,7 +15,7 @@ export const MediaStudio: FC = () => (
                 {STUDIO_HERO_FEATURES.map((feature) => (
                     <li
                         key={feature.index}
-                        className='flex flex-col gap-1.5 border-b border-border px-4 py-3 last:border-b-0 sm:border-r sm:border-b-0 sm:last:border-r-0'>
+                        className='flex flex-col gap-1.5 border-b border-border px-4 py-3 last:border-b-0 sm:border-e sm:border-b-0 sm:last:border-e-0'>
                         <span className='font-mono text-3xs text-signal tabular-nums'>{feature.index}</span>
                         <span className='text-xs font-medium text-foreground'>{feature.title}</span>
                         <span className='text-2xs leading-relaxed text-muted-foreground'>{feature.description}</span>

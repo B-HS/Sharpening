@@ -64,7 +64,7 @@ export const DataTableDemo: FC = () => {
                                     size='bar'
                                     aria-pressed={filterId === filter.id}
                                     onClick={() => setFilterId(filter.id)}
-                                    className='border-r border-border'>
+                                    className='border-e border-border'>
                                     {filter.label}
                                     <span className={count === 0 ? 'text-muted-foreground tabular-nums' : 'tabular-nums'}>{count}</span>
                                 </Button>

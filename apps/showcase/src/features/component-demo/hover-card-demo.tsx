@@ -41,7 +41,7 @@ export const HoverCardDemo: FC = () => (
                         </div>
                         <dl className='grid grid-cols-3'>
                             {MEMBER_STATS.map(({ label, value }) => (
-                                <div key={label} className='flex flex-col gap-1 px-3 py-2 border-l border-border first:border-l-0'>
+                                <div key={label} className='flex flex-col gap-1 px-3 py-2 border-s border-border first:border-s-0'>
                                     <dt className='text-2xs text-muted-foreground'>{label}</dt>
                                     <dd
                                         className={

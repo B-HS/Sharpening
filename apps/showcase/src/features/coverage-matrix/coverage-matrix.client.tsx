@@ -64,18 +64,18 @@ export const CoverageMatrix: FC<CoverageMatrixProps> = ({ items }) => {
                     className='border border-border'
                 />
             ) : (
-                <div className='grid grid-cols-1 border-t border-l border-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-6'>
+                <div className='grid grid-cols-1 border-t border-s border-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-6'>
                     {filtered.map((item) => (
-                        <Card key={item.slug} className='justify-between border-0 border-r border-b border-border p-0'>
+                        <Card key={item.slug} className='justify-between border-0 border-e border-b border-border p-0'>
                             <CardHeader className='flex-row items-center justify-between gap-2 border-b-0 p-3'>
                                 <CardTitle className='min-w-0 truncate text-xs'>{item.name}</CardTitle>
                                 <Badge variant='outline'>{item.categoryTitle}</Badge>
                             </CardHeader>
-                            <CardContent className='flex h-8 items-stretch justify-between border-t border-border bg-muted/20 p-0 pl-3'>
+                            <CardContent className='flex h-8 items-stretch justify-between border-t border-border bg-muted/20 p-0 ps-3'>
                                 <CardDescription className='flex min-w-0 items-center font-mono text-2xs leading-none'>
                                     <span className='truncate leading-normal'>{item.usageLabel}</span>
                                 </CardDescription>
-                                <Button asChild size='bar-sm' variant='ghost' className='border-l border-border'>
+                                <Button asChild size='bar-sm' variant='ghost' className='border-s border-border'>
                                     <Link href={`/components/${item.slug}`}>문서</Link>
                                 </Button>
                             </CardContent>

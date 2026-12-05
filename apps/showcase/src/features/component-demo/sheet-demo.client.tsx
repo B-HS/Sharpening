@@ -83,7 +83,7 @@ export const SheetDemo: FC = () => {
                             <div className='flex h-10 shrink-0 items-stretch border-b border-border'>
                                 <SheetTitle className='min-w-0 flex-1 self-center truncate px-4 leading-normal'>sharpning-console</SheetTitle>
                                 <SheetClose asChild>
-                                    <Button variant='ghost' size='bar-icon' className='border-l border-border' aria-label='닫기'>
+                                    <Button variant='ghost' size='bar-icon' className='border-s border-border' aria-label='닫기'>
                                         <X />
                                     </Button>
                                 </SheetClose>

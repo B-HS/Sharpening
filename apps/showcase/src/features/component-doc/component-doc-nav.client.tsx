@@ -79,7 +79,7 @@ export const ComponentDocNav: FC<ComponentDocNavProps> = ({ groups, currentSlug,
                 />
                 <InputGroupAddon
                     aria-live='polite'
-                    className={cn('border-l bg-transparent font-mono tabular-nums', visibleCount > 0 && 'text-foreground')}>
+                    className={cn('border-s bg-transparent font-mono tabular-nums', visibleCount > 0 && 'text-foreground')}>
                     {visibleCount}/{totalCount}
                 </InputGroupAddon>
                 {query !== '' && (
@@ -88,7 +88,7 @@ export const ComponentDocNav: FC<ComponentDocNavProps> = ({ groups, currentSlug,
                         size='bar-icon'
                         aria-label='검색어 지우기'
                         onClick={() => setQuery('')}
-                        className='w-9 border-l border-sidebar-border'>
+                        className='w-9 border-s border-sidebar-border'>
                         <X />
                     </Button>
                 )}

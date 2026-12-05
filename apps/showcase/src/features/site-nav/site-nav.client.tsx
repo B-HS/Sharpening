@@ -16,7 +16,7 @@ import {
 } from '@shared/ui/dropdown-menu'
 
 const NAV_CELL_CLASS =
-    'inline-flex h-full min-w-0 shrink-0 items-center gap-1.5 rounded-none border-r border-border px-2.5 text-2xs leading-none font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring sm:px-3 xl:w-bar-cell [&_svg]:block [&_svg]:shrink-0'
+    'inline-flex h-full min-w-0 shrink-0 items-center gap-1.5 rounded-none border-e border-border px-2.5 text-2xs leading-none font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring sm:px-3 xl:w-bar-cell [&_svg]:block [&_svg]:shrink-0'
 const NAV_CELL_ACTIVE_CLASS = 'bg-foreground text-background'
 const NAV_CELL_IDLE_CLASS =
     'text-muted-foreground hover:bg-muted/60 hover:text-foreground data-[state=open]:bg-muted/60 data-[state=open]:text-foreground'
@@ -73,7 +73,7 @@ export const SiteNav: FC = () => {
                                         <Link href={showcase.route} aria-current={isCurrentShowcase ? 'page' : undefined}>
                                             <span className='font-mono text-2xs text-muted-foreground tabular-nums'>{showcase.index}</span>
                                             <span className='min-w-0 truncate leading-normal'>{showcase.navLabel}</span>
-                                            {isCurrentShowcase ? <Check aria-hidden='true' className='ml-auto' /> : null}
+                                            {isCurrentShowcase ? <Check aria-hidden='true' className='ms-auto' /> : null}
                                         </Link>
                                     </DropdownMenuItem>
                                 )
@@ -82,7 +82,7 @@ export const SiteNav: FC = () => {
                             <DropdownMenuItem asChild>
                                 <Link href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>
                                     전체 보기
-                                    {pathname === item.href ? <Check aria-hidden='true' className='ml-auto' /> : null}
+                                    {pathname === item.href ? <Check aria-hidden='true' className='ms-auto' /> : null}
                                 </Link>
                             </DropdownMenuItem>
                         </DropdownMenuContent>

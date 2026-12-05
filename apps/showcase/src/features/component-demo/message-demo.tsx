@@ -28,14 +28,14 @@ export const MessageDemo: FC = () => (
                     <>
                         <Badge variant='success'>검증 통과</Badge>
                         <Marker tone='warning' label='경고 2건' />
-                        <button type='button' className='ml-auto text-2xs text-muted-foreground underline underline-offset-4'>
+                        <button type='button' className='ms-auto text-2xs text-muted-foreground underline underline-offset-4'>
                             로그 보기
                         </button>
                     </>
                 }>
                 <div className='flex flex-col gap-2'>
                     <p>릴리스 점검을 마쳤습니다. 배포 전에 확인할 항목이 있습니다.</p>
-                    <ul className='flex list-disc flex-col gap-1 pl-4 text-muted-foreground'>
+                    <ul className='flex list-disc flex-col gap-1 ps-4 text-muted-foreground'>
                         <li>환경 변수 2개가 production 에만 설정되어 있습니다.</li>
                         <li>
                             이전 버전 대비 번들 크기가 <span className='font-mono text-foreground tabular-nums'>38 KB</span> 늘었습니다.

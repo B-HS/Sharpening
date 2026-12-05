@@ -84,14 +84,14 @@ export const VirtualScrollDemo: FC = () => (
                     <table className='w-max border-collapse text-xs'>
                         <thead>
                             <tr className='border-b border-border bg-muted/30'>
-                                <th scope='col' className='h-8 w-28 px-3 text-left font-medium text-muted-foreground'>
+                                <th scope='col' className='h-8 w-28 px-3 text-start font-medium text-muted-foreground'>
                                     리전
                                 </th>
                                 {ERROR_HOURS.map((hour) => (
                                     <th
                                         key={hour}
                                         scope='col'
-                                        className='h-8 w-16 px-3 text-right font-mono font-medium text-muted-foreground tabular-nums'>
+                                        className='h-8 w-16 px-3 text-end font-mono font-medium text-muted-foreground tabular-nums'>
                                         {hour}시
                                     </th>
                                 ))}
@@ -100,14 +100,14 @@ export const VirtualScrollDemo: FC = () => (
                         <tbody>
                             {REGION_ERROR_COUNTS.map((row) => (
                                 <tr key={row.region} className='border-b border-border last:border-b-0'>
-                                    <th scope='row' className='h-8 px-3 text-left font-medium whitespace-nowrap text-foreground'>
+                                    <th scope='row' className='h-8 px-3 text-start font-medium whitespace-nowrap text-foreground'>
                                         {row.region}
                                     </th>
                                     {row.counts.map((count, hourIndex) => (
                                         <td
                                             key={ERROR_HOURS[hourIndex]}
                                             className={cn(
-                                                'h-8 px-3 text-right font-mono tabular-nums',
+                                                'h-8 px-3 text-end font-mono tabular-nums',
                                                 count === 0 ? 'text-muted-foreground' : 'text-foreground',
                                             )}>
                                             {count}

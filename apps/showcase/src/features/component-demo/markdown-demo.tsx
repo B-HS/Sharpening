@@ -42,7 +42,7 @@ const APPROVAL_NOTICE_MARKDOWN = `운영 배포는 이제 두 명의 승인이 �
 긴급 배포는 온콜 담당자 한 명의 승인으로 진행합니다.
 승인 기록은 배포 상세 화면에 남습니다.`
 
-const TOC_INDENT_CLASS = { 1: 'pl-0', 2: 'pl-0', 3: 'pl-3', 4: 'pl-6', 5: 'pl-6', 6: 'pl-6' } as const
+const TOC_INDENT_CLASS = { 1: 'ps-0', 2: 'ps-0', 3: 'ps-3', 4: 'ps-6', 5: 'ps-6', 6: 'ps-6' } as const
 
 export const MarkdownDemo: FC = () => {
     const tocItems = extractMarkdownToc(RELEASE_NOTE_MARKDOWN)
@@ -56,7 +56,7 @@ export const MarkdownDemo: FC = () => {
                         <span className='truncate font-mono text-2xs text-muted-foreground'>docs/releases/2.8.md</span>
                     </div>
                     <div className='grid lg:grid-cols-[11rem_minmax(0,1fr)]'>
-                        <nav aria-label='릴리스 노트 목차' className='flex flex-col gap-2 border-b border-border p-3 lg:border-r lg:border-b-0'>
+                        <nav aria-label='릴리스 노트 목차' className='flex flex-col gap-2 border-b border-border p-3 lg:border-e lg:border-b-0'>
                             <p className='text-2xs font-medium text-muted-foreground'>목차</p>
                             <ul className='flex flex-col gap-1.5'>
                                 {tocItems.map((item) => (

@@ -95,7 +95,7 @@ export const CollapsibleDemo: FC = () => {
                             전체 <span className='text-foreground tabular-nums'>{DEPLOYMENTS.length}</span>건
                         </p>
                         <CollapsibleTrigger asChild>
-                            <Button variant='ghost' size='bar' className='border-l border-border'>
+                            <Button variant='ghost' size='bar' className='border-s border-border'>
                                 {isHistoryOpen ? (
                                     '접기'
                                 ) : (

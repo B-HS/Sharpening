@@ -46,7 +46,7 @@ export const ScrollAreaDemo: FC = () => (
             <ScrollArea className='w-full border border-border bg-card'>
                 <div className='flex w-max'>
                     {ENVIRONMENTS.map((environment) => (
-                        <div key={environment.name} className='flex w-44 flex-col gap-1.5 border-r border-border p-3 last:border-r-0'>
+                        <div key={environment.name} className='flex w-44 flex-col gap-1.5 border-e border-border p-3 last:border-e-0'>
                             <Badge variant={environment.variant} className='self-start'>
                                 {environment.name}
                             </Badge>

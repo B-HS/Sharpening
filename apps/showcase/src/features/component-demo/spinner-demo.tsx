@@ -34,7 +34,7 @@ export const SpinnerDemo: FC = () => (
             <p className='text-2xs font-medium text-muted-foreground'>인라인 상태 · label</p>
             <div className='flex h-10 items-stretch border border-border bg-card'>
                 <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>실시간 로그</span>
-                <span className='flex items-center gap-1.5 border-l border-border px-3 text-2xs leading-none font-medium text-foreground'>
+                <span className='flex items-center gap-1.5 border-s border-border px-3 text-2xs leading-none font-medium text-foreground'>
                     <Spinner className='size-3 text-current' label='로그 수신 중' />
                     LIVE
                 </span>

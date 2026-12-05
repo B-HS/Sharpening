@@ -23,7 +23,7 @@ export const ConsoleHeaderActions: FC = () => {
                 pressed={isLiveMode}
                 onPressedChange={setIsLiveMode}
                 aria-label='실시간 스트림'
-                className='border-r-0 border-l border-border'>
+                className='border-e-0 border-s border-border'>
                 {isLiveMode && <Spinner className='size-3 text-current' />}
                 <span>LIVE</span>
             </Toggle>
@@ -34,7 +34,7 @@ export const ConsoleHeaderActions: FC = () => {
                         variant='outline'
                         size='bar-icon'
                         aria-label='메트릭 새로고침'
-                        className='border-r-0 border-l border-border'
+                        className='border-e-0 border-s border-border'
                         onClick={() => toast.success('클러스터 메트릭을 동기화했습니다.', { description: 'ap-northeast-2 · P95 12ms' })}>
                         <RefreshCw className='size-3.5' />
                     </Button>
@@ -50,7 +50,7 @@ export const ConsoleHeaderActions: FC = () => {
                                 variant='outline'
                                 size='bar-icon'
                                 aria-label='활성 인시던트 시트 열기'
-                                className='border-r-0 border-l border-border'>
+                                className='border-e-0 border-s border-border'>
                                 <Bell className='size-3.5' />
                             </Button>
                         </SheetTrigger>

@@ -11,7 +11,7 @@ type WorkspaceAuditDrawerProps = {
 export const WorkspaceAuditDrawer: FC<WorkspaceAuditDrawerProps> = ({ children }) => (
     <Drawer>
         <DrawerTrigger asChild>
-            <Button variant='outline' size='bar' className='border-r-0 border-l border-border'>
+            <Button variant='outline' size='bar' className='border-e-0 border-s border-border'>
                 감사 로그
             </Button>
         </DrawerTrigger>

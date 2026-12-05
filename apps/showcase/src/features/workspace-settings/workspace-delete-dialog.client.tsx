@@ -18,7 +18,7 @@ import { Button } from '@shared/ui/button'
 export const WorkspaceDeleteDialog: FC = () => (
     <AlertDialog>
         <AlertDialogTrigger asChild>
-            <Button variant='destructive' size='bar' className='border-r-0 border-l border-destructive/35'>
+            <Button variant='destructive' size='bar' className='border-e-0 border-s border-destructive/35'>
                 워크스페이스 삭제
             </Button>
         </AlertDialogTrigger>

@@ -95,7 +95,7 @@ export const BreadcrumbDemo: FC = () => (
                         </BreadcrumbItem>
                     </BreadcrumbList>
                 </Breadcrumb>
-                <Button variant='ghost' size='bar' className='border-l border-border'>
+                <Button variant='ghost' size='bar' className='border-s border-border'>
                     <RotateCcw />
                     롤백
                 </Button>

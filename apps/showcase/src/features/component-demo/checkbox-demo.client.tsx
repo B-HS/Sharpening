@@ -45,14 +45,14 @@ export const CheckboxDemo: FC = () => {
                             <Checkbox id='checkbox-demo-protect' defaultChecked />
                             <Label htmlFor='checkbox-demo-protect'>기본 브랜치 보호</Label>
                         </div>
-                        <p className='pl-6 text-2xs text-muted-foreground'>리뷰 승인 없이 main 브랜치에 푸시할 수 없습니다.</p>
+                        <p className='ps-6 text-2xs text-muted-foreground'>리뷰 승인 없이 main 브랜치에 푸시할 수 없습니다.</p>
                     </div>
                     <div className='flex flex-col gap-1.5'>
                         <div className='flex items-center gap-2'>
                             <Checkbox id='checkbox-demo-signed' />
                             <Label htmlFor='checkbox-demo-signed'>서명된 커밋만 허용</Label>
                         </div>
-                        <p className='pl-6 text-2xs text-muted-foreground'>GPG 또는 SSH 서명이 없는 커밋은 거부합니다.</p>
+                        <p className='ps-6 text-2xs text-muted-foreground'>GPG 또는 SSH 서명이 없는 커밋은 거부합니다.</p>
                     </div>
                     <div className='flex items-center gap-2'>
                         <Checkbox id='checkbox-demo-audit' defaultChecked disabled />

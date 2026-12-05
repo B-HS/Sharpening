@@ -41,7 +41,7 @@ export const TechBlog: FC = () => (
     <div className='flex min-h-0 flex-1 flex-col'>
         <div className='flex h-sub-bar shrink-0 items-stretch justify-between border-b border-border bg-card px-0'>
             <div className='flex min-w-0 items-stretch'>
-                <div className='flex w-36 shrink-0 items-center border-r border-border px-3.5 md:w-rail'>
+                <div className='flex w-36 shrink-0 items-center border-e border-border px-3.5 md:w-rail'>
                     <span className='truncate font-mono text-2xs font-semibold tracking-tight text-foreground'>BBLOG STUDIO</span>
                 </div>
                 <div className='flex min-w-0 items-center gap-3 px-3.5'>
@@ -61,7 +61,7 @@ export const TechBlog: FC = () => (
                     </Breadcrumb>
                 </div>
             </div>
-            <div className='hidden items-center gap-2 border-l border-border px-3 sm:flex'>
+            <div className='hidden items-center gap-2 border-s border-border px-3 sm:flex'>
                 <Badge variant='signal'>bblog + scrollbar-toc</Badge>
             </div>
         </div>
@@ -69,7 +69,7 @@ export const TechBlog: FC = () => (
         <div className='flex min-h-0 flex-1 flex-col lg:flex-row'>
             <aside
                 aria-label='작성자 프로필 및 메타 정보'
-                className='flex shrink-0 flex-col border-b border-border bg-sidebar lg:w-rail lg:border-r lg:border-b-0'>
+                className='flex shrink-0 flex-col border-b border-border bg-sidebar lg:w-rail lg:border-e lg:border-b-0'>
                 <UserCard
                     name='Hyunseok Byun'
                     handle='@sharpning-author'
@@ -118,7 +118,7 @@ export const TechBlog: FC = () => (
                 />
             </div>
 
-            <div aria-hidden='true' data-slot='scrollbar-toc-rail' className='hidden w-10 shrink-0 border-l border-border bg-sidebar lg:block' />
+            <div aria-hidden='true' data-slot='scrollbar-toc-rail' className='hidden w-10 shrink-0 border-s border-border bg-sidebar lg:block' />
         </div>
         <GoToTopRail />
     </div>

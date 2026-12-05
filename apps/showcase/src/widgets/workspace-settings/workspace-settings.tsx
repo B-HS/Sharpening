@@ -76,7 +76,7 @@ export const WorkspaceSettings: FC = () => (
 
             <section className='flex flex-col justify-between bg-card p-0 lg:col-span-2 2xl:col-span-1'>
                 <div>
-                    <div className='flex h-10 items-stretch justify-between gap-2 border-b border-border pr-0 pl-4'>
+                    <div className='flex h-10 items-stretch justify-between gap-2 border-b border-border pe-0 ps-4'>
                         <div className='flex items-center gap-2'>
                             <span className='font-mono text-2xs text-muted-foreground tabular-nums'>03</span>
                             <h2 className='text-xs font-semibold text-foreground'>구성원 권한 및 감사 로그</h2>

@@ -10,7 +10,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     ],
     usageNotes: [
         '표 바깥 테두리와 배경은 `Table`이 그리지 않습니다. `border border-border bg-card` 같은 컨테이너로 감싸야 하며, 마지막 행의 선이 없으므로 컨테이너 테두리와 이중 보더가 생기지 않습니다.',
-        '숫자 열은 `TableHead`와 `TableCell`에 `text-right`를 줍니다. 표 전체가 `tabular-nums`라 자릿수가 정렬되고, 값이 `0`인 셀은 `text-muted-foreground`로 낮춥니다.',
+        '숫자 열은 `TableHead`와 `TableCell`에 `text-end`를 줍니다. 표 전체가 `tabular-nums`라 자릿수가 정렬되고, 값이 `0`인 셀은 `text-muted-foreground`로 낮춥니다.',
         '해시 · 커밋 ID 같은 값은 셀에 `font-mono`를 줍니다. 행 끝의 아이콘 전용 버튼에는 `aria-label`을 붙입니다.',
         '데이터가 없을 때는 본문에 `colSpan`을 열 수만큼 준 셀 하나로 빈 메시지를 보여 줍니다. 정렬이 필요한 표는 `DataTable`을 씁니다.',
         '데이터를 불러오는 중이나 오류 상태는 `Skeleton`과 `Alert`로 따로 구성합니다. `Table`에는 로딩 · 오류 상태가 없습니다.',

@@ -35,7 +35,7 @@ export const ComponentDocPage: FC<ComponentDocPageProps> = ({ doc }) => (
             </div>
             <ComponentDocPager doc={doc} />
         </article>
-        <div aria-hidden='true' data-slot='scrollbar-toc-rail' className='hidden w-10 shrink-0 border-l border-border bg-sidebar lg:block' />
+        <div aria-hidden='true' data-slot='scrollbar-toc-rail' className='hidden w-10 shrink-0 border-s border-border bg-sidebar lg:block' />
         <ScrollbarToc containerSelector={`[data-slot='${TOC_CONTAINER_SLOT}']`} exceptLevel={TOC_EXCLUDED_HEADING_LEVELS} contentKey={doc.slug} />
     </div>
 )

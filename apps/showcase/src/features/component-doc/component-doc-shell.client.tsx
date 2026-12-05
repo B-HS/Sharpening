@@ -37,7 +37,7 @@ export const ComponentDocShell: FC<ComponentDocShellProps> = ({ groups, children
                 isMobileOpen={isMobileOpen}
                 onMobileOpenChange={setIsMobileOpen}
                 brand={
-                    <span className='flex items-baseline gap-2 pl-1.5'>
+                    <span className='flex items-baseline gap-2 ps-1.5'>
                         <span>{SECTION_LABEL}</span>{' '}
                         <span className='font-mono text-2xs font-normal text-muted-foreground tabular-nums'>{entries.length}</span>
                     </span>
@@ -57,7 +57,7 @@ export const ComponentDocShell: FC<ComponentDocShellProps> = ({ groups, children
                             size='bar-icon'
                             aria-label='컴포넌트 목록 열기'
                             onClick={() => setIsMobileOpen(true)}
-                            className='border-r border-border md:hidden'>
+                            className='border-e border-border md:hidden'>
                             <Menu className='size-4' />
                         </Button>
                         <Breadcrumb className='flex min-w-0 items-center px-3 md:px-3.5'>
@@ -98,7 +98,7 @@ export const ComponentDocShell: FC<ComponentDocShellProps> = ({ groups, children
                     <div className='flex shrink-0 items-stretch'>
                         <p
                             data-slot='component-doc-position'
-                            className='hidden items-center gap-1 border-l border-border px-3 font-mono text-2xs leading-none text-muted-foreground tabular-nums sm:flex'>
+                            className='hidden items-center gap-1 border-s border-border px-3 font-mono text-2xs leading-none text-muted-foreground tabular-nums sm:flex'>
                             <span className={current ? 'text-foreground' : undefined}>{current ? currentIndex + 1 : entries.length}</span>{' '}
                             {current && <span>/ {entries.length}</span>}
                         </p>
@@ -106,7 +106,7 @@ export const ComponentDocShell: FC<ComponentDocShellProps> = ({ groups, children
                             target ? (
                                 <Tooltip key={id}>
                                     <TooltipTrigger asChild>
-                                        <Button asChild variant='ghost' size='bar-icon' className='border-l border-border'>
+                                        <Button asChild variant='ghost' size='bar-icon' className='border-s border-border'>
                                             <Link href={`${COMPONENTS_ROUTE}/${target.slug}`} aria-label={`${label}: ${target.name}`}>
                                                 <Icon className='size-4' />
                                             </Link>
@@ -117,7 +117,7 @@ export const ComponentDocShell: FC<ComponentDocShellProps> = ({ groups, children
                                     </TooltipContent>
                                 </Tooltip>
                             ) : (
-                                <Button key={id} variant='ghost' size='bar-icon' aria-label={label} disabled className='border-l border-border'>
+                                <Button key={id} variant='ghost' size='bar-icon' aria-label={label} disabled className='border-s border-border'>
                                     <Icon className='size-4' />
                                 </Button>
                             ),

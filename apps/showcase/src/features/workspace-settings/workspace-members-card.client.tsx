@@ -38,7 +38,7 @@ export const WorkspaceMembersCard: FC<WorkspaceMembersCardProps> = ({ initialMem
     return (
         <div className='flex w-full flex-col gap-3'>
             <Card>
-                <CardHeader className='h-10 flex-row items-stretch justify-between gap-2 py-0 pr-0 pl-3'>
+                <CardHeader className='h-10 flex-row items-stretch justify-between gap-2 py-0 pe-0 ps-3'>
                     <div className='flex items-center gap-2'>
                         <CardTitle>활성 구성원</CardTitle>
                         <span className='font-mono text-2xs leading-none text-muted-foreground tabular-nums'>({members.length})</span>
@@ -61,7 +61,7 @@ export const WorkspaceMembersCard: FC<WorkspaceMembersCardProps> = ({ initialMem
                         />
                     ))}
                 </CardContent>
-                <CardFooter className='h-9 items-stretch justify-between py-0 pr-0 pl-3'>
+                <CardFooter className='h-9 items-stretch justify-between py-0 pe-0 ps-3'>
                     <span className='flex items-center text-2xs leading-none text-muted-foreground'>위험 구역 작업은 2차 확인이 필요합니다.</span>
                     <WorkspaceDeleteDialog />
                 </CardFooter>

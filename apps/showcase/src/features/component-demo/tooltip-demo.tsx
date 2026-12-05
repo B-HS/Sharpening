@@ -26,7 +26,7 @@ export const TooltipDemo: FC = () => (
                 {TOOLBAR_ACTIONS.map(({ label, icon: Icon }) => (
                     <Tooltip key={label}>
                         <TooltipTrigger asChild>
-                            <Button variant='ghost' size='bar-icon' className='border-l border-border' aria-label={label}>
+                            <Button variant='ghost' size='bar-icon' className='border-s border-border' aria-label={label}>
                                 <Icon />
                             </Button>
                         </TooltipTrigger>

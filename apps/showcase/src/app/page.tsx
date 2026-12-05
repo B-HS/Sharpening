@@ -31,11 +31,11 @@ type SectionBarProps = {
 
 const SectionBar: FC<SectionBarProps> = ({ id, title, count, href, actionLabel }) => (
     <div className='flex h-9 shrink-0 items-stretch justify-between border-b border-border bg-card'>
-        <h2 id={id} className='flex min-w-0 items-center gap-2 truncate pl-4 text-xs leading-none font-semibold text-foreground'>
+        <h2 id={id} className='flex min-w-0 items-center gap-2 truncate ps-4 text-xs leading-none font-semibold text-foreground'>
             {title}
             <span className='font-mono text-2xs font-normal text-muted-foreground tabular-nums'>{count}</span>
         </h2>
-        <Button asChild size='bar-sm' variant='ghost' className='border-l border-border'>
+        <Button asChild size='bar-sm' variant='ghost' className='border-s border-border'>
             <Link href={href}>{actionLabel}</Link>
         </Button>
     </div>

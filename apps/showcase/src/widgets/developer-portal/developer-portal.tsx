@@ -73,7 +73,7 @@ export const DeveloperPortal: FC = () => (
                     </NavigationMenuItem>
                 </NavigationMenuList>
             </NavigationMenu>
-            <div className='hidden w-20 shrink-0 items-center justify-center border-l border-border font-mono text-2xs text-signal tabular-nums sm:flex'>
+            <div className='hidden w-20 shrink-0 items-center justify-center border-s border-border font-mono text-2xs text-signal tabular-nums sm:flex'>
                 {COMPONENT_DOCS.length}/{COMPONENT_DOCS.length}
             </div>
         </div>

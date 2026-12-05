@@ -36,7 +36,7 @@ export const MarkdownStudioPanel: FC<MarkdownStudioPanelProps> = ({ initialMarkd
                         variant='ghost'
                         size='bar-sm'
                         onClick={handleResetMarkdown}
-                        className='border-l border-border text-muted-foreground hover:text-foreground'>
+                        className='border-s border-border text-muted-foreground hover:text-foreground'>
                         <RotateCcw className='size-3' />
                         <span>원문 복원</span>
                     </Button>

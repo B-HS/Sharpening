@@ -109,11 +109,11 @@ export const BlogArchiveExplorer: FC<BlogArchiveExplorerProps> = ({ categories, 
                 </div>
             )}
 
-            <div className='flex min-h-9 flex-wrap items-stretch justify-between gap-2 border-t border-border bg-card pr-0 pl-4'>
+            <div className='flex min-h-9 flex-wrap items-stretch justify-between gap-2 border-t border-border bg-card pe-0 ps-4'>
                 <span className='flex items-center py-1 font-mono text-2xs leading-none text-muted-foreground tabular-nums'>
                     총 {filteredPosts.length}편 · {safePage} / {totalPages} 페이지
                 </span>
-                <Paginator currentPage={safePage} totalPages={totalPages} variant='flush' onPageChange={setCurrentPage} className='ml-auto h-9' />
+                <Paginator currentPage={safePage} totalPages={totalPages} variant='flush' onPageChange={setCurrentPage} className='ms-auto h-9' />
             </div>
         </section>
     )

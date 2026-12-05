@@ -36,7 +36,7 @@ export const WorkspaceInviteDialog: FC<WorkspaceInviteDialogProps> = ({ onInvite
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogTrigger asChild>
-                <Button variant='outline' size='bar' className='border-r-0 border-l border-border'>
+                <Button variant='outline' size='bar' className='border-e-0 border-s border-border'>
                     멤버 초대
                 </Button>
             </DialogTrigger>

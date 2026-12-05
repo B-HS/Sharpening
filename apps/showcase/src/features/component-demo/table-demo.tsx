@@ -28,8 +28,8 @@ export const TableDemo: FC = () => (
                         <TableRow>
                             <TableHead>서비스</TableHead>
                             <TableHead>상태</TableHead>
-                            <TableHead className='text-right'>지연 시간</TableHead>
-                            <TableHead className='text-right'>오류</TableHead>
+                            <TableHead className='text-end'>지연 시간</TableHead>
+                            <TableHead className='text-end'>오류</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -39,8 +39,8 @@ export const TableDemo: FC = () => (
                                 <TableCell>
                                     <Badge variant={service.variant}>{service.status}</Badge>
                                 </TableCell>
-                                <TableCell className='text-right'>{service.latencyMs.toLocaleString('ko-KR')}ms</TableCell>
-                                <TableCell className={service.errorCount === 0 ? 'text-right text-muted-foreground' : 'text-right'}>
+                                <TableCell className='text-end'>{service.latencyMs.toLocaleString('ko-KR')}ms</TableCell>
+                                <TableCell className={service.errorCount === 0 ? 'text-end text-muted-foreground' : 'text-end'}>
                                     {service.errorCount.toLocaleString('ko-KR')}
                                 </TableCell>
                             </TableRow>
@@ -90,7 +90,7 @@ export const TableDemo: FC = () => (
                         <TableRow>
                             <TableHead>서비스</TableHead>
                             <TableHead>상태</TableHead>
-                            <TableHead className='text-right'>지연 시간</TableHead>
+                            <TableHead className='text-end'>지연 시간</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>

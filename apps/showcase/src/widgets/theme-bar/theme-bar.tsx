@@ -14,7 +14,7 @@ export const ThemeBar: FC = () => (
             <Link
                 href='/'
                 data-slot='theme-bar-brand'
-                className='inline-flex h-full w-36 shrink-0 items-center border-r border-border px-3.5 font-mono text-xs leading-none font-semibold tracking-tight text-foreground transition-colors outline-none hover:bg-muted/60 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring md:w-rail'>
+                className='inline-flex h-full w-36 shrink-0 items-center border-e border-border px-3.5 font-mono text-xs leading-none font-semibold tracking-tight text-foreground transition-colors outline-none hover:bg-muted/60 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring md:w-rail'>
                 SHARPNING
             </Link>
             <SiteNav />

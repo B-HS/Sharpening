@@ -72,17 +72,17 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ headerTitleSlot, headerAct
             <div className='flex min-w-0 flex-1 flex-col'>
                 <div
                     data-slot='sub-bar'
-                    className='flex h-sub-bar shrink-0 items-stretch justify-between gap-2 border-b border-border bg-background pr-0 pl-0 md:pl-3'>
+                    className='flex h-sub-bar shrink-0 items-stretch justify-between gap-2 border-b border-border bg-background pe-0 ps-0 md:ps-3'>
                     <div className='flex min-w-0 items-stretch gap-2'>
                         <Button
                             variant='ghost'
                             size='bar-icon'
                             aria-label='모바일 사이드바 열기'
                             onClick={() => setIsMobileOpen(true)}
-                            className='border-r border-border md:hidden'>
+                            className='border-e border-border md:hidden'>
                             <Menu className='size-4' />
                         </Button>
-                        <div className='flex min-w-0 items-center pl-1 md:pl-0'>{headerTitleSlot}</div>
+                        <div className='flex min-w-0 items-center ps-1 md:ps-0'>{headerTitleSlot}</div>
                     </div>
                     {headerActionsSlot}
                 </div>
