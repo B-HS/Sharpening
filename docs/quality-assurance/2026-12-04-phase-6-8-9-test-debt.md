@@ -109,7 +109,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 생략 이유: 이번 수정이 이 경로를 바꾸지 않았고, 절차에서 먼저 `build:packages`를 돌리는 것으로 갈음했습니다. 지적 R3은 반증되었습니다.
     - 남은 위험: `dist`가 없을 때의 목록 불완전.
     - 필요 시점: 릴리스 절차를 처음 수행할 때.
-4. **`ci.yml`을 GitHub Actions에서 실행**
+4. **`ci.yml`을 GitHub Actions에서 실행**(해소: 2026-12-05 `ubuntu-latest`(`ubuntu-26.04`)에서 실행했습니다. 커밋 `7560c24`에서 verify 잡은 약 2분에 통과했고, e2e 잡은 2003건 중 11건이 Linux 전제 차이로 실패해 한국어 글꼴 단계와 E2E 입력 · 경합 수정을 더했습니다. 수정 뒤 CI 재실행 결과는 다음 push 에서 확인합니다. 상세는 `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 7.1절)
     - 재현 조건: Git 저장소와 원격을 만들고 첫 push.
     - 생략 이유: Git 저장소가 아니고 원격이 없습니다. YAML 구문만 확인했습니다.
     - 남은 위험: tokens 차이 확인 단계(생성 4개 파일이 커밋돼 있어야 통과), `bun` 1.4.5 설치, Playwright 의존성 설치(`--with-deps`), `--frozen-lockfile`, 그리고 후속 라운드에서 `verify` 잡에 추가한 소비자 검증 단계(Chromium 설치 + `bun run test:consumer`, 콜드 설치 시간과 Linux에서 심볼릭 링크 방식 Playwright 러너)가 실제로 통과하는지 모릅니다.
@@ -186,6 +186,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 생략 이유: Apple M5 Max 18코어, 워커 9개 기준(전체 약 21~25초)만 측정했습니다.
     - 남은 위험: 느린 러너에서 타임아웃.
     - 필요 시점: 스냅샷을 CI에서 돌릴 때.
+    - 2026-12-05 CI 측정: 스냅샷을 뺀 2003건이 `ubuntu-latest`(4 vCPU, 워커 2개)에서 `17.9분`, e2e 잡 전체 약 `18.5분`(`timeout-minutes` `30`)이었습니다. 스냅샷을 더하면 이 여유로는 부족할 수 있습니다.
 
 ### 4-2. `VirtualScroll`
 
@@ -206,7 +207,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 필요 시점: 관성 루프를 바꿀 때.
 4. **터치 패스스루: 실제 모바일 브라우저와 `preventDefault`**
     - 재현 조건: iOS Safari와 Android Chrome에서 스와이프(플링과 스크롤 체이닝 포함). 터치 처리에 `touchmove` 리스너를 추가하는 경우.
-    - 생략 이유: CDP 합성 제스처(`preventFling`)와 Chromium으로만 검증했습니다. `touchmove`가 기본 동작을 막았는지는 직접 관찰하지 않으며(캡처 단계 관찰자는 이후 핸들러를 못 봄), 네이티브 스크롤을 막되 드래그 상태는 건드리지 않는 회귀는 스크롤 거리 단언만 잡습니다.
+    - 생략 이유: CDP 터치 입력과 Chromium으로만 검증했습니다(2026-12-05부터 `Input.dispatchTouchEvent` 단계 입력과 놓기 전 `200ms` 정지. 이전의 `Input.synthesizeScrollGesture`는 Linux 헤드리스에서 패닝을 시작하지 않음). `touchmove`가 기본 동작을 막았는지는 직접 관찰하지 않으며(캡처 단계 관찰자는 이후 핸들러를 못 봄), 네이티브 스크롤을 막되 드래그 상태는 건드리지 않는 회귀는 스크롤 거리 단언만 잡습니다.
     - 남은 위험: 실제 기기와 WebKit의 `pointercancel` 순서 차이, 스크롤 차단 회귀 일부 미검출.
     - 필요 시점: 모바일 브라우저 지원 범위 확정 시, `touchmove` 리스너를 추가할 때.
 
@@ -316,7 +317,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
 
 ### 6-1. 패키지 묶음과 소비자 검증
 
-1. **CI에서의 첫 실행과 콜드 설치**
+1. **CI에서의 첫 실행과 콜드 설치**(해소: 2026-12-05 커밋 `7560c24`의 verify 잡이 `ubuntu-latest`에서 콜드 설치, Chromium 설치(`--with-deps`), 심볼릭 링크로 연결한 Playwright 러너의 `bun run test:consumer`까지 통과했습니다. 잡 전체 약 2분)
     - 재현 조건: Git 저장소와 원격을 만든 뒤 `ci.yml`의 `verify` 잡(Chromium 설치, `bun run test:consumer`)을 `ubuntu-latest`에서 실행.
     - 생략 이유: Git 저장소가 아니고 Actions를 돌릴 수 없습니다. 모든 로컬 실행은 웜 bun 캐시(설치 `0.3~1.2초`)였습니다.
     - 남은 위험: 콜드 설치 시간, `bunx playwright install --with-deps chromium`과 심볼릭 링크로 연결한 Playwright 러너가 Linux에서 동작하는지 모릅니다.
@@ -379,8 +380,8 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
 1. **모달 변형**: `Sheet`의 `top` · `bottom`, `SheetFooter` · `DrawerFooter`, `Dialog` 안 `Command`, 이미지 1장짜리 `ImageLightbox`, 같은 행에 `Input`과 `Button`을 둔 모달 폼은 열 수 없어 검증하지 못했습니다. 영역보다 넓은 라이트박스 이미지는 `380` · `768`에서만 확인됩니다. 그 변형을 화면에 쓸 때 `MODAL_TARGET`에 등록하면 됩니다.
 2. **플로팅 변형**: `DropdownMenuCheckboxItem`, `Select` `item-aligned` 위치와 긴 목록 스크롤, `Combobox` 빈 결과, 태그 추가 행, 토스트 `action` · `cancel`과 `error` · `warning` 유형, 위 · 왼쪽으로 뒤집혀 열리는 표면. 화면에 쓸 때 `FLOATING_TARGET`에 등록합니다. 메뉴 키보드 탐색(화살표 · `Home` · `End` · 문자 탐색)과 토스트 레이아웃 경계 `600px`(`380` · `768`만 실행), RTL 배치도 검증하지 않았습니다.
 3. **삭제 확정 뒤 포커스와 Safari 클릭 포커스**: 삭제하면 연 버튼의 행이 사라져 포커스가 `body`로 가고(`Escape` 경로만 단언), Safari는 클릭으로 버튼에 포커스를 주지 않아 `Trigger` 없는 모달의 포커스 복귀가 안 될 수 있습니다. 목록 컴포넌트의 삭제 후 포커스 정책을 정할 때, 브라우저 지원 범위를 정할 때 필요합니다.
-4. **모달 레이아웃 안정성 46건의 Linux 전제**: 네이티브 스크롤바 폭이 `0`보다 큰 환경을 전제하고 macOS 헤드리스에서만 실행했습니다. Linux CI에서 폭이 `0`이면 그 단언에서 실패합니다.
-5. **글자 폭 의존**: 툴팁처럼 글자 폭으로 크기가 정해지는 표면은 폰트에 따라 폭이 달라지고, 폭이 정수가 되는 폰트에서는 반올림 넘침이 재현되지 않습니다. Linux CI에서 기하 단언을 돌릴 때 필요합니다.
+4. **모달 레이아웃 안정성 46건의 Linux 전제**(해소: 2026-12-05 Linux CI 와 Linux 진단 컨테이너에서 46건이 통과해 네이티브 스크롤바 폭이 `0`보다 큼을 확인했습니다): 네이티브 스크롤바 폭이 `0`보다 큰 환경을 전제하고 macOS 헤드리스에서만 실행했습니다. Linux CI에서 폭이 `0`이면 그 단언에서 실패합니다.
+5. **글자 폭 의존**: 툴팁처럼 글자 폭으로 크기가 정해지는 표면은 폰트에 따라 폭이 달라지고, 폭이 정수가 되는 폰트에서는 반올림 넘침이 재현되지 않습니다. Linux CI에서 기하 단언을 돌릴 때 필요합니다. 2026-12-05 Linux CI 에서 이 의존이 실제로 드러났습니다. Playwright 의존성의 한글 대체 글꼴 `WenQuanYi Zen Hei`로는 `380` 헤더가 `300px` 래퍼를 `6px` 넘어 8건이 실패했고, CI 에 `Noto Sans CJK KR`을 대체 글꼴로 고정하는 단계를 더했습니다. 그 글꼴의 여유는 약 `3px`(macOS `7px`)이라 헤더 문구가 늘면 Linux 에서 먼저 넘칩니다(`docs/quality-assurance/phase-8-playwright-visual-geometry.md` 7.1절 · 8절).
 6. **수정 전 실패 재현 기록**: 앞선 실행이 고친 모달 결함 6건의 "수정 전 빌드에서 실패" 기록은 Git이 없어 수정 전 소스로 되돌릴 수 없어 재현하지 못했고 현재 빌드에서 회귀 스펙이 통과함만 확인했습니다.
 7. **`image-lightbox.e2e.ts`의 소수 1자리 허용 오차**: `toBeCloseTo(소수 1자리)`는 이전 단계부터 있던 허용 오차입니다(자동 여백의 `1/64px` 차이 때문으로 보임). 건드리지 않았고 정확한 단언으로 바꿀 수 있는지 확인이 필요합니다.
 

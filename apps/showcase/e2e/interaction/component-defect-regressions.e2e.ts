@@ -23,6 +23,9 @@ const CHECKED_STATE = 'checked'
 const UNCHECKED_STATE = 'unchecked'
 const OPEN_STATE = 'open'
 const HIDDEN_DISPLAY = 'none'
+const BLOCK_DISPLAY = 'block'
+const CHECK_ICON_SELECTOR = 'svg.lucide-check'
+const MINUS_ICON_SELECTOR = 'svg.lucide-minus'
 const INSIDE_OUTLINE_OFFSET = '-1px'
 const SOLID_OUTLINE_STYLE = 'solid'
 const ROW_HEIGHT_PX = 32
@@ -89,14 +92,14 @@ test.describe(`폼 컴포넌트 결함 회귀 ${VIEWPORT.DESKTOP.id}`, () => {
         await expect(selectAll).toHaveCount(1)
         await expect(selectAll).toHaveAttribute('data-state', INDETERMINATE_STATE)
 
-        const appearance = await selectAll.evaluate((element) => ({
-            backgroundColor: getComputedStyle(element).backgroundColor,
-            checkDisplay: getComputedStyle(element.querySelector('svg.lucide-check') ?? element).display,
-            minusDisplay: getComputedStyle(element.querySelector('svg.lucide-minus') ?? element).display,
-        }))
-        expect(appearance.backgroundColor).toBe(await readTokenColor(page, '--sp-primary'))
-        expect(appearance.checkDisplay).toBe(HIDDEN_DISPLAY)
-        expect(appearance.minusDisplay).not.toBe(HIDDEN_DISPLAY)
+        const checkIcon = selectAll.locator(CHECK_ICON_SELECTOR)
+        const minusIcon = selectAll.locator(MINUS_ICON_SELECTOR)
+        await expect(checkIcon).toHaveCount(1)
+        await expect(minusIcon).toHaveCount(1)
+        await expect(selectAll).toHaveCSS('background-color', await readTokenColor(page, '--sp-primary'))
+        await expect(checkIcon).toHaveCSS('display', HIDDEN_DISPLAY)
+        await expect(minusIcon).toHaveCSS('display', BLOCK_DISPLAY)
+        await expect(minusIcon).toBeVisible()
 
         const rows = stage.locator('ul [role="checkbox"]')
         await expect(rows).toHaveCount(ENVIRONMENT_ROW_COUNT)

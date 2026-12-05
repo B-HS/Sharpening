@@ -139,6 +139,13 @@ for (const viewport of VIEWPORTS) {
                 await waitForLayoutFrames(page)
                 expect(await readBorderColors(trigger)).toEqual(triggerColorsAtRest)
 
+                if (target.isOpenedByTriggerHover && target.activation !== 'hover') {
+                    const hoverOpenedOverlay = target.locateOverlay(page)
+                    await expect(hoverOpenedOverlay).toBeVisible()
+                    await page.keyboard.press('Escape')
+                    await expect(hoverOpenedOverlay).toBeHidden()
+                }
+
                 const { overlay } = await openFloatingTarget(page, target)
                 const colorsAtRest = await readTriggerAndSurfaceBorderColors(trigger, overlay)
                 expect(colorsAtRest.overlay.length).toBeGreaterThan(0)

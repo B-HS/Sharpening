@@ -31,7 +31,10 @@ const HIDE_DELAY_MS = 1200
 const ALWAYS_VISIBLE_PADDING_PX = '12px'
 const NO_PADDING_PX = '0px'
 const TOUCH_SWIPE_DISTANCE_PX = 300
-const TOUCH_SWIPE_SPEED_PX_PER_S = 800
+const TOUCH_SWIPE_STEP_COUNT = 20
+const TOUCH_SWIPE_STEP_MS = 16
+const TOUCH_RELEASE_HOLD_MS = 200
+const MS_PER_SECOND = 1000
 const POINTER_LOG_STORAGE_KEY = 'e2e-series-strip-pointer-log'
 const POINTER_LOG_SEPARATOR = '\n'
 const DRAGGING_ATTRIBUTE = 'data-dragging'
@@ -103,14 +106,21 @@ const touchSwipeAndReadPointerLog = async (
     distance: { x: number; y: number },
 ) => {
     await page.evaluate((storageKey) => sessionStorage.removeItem(storageKey), POINTER_LOG_STORAGE_KEY)
-    await cdpSession.send('Input.synthesizeScrollGesture', {
-        x: center.x,
-        y: center.y,
-        xDistance: distance.x,
-        yDistance: distance.y,
-        speed: TOUCH_SWIPE_SPEED_PX_PER_S,
-        gestureSourceType: 'touch',
-        preventFling: true,
+    const startSeconds = Date.now() / MS_PER_SECOND
+    const toTimestamp = (elapsedMs: number) => startSeconds + elapsedMs / MS_PER_SECOND
+
+    await cdpSession.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: center.x, y: center.y }], timestamp: toTimestamp(0) })
+    for (const step of Array.from({ length: TOUCH_SWIPE_STEP_COUNT }, (_, index) => index + 1)) {
+        await cdpSession.send('Input.dispatchTouchEvent', {
+            type: 'touchMove',
+            touchPoints: [{ x: center.x + (distance.x * step) / TOUCH_SWIPE_STEP_COUNT, y: center.y + (distance.y * step) / TOUCH_SWIPE_STEP_COUNT }],
+            timestamp: toTimestamp(step * TOUCH_SWIPE_STEP_MS),
+        })
+    }
+    await cdpSession.send('Input.dispatchTouchEvent', {
+        type: 'touchEnd',
+        touchPoints: [],
+        timestamp: toTimestamp(TOUCH_SWIPE_STEP_COUNT * TOUCH_SWIPE_STEP_MS + TOUCH_RELEASE_HOLD_MS),
     })
     await waitForLayoutFrames(page)
 

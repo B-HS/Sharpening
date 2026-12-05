@@ -12,6 +12,7 @@ const TOOLTIP_DELAYED_OPEN_STATE = 'delayed-open'
 const MENU_ROW_SELECTOR = '[role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]'
 const OPTION_ROW_SELECTOR = '[role="option"]'
 const EDITOR_TAB_NAME = '실시간 Markdown Editor'
+const TAB_ACTIVE_STATE = 'active'
 export const EXAMPLES_MENU_TRIGGER_NAME = /^페이지 예시/
 
 type FocusLocator = (page: Page, trigger: Locator) => Locator
@@ -37,6 +38,7 @@ export type FloatingTarget = {
     focusTarget: OverlayFocusTarget
     openState: string
     closesOnPointerLeave: boolean
+    isOpenedByTriggerHover: boolean
     rowHeightPx: number | null
     hasControls: boolean
     listAlignment: ListAlignment | null
@@ -50,8 +52,12 @@ export type FloatingTarget = {
 
 const openEditorTab = async (page: Page) => {
     const tab = page.getByRole('tab', { name: EDITOR_TAB_NAME, exact: true })
-    await tab.click()
-    await expect(tab).toHaveAttribute('data-state', 'active')
+
+    if ((await tab.getAttribute('data-state')) !== TAB_ACTIVE_STATE) {
+        await tab.click()
+    }
+
+    await expect(tab).toHaveAttribute('data-state', TAB_ACTIVE_STATE)
 }
 
 export const FLOATING_TARGET = {
@@ -66,6 +72,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'overlay',
         openState: 'open',
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: false,
         rowHeightPx: MENU_ROW_HEIGHT_PX,
         hasControls: false,
         listAlignment: null,
@@ -87,6 +94,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'unchanged',
         openState: TOOLTIP_DELAYED_OPEN_STATE,
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: true,
         rowHeightPx: null,
         hasControls: false,
         listAlignment: null,
@@ -108,6 +116,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'unchanged',
         openState: TOOLTIP_DELAYED_OPEN_STATE,
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: true,
         rowHeightPx: null,
         hasControls: false,
         listAlignment: null,
@@ -129,6 +138,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'overlay',
         openState: 'open',
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: false,
         rowHeightPx: MENU_ROW_HEIGHT_PX,
         hasControls: true,
         listAlignment: null,
@@ -150,6 +160,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'overlay',
         openState: 'open',
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: false,
         rowHeightPx: MENU_ROW_HEIGHT_PX,
         hasControls: false,
         listAlignment: null,
@@ -171,6 +182,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'overlay',
         openState: 'open',
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: false,
         rowHeightPx: MENU_ROW_HEIGHT_PX,
         hasControls: false,
         listAlignment: { align: 'start', isTriggerWidth: true, triggerHeightPx: CONTROL_HEIGHT_BAR_PX },
@@ -192,6 +204,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'overlay',
         openState: 'open',
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: false,
         rowHeightPx: MENU_ROW_HEIGHT_PX,
         hasControls: true,
         listAlignment: { align: 'start', isTriggerWidth: false, triggerHeightPx: CONTROL_HEIGHT_BAR_PX },
@@ -213,6 +226,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'overlay',
         openState: 'open',
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: false,
         rowHeightPx: null,
         hasControls: true,
         listAlignment: { align: 'start', isTriggerWidth: false, triggerHeightPx: CONTROL_HEIGHT_BAR_PX },
@@ -234,6 +248,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'overlay',
         openState: 'open',
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: false,
         rowHeightPx: MENU_ROW_HEIGHT_PX,
         hasControls: false,
         listAlignment: null,
@@ -255,6 +270,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'unchanged',
         openState: TOOLTIP_DELAYED_OPEN_STATE,
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: true,
         rowHeightPx: null,
         hasControls: false,
         listAlignment: null,
@@ -276,6 +292,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'unchanged',
         openState: TOOLTIP_DELAYED_OPEN_STATE,
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: true,
         rowHeightPx: null,
         hasControls: false,
         listAlignment: null,
@@ -297,6 +314,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'overlay',
         openState: 'open',
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: false,
         rowHeightPx: MENU_ROW_HEIGHT_PX,
         hasControls: false,
         listAlignment: null,
@@ -318,6 +336,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'overlay',
         openState: 'open',
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: false,
         rowHeightPx: MENU_ROW_HEIGHT_PX,
         hasControls: false,
         listAlignment: null,
@@ -339,6 +358,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'unchanged',
         openState: 'open',
         closesOnPointerLeave: true,
+        isOpenedByTriggerHover: true,
         rowHeightPx: null,
         hasControls: false,
         listAlignment: null,
@@ -360,6 +380,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'unchanged',
         openState: 'open',
         closesOnPointerLeave: true,
+        isOpenedByTriggerHover: true,
         rowHeightPx: null,
         hasControls: false,
         listAlignment: null,
@@ -381,6 +402,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'unchanged',
         openState: TOOLTIP_DELAYED_OPEN_STATE,
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: true,
         rowHeightPx: null,
         hasControls: false,
         listAlignment: null,
@@ -402,6 +424,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'trigger',
         openState: 'open',
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: true,
         rowHeightPx: MENU_ROW_HEIGHT_PX,
         hasControls: true,
         listAlignment: null,
@@ -423,6 +446,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'overlay',
         openState: 'open',
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: false,
         rowHeightPx: MENU_ROW_HEIGHT_PX,
         hasControls: true,
         listAlignment: { align: 'end', isTriggerWidth: false, triggerHeightPx: CONTROL_HEIGHT_ROW_PX },
@@ -444,6 +468,7 @@ export const FLOATING_TARGET = {
         focusTarget: 'unchanged',
         openState: TOOLTIP_DELAYED_OPEN_STATE,
         closesOnPointerLeave: false,
+        isOpenedByTriggerHover: true,
         rowHeightPx: null,
         hasControls: false,
         listAlignment: null,

@@ -86,6 +86,22 @@ jobs:
               working-directory: apps/showcase
               run: bunx playwright install --with-deps chromium
 
+            # 기하 단언은 한국어 글꼴 폭을 전제한다. WenQuanYi 가 남아 있으면 한글 대체 글꼴이 바뀌지 않으므로 지운다
+            - name: Install Korean fallback font
+              run: |
+                  sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+                  sudo apt-get remove -y fonts-wqy-zenhei
+                  fc-cache -f
+                  korean_font="$(fc-match -f '%{family}' 'sans-serif:lang=ko')"
+                  echo "한글 대체 글꼴: $korean_font"
+                  case "$korean_font" in
+                      *"Noto Sans CJK KR"*) ;;
+                      *)
+                          echo "한글 대체 글꼴이 Noto Sans CJK KR 이 아닙니다."
+                          exit 1
+                          ;;
+                  esac
+
             # 시각 스냅샷(@visual)은 darwin 기준 이미지라 CI(linux)에서 제외한다
             - name: Run E2E
               run: bun run test:e2e:ci
