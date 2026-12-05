@@ -6383,6 +6383,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 match: 'mention',
             },
             {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`Toaster`: `toast.error`의 `4px` 강조선이 `destructive`가 아니라 기본 `primary`로 그려지던 문제. sonner 가 공통 `classNames.toast`(`border-s-primary`)와 종류별 키를 한 토스트에 함께 달아, 같은 속성의 유틸리티가 Tailwind 출력 순서(이름순)로 승부했습니다. 종류별 색을 `data-type` 변형(`data-[type=success]:border-s-success` · `data-[type=error]:border-s-destructive` · `data-[type=warning]:border-s-warning` · `data-[type=info]:border-s-ring`)으로 바꿔 명시도로 이기게 했습니다. 오류 토스트만 색이 바뀌고(LTR · RTL) 다른 종류의 계산값은 같습니다. 순수 CSS `.sp-toast`는 속성 선택자 명시도로 이미 맞았습니다(`docs/bug/2026-12-05-toast-error-accent-uses-primary.md`)',
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',

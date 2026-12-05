@@ -12,8 +12,9 @@ import {
 } from '../support/constants'
 import { FLOATING_COLLISION_PADDING_PX } from '../support/floating-targets'
 import { expectTouchHitAreas, readRect, readTouchHitAreas } from '../support/geometry'
-import { gotoStable, waitForLayoutFrames } from '../support/navigation'
+import { gotoStable, gotoStableWithPausedClock, waitForLayoutFrames } from '../support/navigation'
 import { OVERLAY_OPEN_STATE, waitForAnimationsFinished } from '../support/overlay'
+import { raiseToasts } from '../support/toast'
 import { applyViewport } from '../support/viewport'
 
 const DISABLED_OPACITY = '0.4'
@@ -70,8 +71,26 @@ const EDGE_POPOVER_TRIGGERS = [
     { slug: 'combobox', role: 'combobox', label: '리전 필터', name: /^리전 필터$/ },
     { slug: 'date-picker', role: 'button', label: '감사 로그 기준일', name: /^감사 로그 기준일, / },
 ] as const
+const DEFAULT_TOAST_KIND = 'default'
+const TOASTER_ACCENT_TOKEN_BY_KIND = {
+    [DEFAULT_TOAST_KIND]: '--sp-primary',
+    success: '--sp-success',
+    error: '--sp-destructive',
+    warning: '--sp-warning',
+    info: '--sp-ring',
+} as const
+const CSS_TOAST_ACCENT_TOKEN_BY_VARIANT = {
+    [DEFAULT_TOAST_KIND]: '--sp-primary',
+    destructive: '--sp-destructive',
+    warning: '--sp-warning',
+    success: '--sp-success',
+    info: '--sp-ring',
+} as const
 
 const docPath = (slug: string) => findComponentDocPage(slug).path
+
+const readTokenColors = async (page: Page, tokenByKey: Readonly<Record<string, string>>) =>
+    Object.fromEntries(await Promise.all(Object.entries(tokenByKey).map(async ([key, token]) => [key, await readTokenColor(page, token)])))
 
 const locateStage = (page: Page) => page.locator(COMPONENT_DOC_SLOT.STAGE)
 
@@ -515,6 +534,51 @@ test.describe(`표시 · 피드백 컴포넌트 결함 회귀 ${VIEWPORT.DESKTOP
             .evaluateAll((cards) => cards.map((card) => getComputedStyle(card).backgroundColor))
         expect(backgrounds.length).toBeGreaterThan(1)
         expect(backgrounds.filter((color) => color === TRANSPARENT_COLOR || /\/ 0?\.\d+\)$|, 0?\.\d+\)$/.test(color))).toEqual([])
+    })
+
+    test('Toaster 의 4px 강조선은 기본 primary, success · error(destructive) · warning · info(ring) 토스트마다 의미 색이다', async ({ page }) => {
+        await gotoStableWithPausedClock(page, docPath('toast'))
+        const toasts = await raiseToasts(page, Object.keys(TOASTER_ACCENT_TOKEN_BY_KIND))
+        const accents = await toasts.evaluateAll(
+            (elements, defaultKind) =>
+                Object.fromEntries(
+                    elements.map((element) => [element.getAttribute('data-type') ?? defaultKind, getComputedStyle(element).borderInlineStartColor]),
+                ),
+            DEFAULT_TOAST_KIND,
+        )
+
+        expect(accents).toEqual(await readTokenColors(page, TOASTER_ACCENT_TOKEN_BY_KIND))
+    })
+
+    test('.sp-toast 의 4px 강조선은 data-variant 가 없으면 primary 이고 destructive · warning · success · info(ring) 마다 의미 색이다', async ({
+        page,
+    }) => {
+        await gotoStable(page, docPath('toast'))
+        const accents = await page.evaluate(
+            ({ variants, defaultVariant }) => {
+                const host = document.createElement('div')
+                const surfaces = variants.map((variant) => {
+                    const surface = document.createElement('div')
+                    surface.className = 'sp-toast'
+
+                    if (variant !== defaultVariant) {
+                        surface.dataset.variant = variant
+                    }
+
+                    host.append(surface)
+
+                    return [variant, surface] as const
+                })
+                document.body.append(host)
+                const result = Object.fromEntries(surfaces.map(([variant, surface]) => [variant, getComputedStyle(surface).borderInlineStartColor]))
+                host.remove()
+
+                return result
+            },
+            { variants: Object.keys(CSS_TOAST_ACCENT_TOKEN_BY_VARIANT), defaultVariant: DEFAULT_TOAST_KIND },
+        )
+
+        expect(accents).toEqual(await readTokenColors(page, CSS_TOAST_ACCENT_TOKEN_BY_VARIANT))
     })
 })
 

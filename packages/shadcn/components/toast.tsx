@@ -21,10 +21,10 @@ export const Toaster: FC<ToasterProps> = ({ position = 'bottom-right', closeButt
                 cancelButton:
                     'inline-flex h-7 shrink-0 items-center justify-center rounded-[var(--sp-radius-control)] border border-border bg-transparent px-2.5 text-2xs leading-none font-medium text-muted-foreground',
                 closeButton: `absolute inset-e-2 top-1/2 inline-flex size-5 -translate-y-1/2 items-center justify-center rounded-[var(--sp-radius-control)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground [&>svg]:block [&>svg]:size-3 ${COARSE_POINTER_TOUCH_TARGET}`,
-                success: 'border-s-success [&_[data-icon]]:text-success',
-                error: 'border-s-destructive [&_[data-icon]]:text-destructive',
-                warning: 'border-s-warning [&_[data-icon]]:text-warning',
-                info: 'border-s-ring [&_[data-icon]]:text-ring',
+                success: 'data-[type=success]:border-s-success [&_[data-icon]]:text-success',
+                error: 'data-[type=error]:border-s-destructive [&_[data-icon]]:text-destructive',
+                warning: 'data-[type=warning]:border-s-warning [&_[data-icon]]:text-warning',
+                info: 'data-[type=info]:border-s-ring [&_[data-icon]]:text-ring',
             },
         }}
         {...props}

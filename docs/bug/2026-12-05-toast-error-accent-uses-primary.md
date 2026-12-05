@@ -17,8 +17,12 @@
 
 ## 해결
 
-- 미적용입니다. 고치면 LTR 오류 토스트의 색이 바뀌어 기준 이미지가 달라지므로 범위 결정이 필요합니다.
-- 수정안: 기본 색을 `classNames.default`(sonner 의 기본 종류 키)와 `loading`으로 옮겨 종류별 키와 같은 토스트에 함께 붙지 않게 하거나, 종류별 색을 `data-[type=error]:border-s-destructive`처럼 변형으로 써서 명시도로 이기게 합니다. 두 안 모두 `success` · `warning` · `info`가 이름순에 기대지 않게 됩니다.
+- 2026-12-05 사용자 결정(`docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md` 후속 사용자 결정 1)으로 고쳤습니다. LTR · RTL 모두 오류 토스트의 강조선이 `destructive`입니다.
+- 종류별 색을 sonner 가 토스트 `li`에 다는 `data-type` 변형으로 씁니다: `success` `data-[type=success]:border-s-success`, `error` `data-[type=error]:border-s-destructive`, `warning` `data-[type=warning]:border-s-warning`, `info` `data-[type=info]:border-s-ring`. 생성 규칙은 `.data-\[type\=error\]\:border-s-destructive[data-type=error]`(명시도 `(0,2,0)`)라 공통 `border-s-primary`(`(0,1,0)`)를 출력 순서와 상관없이 이깁니다. 기본 색 `border-s-primary`는 공통 `classNames.toast`에 그대로 둡니다.
+- 두 수정안 중 변형 안을 골랐습니다. 기본 색을 `classNames.default` · `loading`으로 옮기는 안은 종류별 키가 없는 토스트(타입 정의의 `normal` · `action`, 이후 sonner 가 더할 종류)에서 강조선 색이 `border-border`로 떨어집니다. 변형 안은 모든 토스트가 기본 `primary`를 받고 종류가 있을 때만 명시도로 덮으며, 순수 CSS `.sp-toast[data-variant='…']`가 속성 선택자 명시도로 기본 색을 이기는 구조와 같습니다.
+- 순수 CSS `.sp-toast`는 같은 문제가 없습니다. 기본 `.sp-toast`(`(0,1,0)`)의 `border-inline-start-color`를 `.sp-toast[data-variant='destructive']` 등(`(0,2,0)`)이 명시도로 덮습니다.
+- 회귀 테스트: `apps/showcase/e2e/interaction/component-defect-regressions.e2e.ts`의 두 테스트가 `/components/toast`에서 기본 · `success` · `error` · `warning` · `info` 토스트를 함께 띄워 `border-inline-start-color`를 각 토큰(`--sp-primary` · `--sp-success` · `--sp-destructive` · `--sp-warning` · `--sp-ring`)의 계산값과 비교하고, `.sp-toast`의 변형 없음 · `destructive` · `warning` · `success` · `info`를 같은 방식으로 비교합니다. 수정 전 빌드에서는 `error`만 `oklch(1 0 0)`(기대 `oklch(0.704 0.191 22.216)`, `neutral-dark`)으로 실패했습니다.
+- 기준 이미지 변경은 없습니다. 오류 토스트가 보이는 기준 이미지가 없고(`/components/toast` 무대 캡처는 버튼만, `/examples/paas-console` 쌓인 토스트는 `success` · `info`), 나머지 종류는 계산값이 같습니다.
 
 ## 적용 시점
 

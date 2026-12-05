@@ -5,7 +5,7 @@
 사용자 결정(2026-12-05): `docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md` 의 후속 사용자 결정 절.
 
 - [x] 1. React Native `SpTabs` 구분선을 `borderEnd*` 로(`create-sp-tabs-styles.ts`, 소스 · 스타일 불변식 테스트, 어댑터 문서, CHANGELOG)
-- [ ] 2. `toast.error` 강조선을 `destructive` 로(종류별 색이 CSS 출력 순서에 기대지 않게)
+- [x] 2. `toast.error` 강조선을 `destructive` 로(종류별 색이 CSS 출력 순서에 기대지 않게) — 종류별 색을 sonner `data-type` 변형(`data-[type=error]:border-s-destructive` 등, 명시도 `(0,2,0)`)으로, `.sp-toast`는 이미 속성 선택자 명시도로 맞음. 강조선 색 E2E 2건 추가(수정 전 빌드에서 `error`만 실패), 기준 이미지 변경 0
 - [ ] 3. `600px` 이하 RTL 토스트 좌우 여백을 양쪽 `16px` 로
 - [x] 4. 포갠 `ScrollbarToc` 인디케이터는 지금 모양 유지(변경 없음)
 - [ ] 5. 검증(macOS 전체 E2E, 관련 기준 이미지), 커밋 · 푸시 · CI
