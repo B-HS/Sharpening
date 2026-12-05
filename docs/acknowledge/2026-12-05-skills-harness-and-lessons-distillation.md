@@ -10,7 +10,7 @@
 2. skills 는 4개로 나눕니다: `sharpning-design`(화면 · 컴포넌트 만들기), `sharpning-review`(규칙 대조 점검), `sharpning-extend`(새 컴포넌트 편입과 토큰 변경), `sharpning-verify`(완료 전 검증).
 3. 네이티브 `SpBadge` `default` 변형의 `0` 표시 예외(`primary`로 채워진 배경 위의 숫자는 그 표면의 `foreground`를 유지)를 상위 규칙으로 확정합니다(`docs/ai/RULES.md` 2절에 적힌 대로).
 4. 규칙 문서에 아직 없는 교훈은 새 문서 `docs/ai/PITFALLS.md` 하나에 모읍니다. 기존 규칙 문서에 나눠 넣지 않습니다.
-5. 카드 목록 격자는 `flex-1`로 늘려 화면 높이를 채우지 않습니다. 구역 격자의 `flex-1` 수직 채움은 유지합니다(지금 코드와 같음).
+5. 카드 목록 격자는 `flex-1`로 늘려 화면 높이를 채우지 않습니다. 구역 격자의 `flex-1` 수직 채움은 유지합니다.
 6. `font-mono` 허용 목록(`docs/ai/RULES.md` 2절)을 지금 코드가 쓰는 범위에 맞춰 넓힙니다. 코드는 바꾸지 않습니다.
 
 ## 메인 세션 결정
@@ -19,6 +19,9 @@
 - `SKILL.md` frontmatter 는 세 도구가 공통으로 읽는 `name`과 `description`만 씁니다. 본문에는 특정 도구 전용 문법을 쓰지 않습니다. 본문은 한국어입니다.
 - `CLAUDE.md`는 `@AGENTS.md`로 `AGENTS.md`를 불러옵니다(Claude Code 는 `CLAUDE.md`가 있으면 `AGENTS.md`를 자동으로 읽지 않음). `GEMINI.md`는 `@./AGENTS.md` 한 줄입니다(Gemini CLI 의 기본 컨텍스트 파일은 `GEMINI.md`).
 - `Tooltip`의 `TooltipProvider` · `Tooltip` · `TooltipTrigger`에는 `data-slot`을 두지 않는 지금 코드를 유지합니다. `Button`은 `data-slot` 뒤에 props 를 펼치므로, `asChild` 트리거에 슬롯을 주면 감싼 `Button`의 `data-slot='button'`을 덮어씁니다.
+- skill 의 경계는 고치는 위치로 나눕니다. `packages` 아래 소스를 고치는 요청(새 컴포넌트, 기존 컴포넌트의 결함 · 변형 · 모양, 토큰, 컴포넌트 문서)은 `sharpning-extend`에서 시작하고 모양을 정할 때 `sharpning-design`을 함께 씁니다. 고쳐 달라는 말 없이 화면이 어긋나 보인다는 제보는 `sharpning-review`가 원인을 확인합니다.
+- 카드 목록 격자 결정(사용자 결정 5번)과 달랐던 `/components` 개요의 카드 격자는 코드를 고쳐 규칙에 맞췄습니다(`docs/bug/2026-12-05-components-overview-cards-stretch-on-uhd.md`).
+- 함정 목록과 다른 현행 코드 4건은 고치지 않고 `docs/quality-assurance/2026-12-05-pitfalls-code-gaps.md`에 적었습니다.
 - 교훈 정제에서 만든 기계 검사 후보(정적 검사 · E2E)는 구현하지 않고 목록으로만 둡니다.
 
 ## 미결

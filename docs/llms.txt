@@ -6,6 +6,7 @@
 ## 상황별 필독 라우팅
 
 - 처음 진입하는 모든 AI 하네스 · 새 세션: `AGENTS.md` -> `docs/PROCESS.md` -> `docs/HANDOFF.md` -> 이 문서(필요한 범위만) -> `docs/ai/HARNESS-CONTRACT.md` -> `docs/ai/RULES.md` -> `docs/ai/DECISION-MATRIX.md`(정본은 `docs/ai/HARNESS-CONTRACT.md` 1절)
+- 화면을 만들거나 점검하거나 시스템을 바꾸거나 검증할 때(skills, 실제 파일은 `.claude/skills/<이름>/SKILL.md`이고 `.agents/skills`는 그곳으로 가는 링크): 화면 · 위젯 만들기와 화면의 모양 · 배치 고치기 `sharpning-design`, 규칙 대조 점검과 어긋나 보인다는 제보의 원인 확인 `sharpning-review`, 패키지 컴포넌트 추가 · 수정과 토큰 변경 `sharpning-extend`, 완료 전 검증과 검사 실패 진단 `sharpning-verify`. skills 는 절차와 읽을 문서의 위치만 담고 규칙 본문은 `docs/`가 정본입니다 -> 쓰는 때의 요약과 도구별 연결은 `docs/ai/HARNESS-CONTRACT.md` 3절 -> 결정은 `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`
 - 다음 단계 계획 · 후속 과제 확인: `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`(미결 사항 11절) -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`(미결 사항 6절) -> `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`(미결 절: 배포 이름 · 라이선스 · npm 게시 · 레지스트리 소비자 처리)
 - 토큰 값 추가 · 변경: `docs/foundations/design-tokens.md` -> `tokens/*.json` -> `bun run tokens:build`(`scripts/build-tokens.ts`, 생성 파일 `packages/css/tokens.css` · `packages/shadcn/theme.css` · `packages/native/tokens.ts` · `docs/tokens.json`은 손으로 고치지 않음)
 - 설계 근거·출처 확인: `docs/foundations/PROVENANCE.md` -> `docs/tokens.json`
@@ -22,6 +23,7 @@
 - 컴포넌트 문서(`/components/<slug>`) 생성기 · 새 컴포넌트 편입: `docs/ai/EXTENDING-SHADCN.md` 10단계 -> `bun run components:build -- --check` / `--strict`(`scripts/build-component-docs.ts`) -> `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 3.7절. 기존 컴포넌트 소스 · `docs/components/*.md` · `CHANGELOG.md` · 내용 · 데모 파일을 고쳐도 `bun run components:build`로 생성물을 갱신합니다(`docs/ai/HARNESS-CONTRACT.md` 1절 4번)
 - 향후 새 shadcn/ui 컴포넌트를 추가할 때: `docs/ai/EXTENDING-SHADCN.md`(이 저장소 안에서 `shadcn add`를 실행하지 않는 이유는 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 9절)
 - 구현 완료 전 자가 점검: `docs/ai/CHECKLIST.md` + `docs/ai/HARNESS-CONTRACT.md` 1절 4번(검증 게이트 정본) + `scripts/verify-system.ts`
+- 기록(버그 · 피드백 · 결정 · QA)에서 나온 교훈 확인 · 새 교훈 추가: `docs/ai/PITFALLS.md`(규칙 문서와 다르면 규칙 문서가 정본, 규칙 문서로 올린 교훈은 `PITFALLS.md`에서 지움) -> 근거 기록 `docs/bug/` · `docs/feedback/` · `docs/acknowledge/` · `docs/quality-assurance/` -> 함정 목록과 다른 현행 코드는 `docs/quality-assurance/2026-12-05-pitfalls-code-gaps.md`
 
 ## 문서 목록
 
@@ -29,6 +31,7 @@
 
 - `AGENTS.md`: AI 에이전트 루트 진입점
 - `CLAUDE.md`: Claude Code 진입점 (`AGENTS.md` 및 `docs/llms.txt` 연결)
+- `GEMINI.md`: Gemini CLI 진입점 (`AGENTS.md` 한 줄 불러오기)
 - `docs/HANDOFF.md`: 멀티 하네스·새 세션 즉시 재개용 핸드오프 기준 문서
 - `docs/history/2026-12-04-roadmap-phase-6-8-9.md`: 옛 차기 페이즈 로드맵 이력(Phase 6 · 8 · 9 완료 요약, Phase 7 보류 사유, 당시 후속 과제)
 - `docs/PROCESS.md`: 진행 중·누적 작업 체크리스트
@@ -38,6 +41,7 @@
 - `docs/ai/RULES.md`: 디자인·모션·스크롤·2단 헤더·CSS 계층·SSR/CSR·코드 절대 불변식
 - `docs/ai/DECISION-MATRIX.md`: 레이아웃·Server/Client 경계·컴포넌트 선택 의사결정 트리
 - `docs/ai/CHECKLIST.md`: 코드 생성 완료 전 자가 검증 체크리스트
+- `docs/ai/PITFALLS.md`: 기록(버그 · 피드백 · 결정 · QA)에서 정제한, 규칙 문서에 아직 없는 교훈 목록(항목마다 ID와 근거 기록 경로)
 - `docs/ai/EXTENDING-SHADCN.md`: 신규 shadcn/ui 컴포넌트 10단계 자동 변환 프로토콜
 - `docs/adapters/nextjs-shadcn.md`: Next.js 16 App Router + Tailwind v4 + shadcn/ui 및 SSR/CSR 정석 경계 가이드
 - `docs/adapters/nuxt.md`: Nuxt + shadcn-vue / 순수 CSS 어댑터 가이드
@@ -65,10 +69,12 @@
 - `docs/acknowledge/2026-12-05-linux-ci-korean-font.md`: 첫 CI e2e 실패 11건의 원인 3가지와 Linux CI 한국어 글꼴 전제(글꼴을 번들하지 않고 CI 에 `fonts-noto-cjk` 설치) 결정 기록
 - `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`: `scrollbar-toc` 원본 소스를 워크스페이스 패키지 `packages/scrollbar-toc`로 이전하고 코어 · DOM 컨트롤러로 나눈 결정과 원본 결함 수정 기록
 - `docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`: RTL 에서 한쪽 여백 · 상태색 강조선 · 표면 안 배치 · 쇼케이스 구분선을 논리 방향으로 쓰는 정책과 `ScrollbarToc` 가 트랙에 넘칠 때 이웃 항목을 포개는 정책
+- `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`: Sharpning skills 4개(`sharpning-design` · `sharpning-review` · `sharpning-extend` · `sharpning-verify`)와 도구별 연결, 교훈 정제 문서(`docs/ai/PITFALLS.md`), `SpBadge` `0` 표시 예외 · 카드 목록 격자 · `font-mono` 허용 목록 결정 기록과 미결
 - `docs/quality-assurance/phase-8-playwright-visual-geometry.md`: Phase 8 Playwright 스냅샷·기하·인터랙션 E2E 구성, 실행 명령, 기준 이미지 갱신 절차, 테스트 부채
 - `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`: Phase 6 · 8 · 9와 후속 라운드(E2E 범위 확장 · 소비자 검증)의 검증하지 못한 항목의 재현 조건·생략 이유·남은 위험·필요 시점, 해소된 부채
 - `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`: `packages/scrollbar-toc` 이전 · 고도화의 기준선과 검증하지 못한 항목의 재현 조건 · 생략 이유 · 남은 위험 · 필요 시점
 - `docs/quality-assurance/2026-12-05-rtl-logical-direction-test-debt.md`: RTL 논리 방향 변환의 검증 항목(LTR 계산값 불변, RTL 거울 배치 E2E)과 테스트 부채
+- `docs/quality-assurance/2026-12-05-pitfalls-code-gaps.md`: 함정 목록(`docs/ai/PITFALLS.md`)이 권하는 방식과 다른 현행 코드 4건(P-05 · F-08 · A-10 · M-02)의 위치 · 재현 조건 · 고치지 않은 이유 · 남은 위험 · 확인이 필요해지는 시점
 - `docs/bug/2026-12-04-ai-workbench-sub-bar-wraps-on-mobile.md`: `/examples/ai-workbench` 모바일 보조 헤더에서 제목이 두 줄로 접히고 명령 팔레트 버튼이 잘리는 문제 기록
 - `docs/bug/2026-12-04-article-filter-tag-combobox-missing-name.md`: `ArticleFilter` 태그 필터 콤보박스에 접근성 이름이 없는 문제와 `tagFilterLabel` 기록
 - `docs/bug/2026-12-04-attachment-row-touch-targets-overlap.md`: `Attachment` 두 줄로 접힌 첨부 칩의 제거 버튼 터치 영역이 겹치던 문제 기록
@@ -110,6 +116,7 @@
 - `docs/bug/2026-12-05-focus-in-sticky-chrome-scrolls-page.md`: 고정 헤더 안 컨트롤에 포커스가 가면 문서가 반 화면 위로 튀던 문제 기록
 - `docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`: 화면 끝 트리거에서 팝오버 · 메뉴가 뷰포트 끝에 붙던 문제와 `collisionPadding` 기본 `8` 기록
 - `docs/bug/2026-12-05-go-to-top-covers-end-of-document.md`: 문서 끝에서 전역 `GoToTop` 버튼이 마지막 콘텐츠를 가리던 문제와 `GoToTopRail` 배치 규칙 기록
+- `docs/bug/2026-12-05-components-overview-cards-stretch-on-uhd.md`: `/components` 개요의 카드 격자가 `3840x2160`에서 남는 화면 높이를 받아 카드 행이 내용보다 늘어나던 문제 기록
 - `docs/feedback/2026-12-03-resizer-hairline-width.md`: 리사이저 및 모든 구분선 `1px` 단일 두께 일원화 피드백
 - `docs/feedback/2026-12-03-same-row-control-height-parity.md`: 동일 행 이종 컨트롤 높이 일치 교정 피드백
 - `docs/feedback/2026-12-03-icon-text-center-and-toast-row.md`: 텍스트+SVG 중앙 정렬 및 토스트 수평 배치 교정 피드백

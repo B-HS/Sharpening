@@ -4,7 +4,7 @@
 
 ## 문서 진입 순서
 
-진입 순서의 정본은 `docs/ai/HARNESS-CONTRACT.md` 1절(Read)입니다: 이 문서 -> `docs/PROCESS.md` -> `docs/HANDOFF.md` -> `docs/llms.txt`(필요한 범위만 라우팅) -> `docs/ai/HARNESS-CONTRACT.md` -> `docs/ai/RULES.md` -> `docs/ai/DECISION-MATRIX.md`. 2파일·2스텝 이상 작업은 `docs/PROCESS.md`를 먼저 확인하고 갱신합니다. 미결 사항은 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 11절, `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 6절, `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md` 미결 절, 검증 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`, `docs/quality-assurance/2026-12-05-rtl-logical-direction-test-debt.md`, `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 8절에서 확인합니다.
+진입 순서의 정본은 `docs/ai/HARNESS-CONTRACT.md` 1절(Read)입니다: 이 문서 -> `docs/PROCESS.md` -> `docs/HANDOFF.md` -> `docs/llms.txt`(필요한 범위만 라우팅) -> `docs/ai/HARNESS-CONTRACT.md` -> `docs/ai/RULES.md` -> `docs/ai/DECISION-MATRIX.md`. 2파일·2스텝 이상 작업은 `docs/PROCESS.md`를 먼저 확인하고 갱신합니다. 미결 사항은 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 11절, `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 6절, `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md` 미결 절, 검증 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`, `docs/quality-assurance/2026-12-05-rtl-logical-direction-test-debt.md`, `docs/quality-assurance/2026-12-05-pitfalls-code-gaps.md`, `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 8절에서 확인합니다.
 
 아래는 작업 단계별로 펼쳐 보는 문서입니다.
 
@@ -15,6 +15,8 @@
 5. 타깃 프레임워크 적용: `docs/adapters/nextjs-shadcn.md`, `nuxt.md`, `svelte.md`, `react-native-expo.md`
 6. 신규 shadcn 컴포넌트 추가: `docs/ai/EXTENDING-SHADCN.md`. 패키지 빌드·묶음·릴리스는 `bun run build:packages`, `bun run pack:packages`(`dist/packages/*.tgz`), `bun run release`, `CHANGELOG.md`. 이 저장소 안에서는 `shadcn add`를 실행하지 않습니다
 7. 완료 전 검증: `docs/ai/CHECKLIST.md`와 `docs/ai/HARNESS-CONTRACT.md` 1절 4번(Verify)의 검증 게이트. 항상 `bun run format:check` · `bun run typecheck` · `bun run lint` · `bun run verify` · `bun test` · `bun run build`이고, 토큰 값 변경은 `bun run tokens:build`, 컴포넌트 소스 · 컴포넌트 문서 원천 변경은 `bun run components:build`, 패키지 변경은 `bun run build:packages`와 `bun run test:consumer`(`.tgz`를 외부 Next.js 앱에 설치해 검증), 화면이나 인터랙션 변경은 `bun run test:e2e:ci`(darwin 에서는 시각 스냅샷 포함 `bun run test:e2e`, 의도한 시각 변경 뒤 기준 이미지는 `bun run test:e2e:update`, 절차는 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`)를 더합니다
+8. 함정 목록: `docs/ai/PITFALLS.md`(기록에서 정제한, 규칙 문서에 아직 없는 교훈. 규칙 문서와 다르면 규칙 문서가 정본)
+9. skills(`.claude/skills`, 절차와 읽을 문서의 위치만 담음, 쓰는 때의 요약은 `docs/ai/HARNESS-CONTRACT.md` 3.1): 화면 · 위젯 만들기와 화면의 모양 · 배치 고치기 `sharpning-design`, 규칙 대조 점검과 어긋나 보인다는 제보의 원인 확인 `sharpning-review`, 패키지 컴포넌트 추가 · 수정과 토큰 변경 `sharpning-extend`, 완료 전 검증과 검사 실패 진단 `sharpning-verify`
 
 ## 디자인 핵심 불변식
 
