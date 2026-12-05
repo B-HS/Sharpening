@@ -6,7 +6,11 @@
 
 - [x] 1. docs 최종 검증 — AI 진입 문서(`AGENTS.md`, `docs/ai/*`, `docs/llms.txt`), 컴포넌트 · 토대 · 패턴 문서, 어댑터 · 변경 이력 · QA 문서, 문서 간 일관성과 경로를 코드와 대조하고 확인된 지적을 고친다 — 4관점 지적 90건을 코드와 다시 대조해 87건 수정(사실이 아닌 지적 0건), 3건은 넘김: `Tooltip` 루트 · 트리거의 `data-slot` 없음(코드 유지, 명세에 적힌 동작), 네이티브 `SpBadge` `0` 예외의 상위 규칙 채택(사용자 결정 대기), 이 문서의 옛 경로(아래 완료 절에 현재 경로 병기). 진입 순서와 검증 게이트의 정본을 `docs/ai/HARNESS-CONTRACT.md` 1절로 모음. `CATALOG.md` · `CHANGELOG.md` 수정으로 `component-doc.generated.ts` 재생성
 - [x] 2. 도구별 skills 형식 조사 — Claude Code(주), OpenCode(보조), Gemini CLI(예비)의 공식 문서 기준 — Claude Code 2.1.337 · OpenCode 2.4.3 은 로컬 CLI 로 확인, Gemini CLI 0.72.0 은 문서와 소스로 확인(미설치). 세 도구 모두 Agent Skills 형식(`<이름>/SKILL.md`)을 읽음: Claude 는 `.claude/skills`, OpenCode 는 `.claude/skills` · `.agents/skills` · `.opencode/skills`, Gemini 는 `.agents/skills` · `.gemini/skills`. Claude Code 는 `CLAUDE.md` 가 있으면 `AGENTS.md` 를 자동으로 읽지 않음(`@AGENTS.md` import 필요), Gemini 는 기본이 `GEMINI.md`
-- [ ] 3. skills 설계와 작성 — Claude 용을 기준으로 만들고 OpenCode · Gemini 는 같은 원본을 쓰는 얇은 연결로
+- [ ] 3. skills 설계와 작성 — Claude 용을 기준으로 만들고 OpenCode · Gemini 는 같은 원본을 쓰는 얇은 연결로. 결정 기록 `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`
+    - [x] 3-1. 교훈 정제 초안 — 기록 152개에서 교훈 318건을 뽑아 208건으로 합침(규칙 문서에 있음 92 · 일부만 69 · 없음 47). 보완 제안 76건을 두 관점으로 다시 확인(그대로 통과 35, 범위를 좁힘 35, 결정과 어긋남 3, 제외 3)
+    - [x] 3-2. 사용자 결정 6건(skills 가 `docs/` 를 직접 가리킴, skills 4개, 네이티브 `SpBadge` `0` 예외 확정, 교훈은 `docs/ai/PITFALLS.md` 에, 카드 목록 격자는 늘리지 않고 구역 격자는 `flex-1` 유지, `font-mono` 허용 목록을 코드에 맞춤)
+    - [x] 3-3. `docs/ai/PITFALLS.md` 작성과 규칙 문서 결정 반영(`flex-1`, `font-mono`, `SpBadge`) — 함정 목록 80개 항목(화면 36 · 패키지 컴포넌트 20 · 테스트 12 · 작업 절차 8 · 결정 대기 4), `RULES.md` 2절 `font-mono` 쓰임새 목록(패키지 사용처 38곳 · 순수 CSS 4곳 모두 포함)과 6절 구역 격자 · 카드 목록 격자 경계, 미결 기록 2곳에 해소 표시. 독립 검토로 6건 수정. 드러난 코드 차이: `/components` 개요 카드 격자가 `3840x2160` 에서 행을 늘림(3-4 에서 수정), 함정 목록과 다른 현행 코드 4건(기록만)
+    - [ ] 3-4. skills 4개(`.claude/skills/sharpning-design` · `-review` · `-extend` · `-verify`), 도구별 연결(`CLAUDE.md` 의 `@AGENTS.md`, `GEMINI.md`, `.agents/skills` 링크), 색인 문서 갱신
 - [ ] 4. skills 검증(독립 리뷰, 실제 도구에서 인식 확인), 커밋 · 푸시
 
 ## 작업: RTL 후속 결정 4건 (완료)
