@@ -5,7 +5,7 @@
 ## 1. 현재 상태 (2026-12-06)
 
 - 네 패키지는 아직 npm 에 게시하지 않았습니다. `npm view @sharpening/css@0.1.0 version`이 `npm error code E404`와 종료 코드 `1`로 끝납니다.
-- 게시 워크플로는 `.github/workflows/release.yml`(이름 `Release`)이고 게시 스크립트는 `bun run publish:packages`(`scripts/publish-packages.ts`)입니다. 두 파일은 아직 원격에서 한 번도 실행되지 않았습니다(11절).
+- 게시 워크플로는 `.github/workflows/release.yml`(이름 `Release`)이고 게시 스크립트는 `bun run publish:packages`(`scripts/publish-packages.ts`)입니다. 2026-12-06 에 게시 없는 수동 실행(실행 `47618910049`)으로 `check` · `ci / verify` · `ci / e2e` · `pack` · `publish-dry-run`이 모두 통과했고 `publish`는 건너뛰어졌습니다. 태그 푸시로 실제 게시한 적은 아직 없습니다(11절).
 - 네 패키지의 `package.json`에는 `private`이 없고 `license`(`MIT`), `repository`(`directory`에 패키지 경로), `homepage`, `bugs`, `publishConfig.access`(`public`)가 있습니다. `repository.url`은 `git+https://github.com/B-HS/Sharpening.git`입니다.
 - `scripts/release.ts`는 버전과 `CHANGELOG.md`만 바꿉니다. npm 에 게시하지 않고 git 태그도 만들지 않습니다.
 
@@ -187,7 +187,8 @@ curl -I https://unpkg.com/@sharpening/shadcn@<버전>/dist/r/button.json
 ## 11. 확인한 것과 확인하지 못한 것
 
 - 확인한 것(2026-12-06, Bun `1.4.5`, npm `11.20.0`, 사용자 npm 설정을 빈 파일로 대신해 실행): `actionlint` `1.7.12`가 두 워크플로에서 오류 없음, `bun run pack:packages`, `bun run publish:packages`와 `--git-tag=v0.1.0`의 dry-run(네 패키지 `npm view`가 `E404`, `npm publish <tarball> --dry-run` 통과, `GITHUB_STEP_SUMMARY` 파일에 요약 기록), `--check`가 `node_modules` 없이 실행되는 것, `node_modules` 없이 `package.json` · `CHANGELOG.md` · `scripts/`와 tarball 만 둔 사본에서 `--git-tag=v0.1.0` dry-run 이 네 패키지 모두 통과하는 것(`publish` 잡의 실행 조건), 태그 버전이 다를 때(`v0.2.0`) 종료 코드 `1`로 멈추는 것, `--publish`가 `--git-tag` 없이 거부되는 것, npm 설정을 읽지 못해 `npm view`가 실패하면 `레지스트리 조회 실패`와 종료 코드 `1`로 끝나는 것, `publishTarballs`의 순서 제어(6절 실패 처리)를 가짜 명령 실행기로 확인하는 단위 테스트 5건.
-- 확인하지 못한 것: 원격에서의 `Release` 실행 전부(태그 트리거, `workflow_call`로 부른 CI, 호출된 CI 의 `concurrency` 그룹 값, `pack` 잡의 아티팩트 올리기와 `publish` 잡의 받기, 재실행에서 앞 시도의 아티팩트를 받는지, `setup-node`가 만든 `.npmrc`로 인증, 태그 삭제 이벤트 처리), 실제 게시와 게시 모드의 실패 경로, tarball 대상 provenance 생성, 스코프만 고른 토큰의 새 패키지 첫 게시, 조직 이름 `sharpening`을 쓸 수 있는지, 두 CDN 이 이 패키지 파일을 서빙하는지, npm 에서 받는 설치, trusted publishing 전환.
+- 원격에서 확인한 것(2026-12-06, 게시 없는 수동 실행 `47618910049`, 커밋 `8320c6d`): `workflow_dispatch` 로 `check`(7초) -> `ci / verify` · `ci / e2e`(`workflow_call`, 약 16분) -> `pack`(아티팩트 올리기) -> `publish-dry-run`(아티팩트 받기, 의존성 설치 없이 네 패키지 `npm publish --dry-run` 통과)이 모두 통과했고 `publish` 잡은 건너뛰어졌습니다. 러너는 Ubuntu `26.04.1`, Node `v24.22.3`, npm `11.19.1`입니다(trusted publishing 조건인 npm `11.5.1` 이상 · Node `22.14.0` 이상을 충족). 같은 커밋의 브랜치 푸시 CI(실행 `47618888837`)도 `branches` 트리거로 정상 실행돼 통과했습니다.
+- 확인하지 못한 것: 태그 푸시로 시작하는 `Release` 실행(태그 트리거, 태그 실행에서 호출된 CI 의 `concurrency` 그룹 값, 재실행에서 앞 시도의 아티팩트를 받는지, `setup-node`가 만든 `.npmrc`로 인증, 태그 삭제 이벤트 처리), 실제 게시와 게시 모드의 실패 경로, tarball 대상 provenance 생성, 스코프만 고른 토큰의 새 패키지 첫 게시, 조직 이름 `sharpening`을 쓸 수 있는지, 두 CDN 이 이 패키지 파일을 서빙하는지, npm 에서 받는 설치, trusted publishing 전환.
 
 ## 출처
 

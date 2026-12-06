@@ -1,18 +1,18 @@
 # PROCESS
 
-## 작업: 이름 변경(Sharpening)과 npm 공개 준비 (진행 중)
+## 작업: 이름 변경(Sharpening)과 npm 공개 준비 (저장소 작업 완료, 사용자 작업 대기)
 
 사용자 결정(2026-12-06): `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`. 이름은 GitHub 저장소 이름을 따르고, 패키지는 npm 공개 레지스트리에 `@sharpening` 스코프와 MIT 라이선스로 올린다. shadcn 레지스트리 JSON 은 npm 패키지에 함께 넣고, 쇼케이스 사이트는 지금 배포하지 않는다. 후속 사용자 결정(같은 문서의 후속 절): 게시는 GitHub Actions 가 버전 태그마다 검증 뒤 그 태그 버전으로 하고 토큰은 사용자가 저장소 시크릿으로 제공한다, `README` 는 영어 기본, `author` 는 `Hyunseok Byun`, 레지스트리 기본 CDN 은 jsDelivr. 사용자 작업은 npm 조직 생성, 토큰 발급과 시크릿 등록, 버전 태그 푸시다.
 
 - [x] 1. 이름 변경 — 표기 3종을 `sharpening` 으로 일괄 변경(추적 파일 161개, 1360곳), 파일 이름 6개 변경, 의존성 재설치와 생성물 재생성, 문서의 로컬 절대 경로 정리. 컴포넌트 문서 머리의 레지스트리 이름이 슬래시 뒤에서 접히게 수정. 기준 이미지 335장 갱신(크기 변화는 `components/select` 무대 1장 `701` -> `700`). macOS 전체 E2E 2553건, Linux(Docker, `fonts-noto-cjk`) 2065건 통과. 커밋 `c919c46`, CI 통과
-- [ ] 2. npm 공개 준비
+- [x] 2. npm 공개 준비
     - [x] 2-1. 패키지 메타데이터 · `LICENSE` · `README` — 4개 패키지 `private` 해제, MIT, `repository`(directory) · `homepage` · `bugs` · `keywords` · `publishConfig.access: public`, 루트와 패키지 `LICENSE` · `README`, 묶음 테스트(단위 테스트 358 -> 365건). `bun run test:consumer` 통과. 커밋 `24570b2`
     - [x] 2-2. 레지스트리 npm CDN — `registry.json` `homepage` 를 GitHub 주소로, 버전 고정 CDN 주소(jsDelivr 기본, unpkg 대안) 안내, 로컬 정적 서버로 `components.json` `registries` 네임스페이스 설치 확인(shadcn CLI 4.24.1, `add` · `list` · `view`), 게시 전 `scrollbar-toc` 아이템은 npm 404 로 실패(게시 뒤 해소 예정). 단위 테스트 367건. 커밋 `9e2287d`
-    - [ ] 2-3. 태그 기반 자동 게시 — 버전 태그 푸시 -> 전체 CI -> 통과하면 태그 버전으로 게시(토큰은 저장소 시크릿, 이미 게시된 버전은 건너뜀, 태그와 패키지 버전이 다르면 중단, 게시 없이 확인하는 수동 실행), 게시 스크립트와 테스트, 절차 문서. 중단 때 남은 초안(`scripts/publish-packages.ts` · 테스트, `docs/memory/npm-publishing.md`, 루트 `package.json` 한 줄)은 이 설계에 맞춰 고쳐 쓴다
-    - [ ] 2-4. `README` 영어 전환(루트와 패키지 4개)과 `author` 추가
-    - [ ] 2-5. 문서 정리 — 어댑터 문서의 패키지 방식 설치 안내를 npm 기준으로(게시 전에는 tarball), `docs/HANDOFF.md` · `docs/llms.txt` · `CHANGELOG.md` `[Unreleased]`(2-1 ~ 2-4), 미결 기록의 해소 표시(`docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 6절 1 · 2번, `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 11절, `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md` 미결 절)
-    - [ ] 2-6. 독립 검토와 수정, 전체 검사, 커밋 · 푸시 · CI, 게시 없는 수동 실행으로 게시 워크플로 확인
-- [ ] 3. 사용자 작업 안내(npm 조직 `sharpening` 생성, 게시용 토큰 발급, 저장소 시크릿 등록, 첫 버전 태그와 게시 확인)
+    - [x] 2-3. 태그 기반 자동 게시 — `.github/workflows/release.yml`(`check` -> `ci`(`ci.yml` 재사용) -> `pack` -> 태그 푸시만 `publish`, 수동 실행은 `publish-dry-run`), `ci.yml` 의 `push` 를 브랜치로 한정하고 `workflow_call` 추가, `scripts/publish-packages.ts`(기본 dry-run, 의존 순서, 이미 게시된 버전 건너뛰기, 프리릴리스는 `next`), 절차 문서 `docs/memory/npm-publishing.md`. 커밋 `f95fcd2`
+    - [x] 2-4. `README` 영어 전환(루트와 패키지 4개)과 `author: Hyunseok Byun`. 커밋 `89fba7c`
+    - [x] 2-5. 문서 정리 — 어댑터 설치 안내(npm 기준, 첫 게시 전에는 tarball), HANDOFF · llms · AGENTS · CHANGELOG, 미결 기록 해소 표시, 테스트 부채 문서의 낡은 항목 3개. 커밋 `8320c6d`
+    - [x] 2-6. 독립 검토 두 관점(파이프라인 정확성 · 보안, 문서 정확성)의 지적 13건 반영, 로컬 검사 10종(actionlint, format, typecheck, lint, verify, test 411건, build, build:packages, test:consumer, 예행 게시) 통과, 커밋 3개 worktree 검증 통과. 원격: 브랜치 푸시 CI(`47618888837`) 통과, 게시 없는 수동 실행(`47618910049`)에서 `check` -> `ci / verify` · `ci / e2e` -> `pack` -> `publish-dry-run` 통과(네 패키지 예행 게시 통과, `publish` 건너뜀). 러너 npm `11.19.1` · Node `v24.22.3`
+- [ ] 3. 사용자 작업(절차는 `docs/memory/npm-publishing.md` 3 · 4 · 5절): npm 조직 `sharpening` 생성, granular 토큰(`Read and write (publish and stage)`, `Bypass 2FA`) 발급, 저장소 시크릿 `NPM_TOKEN` 등록, 첫 버전(추천 `bun run release minor` 로 `0.2.0`) 커밋과 태그 `v0.2.0` 푸시, 게시 뒤 확인(같은 문서 4절, 테스트 부채 문서 6-6절 3 · 4번). npm 은 2027년 1월에 토큰 직접 게시를 없앨 예정이라 그 전에 trusted publishing 또는 staged publishing 으로 옮길지 정해야 한다
 
 재개 때 알아 둘 사실
 
