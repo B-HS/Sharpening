@@ -21,12 +21,14 @@ const VERSION_FIELD_PATTERN = /("version"\s*:\s*")([^"]*)(")/
 const NUMERIC_IDENTIFIER_PATTERN = /^\d+$/
 const SEMVER_PATTERN =
     /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?$/
+const PUBLISH_GUIDE =
+    '게시는 버전 커밋을 푸시해 CI 가 통과한 뒤 v<버전> 태그를 푸시하면 GitHub Actions 의 Release 워크플로가 한다(docs/memory/npm-publishing.md).'
 
 const USAGE = [
     '사용법: bun run scripts/release.ts <patch|minor|major|x.y.z> [--apply] [--pack] [--date=YYYY-MM-DD]',
     '  기본은 dry-run 이며 변경 예정 내용만 출력한다. --apply 일 때만 package.json 과 CHANGELOG.md 를 쓴다.',
     '  --pack 은 packages/* 에서 bun pm pack --dry-run 을 실행해 배포 파일 목록을 보여 준다(파일을 쓰지 않는다).',
-    '  실제 publish 는 지원하지 않는다.',
+    `  이 스크립트는 npm 에 게시하지 않고 git 태그도 만들지 않는다. ${PUBLISH_GUIDE}`,
 ].join('\n')
 
 type Semver = {
@@ -183,7 +185,7 @@ export const parseReleaseArgs = (argv: readonly string[]) => {
     const flags = argv.filter((arg) => arg.startsWith('--'))
 
     if (flags.includes(FLAG_PUBLISH)) {
-        throw new Error('--publish 는 지원하지 않습니다. 공개 배포 여부와 라이선스가 확정된 뒤 별도로 도입합니다.')
+        throw new Error(`release 는 --publish 를 받지 않습니다. ${PUBLISH_GUIDE}`)
     }
 
     const unknownFlag = flags.find((flag) => flag !== FLAG_APPLY && flag !== FLAG_PACK && !flag.startsWith(DATE_FLAG_PREFIX))
@@ -355,7 +357,10 @@ const readOptionalFile = async (filePath: string) => {
     }
 }
 
-const loadWorkspacePackages = async () => {
+/**
+ * Reads the lockstep manifests (root, `packages/*` and `apps/*`) with their name, version and source text.
+ */
+export const loadWorkspacePackages = async () => {
     const manifestPaths = [
         path.join(ROOT_DIR, 'package.json'),
         ...(
@@ -446,7 +451,9 @@ export const runRelease = async (argv: readonly string[]) => {
         ...plan.nextManifests.map(({ manifestPath, source }) => writeFile(manifestPath, source, 'utf8')),
         writeFile(changelogPath, plan.nextChangelog, 'utf8'),
     ])
-    console.log(`\n${plan.nextVersion} 릴리스를 반영했습니다. tokens:build 와 전 게이트를 다시 실행하세요.`)
+    console.log(
+        `\n${plan.nextVersion} 릴리스를 반영했습니다. tokens:build · components:build 와 전 게이트를 다시 실행하고 커밋 · 푸시하세요. ${PUBLISH_GUIDE.replace('<버전>', plan.nextVersion)}`,
+    )
 
     return plan
 }

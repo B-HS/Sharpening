@@ -1,0 +1,151 @@
+name: Release
+
+on:
+    # v<버전> 태그 푸시만 실제로 게시한다. 태그 형식과 버전 일치는 check 잡이 엄격하게 다시 검사한다
+    push:
+        tags:
+            - 'v*.*.*'
+    # 수동 실행은 게시하지 않고 같은 단계를 dry-run 으로 확인한다(토큰을 쓰지 않음)
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+env:
+    BUN_VERSION: 1.4.5
+    NODE_VERSION: 24
+    NPM_REGISTRY_URL: https://registry.npmjs.org
+    PACKAGES_ARTIFACT: npm-packages
+
+jobs:
+    check:
+        name: check
+        # 태그 삭제도 push 이벤트(deleted: true)가 되므로 건너뛴다. 뒤 잡은 needs 로 함께 건너뛴다
+        if: ${{ !github.event.deleted }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+
+            - name: Check release tag and lockstep versions
+              run: |
+                  if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+                      bun run publish:packages --check --git-tag="$GITHUB_REF_NAME"
+                  else
+                      bun run publish:packages --check
+                  fi
+
+    # 같은 커밋에서 전체 CI(verify, e2e)를 돌린다. 실패하면 뒤 잡은 needs 때문에 건너뛴다
+    ci:
+        name: ci
+        needs: check
+        uses: ./.github/workflows/ci.yml
+        permissions:
+            contents: read
+
+    # 의존성 설치와 빌드(prepack)는 id-token 권한이 없는 이 잡에서만 하고 게시 잡에는 tarball 만 넘긴다
+    pack:
+        name: pack
+        needs: [check, ci]
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+
+            - name: Install dependencies
+              run: bun install --frozen-lockfile
+
+            - name: Pack packages
+              run: bun run pack:packages
+
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: ${{ env.PACKAGES_ARTIFACT }}
+                  path: dist/packages/*.tgz
+                  if-no-files-found: error
+                  overwrite: true
+
+    publish:
+        name: publish
+        if: github.event_name == 'push' && !github.event.deleted
+        needs: [check, ci, pack]
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        permissions:
+            contents: read
+            id-token: write
+        # 저장소 전체에서 게시를 한 번에 하나만 한다. 진행 중인 게시는 취소하지 않는다
+        concurrency:
+            group: release-publish
+            cancel-in-progress: false
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  registry-url: ${{ env.NPM_REGISTRY_URL }}
+
+            # 이 잡은 의존성을 설치하지 않는다. 게시 스크립트는 node_modules 없이 돈다
+            - uses: actions/download-artifact@v8
+              with:
+                  name: ${{ env.PACKAGES_ARTIFACT }}
+                  path: dist/packages
+
+            - name: Show Node and npm versions
+              run: |
+                  node --version
+                  npm --version
+
+            # 토큰은 이 단계의 환경 변수로만 넘기고 npm 이 setup-node 의 .npmrc 로 읽는다
+            - name: Publish to npm
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+              run: bun run publish:packages --publish --provenance --git-tag="$GITHUB_REF_NAME"
+
+    publish-dry-run:
+        name: publish-dry-run
+        if: github.event_name == 'workflow_dispatch'
+        needs: [check, ci, pack]
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+
+            - uses: actions/download-artifact@v8
+              with:
+                  name: ${{ env.PACKAGES_ARTIFACT }}
+                  path: dist/packages
+
+            - name: Show Node and npm versions
+              run: |
+                  node --version
+                  npm --version
+
+            - name: Publish dry-run (no token)
+              run: |
+                  if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+                      bun run publish:packages --git-tag="$GITHUB_REF_NAME"
+                  else
+                      bun run publish:packages
+                  fi

@@ -1,14 +1,19 @@
 name: CI
 
 on:
+    # 태그 푸시는 Release 워크플로가 workflow_call 로 이 CI 를 부르므로 여기서는 브랜치 푸시만 받는다
     push:
+        branches:
+            - '**'
     pull_request:
+    workflow_call:
 
 permissions:
     contents: read
 
+# Release 가 부르면 github 컨텍스트가 호출한 쪽 것이다. 이벤트 이름을 넣어 태그 푸시 실행과 수동 실행이 서로 취소하지 않게 한다
 concurrency:
-    group: ci-${{ github.workflow }}-${{ github.ref }}
+    group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
     cancel-in-progress: true
 
 env:

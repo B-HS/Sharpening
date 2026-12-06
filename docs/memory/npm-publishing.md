@@ -1,0 +1,204 @@
+# npm 게시 절차 (`@sharpening/*`)
+
+`@sharpening/css`, `@sharpening/scrollbar-toc`, `@sharpening/native`, `@sharpening/shadcn` 네 패키지를 npm 공개 레지스트리에 올리는 절차입니다. 게시 방식은 `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`의 후속 사용자 결정 1번입니다. 사용자가 npm 토큰을 GitHub 저장소 시크릿으로 제공하고, 버전 태그를 올려 검증이 끝날 때마다 GitHub Actions 가 그 태그 버전으로 게시합니다. 명령은 모두 저장소 루트에서 실행합니다.
+
+## 1. 현재 상태 (2026-12-06)
+
+- 네 패키지는 아직 npm 에 게시하지 않았습니다. `npm view @sharpening/css@0.1.0 version`이 `npm error code E404`와 종료 코드 `1`로 끝납니다.
+- 게시 워크플로는 `.github/workflows/release.yml`(이름 `Release`)이고 게시 스크립트는 `bun run publish:packages`(`scripts/publish-packages.ts`)입니다. 두 파일은 아직 원격에서 한 번도 실행되지 않았습니다(11절).
+- 네 패키지의 `package.json`에는 `private`이 없고 `license`(`MIT`), `repository`(`directory`에 패키지 경로), `homepage`, `bugs`, `publishConfig.access`(`public`)가 있습니다. `repository.url`은 `git+https://github.com/B-HS/Sharpening.git`입니다.
+- `scripts/release.ts`는 버전과 `CHANGELOG.md`만 바꿉니다. npm 에 게시하지 않고 git 태그도 만들지 않습니다.
+
+## 2. 게시 흐름
+
+`v<버전>` 태그를 푸시하면 `Release` 워크플로가 아래 잡을 차례로 실행합니다. 앞 잡이 실패하거나 건너뛰어지면 그 잡을 `needs`로 가진 뒤 잡은 건너뛰어집니다.
+
+| 잡                | 실행 조건              | 하는 일                                                                                                                                                                                                                                                |
+| ----------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `check`           | 태그 푸시, 수동 실행   | 태그가 `v` + SemVer(프리릴리스 허용, 빌드 메타데이터 불가)인지, 루트 · `packages/*` · `apps/*`의 `package.json` 6개 `version`이 모두 태그 버전과 같은지 봅니다(`bun run publish:packages --check --git-tag=<태그>`). 의존성을 설치하지 않고 실행합니다 |
+| `ci`              | `check` 통과           | `.github/workflows/ci.yml`을 `workflow_call`로 같은 커밋에서 실행합니다(`ci / verify`, `ci / e2e`). 브랜치 푸시의 CI 와 같은 잡입니다                                                                                                                  |
+| `pack`            | `ci` 통과              | 의존성을 설치하고(`bun install --frozen-lockfile`) 패키지를 묶어(`bun run pack:packages`) `dist/packages/*.tgz` 4개를 아티팩트 `npm-packages`로 올립니다                                                                                               |
+| `publish`         | 태그 푸시, `pack` 통과 | 아티팩트의 tarball 을 받아 의존성 설치 없이 의존 순서대로 게시합니다. 이미 게시된 버전은 건너뜁니다(6절)                                                                                                                                               |
+| `publish-dry-run` | 수동 실행, `pack` 통과 | `publish`와 같은 단계를 토큰 없이 `npm publish --dry-run`으로 실행합니다. 레지스트리에 올리지 않습니다(8절)                                                                                                                                            |
+
+- `ci.yml`의 `push` 트리거는 브랜치(`branches: ['**']`)만 받습니다. 공식 문서상 `branches`만 정의하면 태그 푸시에는 실행되지 않으므로, 태그 푸시 한 번에 CI 는 `Release` 안에서 한 번만 돕니다. 브랜치 푸시와 PR 의 CI 는 전과 같습니다.
+- `ci.yml`의 `concurrency` 그룹은 `ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}`이고 `cancel-in-progress: true`입니다. 공식 문서는 호출된 워크플로가 `github.workflow`에 호출한 쪽 워크플로 이름을 쓰고 `github` 컨텍스트가 늘 호출한 쪽과 연결된다고 적습니다. 따라서 `Release` 안에서는 태그 푸시 실행이 `ci-Release-push-<ref>`, 수동 실행이 `ci-Release-workflow_dispatch-<ref>`가 되어, 같은 태그에서 수동 실행을 해도 진행 중인 게시 실행의 CI 를 취소하지 않고 브랜치 CI(`ci-CI-push-<ref>`)와도 겹치지 않습니다. 브랜치 푸시와 풀 리퀘스트는 이벤트 이름이 늘 같으므로 묶이는 방식이 전과 같습니다. 실제 값은 첫 실행에서 확인합니다.
+- `publish` 잡의 권한은 `contents: read`와 `id-token: write`(provenance 용, 7절)이고 나머지 잡은 `contents: read`뿐입니다. 의존성 설치와 패키지 빌드(`prepack`)는 `id-token` 권한이 없는 `pack` 잡에서만 하고, `publish` 잡은 `actions/download-artifact`로 tarball 만 받아 의존성을 설치하지 않습니다. 그래서 서드파티 설치 스크립트와 빌드 도구는 GitHub OIDC 토큰을 요청할 수 있는 잡에서 돌지 않습니다. 게시 스크립트는 `node_modules` 없이 실행되고(로컬에서 확인, 11절), npm 은 tarball 을 게시할 때 패키지의 lifecycle 스크립트를 실행하지 않습니다(npm `11.20.0` 소스, 디렉터리 게시에서만 실행).
+- `publish` 잡은 저장소 전체에 하나인 `concurrency` 그룹 `release-publish`에 `cancel-in-progress: false`를 둡니다. 서로 다른 버전 태그의 게시도 한 번에 하나만 돌고 진행 중인 게시는 취소되지 않습니다. 두 버전의 게시가 섞이면 한 버전이 일부 패키지만 게시된 채 남을 수 있기 때문입니다(npm 은 정식 버전에서 더 높은 버전이 이미 있으면 `latest`를 붙이지 않고 거부합니다, 6절). 공식 문서상 한 그룹에는 실행 중인 잡 하나와 대기 중인 잡 하나만 있을 수 있고, 새 잡이 대기열에 들어오면 이미 대기 중이던 잡은 취소됩니다. 그래서 다음 버전 태그는 앞 `Release`가 끝난 뒤 푸시합니다(4-5절).
+- 토큰은 `publish` 잡의 마지막 단계에만 `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}`으로 넘깁니다. `actions/setup-node`가 `registry-url`로 만든 `.npmrc`가 이 환경 변수를 읽습니다. 스크립트는 토큰을 읽거나 출력하지 않습니다. GitHub Actions 는 로그에 찍힌 시크릿 값을 가리지만, 값을 변형하면 가림이 보장되지 않습니다(GitHub 문서).
+- 태그 삭제도 `push` 이벤트(`deleted: true`)가 됩니다. `check` 잡과 `publish` 잡은 이때 실행하지 않습니다.
+
+## 3. 사용자가 한 번만 하는 일
+
+이 저장소의 스크립트와 워크플로는 npm 계정 작업을 하지 않습니다. 아래는 사용자가 npm 웹사이트, GitHub 웹사이트, 자기 터미널에서 합니다. 토큰 값은 대화, 저장소 파일, 명령 인자에 붙여 넣지 않습니다.
+
+1. **npm 사용자 계정**: 조직을 만들려면 사용자 계정이 먼저 있어야 합니다.
+2. **무료 조직 `sharpening` 만들기**: 조직 이름이 곧 스코프(`@sharpening`)입니다. 무료 요금제(`Unlimited public packages`)를 고릅니다. 2026-12-06 조회에서 `sharpening`은 레지스트리에 없는 이름이었고, 실제로 쓸 수 있는지는 조직을 만들 때 정해집니다.
+3. **게시용 토큰 발급(granular access token)**: npm 은 2025년 11월부터 granular access token 만 지원하고 classic 토큰은 쓸 수 없습니다. npm 웹사이트의 Access Tokens 화면에서 새 granular access token 을 만듭니다.
+    - 패키지 · 스코프 권한: `Read and write (publish and stage)`. `Read and write (stage only)`로는 직접 게시가 되지 않습니다.
+    - 대상: `All Packages` 또는 `Only select packages and scopes`에서 `@sharpening` 스코프. 스코프만 고른 토큰으로 아직 없는 새 패키지를 처음 게시할 수 있는지는 npm 문서에서 확인하지 못했습니다. 첫 게시가 권한 오류로 실패하면 `All Packages` 토큰으로 바꿉니다.
+    - `Bypass 2FA`: 켭니다. 쓰기 토큰은 기본으로 2단계 인증을 요구하고(체크박스 기본 꺼짐), CI 는 일회용 비밀번호를 입력할 수 없습니다.
+    - 만료: GitHub changelog(2025-09-29)는 쓰기 토큰의 기본 만료를 7일, 최대를 90일로 적습니다. npm 토큰 문서에는 최대값이 적혀 있지 않습니다. 다음 릴리스까지 남는 기간으로 정합니다.
+    - 허용 IP(CIDR)는 선택 항목이고 이 절차에서는 설정하지 않습니다.
+4. **저장소 시크릿 `NPM_TOKEN` 등록**: 둘 중 하나로 합니다.
+    - GitHub 웹: 저장소 `B-HS/Sharpening` -> `Settings` -> 사이드바 `Security`의 `Secrets and variables` -> `Actions` -> `Secrets` 탭 -> `New repository secret`, `Name`에 `NPM_TOKEN`, `Secret`에 토큰 값, `Add secret`.
+    - 자기 터미널: 저장소 디렉터리에서 `gh secret set NPM_TOKEN`을 실행하고 묻는 입력 칸에 붙여 넣습니다(`--body`를 주지 않으면 표준 입력에서 값을 읽습니다). `--body`로 넘기면 셸 기록에 남으므로 쓰지 않습니다.
+5. **토큰 만료 전 교체**: 새 토큰을 3번과 같이 만들고 4번과 같은 이름(`NPM_TOKEN`)으로 다시 등록하면 값이 바뀝니다. 그다음 npm 웹사이트에서 옛 토큰을 삭제합니다. 만료된 토큰으로 태그를 푸시하면 `publish` 잡의 게시 단계가 실패합니다. 시크릿을 바꾼 뒤 다시 실행하는 방법은 9절에 있습니다.
+
+토큰 직접 게시의 앞날: npm 문서는 granular 토큰으로 새 버전을 직접 게시하는 기능을 2027년 1월에 제거한다고 적고, GitHub changelog(2026-09-18)는 2FA 우회 토큰의 직접 게시를 2027년 1월에 제거하는 것을 목표로 한다고 적습니다. 제거되면 이 절차의 토큰 방식은 게시하지 못합니다. 대안은 trusted publishing(OIDC)과 staged publishing(`npm stage publish` 뒤 사용자가 2단계 인증으로 승인)이고, 어느 쪽으로 옮길지는 정하지 않았습니다. trusted publishing 의 조건은 npm CLI `11.5.1` 이상, Node `22.14.0` 이상, GitHub 호스티드 러너, 워크플로 `id-token: write`, npmjs.com 의 패키지 설정에 저장소(`B-HS/Sharpening`)와 워크플로 파일 이름(`release.yml`) 등록입니다. `publish` 잡은 이 중 러너, `id-token: write`, Node `24`를 이미 갖췄고, 남는 것은 패키지 설정 등록입니다. 문서상 npm CLI 는 토큰보다 OIDC 를 먼저 시도합니다. 이 워크플로에서 실제로 통과하는지는 확인하지 못했습니다.
+
+## 4. 릴리스마다 하는 일
+
+### 4-1. 버전 올림
+
+```bash
+bun run release <patch|minor|major|x.y.z>
+bun run release <patch|minor|major|x.y.z> --apply
+```
+
+- 첫 줄은 dry-run 입니다. 바뀔 `package.json` 6개와 `CHANGELOG.md`에 추가될 섹션을 출력하고 파일을 쓰지 않습니다. 확인한 뒤 `--apply`로 씁니다. 날짜를 지정하려면 `--date=YYYY-MM-DD`를 붙입니다.
+- 프리릴리스는 정확한 버전으로 지정합니다(예: `bun run release 1.0.0-rc.1`). 프리릴리스 버전에서는 `patch` · `minor` · `major`를 쓸 수 없습니다.
+
+### 4-2. 생성물과 검증 게이트
+
+- `bun run tokens:build`와 `bun run components:build`를 실행합니다. 컴포넌트 문서의 히스토리는 `CHANGELOG.md`에서 만들어지므로 버전 섹션이 생기면 생성물이 바뀔 수 있습니다.
+- 게이트의 정본은 `docs/ai/HARNESS-CONTRACT.md` 1절 4번입니다(`bun run format:check`, `bun run typecheck`, `bun run lint`, `bun run verify`, `bun test`, `bun run build`와 바꾼 대상에 따른 추가 게이트). 컴포넌트 문서 화면의 히스토리가 바뀌므로 화면 변경 게이트(`bun run test:e2e:ci`, darwin 은 `bun run test:e2e`)도 실행합니다.
+
+### 4-3. 로컬 게시 예행 (토큰 없이)
+
+```bash
+bun run pack:packages
+bun run publish:packages --git-tag=v<버전>
+```
+
+- `pack:packages`는 `dist/packages/`에 `.tgz` 4개를 만듭니다(각 패키지의 `prepack`이 빌드를 먼저 실행합니다). 2026-12-06 기준 파일 수는 `css` 9개, `scrollbar-toc` 17개, `native` 51개, `shadcn` 367개입니다.
+- `publish:packages`는 기본이 dry-run 입니다. 버전 점검, tarball 점검, 패키지마다 `npm view`와 `npm publish <tarball> --dry-run`을 실행합니다. 로그인하지 않아도 끝까지 돌고, npm 이 `This command requires you to be logged in ... (dry-run)` 경고를 냅니다(2026-12-06 실행, 네 패키지 모두 `dry-run 통과(게시하지 않음)`). npm CLI 가 필요합니다.
+
+### 4-4. 커밋 · 푸시 · CI
+
+- 버전 변경과 생성물을 커밋하고 `main`에 푸시한 뒤 CI(`.github/workflows/ci.yml`)가 통과하는지 확인합니다. 태그는 CI 가 통과한 그 커밋에 답니다.
+
+### 4-5. 태그 푸시
+
+```bash
+git tag v<버전>
+git push origin v<버전>
+```
+
+- 태그 이름은 `v<버전>`이고 `<버전>`은 `package.json`의 `version`과 같아야 합니다(예: `v0.2.0`, `v1.0.0-rc.1`). 다르면 `check` 잡이 실패하고 아무것도 게시하지 않습니다.
+- 태그는 하나씩 푸시합니다. 한 번에 태그를 셋 넘게 푸시하면 GitHub 이 태그 이벤트를 만들지 않습니다(GitHub 문서).
+- 다음 버전 태그는 앞 태그의 `Release`가 끝난 뒤 푸시합니다. `publish` 잡은 저장소 전체에서 하나씩만 돌고, 대기 중인 게시 잡은 하나만 남으며 그다음 게시 잡이 들어오면 취소됩니다(2절). 더 높은 버전이 먼저 게시되면 낮은 정식 버전의 게시는 첫 패키지에서 npm 이 거부해 아무것도 올라가지 않습니다(9절 표).
+- 태그를 푸시하면 태그 커밋에서 전체 CI 가 한 번 더 돕니다. 2026-12-06 기준 `main`의 CI 는 약 17 ~ 22분 걸렸습니다.
+
+### 4-6. Release 실행 확인
+
+- GitHub 의 `Actions` 탭에서 `Release` 실행을 엽니다. 자기 터미널에서는 `gh run list --workflow release.yml`로 실행 번호를 찾고 `gh run watch <run-id>`로 지켜봅니다.
+- 잡 순서는 `check` -> `ci / verify` · `ci / e2e` -> `pack` -> `publish`입니다. 실행 요약(Summary) 화면에 패키지별 결과 표(게시함 · 이미 게시된 버전이라 건너뜀 · 실패)가 붙습니다.
+
+### 4-7. 게시 뒤 확인
+
+```bash
+npm view @sharpening/css@<버전> version
+npm view @sharpening/scrollbar-toc@<버전> version
+npm view @sharpening/native@<버전> version
+npm view @sharpening/shadcn@<버전> version
+npm view @sharpening/shadcn@<버전> peerDependencies
+npm view @sharpening/css dist-tags
+```
+
+- 네 패키지가 모두 버전을 출력하고, `@sharpening/shadcn`의 `peerDependencies`에서 `@sharpening/css` · `@sharpening/scrollbar-toc`가 `workspace:`가 아닌 `^<버전>`인지 봅니다. 정식 버전이면 `dist-tags`의 `latest`, 프리릴리스면 `next`가 그 버전이어야 합니다.
+- 레지스트리 CDN 주소가 `200`과 `application/json`으로 응답하는지 봅니다.
+
+```bash
+curl -I https://cdn.jsdelivr.net/npm/@sharpening/shadcn@<버전>/dist/r/registry.json
+curl -I https://unpkg.com/@sharpening/shadcn@<버전>/dist/r/button.json
+```
+
+- 새 Next.js 프로젝트에서 CDN 주소로 레지스트리 설치와 `scrollbar-toc` 아이템 설치를 확인합니다. 항목과 재현 조건은 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-6절 3 · 4번에 있습니다(주소 형식은 `docs/adapters/nextjs-shadcn.md` 1-1절 레지스트리 방식).
+- 새 프로젝트에서 npm 설치(`bun add @sharpening/shadcn @sharpening/css @sharpening/scrollbar-toc`)가 되는지 봅니다.
+
+## 5. 첫 릴리스 버전 정하기
+
+이 절의 사실을 보고 사용자가 정합니다.
+
+- 루트 · `packages/*` · `apps/showcase`의 `package.json` 6개는 모두 `0.1.0`입니다.
+- `CHANGELOG.md`에는 `## [0.1.0] - 2026-12-03` 섹션이 있습니다. 이 날짜는 기준선 작업을 마친 날이고 배포일이 아닙니다(`docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 6절 3번). 그 뒤의 많은 변경(이름 변경 같은 호환이 깨지는 변경 포함)은 모두 `[Unreleased]`에 있습니다.
+- `v0.1.0`을 그대로 푸시하면 패키지에는 `[Unreleased]`의 변경까지 실리지만 `CHANGELOG.md`는 그 변경을 릴리스하지 않은 것으로, `0.1.0`은 2026-12-03 기준선으로 적은 채 남습니다. `publish:packages`는 이때 `주의: CHANGELOG.md 의 [Unreleased] 에 버전으로 옮기지 않은 변경이 있습니다.`를 출력하고 요약에도 적습니다(게시를 막지는 않습니다).
+- `bun run release`는 현재 버전보다 큰 버전만 받고, 같은 버전 섹션이 이미 있거나 `[Unreleased]`가 비어 있으면 거부합니다. `[Unreleased]`를 버전 섹션으로 옮기려면 버전을 올려야 합니다. `bun run release minor`는 `0.1.0 -> 0.2.0`과 `## [0.2.0] - <실행한 날짜>`를 계획합니다(2026-12-06 dry-run 출력).
+- 추천안은 `bun run release minor`로 다음 마이너 버전(`0.2.0`)을 만들어 첫 태그 `v0.2.0`으로 게시하는 것입니다. 변경 이력과 게시 내용이 맞고 `0.1.0`을 기준선으로 남길 수 있기 때문입니다. 결정은 사용자가 합니다.
+- 한 번 게시한 `<패키지>@<버전>`은 다시 쓸 수 없습니다(10절). 버전은 태그 전에 정합니다.
+
+## 6. `bun run publish:packages`가 하는 일
+
+| 실행                                                                  | 모드                                         |
+| --------------------------------------------------------------------- | -------------------------------------------- |
+| `bun run publish:packages`                                            | dry-run(기본)                                |
+| `bun run publish:packages --git-tag=v<버전>`                          | 태그 버전까지 확인하는 dry-run               |
+| `bun run publish:packages --check [--git-tag=v<버전>]`                | 버전 점검만(tarball 과 네트워크 안 씀)       |
+| `bun run publish:packages --publish --git-tag=v<버전> [--provenance]` | 실제 게시. `Release`의 `publish` 잡만 씁니다 |
+
+- **버전 점검**: `--git-tag`가 있으면 태그가 `v` + SemVer 인지, 루트 · `packages/*` · `apps/*`의 `package.json` 6개가 모두 태그 버전인지 봅니다. 없으면 6개가 서로 같은지만 봅니다. `--publish`는 `--git-tag` 없이 거부합니다.
+- **변경 이력 안내**: 게시할 버전 섹션이 `CHANGELOG.md`에 없거나 `[Unreleased]`에 남은 변경이 있으면 `주의:`로 알립니다. 게시를 막지는 않습니다.
+- **tarball 점검**: `dist/packages/<스코프 없는 이름>-<버전>.tgz`가 있는지, 그 안의 `package.json` 이름 · 버전이 맞는지, `private`과 `workspace:` 범위가 없는지, `LICENSE`, `README.md`, `files`의 각 항목, `exports`의 각 대상(와일드카드 제외)이 들어 있는지 봅니다. 하나라도 걸리면 아무것도 실행하지 않고 종료 코드 `1`로 끝납니다.
+- **순서**: 각 `package.json`의 의존을 읽어 의존하는 패키지를 먼저 게시합니다(`scripts/pack-packages.ts`의 `toPackStages`와 같은 기준). 지금 순서는 `css` -> `scrollbar-toc` -> `native` -> `shadcn`입니다.
+- **이미 게시된 버전 건너뛰기**: 패키지마다 `npm view <이름>@<버전> version`을 실행합니다. 종료 코드 `0`과 그 버전 출력이면 건너뜁니다. 종료 코드가 `0`이 아니고 `code E404`이면(버전이 없거나 패키지 자체가 없음) 게시합니다. 그 밖의 결과(네트워크 오류 등)는 실패로 칩니다. npm 자체도 게시 전에 레지스트리의 버전 목록을 보지만, 그 목록에서 프리릴리스와 deprecate 된 버전을 빼고 목록 조회가 실패하면 빈 목록으로 칩니다(npm `11.20.0` 소스). 그래서 프리릴리스가 아니고 deprecate 되지 않은 버전이 이미 있을 때만 dry-run 에서도 `You cannot publish over the previously published versions`로 실패하고, 이미 있는 프리릴리스는 dry-run 에서 걸리지 않습니다. 이미 게시된 버전의 판정은 이 스크립트의 `npm view` 사전 조회에 맡깁니다.
+- **명령**: `npm publish ./dist/packages/<파일> --access public`을 인자 배열로 실행합니다(셸을 거치지 않음). 프리릴리스면 `--tag next`를 붙이고, 정식 버전은 `--tag`를 붙이지 않아 npm 기본값 `latest`로 올립니다. `--tag`를 명시하지 않으면 npm 은 더 높은 버전이 이미 있을 때 `Cannot implicitly apply the "latest" tag ...`로 거부하므로 `latest`가 낮은 버전으로 내려가지 않습니다(npm `11.20.0` 소스). npm 은 프리릴리스에 `--tag`가 없으면 `You must specify a tag using --tag when publishing a prerelease version.`으로 거부합니다(실행 확인). `--publish`가 없으면 `--dry-run`을 붙입니다.
+- **npm 을 쓰는 이유**: 게시 대상은 `bun pm pack`이 만든 tarball 입니다. tarball 의 `package.json`에서는 `workspace:` 범위가 이미 버전으로 바뀌어 있습니다(`@sharpening/shadcn`의 peer 는 `^<버전>`). `npm publish`는 디렉터리를 대상으로 하면 `workspace:`를 바꾸지 않으므로 tarball 을 올립니다. `bun publish`는 `--provenance`를 거부하고 로그인 없이는 `--dry-run`도 `missing authentication`으로 멈춰, 토큰 없는 수동 실행 확인(8절)에 쓸 수 없습니다.
+- **실패 처리**: dry-run 은 실패한 패키지가 있어도 네 패키지를 모두 실행합니다. `--publish`는 첫 실패(조회 실패 포함)에서 멈추고 뒤 패키지는 조회와 게시 없이 `실행하지 않음(앞 패키지 실패)`으로 적습니다. 실패가 하나라도 있으면 종료 코드 `1`입니다. 이 순서 제어(첫 실패에서 멈춤, publish 모드가 아니면 늘 `--dry-run`, 이미 게시된 버전은 `npm publish`를 부르지 않음, 프리릴리스의 `--tag next`)는 `publishTarballs`에 가짜 명령 실행기를 넣는 단위 테스트로 확인합니다. 실제 npm 으로 게시 모드의 실패 경로를 지나간 적은 없습니다.
+- **요약**: 끝에 모드, 태그, 버전, dist-tag, 패키지별 결과 표를 Markdown 으로 출력하고, 환경 변수 `GITHUB_STEP_SUMMARY`가 있으면 그 파일에도 덧붙입니다.
+- **인증**: 스크립트는 토큰과 npm 설정 파일을 읽지 않습니다. `npm`이 자기 설정(`actions/setup-node`가 만든 `.npmrc`와 `NODE_AUTH_TOKEN`)으로 인증합니다. 외부 명령은 표준 입력을 닫고 실행하므로 npm 이 일회용 비밀번호를 물으면 기다리지 않고 실패합니다.
+
+## 7. provenance
+
+- `publish` 잡은 `npm publish ... --provenance`로 게시합니다. npm 문서의 전제는 지원되는 CI(GitHub Actions)의 클라우드 호스티드 러너, npm `9.5.0` 이상, 워크플로 `id-token: write`, `package.json`의 `repository`가 게시하는 저장소와 대소문자까지 일치, 첫 게시는 `--access public`입니다. 이 저장소는 공개 저장소이고 러너는 `ubuntu-latest`, 네 패키지 `repository.url`은 원격 `B-HS/Sharpening`과 같으며, 스크립트는 항상 `--access public`을 붙입니다. Node `24`의 최신 배포(`v24.23.0`)는 npm `11.21.3`을 담습니다(nodejs.org 배포 목록).
+- 토큰 방식과 함께 쓰는 것은 GitHub 문서의 npm 게시 예시(`NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}`와 `npm publish --provenance --access public`)와 같습니다.
+- tarball 을 대상으로 한 provenance 는 문서에 없습니다. npm `11.20.0` 소스에서 provenance 의 대상(subject)은 패키지 이름 · 버전과 올리는 tarball 데이터의 `sha512`이고, 디렉터리 게시와 같은 경로를 탑니다. 실제 생성은 첫 태그에서 확인합니다.
+- provenance 생성이 실패하면 그 패키지는 올라가지 않습니다(npm `11.20.0` 소스에서 provenance 는 업로드 본문을 만들 때 생성됩니다). 이때는 9절의 "게시 단계 실패(워크플로나 코드를 고쳐야 함)"를 따르고, provenance 없이 게시하기로 하면 `release.yml`의 `--provenance`를 뺍니다.
+
+## 8. 수동 실행으로 확인하기 (게시 없음)
+
+- `release.yml`이 기본 브랜치(`main`)에 들어간 뒤에만 수동 실행할 수 있습니다. GitHub 의 `Actions` -> `Release` -> `Run workflow`에서 브랜치 `main`을 고르거나, 자기 터미널에서 `gh workflow run release.yml --ref main`을 실행합니다. 한 번 실행한 뒤에는 `gh workflow run release.yml --ref v<버전>`처럼 태그에서도 실행할 수 있습니다(GitHub 문서). 태그에서 실행하면 `check` 잡이 태그 버전까지 확인합니다. 수동 실행이 부른 CI 는 태그 푸시 실행의 CI 와 `concurrency` 그룹이 달라(2절), 같은 태그의 게시 실행이 진행 중일 때 수동 실행을 해도 그 실행을 취소하지 않습니다.
+- 수동 실행은 게시하지 않습니다. `publish` 잡은 태그 푸시 이벤트에서만 돌고, `publish-dry-run` 잡에는 시크릿과 `id-token` 권한이 없으며 스크립트에 `--publish`를 넘기지 않습니다. 토큰을 쓰지 않으므로 `NPM_TOKEN` 등록 전에도 실행할 수 있습니다(로컬 dry-run 으로 확인했고 원격 실행으로는 아직 확인하지 못했습니다).
+- 결과는 실행 요약의 표로 봅니다. 이미 게시된 버전이면 `이미 게시된 버전이라 건너뜀`으로 나오므로, 게시 경로 전체를 다시 보려면 다음 버전으로 올린 커밋에서 실행합니다.
+- 수동 실행도 전체 CI(`ci / verify`, `ci / e2e`)를 돌려 20분 안팎이 걸립니다.
+
+## 9. 실패와 재실행
+
+- **재실행은 안전합니다**: `publish` 잡은 패키지마다 게시 직전에 레지스트리를 조회해 이미 있는 버전을 건너뜁니다. 실패한 실행은 GitHub 의 `Re-run jobs` -> `Re-run failed jobs` 또는 `gh run rerun <run-id> --failed`로 다시 실행합니다. 재실행은 처음 이벤트의 `GITHUB_SHA`와 `GITHUB_REF`를 그대로 쓰고, 처음 실행 뒤 30일 안에만 할 수 있습니다(GitHub 문서). 실패한 `publish` 잡만 다시 실행하면 그 잡은 처음 시도에서 `pack` 잡이 올린 아티팩트 `npm-packages`를 받습니다. GitHub 문서는 다시 실행하지 않은 잡의 출력이 유지된다고만 적고 아티팩트는 언급하지 않아, 앞 시도의 아티팩트를 받을 수 있는지는 확인하지 못했습니다. 아티팩트 받기 단계가 실패하면 모든 잡을 다시 실행합니다(`Re-run all jobs` 또는 `gh run rerun <run-id>`). 이때 `pack` 잡은 같은 이름의 아티팩트를 덮어씁니다(`overwrite: true`). 재실행이 그 사이에 바꾼 시크릿 값을 쓰는지는 GitHub 문서에 없어 확인하지 못했습니다. 시크릿을 바꾼 뒤 재실행이 여전히 인증에 실패하면 같은 커밋에서 태그를 지웠다가 다시 푸시해 새 실행을 만듭니다(이미 올라간 패키지는 건너뜁니다).
+
+| 상황                                             | 결과와 조치                                                                                                                                                                                                                                                                         |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `check` 실패(태그 형식 오류, 버전 불일치)        | 아무것도 게시하지 않습니다. 잘못 푸시한 태그를 지우고(`git push origin --delete v<버전>`, `git tag -d v<버전>`) 버전 또는 태그 이름을 고쳐 다시 푸시합니다                                                                                                                          |
+| `ci` 실패                                        | 아무것도 게시하지 않습니다. 불안정한 실패면 재실행합니다. 코드를 고쳐야 하면 `main`에 고친 커밋을 올린 뒤, 새 버전으로 올리거나 같은 태그를 지우고 고친 커밋에 다시 답니다(게시된 것이 없으므로 같은 버전을 쓸 수 있습니다)                                                         |
+| 게시 단계 실패(토큰 없음 · 만료, 권한, 네트워크) | 실패한 패키지와 뒤 패키지는 올라가지 않았습니다. 토큰이 없으면 npm 이 `This command requires you to be logged in`(`ENEEDAUTH`)으로 멈춥니다(npm `11.20.0` 소스). 시크릿을 고친 뒤 재실행하면 이미 올라간 앞 패키지는 건너뜁니다. 조직 권한 오류의 정확한 문구는 확인하지 못했습니다 |
+| 게시 단계 실패(워크플로나 코드를 고쳐야 함)      | 이미 올라간 패키지가 없으면 고친 커밋에 같은 태그를 다시 달 수 있습니다. 하나라도 올라갔다면 그 버전은 고칠 수 없으므로 새 버전과 새 태그로 다시 릴리스합니다                                                                                                                       |
+| 엉뚱한 커밋에 태그를 달아 게시됨                 | 게시된 버전은 되돌릴 수 없습니다(10절). 고친 내용을 새 버전으로 게시하고, 필요하면 잘못 올린 버전을 deprecate 합니다                                                                                                                                                                |
+| 정식 버전인데 더 높은 버전이 이미 있음           | npm 이 `Cannot implicitly apply the "latest" tag ...`로 거부합니다. 옛 버전대의 패치를 따로 게시하는 흐름은 아직 없습니다                                                                                                                                                           |
+| `Release`가 실행되지 않음                        | 태그 이름이 `v*.*.*` 모양인지, 한 번에 셋 넘는 태그를 푸시하지 않았는지 봅니다                                                                                                                                                                                                      |
+
+## 10. 되돌리기 제한
+
+- 한 번 쓴 `<패키지>@<버전>` 조합은 unpublish 한 뒤에도 다시 쓸 수 없습니다. 잘못 올렸다면 버전을 올려 다시 게시합니다.
+- 게시 뒤 72시간 안에는 다른 공개 패키지가 의존하지 않으면 unpublish 할 수 있습니다. 72시간이 지나면 의존하는 공개 패키지가 없고, 지난주 다운로드가 300 미만이며, 소유자가 한 명일 때만 됩니다(npm unpublish 정책).
+- 모든 버전을 지우면(패키지 전체 unpublish 는 `--force`가 필요) 24시간 동안 그 패키지의 새 버전을 올릴 수 없습니다.
+- jsDelivr 는 처음 요청된 파일을 영구 저장소에 보관하므로 unpublish 한 뒤에도 같은 주소가 계속 응답할 수 있습니다.
+- 사용자에게 쓰지 말라고 알리는 것이 목적이면 unpublish 대신 deprecate 를 씁니다. 형식은 `npm deprecate <패키지>@<버전 또는 범위> "<메시지>"`이고, 메시지에 빈 문자열(`""`)을 주면 해제됩니다.
+
+## 11. 확인한 것과 확인하지 못한 것
+
+- 확인한 것(2026-12-06, Bun `1.4.5`, npm `11.20.0`, 사용자 npm 설정을 빈 파일로 대신해 실행): `actionlint` `1.7.12`가 두 워크플로에서 오류 없음, `bun run pack:packages`, `bun run publish:packages`와 `--git-tag=v0.1.0`의 dry-run(네 패키지 `npm view`가 `E404`, `npm publish <tarball> --dry-run` 통과, `GITHUB_STEP_SUMMARY` 파일에 요약 기록), `--check`가 `node_modules` 없이 실행되는 것, `node_modules` 없이 `package.json` · `CHANGELOG.md` · `scripts/`와 tarball 만 둔 사본에서 `--git-tag=v0.1.0` dry-run 이 네 패키지 모두 통과하는 것(`publish` 잡의 실행 조건), 태그 버전이 다를 때(`v0.2.0`) 종료 코드 `1`로 멈추는 것, `--publish`가 `--git-tag` 없이 거부되는 것, npm 설정을 읽지 못해 `npm view`가 실패하면 `레지스트리 조회 실패`와 종료 코드 `1`로 끝나는 것, `publishTarballs`의 순서 제어(6절 실패 처리)를 가짜 명령 실행기로 확인하는 단위 테스트 5건.
+- 확인하지 못한 것: 원격에서의 `Release` 실행 전부(태그 트리거, `workflow_call`로 부른 CI, 호출된 CI 의 `concurrency` 그룹 값, `pack` 잡의 아티팩트 올리기와 `publish` 잡의 받기, 재실행에서 앞 시도의 아티팩트를 받는지, `setup-node`가 만든 `.npmrc`로 인증, 태그 삭제 이벤트 처리), 실제 게시와 게시 모드의 실패 경로, tarball 대상 provenance 생성, 스코프만 고른 토큰의 새 패키지 첫 게시, 조직 이름 `sharpening`을 쓸 수 있는지, 두 CDN 이 이 패키지 파일을 서빙하는지, npm 에서 받는 설치, trusted publishing 전환.
+
+## 출처
+
+- npm 토큰: https://docs.npmjs.com/about-access-tokens, https://docs.npmjs.com/creating-and-viewing-access-tokens, https://github.blog/changelog/2025-09-29-strengthening-npm-security-important-changes-to-authentication-and-token-management/, https://github.blog/changelog/2025-11-05-npm-security-update-classic-token-creation-disabled-and-granular-token-changes/, https://github.blog/changelog/2026-09-18-stage-only-npm-tokens-for-safer-automation/
+- npm provenance · trusted publishing · staged publishing: https://docs.npmjs.com/generating-provenance-statements, https://docs.npmjs.com/trusted-publishers, https://docs.npmjs.com/staged-publishing
+- npm 스코프 · 조직: https://docs.npmjs.com/about-scopes, https://docs.npmjs.com/creating-an-organization
+- npm 명령: https://docs.npmjs.com/cli/v11/commands/npm-publish, https://docs.npmjs.com/cli/v11/commands/npm-view, https://docs.npmjs.com/cli/v11/commands/npm-deprecate, https://docs.npmjs.com/cli/v11/commands/npm-unpublish
+- npm unpublish 정책: https://docs.npmjs.com/policies/unpublish
+- GitHub Actions: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax, https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows, https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations, https://docs.github.com/en/actions/tutorials/publish-packages/publish-nodejs-packages, https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets, https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs
+- 아티팩트 액션: https://github.com/actions/upload-artifact (`v7.0.2`의 `action.yml`과 `README.md`), https://github.com/actions/download-artifact (`v8.0.2`의 `action.yml`, `v8.0.0` 릴리스 노트)
+- GitHub push 이벤트 페이로드(`deleted`): https://docs.github.com/en/webhooks/webhook-events-and-payloads
+- `gh secret set --help`, `gh run rerun --help`(로컬 GitHub CLI)
+- Node 배포 목록: https://nodejs.org/dist/index.json
+- jsDelivr: https://github.com/jsdelivr/jsdelivr/blob/master/README.md

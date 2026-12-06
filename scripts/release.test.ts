@@ -155,9 +155,10 @@ describe('인자 검증', () => {
         expect(() => parseReleaseArgs(['--apply'])).toThrow('정확히 하나')
     })
 
-    test('알 수 없는 옵션과 publish 는 거부한다', () => {
+    test('알 수 없는 옵션은 거부하고 --publish 는 태그 푸시 게시 흐름을 안내하며 거부한다', () => {
         expect(() => parseReleaseArgs(['patch', '--force'])).toThrow('알 수 없는 옵션')
-        expect(() => parseReleaseArgs(['patch', '--publish'])).toThrow('지원하지 않습니다')
+        expect(() => parseReleaseArgs(['patch', '--publish'])).toThrow('release 는 --publish 를 받지 않습니다')
+        expect(() => parseReleaseArgs(['patch', '--publish'])).toThrow('v<버전> 태그를 푸시하면 GitHub Actions 의 Release 워크플로가 한다')
     })
 
     test('존재하지 않는 날짜와 중복 날짜는 거부한다', () => {
