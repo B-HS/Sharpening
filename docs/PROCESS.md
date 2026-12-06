@@ -1,5 +1,15 @@
 # PROCESS
 
+## 작업: trusted publishing 전환 준비와 skills 배포(GitHub Pages + 설치 TUI) (진행 중)
+
+사용자 결정(2026-12-06): `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 두 번째 후속 절. 첫 게시만 토큰, 그 뒤 trusted publishing. skills 는 GitHub Pages 에 `.zip` 과 설치 스크립트를 올리고 터미널에서 대화형 TUI 로 설치한다. 묶음에는 다른 프로젝트용 사용자 skills 3개(설치 · 설정, 화면 만들기, 규칙 점검)와 문서 사본을 넣는다. 갱신은 버전 태그 때 npm 게시와 같은 실행에서 한다.
+
+- [ ] 1. 사용자용 skills 3개 작성(`distribution/skills/`, 저장소 skills 와 이름이 겹치지 않게)과 묶을 문서 목록
+- [ ] 2. 묶음 생성기(`scripts/build-skills-bundle.ts`)와 Pages 사이트(설치 스크립트, zip, 체크섬, manifest, 안내 페이지), Release 워크플로의 묶음 · Pages 배포 잡
+- [ ] 3. 설치 스크립트 TUI(`distribution/install.sh`, POSIX sh, `curl | sh` 에서 대화형, 비대화형 옵션, 체크섬 확인, 도구별 경로, 갱신과 제거)와 자동 테스트
+- [ ] 4. 문서: trusted publishing 전환 절차, skills 설치 · 배포 절차, 색인 · HANDOFF · CHANGELOG · README
+- [ ] 5. 독립 검토와 수정, 전체 검사, 커밋 · 푸시 · CI, GitHub Pages 켜기(태그 배포 허용 포함), 게시 없는 수동 실행으로 확인
+
 ## 작업: 이름 변경(Sharpening)과 npm 공개 준비 (저장소 작업 완료, 사용자 작업 대기)
 
 사용자 결정(2026-12-06): `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`. 이름은 GitHub 저장소 이름을 따르고, 패키지는 npm 공개 레지스트리에 `@sharpening` 스코프와 MIT 라이선스로 올린다. shadcn 레지스트리 JSON 은 npm 패키지에 함께 넣고, 쇼케이스 사이트는 지금 배포하지 않는다. 후속 사용자 결정(같은 문서의 후속 절): 게시는 GitHub Actions 가 버전 태그마다 검증 뒤 그 태그 버전으로 하고 토큰은 사용자가 저장소 시크릿으로 제공한다, `README` 는 영어 기본, `author` 는 `Hyunseok Byun`, 레지스트리 기본 CDN 은 jsDelivr. 사용자 작업은 npm 조직 생성, 토큰 발급과 시크릿 등록, 버전 태그 푸시다.
