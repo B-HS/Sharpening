@@ -1,0 +1,73 @@
+{
+    "skills": [
+        {
+            "name": "sharpening-setup",
+            "title": "Install and Configure",
+            "summary": "Installs Sharpening into your project from npm, the shadcn registry, or local tarballs, then wires up the global CSS, the preset attributes, and a first check.",
+            "references": [
+                "docs/adapters/nextjs-shadcn.md",
+                "docs/adapters/nuxt.md",
+                "docs/adapters/svelte.md",
+                "docs/adapters/react-native-expo.md",
+                "docs/ai/RULES.md",
+                "docs/ai/EXTENDING-SHADCN.md",
+                "docs/tokens.json"
+            ]
+        },
+        {
+            "name": "sharpening-ui",
+            "title": "Build Screens",
+            "summary": "Builds new screens and widgets or reshapes existing ones in your project by following the Sharpening rules for layout, lines, states, and responsive behavior.",
+            "references": [
+                "docs/ai/RULES.md",
+                "docs/ai/DECISION-MATRIX.md",
+                "docs/ai/CHECKLIST.md",
+                "docs/ai/PITFALLS.md",
+                "docs/ai/HARNESS-CONTRACT.md",
+                "docs/ai/EXTENDING-SHADCN.md",
+                "docs/patterns/layouts-and-states.md",
+                "docs/patterns/SHOWCASE-BLUEPRINTS.md",
+                "docs/components/CATALOG.md",
+                "docs/components/forms-and-actions.md",
+                "docs/components/layout-and-navigation.md",
+                "docs/components/data-display-and-typography.md",
+                "docs/components/overlays-and-feedback.md",
+                "docs/components/ai-and-observability.md",
+                "docs/components/editorial-and-scroll.md",
+                "docs/adapters/nextjs-shadcn.md",
+                "docs/adapters/nuxt.md",
+                "docs/adapters/svelte.md",
+                "docs/adapters/react-native-expo.md",
+                "docs/foundations/design-tokens.md",
+                "docs/tokens.json"
+            ]
+        },
+        {
+            "name": "sharpening-ui-review",
+            "title": "Review UI Code",
+            "summary": "Checks your screens and components against the Sharpening rules and reports each violation with its file, line, rule, and fix, without editing unless you ask.",
+            "references": [
+                "docs/ai/CHECKLIST.md",
+                "docs/ai/RULES.md",
+                "docs/ai/PITFALLS.md",
+                "docs/ai/HARNESS-CONTRACT.md",
+                "docs/ai/DECISION-MATRIX.md",
+                "docs/ai/EXTENDING-SHADCN.md",
+                "docs/patterns/layouts-and-states.md",
+                "docs/components/CATALOG.md",
+                "docs/components/forms-and-actions.md",
+                "docs/components/layout-and-navigation.md",
+                "docs/components/data-display-and-typography.md",
+                "docs/components/overlays-and-feedback.md",
+                "docs/components/ai-and-observability.md",
+                "docs/components/editorial-and-scroll.md",
+                "docs/adapters/nextjs-shadcn.md",
+                "docs/adapters/nuxt.md",
+                "docs/adapters/svelte.md",
+                "docs/adapters/react-native-expo.md",
+                "docs/foundations/design-tokens.md",
+                "docs/tokens.json"
+            ]
+        }
+    ]
+}
