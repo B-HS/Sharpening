@@ -2,6 +2,7 @@
     "name": "@sharpening/shadcn",
     "version": "0.1.0",
     "description": "React components, Tailwind CSS v4 theme and shadcn registry of the Sharpening design system",
+    "author": "Hyunseok Byun",
     "license": "MIT",
     "keywords": [
         "sharpening",

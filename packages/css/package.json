@@ -2,6 +2,7 @@
     "name": "@sharpening/css",
     "version": "0.1.0",
     "description": "Design tokens, reset, layout and component classes of the Sharpening design system as plain CSS",
+    "author": "Hyunseok Byun",
     "license": "MIT",
     "keywords": [
         "sharpening",

@@ -21,6 +21,7 @@ const REPOSITORY_URL = 'git+https://github.com/B-HS/Sharpening.git'
 const HOMEPAGE_URL = 'https://github.com/B-HS/Sharpening#readme'
 const ISSUES_URL = 'https://github.com/B-HS/Sharpening/issues'
 const LICENSE_ID = 'MIT'
+const AUTHOR_NAME = 'Hyunseok Byun'
 const LICENSE_TITLE = 'MIT License'
 const COPYRIGHT_YEAR_PATTERN = /^Copyright \(c\) \d{4} /m
 const COPYRIGHT_YEAR_PLACEHOLDER = 'Copyright (c) <year> '
@@ -184,7 +185,7 @@ describe('묶음 순서', () => {
 })
 
 describe('게시 메타데이터', () => {
-    test('네 패키지 모두 private 이 아니고 MIT 라이선스, 공개 게시 설정, 저장소 위치를 선언한다', async () => {
+    test('네 패키지 모두 private 이 아니고 MIT 라이선스, 작성자, 공개 게시 설정, 저장소 위치를 선언한다', async () => {
         const sources = await readSourceManifests()
 
         expect(
@@ -192,6 +193,7 @@ describe('게시 메타데이터', () => {
                 name,
                 isPrivate: manifest.private,
                 license: manifest.license,
+                author: manifest.author,
                 publishConfig: manifest.publishConfig,
                 repository: manifest.repository,
                 homepage: manifest.homepage,
@@ -202,6 +204,7 @@ describe('게시 메타데이터', () => {
                 name,
                 isPrivate: undefined,
                 license: LICENSE_ID,
+                author: AUTHOR_NAME,
                 publishConfig: { access: PUBLISH_ACCESS },
                 repository: { type: 'git', url: REPOSITORY_URL, directory: path.relative(ROOT_DIR, directory).split(path.sep).join(POSIX_SEPARATOR) },
                 homepage: HOMEPAGE_URL,

@@ -2,6 +2,7 @@
     "name": "@sharpening/scrollbar-toc",
     "version": "0.1.0",
     "description": "Scrollbar-style table of contents indicator for any web framework",
+    "author": "Hyunseok Byun",
     "license": "MIT",
     "keywords": [
         "sharpening",

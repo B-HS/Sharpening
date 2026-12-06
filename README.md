@@ -1,41 +1,33 @@
 # Sharpening
 
-Sharpening은 구조 반경 `0px` · 컨트롤 반경 `2px`, 그림자 없는 표면, 3단 깊이 색, `1px` 헤어라인 격자를 디자인 토큰 한 벌로 묶은 디자인 시스템입니다. 같은 토큰에서 순수 CSS, React(shadcn/ui + Tailwind CSS v4) 컴포넌트, React Native 토큰과 프리미티브를 만듭니다.
+Sharpening is a design system built from a single set of design tokens: a `0px` structural radius and a `2px` control radius, surfaces without shadows, a three-level depth hierarchy of surface colors, and a `1px` hairline grid. The same tokens produce plain CSS, React components (shadcn/ui + Tailwind CSS v4), and React Native tokens and primitives.
 
-- 기본 프리셋은 `neutral` 팔레트, `dark` 테마, `micro` 반경입니다. `data-palette`(`neutral` · `warm`), `data-theme`(`dark` · `light`), `data-radius`(`micro` · `sharp`) 속성으로 바꿉니다.
-- 토큰의 원본은 `tokens/*.json`입니다. `bun run tokens:build`가 `packages/css/tokens.css`, `packages/shadcn/theme.css`, `packages/native/tokens.ts`, `docs/tokens.json`을 생성합니다.
+- The default preset is the `neutral` palette, the `dark` theme, and the `micro` radius. Switch presets with the `data-palette` (`neutral`, `warm`), `data-theme` (`dark`, `light`), and `data-radius` (`micro`, `sharp`) attributes.
+- Cards, panels, buttons, inputs, and toasts have no shadow. Shadows are reserved for floating surfaces such as overlays and menus, and for floating scroll buttons.
+- The tokens are defined in `tokens/*.json`. `bun run tokens:build` generates `packages/css/tokens.css`, `packages/shadcn/theme.css`, `packages/native/tokens.ts`, and `docs/tokens.json` from them.
 
-## 패키지
+## Packages
 
-| 패키지                                                | 내용                                                              |
-| ----------------------------------------------------- | ----------------------------------------------------------------- |
-| [`@sharpening/css`](packages/css)                     | 토큰 · 리셋 · 레이아웃 · 컴포넌트 클래스(`.sp-*`)를 담은 순수 CSS |
-| [`@sharpening/shadcn`](packages/shadcn)               | React 컴포넌트 81종, Tailwind CSS v4 테마, shadcn 레지스트리 JSON |
-| [`@sharpening/native`](packages/native)               | React Native용 토큰과 프리미티브 컴포넌트 7종                     |
-| [`@sharpening/scrollbar-toc`](packages/scrollbar-toc) | 문서 헤딩의 위치를 뷰포트 가장자리 막대로 그리는 목차 인디케이터  |
+| Package                                               | Contents                                                                                   |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [`@sharpening/css`](packages/css)                     | Plain CSS: tokens, reset, layout, and component classes (`.sp-*`)                          |
+| [`@sharpening/shadcn`](packages/shadcn)               | 81 React components, a Tailwind CSS v4 theme, and shadcn registry JSON                     |
+| [`@sharpening/native`](packages/native)               | Tokens and 7 primitive components for React Native                                         |
+| [`@sharpening/scrollbar-toc`](packages/scrollbar-toc) | A table of contents indicator that draws document headings as bars along the viewport edge |
 
-네 패키지는 같은 버전으로 함께 올립니다. 사용법은 각 패키지의 `README.md`에 있습니다.
+The four packages are released together under the same version. Each package's `README.md` covers its usage.
 
-## 쇼케이스
+## Quick start
 
-`apps/showcase`는 Next.js App Router 앱입니다. 홈(`/`), 컴포넌트 문서(`/components`, `/components/<slug>`), 페이지 예시 6종(`/examples/paas-console`, `/examples/ai-workbench`, `/examples/workspace-settings`, `/examples/media-studio`, `/examples/developer-portal`, `/examples/tech-blog`)이 있습니다. 인터넷에 배포하지 않으며 저장소를 받아 로컬에서 실행합니다.
+The packages are distributed under the `@sharpening` scope on the public npm registry, and the install commands below work only after they have been published. If `bun info @sharpening/css version` prints a version, the packages are published; if it prints `404 Not Found` and exits with code 1, they are not published yet. Until then, install the `dist/packages/*.tgz` tarballs that `bun run pack:packages` builds in this repository (`docs/adapters/nextjs-shadcn.md`, section 1-1).
 
-```bash
-bun install
-bun run --filter @sharpening/showcase dev
-```
-
-## 빠른 시작
-
-패키지는 npm 공개 레지스트리의 `@sharpening` 스코프로 게시합니다. 아래 설치 명령은 패키지가 게시된 뒤에 동작합니다. `bun info @sharpening/css version`이 버전을 출력하면 게시된 상태이고, `404 Not Found`로 끝나면 아직 게시 전입니다. 게시 전에는 이 저장소에서 `bun run pack:packages`로 만든 `dist/packages/*.tgz`를 설치합니다(`docs/adapters/nextjs-shadcn.md` 1-1절).
-
-### Next.js · React + Tailwind CSS v4
+### Next.js and React with Tailwind CSS v4
 
 ```bash
 bun add @sharpening/shadcn @sharpening/css @sharpening/scrollbar-toc
 ```
 
-전역 CSS에서 `tailwindcss`를 먼저 불러온 뒤 테마와 기본 스타일을 불러옵니다.
+In your global CSS, import `tailwindcss` first, then the theme and the base styles.
 
 ```css
 @import 'tailwindcss';
@@ -48,10 +40,10 @@ bun add @sharpening/shadcn @sharpening/css @sharpening/scrollbar-toc
 ```tsx
 import { Button } from '@sharpening/shadcn/components/button'
 
-export const DeployButton = () => <Button variant='signal'>배포 실행</Button>
+export const DeployButton = () => <Button variant='signal'>Deploy</Button>
 ```
 
-### 순수 CSS
+### Plain CSS
 
 ```bash
 bun add @sharpening/css
@@ -62,9 +54,9 @@ import '@sharpening/css'
 ```
 
 ```html
-<html lang="ko" data-palette="neutral" data-theme="dark" data-radius="micro">
+<html lang="en" data-palette="neutral" data-theme="dark" data-radius="micro">
     <body>
-        <button class="sp-btn" data-variant="signal" data-size="sm">배포 실행</button>
+        <button class="sp-btn" data-variant="signal" data-size="sm">Deploy</button>
     </body>
 </html>
 ```
@@ -81,28 +73,62 @@ import { SpThemeProvider } from '@sharpening/native/components/sp-theme-provider
 
 export const DeployScreen = () => (
     <SpThemeProvider themeKey='neutralDark' radiusMode='micro'>
-        <SpButton label='배포 실행' variant='signal' />
+        <SpButton label='Deploy' variant='signal' />
     </SpThemeProvider>
 )
 ```
 
-## 문서
+### shadcn registry
 
-| 문서                                 | 내용                                                                 |
-| ------------------------------------ | -------------------------------------------------------------------- |
-| `docs/llms.txt`                      | 전체 문서 색인과 상황별로 읽을 문서                                  |
-| `docs/adapters/nextjs-shadcn.md`     | Next.js App Router + shadcn/ui 적용, 설치 방식, Server · Client 경계 |
-| `docs/adapters/nuxt.md`, `svelte.md` | Nuxt · SvelteKit에서 순수 CSS 또는 Tailwind CSS v4 테마를 쓰는 방법  |
-| `docs/adapters/react-native-expo.md` | React Native 토큰, 프리미티브 컴포넌트, 웹 규칙 변환표               |
-| `docs/components/CATALOG.md`         | 컴포넌트 81종 색인(shadcn 경로와 순수 CSS 대응 클래스)               |
-| `docs/foundations/design-tokens.md`  | 색 · 깊이 · 타이포그래피 · 치수 · 반경 · 그림자 · 모션 토큰 명세     |
-| `docs/ai/RULES.md`                   | 반경 · 선 · 그림자 · 색 · 모션 · 스크롤 규칙                         |
-| `AGENTS.md`                          | AI 코딩 도구가 처음 읽는 문서. skills는 `.claude/skills`에 있습니다  |
-| `CHANGELOG.md`                       | 변경 이력                                                            |
+To copy component sources into your project instead of installing `@sharpening/shadcn` as a dependency, register the Sharpening registry in your `components.json`. The registry JSON ships inside the `@sharpening/shadcn` npm package under `dist/r/` and is served by npm CDNs; it is not hosted anywhere else. Replace `<version>` with an exact package version, for example `0.1.0`.
 
-## 개발
+```json
+{
+    "registries": {
+        "@sharpening": "https://cdn.jsdelivr.net/npm/@sharpening/shadcn@<version>/dist/r/{name}.json"
+    }
+}
+```
 
-런타임과 패키지 매니저는 Bun입니다(CI는 Bun `1.4.5`).
+```bash
+bunx shadcn@latest add @sharpening/theme @sharpening/button
+```
+
+- jsDelivr is the default. To use unpkg instead, register `https://unpkg.com/@sharpening/shadcn@<version>/dist/r/{name}.json`.
+- Pin an exact version. With a range (`@0.1`) or a tag (`@latest`), the source you receive changes whenever a new version is published.
+- These URLs respond only after the package is published to npm.
+
+The [`@sharpening/shadcn` README](packages/shadcn/README.md) describes where the files are placed and how dependencies between items are resolved.
+
+## Showcase
+
+`apps/showcase` is a Next.js App Router app with a home page (`/`), component documentation (`/components`, `/components/<slug>`), and six page examples (`/examples/paas-console`, `/examples/ai-workbench`, `/examples/workspace-settings`, `/examples/media-studio`, `/examples/developer-portal`, `/examples/tech-blog`). Its text is in Korean. It is not deployed anywhere; clone the repository and run it locally.
+
+```bash
+bun install
+bun run --filter @sharpening/showcase dev
+```
+
+## Documentation
+
+The documents in `docs/` are written in Korean.
+
+| Document                             | Contents                                                                                             |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `docs/llms.txt`                      | Index of all documents and which ones to read for each task                                          |
+| `docs/adapters/nextjs-shadcn.md`     | Using Sharpening with Next.js App Router and shadcn/ui, installation options, Server/Client boundary |
+| `docs/adapters/nuxt.md`, `svelte.md` | Using the plain CSS or the Tailwind CSS v4 theme with Nuxt and SvelteKit                             |
+| `docs/adapters/react-native-expo.md` | React Native tokens, primitive components, and how web rules map to React Native                     |
+| `docs/components/CATALOG.md`         | Index of the 81 components (shadcn paths and matching plain CSS classes)                             |
+| `docs/foundations/design-tokens.md`  | Color, depth, typography, dimension, radius, shadow, and motion tokens                               |
+| `docs/ai/RULES.md`                   | Rules for radius, lines, shadows, color, motion, and scrolling                                       |
+| `CHANGELOG.md`                       | Change history                                                                                       |
+
+For AI coding tools, `AGENTS.md` is the entry document and skills live in `.claude/skills`.
+
+## Development
+
+The runtime and package manager is Bun (CI uses Bun `1.4.5`).
 
 ```bash
 bun install
@@ -114,17 +140,21 @@ bun test
 bun run build
 ```
 
-| 명령                       | 하는 일                                                                      |
-| -------------------------- | ---------------------------------------------------------------------------- |
-| `bun run tokens:build`     | `tokens/*.json`에서 CSS · Tailwind 테마 · React Native 토큰 · 토큰 사전 생성 |
-| `bun run components:build` | 쇼케이스 컴포넌트 문서 생성물 갱신                                           |
-| `bun run build:packages`   | 네 패키지 빌드                                                               |
-| `bun run pack:packages`    | 네 패키지를 빌드해 `dist/packages/`에 `.tgz`로 묶음                          |
-| `bun run test:consumer`    | `.tgz`를 빈 Next.js 앱에 설치해 타입체크 · 빌드 · 브라우저 동작 확인         |
-| `bun run test:e2e`         | 쇼케이스 Playwright E2E                                                      |
+| Command                    | What it does                                                                                          |
+| -------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `bun run tokens:build`     | Generates the CSS, Tailwind theme, React Native tokens, and token dictionary from `tokens/*.json`     |
+| `bun run components:build` | Regenerates the showcase component documentation data                                                 |
+| `bun run build:packages`   | Builds the four packages                                                                              |
+| `bun run pack:packages`    | Builds the four packages and packs them as `.tgz` files in `dist/packages/`                           |
+| `bun run test:consumer`    | Installs the `.tgz` files into an empty Next.js app and checks typecheck, build, and browser behavior |
+| `bun run test:e2e`         | Runs the showcase Playwright E2E tests                                                                |
 
-바꾼 대상에 따라 실행할 검증은 `docs/ai/HARNESS-CONTRACT.md` 1절에 있습니다.
+`docs/ai/HARNESS-CONTRACT.md` section 1 lists which checks to run for each kind of change.
 
-## 라이선스
+## Releases
+
+Pushing a version tag makes GitHub Actions publish the four packages to npm under that version once the checks pass. The procedure is in `docs/memory/npm-publishing.md`.
+
+## License
 
 [MIT](LICENSE)
