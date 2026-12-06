@@ -16,6 +16,7 @@ env:
     NODE_VERSION: 24
     NPM_REGISTRY_URL: https://registry.npmjs.org
     PACKAGES_ARTIFACT: npm-packages
+    SKILLS_SITE_ARTIFACT: skills-site
 
 jobs:
     check:
@@ -149,3 +150,61 @@ jobs:
                   else
                       bun run publish:packages
                   fi
+
+    # 사용자용 skills 묶음(install.sh, zip, 체크섬, manifest, 안내 페이지)을 만든다. pack · publish 와 따로 돌아 서로 기다리지 않는다
+    skills-bundle:
+        name: skills-bundle
+        needs: [check, ci]
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+
+            - name: Install dependencies
+              run: bun install --frozen-lockfile
+
+            - name: Build skills bundle
+              run: bun run skills:bundle
+
+            # 태그 푸시는 Pages 아티팩트(이름 github-pages, 한 실행에 한 번만 올릴 수 있음)로 올리고 deploy-skills 가 배포한다
+            - name: Upload Pages artifact
+              if: github.event_name == 'push'
+              uses: actions/upload-pages-artifact@v5
+              with:
+                  path: dist/skills-site
+
+            # 수동 실행은 배포하지 않고 만든 결과만 일반 아티팩트로 남긴다
+            - name: Upload skills site (no deploy)
+              if: github.event_name == 'workflow_dispatch'
+              uses: actions/upload-artifact@v7
+              with:
+                  name: ${{ env.SKILLS_SITE_ARTIFACT }}
+                  path: dist/skills-site
+                  if-no-files-found: error
+                  overwrite: true
+
+    # npm 게시가 성공한 뒤에만 Pages 에 배포한다. 프리릴리스 태그(이름에 - 가 있음)는 latest 가 아니므로 배포하지 않는다. github-pages environment 가 v* 태그의 배포를 허용해야 한다
+    deploy-skills:
+        name: deploy-skills
+        if: github.event_name == 'push' && !github.event.deleted && !contains(github.ref_name, '-')
+        needs: [skills-bundle, publish]
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        permissions:
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        # Pages 배포를 한 번에 하나만 한다. 진행 중인 배포는 취소하지 않는다
+        concurrency:
+            group: release-pages
+            cancel-in-progress: false
+        steps:
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v5

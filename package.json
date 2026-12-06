@@ -23,6 +23,7 @@
         "test:consumer": "bun run scripts/consumer-smoke.ts",
         "release": "bun run scripts/release.ts",
         "publish:packages": "bun run scripts/publish-packages.ts",
+        "skills:bundle": "bun run scripts/build-skills-bundle.ts",
         "format": "prettier --write .",
         "format:check": "prettier --check ."
     },
