@@ -197,7 +197,7 @@ TUI 의 흐름은 머리말(이름, 버전, 커밋 7자, 받는 주소) 다음�
 4. Pages 는 `cache-control: max-age=600`으로 응답하므로 갱신이 보이기까지 최대 10분이 걸릴 수 있습니다. 이 사이에 `manifest.txt`와 zip 이 서로 다른 버전으로 내려오면 설치 스크립트가 체크섬 오류로 멈춥니다(확인하지 못함, 8절).
 5. 프리릴리스 태그(`v1.0.0-rc.1`처럼 이름에 `-`가 든 태그)에서는 `deploy-skills`를 건너뜁니다(`if`의 `!contains(github.ref_name, '-')`). npm 은 프리릴리스를 `--tag next`로 올려 `latest`를 지키고(`docs/memory/npm-publishing.md` 6절), `sharpening-setup`은 `latest` 패키지를 설치하게 하므로, Pages 의 기본 묶음도 마지막 정식 버전에 맞춰 둡니다. `skills-bundle` 잡은 프리릴리스에서도 묶음을 만들고 Pages 아티팩트를 올리지만 배포하지 않습니다.
 
-Pages 설정(결정 5번)은 메인 세션이 `gh`로 한 번 해 둡니다. 배포 방식은 GitHub Actions 입니다. 아래는 조사로 도출한 명령이고 쓰기 요청을 실제로 실행해 확인한 것은 아닙니다. 첫 태그를 푸시하기 전에 끝냅니다. 하지 않으면 npm 게시가 끝난 뒤 `deploy-skills`만 실패합니다(`docs/memory/npm-publishing.md` 2절).
+Pages 설정(결정 5번)은 2026-12-06 에 메인 세션이 `gh`로 끝냈습니다. 아래 명령을 그 순서대로 실행했습니다. 첫 줄은 `build_type: workflow`와 주소 `https://b-hs.github.io/Sharpening/`을 돌려주었고, 그 즉시 `github-pages` environment 가 `custom_branch_policies: true`와 정책 `main`(branch) 하나로 생겼습니다. 넷째 줄로 `v*`(tag) 규칙을 더해 지금 정책은 `main`(branch)과 `v*`(tag) 두 개입니다. 저장소를 새로 만들거나 Pages 를 다시 켤 때만 이 명령이 다시 필요합니다. 설정이 없으면 npm 게시가 끝난 뒤 `deploy-skills`만 실패합니다(`docs/memory/npm-publishing.md` 2절).
 
 ```bash
 gh api -X POST repos/B-HS/Sharpening/pages -f build_type=workflow
@@ -206,8 +206,8 @@ gh api repos/B-HS/Sharpening/environments/github-pages/deployment-branch-policie
 gh api -X POST repos/B-HS/Sharpening/environments/github-pages/deployment-branch-policies -f name='v*' -f type=tag
 ```
 
-- 첫 줄은 Pages 를 Actions 방식으로 켭니다. 공식 OpenAPI 스키마상 `build_type`만 보내는 요청이 유효하지만 실제 `201` 응답은 확인하지 못했습니다. 실패하면 `-f 'source[branch]=main'`도 시험합니다. 계정은 이 저장소의 관리자여야 하고 현재 `gh` 계정은 관리자입니다.
-- 둘째 줄로 `github-pages` environment 가 생겼는지 봅니다. 켜는 즉시 생기는지 첫 배포 때 생기는지는 확인하지 못했습니다. 없으면 `gh api -X PUT repos/B-HS/Sharpening/environments/github-pages -F 'deployment_branch_policy[protected_branches]=false' -F 'deployment_branch_policy[custom_branch_policies]=true'`로 만듭니다(사전 조건: 태그 규칙은 `custom_branch_policies`가 `true`여야 하고 아니면 `404`).
+- 첫 줄은 Pages 를 Actions 방식으로 켭니다. `build_type`만 보내는 요청으로 켜졌습니다(2026-12-06). 계정은 이 저장소의 관리자여야 합니다.
+- 둘째 줄로 `github-pages` environment 가 생겼는지 봅니다. 2026-12-06 에는 켜는 즉시 생겼습니다. 없으면 `gh api -X PUT repos/B-HS/Sharpening/environments/github-pages -F 'deployment_branch_policy[protected_branches]=false' -F 'deployment_branch_policy[custom_branch_policies]=true'`로 만듭니다(사전 조건: 태그 규칙은 `custom_branch_policies`가 `true`여야 하고 아니면 `404`).
 - 셋째 줄로 기본 정책(같은 소유자의 `Breaktime`에서는 `main`(branch) 하나였습니다)을 확인하고 `main`이 없으면 같은 형식으로 `-f name=main -f type=branch`를 더합니다.
 - 넷째 줄이 태그 규칙입니다. `v*`는 Ruby `File.fnmatch` 문법이라 `v0.2.0`과 `v1.0.0-rc.1`에 맞습니다. 이 규칙이 없으면 태그 푸시 실행의 `deploy-skills`가 `... is not allowed to deploy to github-pages due to environment protection rules`로 막힙니다.
 - 사이트 크기 한도는 1GB, 배포 제한 시간은 10분입니다. 지금 산출물은 약 330KB 의 zip 이 중심이라 한참 아래입니다. 숨김 파일은 `upload-pages-artifact`가 기본으로 빼지만 산출물에 숨김 파일이 없습니다.
@@ -250,11 +250,11 @@ curl -fsSI https://b-hs.github.io/Sharpening/sharpening-skills.zip
 
 확인하지 못한 것:
 
-- `skills-bundle` · `deploy-skills` 잡을 GitHub Actions 에서 실제로 실행한 것, `deploy-pages`의 `page_url` 출력, environment 보호 규칙의 실제 동작, 위 Pages 설정 명령의 실제 응답(특히 `build_type`만 보내는 요청의 `201`과 environment 가 생기는 시점).
+- 2026-12-06 게시 없는 수동 실행(실행 `47648629472`)에서 `skills-bundle` 잡은 통과했고 `deploy-skills`는 의도대로 건너뛰었습니다. 확인하지 못한 것은 `deploy-skills` 잡을 실제로 실행한 것, `deploy-pages`의 `page_url` 출력, 태그 실행에서 environment 보호 규칙(`v*` tag)이 실제로 배포를 허용하는지. Pages 설정 명령의 응답과 environment 가 생기는 시점은 2026-12-06 에 확인했습니다(7절).
 - 실제 주소 `https://b-hs.github.io/Sharpening/`에서의 설치(아직 게시 전), `.zip` · `.sh`의 `Content-Type`, 10분 캐시 때문에 `manifest.txt`와 zip 이 다른 버전으로 내려올 때 체크섬 오류 안내가 나오는지.
-- Linux 의 실제 터미널과 GNU `stty` · GNU `dd` · BusyBox, Debian `dash` 의 버전 차이(macOS 의 `/bin/dash`로만 실행). `scripts/build-skills-bundle.test.ts`의 설치 통합 테스트가 CI 의 Ubuntu 러너(`/bin/sh`는 `dash`)에서 처음 돌 때 확인됩니다.
+- Linux 의 실제 터미널과 GNU `stty` · GNU `dd` · BusyBox, Debian `dash` 의 버전 차이(macOS 의 `/bin/dash`로만 실행). 자동 테스트(`scripts/skills-installer.test.ts`, `scripts/build-skills-bundle.test.ts`)는 2026-12-06 CI(실행 `47648593786`, Ubuntu 러너, `/bin/sh`는 `dash`)에서 통과했습니다. 그 러너에서는 `/bin/sh`와 `dash`가 같은 파일이라 셸별 테스트가 한 번만 돌아 전체가 488건입니다(macOS 는 506건). 대화형 화면을 Linux 실제 터미널에서 본 적은 없습니다.
 - `wget` 대체 경로(로컬에 없음), OpenSSL `3.x`의 `openssl dgst` 출력 형식(LibreSSL 로만 실행), 실제 BusyBox `unzip`에서 다음 풀기 도구로 넘어가는 것(BusyBox 소스와 가짜 `unzip`으로만 확인, Docker 금지라 Alpine 에서 실행하지 못함).
-- Claude Code, OpenCode, Gemini CLI 가 설치된 skill 폴더(숨김 표시 파일 포함)를 실제로 인식하는지와 설명으로 올바른 skill 이 골라지는지. Gemini CLI 는 설치돼 있지 않아 문서와 소스 기준입니다.
+- Gemini CLI 가 설치된 skill 폴더를 실제로 인식하는지(설치돼 있지 않아 문서와 소스 기준), 그리고 세 도구에서 설명으로 올바른 skill 이 골라지는지. Claude Code 와 OpenCode 의 인식은 2026-12-06 에 확인했습니다: 로컬 묶음을 `--yes --tools claude,gemini`로 임시 프로젝트에 설치한 뒤 Claude Code(`claude -p`, Skill 도구만 켬)가 skill 목록에서 `sharpening-setup` · `sharpening-ui` · `sharpening-ui-review`를 돌려주었고, OpenCode 2.4.3(격리한 `HOME`, `OPENCODE_DISABLE_PROJECT_CONFIG` 해제, `GET /api/skill`)이 `.agents/skills`의 세 skill 을 목록에 올렸습니다(숨김 표시 파일 `.sharpening-skills`가 있어도 인식).
 - 실제 GUI 터미널 앱(Terminal.app, iTerm2, VS Code, Windows Terminal)에서 점자 스피너 글꼴, 자동 줄바꿈 끄기(`ESC[?7l`) 지원, 깜빡임, 창 크기를 바꾼 직후의 다시 그리기(`SIGWINCH`는 잡지 않고 다음 키 입력 때 크기를 다시 읽음). 안내 페이지의 380px 와 3840px 화면, Safari · Firefox 의 `user-select: all`.
 - `Ctrl-Z`(`SIGTSTP`)로 멈추면 터미널이 raw 상태로 남습니다(trap 하지 않음, `fg`로 돌아오면 계속 동작). 실행으로 확인하지 않았습니다.
 - zip 이 다른 Bun 버전 사이에서도 같은 바이트인지(같은 `1.4.5` 안에서만 확인).
