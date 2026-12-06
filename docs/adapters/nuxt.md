@@ -6,7 +6,7 @@ Nuxt 3/4 환경에서는 두 가지 방식으로 Sharpening을 적용할 수 있
 
 ## 방식 A — Non-shadcn 순수 CSS (`@sharpening/css`)
 
-의존성 없이 `nuxt.config.ts`의 `css` 배열에 번들(`@sharpening/css` 또는 `@sharpening/css/sharpening.css`)을 등록합니다.
+패키지 `@sharpening/css`는 런타임 의존성이 없습니다. 첫 게시 뒤에는 `bun add @sharpening/css`로 설치하고(게시 뒤에만 실행해 확인할 수 있습니다), `nuxt.config.ts`의 `css` 배열에 번들(`@sharpening/css` 또는 `@sharpening/css/sharpening.css`)을 등록합니다. 게시 여부는 `bun info @sharpening/css version`으로 확인합니다. 버전이 출력되면 게시된 상태이고 `404 Not Found`가 출력되고 종료 코드가 `1`이면 첫 게시 전입니다. 첫 게시 전에는 `bun pm pack --cwd packages/css --destination <출력 디렉터리>`로 만든 tarball을 `bun add <출력 디렉터리>/sharpening-css-0.1.0.tgz`로 설치합니다(tarball 절차는 `docs/adapters/nextjs-shadcn.md` 1-1절).
 
 임포트 경로는 소비 방식에 따라 고릅니다.
 
@@ -51,6 +51,8 @@ Vue 템플릿에서는 `@layer base`와 `@layer components`에 정의된 `.sp-*`
 ```
 
 ## 방식 B — Tailwind v4 + shadcn-vue (Reka UI)
+
+`@sharpening/shadcn/theme`을 쓰려면 `@sharpening/shadcn`과 필수 peer 의존성 `@sharpening/css` · `@sharpening/scrollbar-toc`가 설치돼 있어야 합니다(`bun add @sharpening/shadcn @sharpening/css @sharpening/scrollbar-toc`, 첫 게시 전에는 `docs/adapters/nextjs-shadcn.md` 1-1절의 tarball 방식). `@sharpening/shadcn`의 peer에는 `react` 등 React 계열 패키지가 있습니다(`peerDependencies`). Nuxt 앱에서 이 설치를 실행해 보지는 않았습니다.
 
 1. `assets/css/main.css`에 `@import 'tailwindcss';`를 먼저 선언한 뒤 `@import '@sharpening/shadcn/theme';`을 추가합니다.
 2. `shadcn-vue`로 설치한 Reka UI 컴포넌트에 `docs/ai/EXTENDING-SHADCN.md`의 치환 규칙(구조 `rounded-none`, 컨트롤 `rounded-[var(--sp-radius-control)]`, 표면 `shadow-none`, `font-bold` 금지, `tabular-nums`)을 동일하게 적용합니다.

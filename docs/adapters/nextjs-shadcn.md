@@ -44,7 +44,7 @@ Sharpening의 네이티브 기준 구현 환경입니다. Next.js 16 App Router,
 | jsDelivr | `https://cdn.jsdelivr.net/npm/@sharpening/shadcn@<버전>/dist/r/{name}.json` |
 | unpkg    | `https://unpkg.com/@sharpening/shadcn@<버전>/dist/r/{name}.json`            |
 
-- 이 주소는 패키지가 npm에 게시된 뒤에 응답합니다. `bun info @sharpening/shadcn version`이 버전을 출력하면 게시된 상태이고, `404 Not Found`로 끝나면 게시 전입니다.
+- 이 주소는 패키지가 npm에 게시된 뒤에 응답합니다. `bun info @sharpening/shadcn version`이 버전을 출력하면 게시된 상태이고, `404 Not Found`가 출력되고 종료 코드가 `1`이면 게시 전입니다.
 - 버전은 정확한 버전으로 고정합니다. 범위(`@0.1`)나 태그(`@latest`)를 쓰면 새 버전이 게시될 때 받는 소스가 달라집니다.
 - 아이템 간 의존은 주소가 아니라 `@sharpening/<name>` 네임스페이스로 기록되므로 소비 프로젝트 `components.json`의 `registries`에 `@sharpening`을 등록합니다. CLI가 의존 아이템을 등록한 주소로 이어서 받으며, 두 CDN 중 어느 주소를 등록해도 같은 JSON을 받습니다. 등록하지 않으면 `Unknown registry "@sharpening"` 오류로 끝납니다.
 
@@ -87,6 +87,29 @@ bunx shadcn@latest add /abs/path/r/theme.json /abs/path/r/button.json
 
 ### 패키지 방식 (`@sharpening/shadcn`)
 
+패키지 설치는 첫 게시 전과 뒤가 다릅니다. 게시는 버전 태그를 푸시하면 GitHub Actions 가 합니다(`docs/memory/npm-publishing.md`, 결정은 `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 후속 사용자 결정). 먼저 게시 여부를 확인합니다.
+
+```bash
+bun info @sharpening/shadcn version
+```
+
+- 버전이 출력되면 게시된 상태이므로 아래 "npm 에서 설치"를 씁니다. `404 Not Found`가 출력되고 종료 코드가 `1`이면 첫 게시 전이므로 "첫 게시 전: tarball 로 설치"를 씁니다.
+- 특정 버전이 게시됐는지는 `npm view @sharpening/shadcn@<버전> version`으로 봅니다. 게시된 버전이면 그 버전을 출력하고, 없으면 종료 코드 `1`과 `npm error code E404`로 끝납니다(npm 11.20.0에서 다른 패키지로 확인한 동작이고, 이 패키지는 게시 전이라 `E404`만 확인했습니다).
+
+#### npm 에서 설치 (첫 게시 뒤)
+
+- 네 패키지는 같은 버전(lockstep)으로 게시됩니다. `@sharpening/shadcn`은 `@sharpening/css`와 `@sharpening/scrollbar-toc`를 필수 peer 의존성으로 요구하므로 함께 설치합니다. `@sharpening/native`는 네이티브 토큰을 쓰는 경우에만 필요합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `sonner`, `tailwind-merge`)은 `peerDependencies`에 적혀 있고 bun, pnpm, npm이 자동으로 설치합니다.
+
+```bash
+bun add @sharpening/shadcn @sharpening/css @sharpening/scrollbar-toc
+bun add @sharpening/native
+```
+
+- 이 설치는 npm 레지스트리에서 받는 경로이므로 첫 게시 뒤에만 실행해 확인할 수 있습니다. 같은 구성(tarball 4개)의 설치는 아래 검증 절의 `bun run test:consumer`가 확인합니다.
+- 이후 `globals.css` 연결, import 경로, `'use client'` 처리는 아래 tarball 설치와 같습니다. 두 방식은 같은 패키지 파일을 설치하기 때문입니다.
+
+#### 첫 게시 전: tarball 로 설치
+
 - 저장소 루트에서 네 패키지의 tarball을 만듭니다. `bun run pack:packages`가 의존 순서대로 묶어 `dist/packages/`에 `.tgz` 4개를 만듭니다(아래 검증 절). 직접 묶을 때는 `@sharpening/shadcn`의 빌드가 `@sharpening/scrollbar-toc`의 `dist/`를 읽으므로 `scrollbar-toc`를 먼저 묶습니다. `prepack`이 `build`를 먼저 실행하므로 `dist/`는 항상 현재 소스로 다시 생성됩니다.
 
 ```bash
@@ -96,7 +119,7 @@ bun pm pack --cwd packages/shadcn --destination /abs/path/tarballs
 bun pm pack --cwd packages/native --destination /abs/path/tarballs
 ```
 
-- 소비 프로젝트에서 tarball 4개를 한 명령으로 함께 설치합니다. `@sharpening/css`와 `@sharpening/scrollbar-toc`는 `@sharpening/shadcn`의 필수 peer 의존성(저장소에서는 `workspace:^`, pack 결과에서는 `^<현재 버전>`)이고 아직 npm에 없으므로 반드시 tarball로 같이 설치합니다. 빠뜨리면 `bun add`가 npm 레지스트리에서 찾지 못해 실패합니다. `@sharpening/native`는 네이티브 토큰을 쓰는 경우에 필요하며, 소비자 검증은 4개를 함께 설치한 상태를 확인합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `sonner`, `tailwind-merge`, `react-native`)은 bun, pnpm, npm이 npm 레지스트리에서 자동으로 설치합니다.
+- 소비 프로젝트에서 tarball 4개를 한 명령으로 함께 설치합니다. `@sharpening/css`와 `@sharpening/scrollbar-toc`는 `@sharpening/shadcn`의 필수 peer 의존성(저장소에서는 `workspace:^`, pack 결과에서는 `^<현재 버전>`)이고 첫 게시 전에는 npm에 없으므로 반드시 tarball로 같이 설치합니다. 빠뜨리면 `bun add`가 npm 레지스트리에서 찾지 못해 실패합니다. `@sharpening/native`는 네이티브 토큰을 쓰는 경우에 필요하며, 소비자 검증은 4개를 함께 설치한 상태를 확인합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `sonner`, `tailwind-merge`, `react-native`)은 bun, pnpm, npm이 npm 레지스트리에서 자동으로 설치합니다.
 
 ```bash
 bun add /abs/path/tarballs/sharpening-css-0.1.0.tgz /abs/path/tarballs/sharpening-scrollbar-toc-0.1.0.tgz /abs/path/tarballs/sharpening-shadcn-0.1.0.tgz /abs/path/tarballs/sharpening-native-0.1.0.tgz

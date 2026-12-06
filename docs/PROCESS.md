@@ -1,30 +1,24 @@
 # PROCESS
 
-## 작업: 이름 변경(Sharpening)과 npm 공개 준비 (중단 — 2026-12-06 사용자 지시로 멈춤, 재개 예정)
+## 작업: 이름 변경(Sharpening)과 npm 공개 준비 (진행 중)
 
-사용자 결정(2026-12-06): `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`. 이름은 GitHub 저장소 이름을 따르고, 패키지는 npm 공개 레지스트리에 `@sharpening` 스코프와 MIT 라이선스로 올린다. shadcn 레지스트리 JSON 은 npm 패키지에 함께 넣고, 쇼케이스 사이트는 지금 배포하지 않는다. 이 작업 범위는 1 · 2번이고, 실제 게시(npm 조직 `sharpening` 생성, 로그인, 첫 게시)는 사용자가 직접 한다. 그것까지 하면 패키지 배포는 끝난다.
+사용자 결정(2026-12-06): `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`. 이름은 GitHub 저장소 이름을 따르고, 패키지는 npm 공개 레지스트리에 `@sharpening` 스코프와 MIT 라이선스로 올린다. shadcn 레지스트리 JSON 은 npm 패키지에 함께 넣고, 쇼케이스 사이트는 지금 배포하지 않는다. 후속 사용자 결정(같은 문서의 후속 절): 게시는 GitHub Actions 가 버전 태그마다 검증 뒤 그 태그 버전으로 하고 토큰은 사용자가 저장소 시크릿으로 제공한다, `README` 는 영어 기본, `author` 는 `Hyunseok Byun`, 레지스트리 기본 CDN 은 jsDelivr. 사용자 작업은 npm 조직 생성, 토큰 발급과 시크릿 등록, 버전 태그 푸시다.
 
 - [x] 1. 이름 변경 — 표기 3종을 `sharpening` 으로 일괄 변경(추적 파일 161개, 1360곳), 파일 이름 6개 변경, 의존성 재설치와 생성물 재생성, 문서의 로컬 절대 경로 정리. 컴포넌트 문서 머리의 레지스트리 이름이 슬래시 뒤에서 접히게 수정. 기준 이미지 335장 갱신(크기 변화는 `components/select` 무대 1장 `701` -> `700`). macOS 전체 E2E 2553건, Linux(Docker, `fonts-noto-cjk`) 2065건 통과. 커밋 `c919c46`, CI 통과
 - [ ] 2. npm 공개 준비
     - [x] 2-1. 패키지 메타데이터 · `LICENSE` · `README` — 4개 패키지 `private` 해제, MIT, `repository`(directory) · `homepage` · `bugs` · `keywords` · `publishConfig.access: public`, 루트와 패키지 `LICENSE` · `README`, 묶음 테스트(단위 테스트 358 -> 365건). `bun run test:consumer` 통과. 커밋 `24570b2`
     - [x] 2-2. 레지스트리 npm CDN — `registry.json` `homepage` 를 GitHub 주소로, 버전 고정 CDN 주소(jsDelivr 기본, unpkg 대안) 안내, 로컬 정적 서버로 `components.json` `registries` 네임스페이스 설치 확인(shadcn CLI 4.24.1, `add` · `list` · `view`), 게시 전 `scrollbar-toc` 아이템은 npm 404 로 실패(게시 뒤 해소 예정). 단위 테스트 367건. 커밋 `9e2287d`
-    - [ ] 2-3. 게시 절차 — 도중에 멈춤. **커밋하지 않은 초안이 작업 트리에 있다**: `scripts/publish-packages.ts`, `scripts/publish-packages.test.ts`(27건 통과, 타입 검사 통과, 검토 전), `docs/memory/npm-publishing.md`(검토 전), 루트 `package.json` 의 `publish:packages` 스크립트 한 줄. 재개할 때 먼저 아래 결정 1번을 정한 뒤 초안을 살리거나 지운다
-    - [ ] 2-4. 문서 정리 — 어댑터 문서의 패키지 방식 설치 안내를 npm 기준으로(게시 전에는 tarball), `docs/HANDOFF.md` · `docs/llms.txt`(새 `README.md`, 게시 절차 문서 등록) · `CHANGELOG.md` `[Unreleased]`(2-1 · 2-2 항목 포함), 미결 기록의 해소 표시(`docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 6절 1 · 2번, `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 11절, `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md` 미결 절)
-    - [ ] 2-5. 독립 검토와 수정, 전체 검사(format · typecheck · lint · verify · test · build:packages · test:consumer), 커밋 · 푸시 · CI
-- [ ] 3. 사용자에게 게시 절차 안내(npm 조직 `sharpening` 생성, 로그인과 2단계 인증, 의존 순서 `css` · `scrollbar-toc` -> `shadcn` · `native` 로 게시, 게시 뒤 CDN 주소 확인)
-
-재개할 때 정할 것(사용자 결정 필요, 추천안 먼저)
-
-1. 게시를 스크립트로 할지: (추천) 사용자가 패키지 디렉터리에서 `bun publish` 를 직접 실행하고 저장소는 절차 문서만 둔다(게시는 로그인과 OTP 가 필요하고 되돌리기 어렵다). 대안은 기본 dry-run 인 `scripts/publish-packages.ts` 를 살리는 것.
-2. `README` 언어: (추천) 지금처럼 한국어. 대안은 npm 독자를 위한 영어 또는 병기.
-3. `package.json` `author`: 넣지 않음(지금) 또는 `LICENSE` 의 이름으로 넣음.
-4. 레지스트리 기본 CDN: (추천) jsDelivr, 대안 unpkg.
+    - [ ] 2-3. 태그 기반 자동 게시 — 버전 태그 푸시 -> 전체 CI -> 통과하면 태그 버전으로 게시(토큰은 저장소 시크릿, 이미 게시된 버전은 건너뜀, 태그와 패키지 버전이 다르면 중단, 게시 없이 확인하는 수동 실행), 게시 스크립트와 테스트, 절차 문서. 중단 때 남은 초안(`scripts/publish-packages.ts` · 테스트, `docs/memory/npm-publishing.md`, 루트 `package.json` 한 줄)은 이 설계에 맞춰 고쳐 쓴다
+    - [ ] 2-4. `README` 영어 전환(루트와 패키지 4개)과 `author` 추가
+    - [ ] 2-5. 문서 정리 — 어댑터 문서의 패키지 방식 설치 안내를 npm 기준으로(게시 전에는 tarball), `docs/HANDOFF.md` · `docs/llms.txt` · `CHANGELOG.md` `[Unreleased]`(2-1 ~ 2-4), 미결 기록의 해소 표시(`docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 6절 1 · 2번, `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 11절, `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md` 미결 절)
+    - [ ] 2-6. 독립 검토와 수정, 전체 검사, 커밋 · 푸시 · CI, 게시 없는 수동 실행으로 게시 워크플로 확인
+- [ ] 3. 사용자 작업 안내(npm 조직 `sharpening` 생성, 게시용 토큰 발급, 저장소 시크릿 등록, 첫 버전 태그와 게시 확인)
 
 재개 때 알아 둘 사실
 
-- 게시 전 인증 없이 되는 예행은 `bun pm pack --dry-run` 과 tarball 내용 확인까지다. `bun publish --dry-run` 은 인증이 없으면 목록 출력 뒤 `missing authentication` 으로 멈춘다.
+- 게시 전 인증 없이 되는 예행은 `bun run pack:packages` 뒤 `bun run publish:packages --git-tag=v<버전>` 이다(tarball 점검, `npm view`, `npm publish <tarball> --dry-run`). `bun publish --dry-run` 은 인증이 없으면 목록 출력 뒤 `missing authentication` 으로 멈추므로 게시에 쓰지 않는다.
 - 첫 게시 직후 확인할 것은 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-6절 3 · 4번에 있다(두 CDN 의 `dist/r/registry.json` 응답, CDN 주소로 `shadcn add`, `scrollbar-toc` 아이템 설치).
-- `bun publish` 가 `workspace:` 표기를 실제 버전으로 바꾸는지는 끝까지 실행해 확인하지 못했다(`bun pm pack` 의 치환은 확인함). 첫 게시 직전에 tarball 의 `package.json` 을 한 번 더 본다.
+- 게시는 `bun publish` 가 아니라 `bun pm pack` 이 만든 tarball 을 `npm publish <tarball>` 로 올린다. `workspace:` 범위는 묶을 때 버전으로 바뀌고(`@sharpening/shadcn` peer `^<버전>`), 게시 스크립트가 tarball 에 `workspace:` 가 남아 있으면 게시하지 않는다.
 
 ## 작업: docs 최종 검증과 Sharpening skills 작성 (완료)
 

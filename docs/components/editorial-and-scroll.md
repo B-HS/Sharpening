@@ -46,7 +46,7 @@
 
 #### `@sharpening/scrollbar-toc` 패키지
 
-- **위치와 빌드**: `packages/scrollbar-toc`(작업 이름 `@sharpening/scrollbar-toc`, `0.1.0`, `private: true`, 원본 `MIT` `LICENSE` 유지). 다른 패키지와 같이 `tsc`(`tsconfig.build.json`) + `scripts/lib/module-specifiers.ts`의 `fixDistImports`로 ESM `.js`와 `.d.ts`만 `dist/`에 냅니다(`scripts/build-dist.ts`). `prepare`와 `prepack`이 `build`를 실행하므로 깨끗한 체크아웃에서도 `bun install` 뒤에 `dist/`가 생깁니다. 런타임 · peer 의존성은 없습니다.
+- **위치와 빌드**: `packages/scrollbar-toc`(`@sharpening/scrollbar-toc`, `0.1.0`, MIT 공개 패키지, 원본 `LICENSE` 유지, 게시는 `docs/memory/npm-publishing.md`의 태그 기반 흐름). 다른 패키지와 같이 `tsc`(`tsconfig.build.json`) + `scripts/lib/module-specifiers.ts`의 `fixDistImports`로 ESM `.js`와 `.d.ts`만 `dist/`에 냅니다(`scripts/build-dist.ts`). `prepare`와 `prepack`이 `build`를 실행하므로 깨끗한 체크아웃에서도 `bun install` 뒤에 `dist/`가 생깁니다. 런타임 · peer 의존성은 없습니다.
 - **exports**: 배럴 없이 하위 경로만 둡니다. `./core/*`는 브라우저 전역을 참조하지 않는 순수 계산(`heading-levels` · `track-layout` · `scroll-target` · `active-heading`), `./dom`은 DOM 계층 진입점 `create-scrollbar-toc`입니다. 두 경로 모두 import 시점 부작용이 없어 서버 렌더링 중 import해도 안전합니다.
 - **공개 API**:
     - `createScrollbarToc(container, options?) => { refresh, destroy }`. `container`: `HTMLElement` 또는 `() => HTMLElement | null`(`ScrollbarTocContainer`). 함수는 다시 그릴 때마다 불러 교체되거나 나중에 생긴 컨테이너를 따르고, `null`이면 그리지 않습니다. `options`: `exceptLevels?: readonly HeadingLevel[]`, `scrollOffset?: number`(기본 `html` `scroll-padding-top`), `inlineEndOffset?: number`(기본 `0`), `buttonHeight?: number`(기본 `16`, `0`도 그대로 씀), `scrollBehavior?: ScrollBehavior`(기본 동작 줄이기 판정). 만들 때 바로 그리고, `refresh()`는 즉시 다시 그리며, `destroy()`는 묶음 · 리스너 · 관찰자 · 예약 프레임을 모두 정리합니다(여러 번 불러도 안전). 컨테이너가 페이지를 떠날 때 `destroy()`를 부르는 것은 호출하는 쪽의 책임입니다.

@@ -25,7 +25,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 필요 시점: CI에 소비자 시뮬레이션 단계를 넣을 때.
 2. **CDN(`unpkg` · `jsDelivr`) 형태의 실제 접속과 브라우저 `<link>` 렌더링**
     - 재현 조건: 패키지를 공개 배포한 뒤 CDN URL을 `<link>`로 불러오기.
-    - 생략 이유: `private: true`라 배포하지 않았습니다.
+    - 생략 이유: 첫 게시 전입니다(2026-12-06 공개 배포 결정, `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`).
     - 남은 위험: 번들 서브패스가 CDN 경로 규칙과 어긋날 수 있습니다.
     - 필요 시점: 공개 배포 결정 후.
 3. **`packages/css/README.md` 부재**
@@ -51,9 +51,10 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 남은 위험: 소비자가 경고를 오류로 오해할 수 있습니다.
     - 필요 시점: 공개 배포 정책을 정할 때(레지스트리 설치에서는 사라질 것으로 예상, 미검증).
 4. **`npm publish`가 `workspace:*`를 바꾸지 않는 문제와 pnpm strict 배치**
-    - 재현 조건: `npm publish` 또는 pnpm strict 레이아웃에서 `@sharpening/css` 형제 경로 해석.
-    - 생략 이유: publish는 구현하지 않았고 pnpm은 tarball 설치 스모크만 했습니다.
-    - 남은 위험: 공개 시 의존성 필드가 `workspace:`로 남아 설치가 실패할 수 있습니다.
+    - `workspace:` 쪽은 해소됐습니다(2026-12-06). 게시는 `bun pm pack`으로 범위를 바꾼 tarball 을 `npm publish <tarball>`로 올리고, `scripts/publish-packages.ts`가 tarball 에 `workspace:` 범위가 남아 있으면 게시를 막습니다. 아래 pnpm strict 배치만 남아 있습니다.
+    - 재현 조건: pnpm strict 레이아웃에서 `@sharpening/css` 형제 경로 해석.
+    - 생략 이유: pnpm은 tarball 설치 스모크만 했습니다.
+    - 남은 위험: pnpm strict 배치에서 형제 패키지 경로를 해석하지 못할 수 있습니다.
     - 필요 시점: 릴리스 트랙이 publish를 설정할 때.
 5. **이미 테마가 있는 소비자에서 `shadcn add` 재실행(CSS 병합 멱등성)**
     - 재현 조건: 테마 아이템이 설치된 프로젝트에서 같은 아이템을 다시 추가하고 사용자 정의 변수 유지 여부 확인.
@@ -84,7 +85,7 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 생략 이유: 현재 어디에서도 import하지 않습니다.
     - 남은 위험: `./tokens`가 `dist`만 가리키므로 `native` 빌드 없이는 쇼케이스가 이 경로를 해석하지 못합니다(`tsconfig` `paths` 항목이나 선행 빌드 필요).
     - 필요 시점: 쇼케이스가 `tokens`를 쓰기 시작할 때.
-4. **`private: true`에서 `publish`가 거부되는지**
+4. **`private: true`에서 `publish`가 거부되는지**(해당 없음: 2026-12-06 에 네 패키지 모두 `private`를 지웠습니다)
     - 재현 조건: `bun publish --dry-run`.
     - 생략 이유: `bun pm pack`은 `--dry-run`과 스크래치 `--destination`만 실행했고 `publish`는 실행하지 않았습니다.
     - 남은 위험: 낮음.

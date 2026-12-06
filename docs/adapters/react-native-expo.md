@@ -14,7 +14,15 @@ const colors = SHARPENING_NATIVE_TOKENS.themes[themeKey]
 
 ## 1-1. 패키징과 설치
 
-`@sharpening/native`는 `private: true` 워크스페이스 패키지이며 공개 배포 여부와 라이선스는 미결입니다. 지금은 모노레포 워크스페이스나 `bun pm pack` tarball로 설치합니다. 아래 명령의 첫 두 줄은 저장소 루트에서 실행하고, `pack`은 `--cwd`로 패키지 디렉터리에서 돌립니다(루트에서 `--cwd` 없이 실행하면 루트 패키지 `sharpening` 전체가 묶입니다). `<출력 디렉터리>`는 절대 경로로 적습니다.
+`@sharpening/native`는 MIT 라이선스의 공개 패키지로 npm 에 게시하기로 했고(`docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`), 게시는 버전 태그를 푸시하면 GitHub Actions 가 합니다(`docs/memory/npm-publishing.md`). 게시 여부는 `bun info @sharpening/native version`으로 확인합니다. 버전이 출력되면 게시된 상태이고 `404 Not Found`가 출력되고 종료 코드가 `1`이면 첫 게시 전입니다.
+
+첫 게시 뒤에는 앱에서 npm 으로 설치합니다. 이 명령은 게시 뒤에만 실행해 확인할 수 있습니다.
+
+```bash
+bun add @sharpening/native
+```
+
+첫 게시 전에는 모노레포 워크스페이스나 `bun pm pack` tarball로 설치합니다. 아래 명령의 첫 두 줄은 저장소 루트에서 실행하고, `pack`은 `--cwd`로 패키지 디렉터리에서 돌립니다(루트에서 `--cwd` 없이 실행하면 루트 패키지 `sharpening` 전체가 묶입니다). `<출력 디렉터리>`는 절대 경로로 적습니다.
 
 ```bash
 bun run --filter @sharpening/native build
@@ -25,7 +33,7 @@ cd <소비 앱 디렉터리> && bun add <출력 디렉터리>/sharpening-native-
 - 빌드는 `tsc -p tsconfig.build.json`으로 `dist/`에 ESM(`.js`, JSX는 `react-jsx`로 컴파일)과 `.d.ts`를 내보낸 뒤 `packages/native/scripts/build-dist.ts`가 `scripts/lib/module-specifiers.ts`의 `fixDistImports`로 상대 import에 `.js` 확장자를 붙입니다. 테스트와 빌드 스크립트는 `dist/`에 포함되지 않습니다. 빌드 스크립트가 매번 `dist/`를 지우고 다시 생성하므로 이전 빌드 파일은 남지 않습니다.
 - `react` `^19.0.0`과 `react-native` `>=0.79.0`은 `peerDependencies`입니다. Metro 패키지 `exports` 지원이 기본 활성화된 RN 0.79(Metro 0.82)가 하한이며, 검증은 `react-native` 0.88.1에서만 했습니다.
 - 진입점은 서브패스 export뿐이고 루트(`.`) 배럴은 없습니다. 파일을 직접 임포트하므로 번들러가 쓰지 않는 컴포넌트를 제거할 수 있고(`sideEffects: false`), 저장소의 배럴 지양 규칙과도 맞습니다.
-- `exports`는 `./components/*`, `./theme/*`, `./styles/*`를 `dist/*.d.ts`(types)와 `dist/*.js`(default)로, `./tokens`를 조건과 무관하게 `dist/tokens.js`(types `dist/tokens.d.ts`)로 연결합니다. 따라서 어떤 소비자든 먼저 `build`가 필요합니다.
+- `exports`는 `./components/*`, `./theme/*`, `./styles/*`를 `dist/*.d.ts`(types)와 `dist/*.js`(default)로, `./tokens`를 조건과 무관하게 `dist/tokens.js`(types `dist/tokens.d.ts`)로 연결합니다. 따라서 모노레포 워크스페이스로 쓸 때는 먼저 `build`가 필요합니다. npm 과 tarball 로 설치한 패키지에는 `dist/`가 들어 있습니다(`prepack`이 묶기 전에 빌드합니다).
 - 해석 조건은 번들러마다 다릅니다. React Native CLI 기본 Metro 설정은 모든 플랫폼에서 `react-native` 조건을, Expo 기본 Metro 설정(`@expo/metro-config` 58.0.25 `unstable_conditionsByPlatform` 기준)은 iOS·Android에서 `react-native`, Expo Web에서 `browser` 조건을 씁니다. `./tokens`는 모든 조건이 같은 `dist/tokens.js`를 가리키므로 플랫폼과 관계없이 앱이 직접 임포트한 토큰과 컴포넌트 내부 토큰이 한 모듈로 묶입니다.
 - 타입 해석은 `moduleResolution: bundler`에서 검증했습니다. `./tokens`의 타입은 `dist/tokens.d.ts`에서 읽습니다.
 - 검증: `bun test packages/native/tests/package-build.test.ts`가 임시 디렉터리에 빌드해 `exports` 대상 존재, 상대 import 확장자, 외부 의존, `dist` 토큰 모듈 import를 확인합니다.

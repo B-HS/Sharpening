@@ -31,6 +31,7 @@
 ## 미결
 
 - 최종 배포 이름, 라이선스, npm 게시, shadcn 레지스트리 소비자 처리(게시 전까지 레지스트리 방식의 `scrollbar-toc` 아이템은 `@sharpening/scrollbar-toc` 의존성을 npm에서 받지 못함).
+    - 해소됨(2026-12-06, `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`): 배포 이름은 `@sharpening/scrollbar-toc`, 라이선스는 MIT, 레지스트리 소비자는 npm CDN 주소로 처리하기로 결정했고 패키지는 `private`이 아닙니다. npm 게시 자체는 결정됐지만 아직 하지 않았고, 첫 게시는 사용자 작업(npm 조직 생성, 토큰과 저장소 시크릿 등록, 첫 버전 태그 푸시)으로 남아 있습니다. 첫 게시 전에는 `scrollbar-toc` 아이템의 의존성 설치가 계속 실패합니다(`docs/adapters/nextjs-shadcn.md` 1-1절).
 
 ## 적용 시점
 
