@@ -45,6 +45,12 @@ skills 작성이 끝난 뒤 배포 방식을 정했습니다. 그동안 패키�
 4. Pages 의 묶음은 버전 태그 때 npm 게시와 같은 실행에서 갱신합니다.
 5. GitHub Pages 는 메인 세션이 `gh`로 켭니다(배포 방식 GitHub Actions).
 
+## 두 번째 후속 결정의 메인 세션 결정
+
+- 사용자용 skills 이름은 저장소 skills 와 겹치지 않게 `sharpening-setup` · `sharpening-ui` · `sharpening-ui-review`로 둡니다. 원본은 `distribution/skills/`, 설치 스크립트는 `distribution/install.sh`, 묶음 생성은 `bun run skills:bundle`, 운영 문서는 `docs/memory/skills-distribution.md`입니다.
+- 설치 화면 문구와 안내 페이지는 README 와 같이 영어, skill 본문은 함께 묶이는 문서와 같이 한국어입니다.
+- 프리릴리스 태그(이름에 `-`가 든 태그)는 npm 에 `next`로 게시하고 Pages 는 갱신하지 않습니다. Pages 의 기본 묶음이 `latest` 패키지와 같은 버전을 가리키게 하기 위해서입니다(결정 4번의 취지).
+
 ## 미결
 
 - npm 조직 `sharpening` 생성, 게시용 토큰 발급과 저장소 시크릿 등록, 첫 버전 태그는 사용자가 직접 합니다.

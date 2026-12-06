@@ -16,7 +16,7 @@
 6. 신규 shadcn 컴포넌트 추가: `docs/ai/EXTENDING-SHADCN.md`. 패키지 빌드·묶음·릴리스는 `bun run build:packages`, `bun run pack:packages`(`dist/packages/*.tgz`), `bun run release`, `CHANGELOG.md`. npm 게시는 `v<버전>` 태그를 푸시하면 GitHub Actions `Release`가 하며 절차는 `docs/memory/npm-publishing.md`입니다. 이 저장소 안에서는 `shadcn add`를 실행하지 않습니다
 7. 완료 전 검증: `docs/ai/CHECKLIST.md`와 `docs/ai/HARNESS-CONTRACT.md` 1절 4번(Verify)의 검증 게이트. 항상 `bun run format:check` · `bun run typecheck` · `bun run lint` · `bun run verify` · `bun test` · `bun run build`이고, 토큰 값 변경은 `bun run tokens:build`, 컴포넌트 소스 · 컴포넌트 문서 원천 변경은 `bun run components:build`, 패키지 변경은 `bun run build:packages`와 `bun run test:consumer`(`.tgz`를 외부 Next.js 앱에 설치해 검증), 화면이나 인터랙션 변경은 `bun run test:e2e:ci`(darwin 에서는 시각 스냅샷 포함 `bun run test:e2e`, 의도한 시각 변경 뒤 기준 이미지는 `bun run test:e2e:update`, 절차는 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`)를 더합니다
 8. 함정 목록: `docs/ai/PITFALLS.md`(기록에서 정제한, 규칙 문서에 아직 없는 교훈. 규칙 문서와 다르면 규칙 문서가 정본)
-9. skills(`.claude/skills`, 절차와 읽을 문서의 위치만 담음, 쓰는 때의 요약은 `docs/ai/HARNESS-CONTRACT.md` 3.1): 화면 · 위젯 만들기와 화면의 모양 · 배치 고치기 `sharpening-design`, 규칙 대조 점검과 어긋나 보인다는 제보의 원인 확인 `sharpening-review`, 패키지 컴포넌트 추가 · 수정과 토큰 변경 `sharpening-extend`, 완료 전 검증과 검사 실패 진단 `sharpening-verify`
+9. skills(`.claude/skills`, 절차와 읽을 문서의 위치만 담음, 쓰는 때의 요약은 `docs/ai/HARNESS-CONTRACT.md` 3.1): 화면 · 위젯 만들기와 화면의 모양 · 배치 고치기 `sharpening-design`, 규칙 대조 점검과 어긋나 보인다는 제보의 원인 확인 `sharpening-review`, 패키지 컴포넌트 추가 · 수정과 토큰 변경 `sharpening-extend`, 완료 전 검증과 검사 실패 진단 `sharpening-verify`. 다른 프로젝트에 배포하는 사용자용 skills 3개(`distribution/skills`의 `sharpening-setup` · `sharpening-ui` · `sharpening-ui-review`)는 별개이며 GitHub Pages 배포 묶음과 설치 절차는 `docs/memory/skills-distribution.md`입니다
 
 ## 디자인 핵심 불변식
 

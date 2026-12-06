@@ -100,6 +100,44 @@ bunx shadcn@latest add @sharpening/theme @sharpening/button
 
 The [`@sharpening/shadcn` README](packages/shadcn/README.md) describes where the files are placed and how dependencies between items are resolved.
 
+## AI coding skills
+
+Three agent skills help you use Sharpening in your own project with Claude Code, Gemini CLI, and OpenCode.
+
+| Skill                  | What it does                                                                                                    |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `sharpening-setup`     | Installs and configures the packages (npm or the shadcn registry, CSS import order, preset attributes)          |
+| `sharpening-ui`        | Builds screens and widgets, or fixes their look and layout, following the Sharpening rules                      |
+| `sharpening-ui-review` | Reviews your UI code against the rules and reports violations with file, line, and a fix (read-only by default) |
+
+Install them from a terminal. The command opens an interactive installer where you pick the scope (this project or your user account), the tools, and the skills.
+
+```bash
+curl -fsSL https://b-hs.github.io/Sharpening/install.sh | sh
+```
+
+Without the interactive screen, pass options after `sh -s --`.
+
+```bash
+curl -fsSL https://b-hs.github.io/Sharpening/install.sh | sh -s -- --yes
+curl -fsSL https://b-hs.github.io/Sharpening/install.sh | sh -s -- --yes --scope user --tools claude,gemini --skills sharpening-setup,sharpening-ui
+curl -fsSL https://b-hs.github.io/Sharpening/install.sh | sh -s -- --list
+curl -fsSL https://b-hs.github.io/Sharpening/install.sh | sh -s -- --uninstall
+```
+
+To read the script before running it, download it and run the file.
+
+```bash
+curl -fsSL -o install.sh https://b-hs.github.io/Sharpening/install.sh
+sh install.sh --help
+```
+
+- Each skill is copied into the tool's skills folder together with a `references/` folder that holds the Sharpening documents the skill reads.
+- Project scope installs into `.claude/skills` (Claude Code) and `.agents/skills` (Gemini CLI) of the project folder. User scope installs into `~/.claude/skills` and `~/.agents/skills`. OpenCode reads both folders, so it gets its own folder (`.opencode/skills` or `~/.config/opencode/skills`) only when it is the only tool you choose.
+- The installer checks the SHA-256 checksum and the size of the download before it installs anything. The checksum is read from the same site, so it catches damaged downloads but is not a signature.
+- Run the same command again to update. Only folders that the installer created (marked by a `.sharpening-skills` file) are overwritten or removed.
+- The skills are published on GitHub Pages when a version is released. Before the first release the address above may not exist yet.
+
 ## Showcase
 
 `apps/showcase` is a Next.js App Router app with a home page (`/`), component documentation (`/components`, `/components/<slug>`), and six page examples (`/examples/paas-console`, `/examples/ai-workbench`, `/examples/workspace-settings`, `/examples/media-studio`, `/examples/developer-portal`, `/examples/tech-blog`). Its text is in Korean. It is not deployed anywhere; clone the repository and run it locally.
@@ -124,7 +162,7 @@ The documents in `docs/` are written in Korean.
 | `docs/ai/RULES.md`                   | Rules for radius, lines, shadows, color, motion, and scrolling                                       |
 | `CHANGELOG.md`                       | Change history                                                                                       |
 
-For AI coding tools, `AGENTS.md` is the entry document and skills live in `.claude/skills`.
+For AI coding tools working in this repository, `AGENTS.md` is the entry document and its skills live in `.claude/skills`. The skills for your own projects are the ones described in [AI coding skills](#ai-coding-skills).
 
 ## Development
 

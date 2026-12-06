@@ -64,7 +64,7 @@ Claude Code, Codex, Gemini, Cursor, OpenCode, Pi 등 어떤 AI 코딩 하네스�
 
 ### 3.1 skills 구성
 
-skills 는 4개입니다. 실제 파일은 `.claude/skills/<이름>/SKILL.md`에 있습니다.
+이 저장소에서 쓰는 skills 는 4개입니다. 실제 파일은 `.claude/skills/<이름>/SKILL.md`에 있습니다. 다른 프로젝트에 배포하는 사용자용 skills 는 3.4 에서 따로 다룹니다.
 
 | skill               | 쓰는 때                                                                                            |
 | ------------------- | -------------------------------------------------------------------------------------------------- |
@@ -136,3 +136,18 @@ skills 는 4개입니다. 실제 파일은 `.claude/skills/<이름>/SKILL.md`에
 - `SKILL.md`는 검증 게이트의 `bun run format:check` 대상입니다.
 - skill 디렉터리는 `.claude/skills` 바로 아래에 둡니다. Gemini CLI 가 그보다 깊은 `SKILL.md`를 찾지 않기 때문입니다.
 - skill 목록이나 쓰는 때가 바뀌면 3.1 의 표, `scripts/skills.test.ts`의 `EXPECTED_SKILL_NAMES`, `AGENTS.md` 문서 진입 순서 9번, `docs/llms.txt`의 skills 라우팅 줄, `docs/HANDOFF.md` 1절의 skills 항목을 함께 고칩니다.
+
+### 3.4 사용자용 skills (다른 프로젝트에 배포)
+
+3.1 의 skills 4개는 이 저장소에서 작업하는 에이전트용입니다. 이와 별개로 다른 프로젝트에서 Sharpening 을 쓰는 사용자용 skills 3개가 `distribution/skills/`에 있고, GitHub Pages 에 `.zip` 묶음과 설치 스크립트로 배포합니다. 배포 방식과 절차의 정본은 `docs/memory/skills-distribution.md`입니다. 결정 기록은 `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`의 두 번째 후속 사용자 결정입니다.
+
+| skill                  | 쓰는 때                                                                   |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `sharpening-setup`     | 다른 프로젝트에 패키지를 설치하고 설정할 때                               |
+| `sharpening-ui`        | 사용자 프로젝트에서 규칙대로 화면 · 위젯을 만들거나 모양 · 배치를 고칠 때 |
+| `sharpening-ui-review` | 사용자 프로젝트의 화면 코드를 규칙에 대조해 점검할 때                     |
+
+- 이름은 3.1 의 저장소 skills 4개와 겹치지 않습니다. `.claude/skills`에 두지 않으므로 `scripts/skills.test.ts`와 `EXPECTED_SKILL_NAMES`의 대상이 아니고, 이 저장소의 에이전트가 읽는 skills 목록에도 나오지 않습니다.
+- 사용자용 skill 은 `distribution/skills/<이름>/SKILL.md`와 `distribution/skills/skills.json`이 원본입니다. 묶음 생성기(`bun run skills:bundle`, `scripts/build-skills-bundle.ts`)가 아래를 검사하고 어긋나면 아무것도 만들지 않고 실패합니다: 3.3 의 frontmatter · 본문 길이 · 도구 전용 문법 기준, `skills.json`의 형식과 `references`의 실제 존재, 본문이 가리키는 `references/...` 경로가 그 skill 의 `references` 목록에 있는지, skill 폴더에 `SKILL.md` 외의 파일이 없는지, `skills.json`에 없는 폴더가 없는지.
+- 사용자용 skill 본문은 사용자의 프로젝트에서 읽힙니다. 이 저장소 전용 절차(E2E, 기준 이미지, `components:build`, `tokens:build`, `verify-system`, 생성 파일)와 운영 문서(`docs/PROCESS.md`, `docs/HANDOFF.md`, `docs/bug`, `docs/feedback`, `docs/acknowledge`, `docs/quality-assurance`, `docs/memory`)를 읽으라고 쓰지 않습니다. 문서는 `references/<저장소 경로>`로 가리키고, 그 문서를 `skills.json`의 `references`에 넣습니다.
+- 사용자용 skill 을 고치거나 더하면 `docs/memory/skills-distribution.md` 1절 표와 3절, `README.md`의 skills 절, 이 소절의 표를 함께 고칩니다. 검증은 `bun run skills:bundle`과 `bun test scripts/build-skills-bundle.test.ts`입니다.
