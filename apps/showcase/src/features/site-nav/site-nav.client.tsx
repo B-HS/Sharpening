@@ -18,6 +18,7 @@ import {
 const NAV_CELL_CLASS =
     'inline-flex h-full min-w-0 shrink-0 items-center gap-1.5 rounded-none border-e border-border px-2.5 text-2xs leading-none font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring sm:px-3 xl:w-bar-cell [&_svg]:block [&_svg]:shrink-0'
 const NAV_CELL_ACTIVE_CLASS = 'bg-foreground text-background'
+const NAV_CELL_HIDDEN_BELOW_SM_CLASS = 'hidden sm:inline-flex'
 const NAV_CELL_IDLE_CLASS =
     'text-muted-foreground hover:bg-muted/60 hover:text-foreground data-[state=open]:bg-muted/60 data-[state=open]:text-foreground'
 
@@ -42,7 +43,11 @@ export const SiteNav: FC = () => {
 
                 if (item.kind === 'link') {
                     return (
-                        <Link key={item.id} href={item.href} aria-current={currentState} className={cn(NAV_CELL_CLASS, cellStateClass)}>
+                        <Link
+                            key={item.id}
+                            href={item.href}
+                            aria-current={currentState}
+                            className={cn(NAV_CELL_CLASS, cellStateClass, item.isHiddenBelowSm && NAV_CELL_HIDDEN_BELOW_SM_CLASS)}>
                             {item.label}
                         </Link>
                     )

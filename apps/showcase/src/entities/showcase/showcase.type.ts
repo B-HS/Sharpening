@@ -14,11 +14,12 @@ export type ShowcaseMeta = {
     summary: string
 }
 
-export type SiteRoute = '/' | '/components' | '/examples'
+export type SiteRoute = '/' | '/components' | '/examples' | '/skills'
 
 export type SiteNavItem = {
     id: string
     label: string
     href: Exclude<SiteRoute, '/'>
     kind: 'link' | 'examples-menu'
+    isHiddenBelowSm?: boolean
 }

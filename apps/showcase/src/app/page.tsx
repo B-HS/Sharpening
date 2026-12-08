@@ -75,6 +75,9 @@ const HomePage = () => (
                     </div>
                     <div className='flex flex-wrap items-center gap-2'>
                         <Button asChild size='sm' variant='outline'>
+                            <Link href='/skills'>Skills 설치</Link>
+                        </Button>
+                        <Button asChild size='sm' variant='outline'>
                             <Link href='/examples'>페이지 예시</Link>
                         </Button>
                         <Button asChild size='sm' variant='signal'>

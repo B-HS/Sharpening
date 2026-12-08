@@ -24,6 +24,7 @@ import {
 
 const ROOT_DIR = path.resolve(import.meta.dir, '..')
 const SITE_BASE_PATH_SOURCE = path.join(ROOT_DIR, 'apps', 'showcase', 'src', 'shared', 'constants', 'site-base-path.ts')
+const SKILLS_BUNDLE_CONSTANT_SOURCE = path.join(ROOT_DIR, 'apps', 'showcase', 'src', 'entities', 'skills-bundle', 'skills-bundle.constant.ts')
 const BUNDLE_COMMIT = 'a'.repeat(40)
 const BUNDLE_SHA256 = 'b'.repeat(64)
 const SKILLS_FILES = ['install.sh', 'manifest.json', 'manifest.txt', 'sharpening-skills.zip', 'sharpening-skills.zip.sha256']
@@ -295,11 +296,15 @@ describe('쇼케이스 설정 연결', () => {
         expect(await readFile(SITE_BASE_PATH_SOURCE, 'utf8')).toContain(`process.env.${PAGES_BASE_PATH_ENV}`)
     })
 
-    test('내보내기 빌드 환경은 경로 접두어와 같은 사이트 skills 묶음의 커밋 · zip SHA-256 을 담는다', async () => {
+    test('내보내기 빌드 환경은 경로 접두어와 같은 사이트 skills 묶음의 커밋 · zip SHA-256 을 담고 쇼케이스 상수가 그 이름을 읽는다', async () => {
         expect(createShowcaseExportEnv({ commit: BUNDLE_COMMIT, zip: { sha256: BUNDLE_SHA256, bytes: 1 } })).toEqual({
             [PAGES_BASE_PATH_ENV]: PAGES_BASE_PATH,
             [SKILLS_BUNDLE_COMMIT_ENV]: BUNDLE_COMMIT,
             [SKILLS_BUNDLE_SHA256_ENV]: BUNDLE_SHA256,
         })
+
+        const constantSource = await readFile(SKILLS_BUNDLE_CONSTANT_SOURCE, 'utf8')
+        expect(constantSource).toContain(`process.env.${SKILLS_BUNDLE_COMMIT_ENV}`)
+        expect(constantSource).toContain(`process.env.${SKILLS_BUNDLE_SHA256_ENV}`)
     })
 })

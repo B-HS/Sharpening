@@ -25,7 +25,9 @@
             "@entities/*": ["./src/entities/*"],
             "@shared/*": ["./src/shared/*"],
             "@shared/ui/*": ["../../packages/shadcn/components/*"],
-            "@shared/lib/cn": ["../../packages/shadcn/lib/cn.ts"]
+            "@shared/lib/cn": ["../../packages/shadcn/lib/cn.ts"],
+            "@shared/repo/package.json": ["../../package.json"],
+            "@shared/repo/distribution/skills/skills.json": ["../../distribution/skills/skills.json"]
         }
     },
     "include": [

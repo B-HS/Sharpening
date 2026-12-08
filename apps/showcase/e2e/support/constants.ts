@@ -43,6 +43,7 @@ export const ROUTE_PATH = {
     MEDIA_STUDIO: '/examples/media-studio',
     DEVELOPER_PORTAL: '/examples/developer-portal',
     TECH_BLOG: '/examples/tech-blog',
+    SKILLS: '/skills',
 } as const
 
 export const COMPONENTS_PATH = '/components'

@@ -3,6 +3,7 @@ import {
     BAR_CELL_WIDTH_PX,
     BRAND_CELL_WIDTH_MOBILE_PX,
     BREAKPOINT_MD_PX,
+    BREAKPOINT_SM_PX,
     BREAKPOINT_XL_PX,
     COMPONENTS_PATH,
     HAIRLINE_WIDTH_PX,
@@ -24,10 +25,10 @@ const SINGLE_FOCUS_LINE = 1
 const TRANSPARENT_BACKGROUND = 'rgba(0, 0, 0, 0)'
 const NAV_CELL_SELECTOR = ':scope > a, :scope > button'
 const SWITCHER_BUTTON_SELECTOR = ':scope > :not([data-slot="theme-bar-scroll"]) button'
-const NAV_CELL_LABEL = { COMPONENTS: '컴포넌트', EXAMPLES: '페이지 예시' } as const
-const NAV_CELL_LABELS = Object.values(NAV_CELL_LABEL)
+const NAV_CELL_LABEL = { COMPONENTS: '컴포넌트', EXAMPLES: '페이지 예시', SKILLS: 'Skills 설치' } as const
+const NAV_CELL_LABELS: readonly string[] = Object.values(NAV_CELL_LABEL)
+const BELOW_SM_HIDDEN_NAV_CELL_LABELS: readonly string[] = [NAV_CELL_LABEL.SKILLS]
 const SWITCHER_BUTTON_COUNT = 2
-const HEADER_FOCUSABLE_COUNT = 1 + NAV_CELL_LABELS.length + SWITCHER_BUTTON_COUNT
 const FOCUS_LEFT_SCOPE_STATUS = 'outside'
 
 const ACTIVE_CELL_CASES = [
@@ -35,7 +36,11 @@ const ACTIVE_CELL_CASES = [
     { path: ROUTE_PATH.EXAMPLES, active: [{ label: NAV_CELL_LABEL.EXAMPLES, ariaCurrent: 'page' }] },
     { path: ROUTE_PATH.PAAS_CONSOLE, active: [{ label: NAV_CELL_LABEL.EXAMPLES, ariaCurrent: 'true' }] },
     { path: COMPONENTS_PATH, active: [{ label: NAV_CELL_LABEL.COMPONENTS, ariaCurrent: 'page' }] },
+    { path: ROUTE_PATH.SKILLS, active: [{ label: NAV_CELL_LABEL.SKILLS, ariaCurrent: 'page' }] },
 ] as const
+
+const readVisibleNavCellLabels = (viewportWidth: number) =>
+    viewportWidth >= BREAKPOINT_SM_PX ? NAV_CELL_LABELS : NAV_CELL_LABELS.filter((label) => !BELOW_SM_HIDDEN_NAV_CELL_LABELS.includes(label))
 
 const readBorderWidths = (locator: Locator) =>
     locator.evaluate((element) => {
@@ -60,14 +65,14 @@ const readForegroundColor = (page: Page) =>
         return color
     })
 
-const locateStripCells = async (page: Page) => {
+const locateStripCells = async (page: Page, visibleNavCellLabels: readonly string[]) => {
     const header = page.locator(SLOT.THEME_BAR)
     const brand = header.locator(SLOT.THEME_BAR_BRAND)
-    const navCells = header.locator(SLOT.SITE_NAV).locator(NAV_CELL_SELECTOR)
+    const navCells = header.locator(SLOT.SITE_NAV).locator(NAV_CELL_SELECTOR).filter({ visible: true })
     const switcherButtons = header.locator(SWITCHER_BUTTON_SELECTOR)
 
     await expect(brand).toHaveCount(1)
-    await expect(navCells).toHaveCount(NAV_CELL_LABELS.length)
+    await expect(navCells).toHaveCount(visibleNavCellLabels.length)
     await expect(switcherButtons).toHaveCount(SWITCHER_BUTTON_COUNT)
 
     return { header, brand, navCells: await navCells.all(), switcherButtons: await switcherButtons.all() }
@@ -77,6 +82,8 @@ for (const viewport of VIEWPORTS) {
     const expectedHeaderHeight = viewport.width < BREAKPOINT_MD_PX ? HEADER_HEIGHT_MOBILE_PX : HEADER_HEIGHT_DESKTOP_PX
     const expectedCellHeight = expectedHeaderHeight - HAIRLINE_WIDTH_PX
     const expectedBrandWidth = viewport.width < BREAKPOINT_MD_PX ? BRAND_CELL_WIDTH_MOBILE_PX : RAIL_WIDTH_PX
+    const visibleNavCellLabels = readVisibleNavCellLabels(viewport.width)
+    const headerFocusableCount = 1 + visibleNavCellLabels.length + SWITCHER_BUTTON_COUNT
 
     test.describe(`ThemeBar 기하 불변식 ${viewport.id}`, () => {
         applyViewport(viewport)
@@ -116,7 +123,7 @@ for (const viewport of VIEWPORTS) {
         for (const { path, active } of ACTIVE_CELL_CASES) {
             test(`${path} 헤더 셀이 간격 없는 한 줄 스트립으로 바 높이를 채우고 오른쪽 1px 선으로만 나뉜다`, async ({ page }) => {
                 await gotoStable(page, path)
-                const { header, brand, navCells, switcherButtons } = await locateStripCells(page)
+                const { header, brand, navCells, switcherButtons } = await locateStripCells(page, visibleNavCellLabels)
                 const headerRect = await readRect(header)
                 const stripCells = [brand, ...navCells]
                 const stripRects = await Promise.all(stripCells.map((cell) => readRect(cell)))
@@ -135,7 +142,7 @@ for (const viewport of VIEWPORTS) {
                 }
 
                 for (const [index, navCell] of navCells.entries()) {
-                    await expect(navCell).toHaveText(new RegExp(`^${NAV_CELL_LABELS[index]}`))
+                    await expect(navCell).toHaveText(new RegExp(`^${visibleNavCellLabels[index]}`))
 
                     if (viewport.width >= BREAKPOINT_XL_PX) {
                         expect(stripRects[index + 1].width).toBe(BAR_CELL_WIDTH_PX)
@@ -156,17 +163,21 @@ for (const viewport of VIEWPORTS) {
 
             test(`${path} 현재 위치의 메뉴 셀만 aria-current 를 갖고 헤더 아래 선 안쪽을 채운 활성 배경을 가진다`, async ({ page }) => {
                 await gotoStable(page, path)
-                const { header, navCells } = await locateStripCells(page)
+                const { header, navCells } = await locateStripCells(page, visibleNavCellLabels)
                 const headerRect = await readRect(header)
                 const foregroundColor = await readForegroundColor(page)
+                const visibleActive = active.filter((entry) => visibleNavCellLabels.includes(entry.label))
 
                 const currentCells = await Promise.all(
-                    navCells.map(async (cell, index) => ({ label: NAV_CELL_LABELS[index], ariaCurrent: await cell.getAttribute('aria-current') })),
+                    navCells.map(async (cell, index) => ({
+                        label: visibleNavCellLabels[index],
+                        ariaCurrent: await cell.getAttribute('aria-current'),
+                    })),
                 )
-                expect(currentCells.filter((cell) => cell.ariaCurrent !== null)).toEqual(active)
+                expect(currentCells.filter((cell) => cell.ariaCurrent !== null)).toEqual(visibleActive)
 
                 for (const [index, cell] of navCells.entries()) {
-                    const isActive = active.some((entry) => entry.label === NAV_CELL_LABELS[index])
+                    const isActive = visibleActive.some((entry) => entry.label === visibleNavCellLabels[index])
                     await expect(cell).toHaveCSS('background-color', isActive ? foregroundColor : TRANSPARENT_BACKGROUND)
 
                     if (isActive) {
@@ -178,19 +189,42 @@ for (const viewport of VIEWPORTS) {
             })
         }
 
-        test(`${ROUTE_PATH.PAAS_CONSOLE} Tab 으로 닿는 헤더 셀 ${HEADER_FOCUSABLE_COUNT}개의 포커스 표시가 정확히 한 줄이고 테두리 셀은 바깥 outline 이나 링을 겹치지 않는다`, async ({
+        test(`${ROUTE_PATH.PAAS_CONSOLE} Tab 으로 닿는 헤더 셀 ${headerFocusableCount}개의 포커스 표시가 정확히 한 줄이고 테두리 셀은 바깥 outline 이나 링을 겹치지 않는다`, async ({
             page,
         }) => {
             await gotoStable(page, ROUTE_PATH.PAAS_CONSOLE)
             const { endStatus, verdicts } = await readFocusIndicators(page, page.locator(SLOT.THEME_BAR), false)
 
             expect(endStatus).toBe(FOCUS_LEFT_SCOPE_STATUS)
-            expect(verdicts).toHaveLength(HEADER_FOCUSABLE_COUNT)
+            expect(verdicts).toHaveLength(headerFocusableCount)
             for (const verdict of verdicts) {
                 expect(verdict, verdict.name).toMatchObject({ hasRest: true, hasIndicator: true })
                 expect(verdict.hasFrame && verdict.hasOuterLine, verdict.name).toBe(false)
                 expect(verdict.lines, verdict.name).toHaveLength(SINGLE_FOCUS_LINE)
             }
+        })
+
+        test(`${ROUTE_PATH.HOME} ${NAV_CELL_LABEL.SKILLS} 셀은 ${BREAKPOINT_SM_PX}px 미만에서 display none 이고 그 이상에서 ${NAV_CELL_LABEL.COMPONENTS} 셀과 같은 display 의 한 줄 셀이다`, async ({
+            page,
+        }) => {
+            await gotoStable(page, ROUTE_PATH.HOME)
+            const skillsCell = page.locator(SLOT.SITE_NAV).getByRole('link', { name: NAV_CELL_LABEL.SKILLS, exact: true, includeHidden: true })
+
+            await expect(skillsCell).toHaveCount(1)
+            await expect(skillsCell).toHaveAttribute('href', ROUTE_PATH.SKILLS)
+
+            if (viewport.width < BREAKPOINT_SM_PX) {
+                await expect(skillsCell).toBeHidden()
+                await expect(skillsCell).toHaveCSS('display', 'none')
+                return
+            }
+
+            const componentsCell = page.locator(SLOT.SITE_NAV).getByRole('link', { name: NAV_CELL_LABEL.COMPONENTS, exact: true })
+            const componentsCellDisplay = await componentsCell.evaluate((element) => getComputedStyle(element).display)
+
+            await expect(skillsCell).toBeVisible()
+            await expect(skillsCell).toHaveCSS('display', componentsCellDisplay)
+            expect(await readTextLineCount(skillsCell)).toBe(SINGLE_LINE)
         })
 
         test(`${ROUTE_PATH.TECH_BLOG} 문서를 끝까지 스크롤해도 헤더가 뷰포트 최상단에 남는다`, async ({ page }) => {

@@ -40,6 +40,7 @@ const COVERAGE_GLOBAL_BADGE = '전역'
 const LAYOUT_UNIT_SCALE = 64
 
 const HOME_ENTRY_LINKS = [
+    { name: 'Skills 설치', href: ROUTE_PATH.SKILLS },
     { name: '페이지 예시', href: ROUTE_PATH.EXAMPLES },
     { name: '컴포넌트 둘러보기', href: COMPONENTS_PATH },
     { name: '전체 컴포넌트', href: COMPONENTS_PATH },
@@ -216,7 +217,7 @@ for (const viewport of BREAKPOINT_SWEEP_VIEWPORTS) {
 test.describe(`메인과 페이지 예시 목록 진입 링크 ${VIEWPORT.DESKTOP.id}`, () => {
     applyViewport(VIEWPORT.DESKTOP)
 
-    test(`${ROUTE_PATH.HOME} 진입 버튼과 섹션 링크가 컴포넌트 개요와 페이지 예시 목록을 가리킨다`, async ({ page }) => {
+    test(`${ROUTE_PATH.HOME} 진입 버튼과 섹션 링크가 skills 설치 안내, 컴포넌트 개요, 페이지 예시 목록을 가리킨다`, async ({ page }) => {
         await gotoStable(page, ROUTE_PATH.HOME)
         const main = page.locator('main')
 

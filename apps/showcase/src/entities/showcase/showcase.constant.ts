@@ -3,6 +3,7 @@ import type { ShowcaseMeta, SiteNavItem } from '@entities/showcase/showcase.type
 export const SITE_NAV_ITEMS: readonly SiteNavItem[] = [
     { id: 'components', label: '컴포넌트', href: '/components', kind: 'link' },
     { id: 'examples', label: '페이지 예시', href: '/examples', kind: 'examples-menu' },
+    { id: 'skills', label: 'Skills 설치', href: '/skills', kind: 'link', isHiddenBelowSm: true },
 ] as const
 
 export const SHOWCASE_LIST: readonly ShowcaseMeta[] = [
