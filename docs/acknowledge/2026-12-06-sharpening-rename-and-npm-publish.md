@@ -11,7 +11,7 @@ skills 작성이 끝난 뒤 배포 방식을 정했습니다. 그동안 패키�
 3. 패키지는 npm 공개 레지스트리에 `@sharpening` 스코프로 올립니다: `@sharpening/css`, `@sharpening/shadcn`, `@sharpening/native`, `@sharpening/scrollbar-toc`.
 4. 패키지 4개의 라이선스는 MIT 입니다.
 5. shadcn 레지스트리 JSON 은 npm 패키지에 함께 넣고 npm CDN 주소로 씁니다. 따로 호스팅하지 않습니다.
-6. 쇼케이스 사이트는 지금은 인터넷에 배포하지 않습니다.
+6. 쇼케이스 사이트는 지금은 인터넷에 배포하지 않습니다(2026-12-09 사용자 결정으로 바뀜: 아래 세 번째 후속 절).
 
 ## 조회 결과 (2026-12-06)
 
@@ -50,6 +50,11 @@ skills 작성이 끝난 뒤 배포 방식을 정했습니다. 그동안 패키�
 - 사용자용 skills 이름은 저장소 skills 와 겹치지 않게 `sharpening-setup` · `sharpening-ui` · `sharpening-ui-review`로 둡니다. 원본은 `distribution/skills/`, 설치 스크립트는 `distribution/install.sh`, 묶음 생성은 `bun run skills:bundle`, 운영 문서는 `docs/memory/skills-distribution.md`입니다.
 - 설치 화면 문구와 안내 페이지는 README 와 같이 영어, skill 본문은 함께 묶이는 문서와 같이 한국어입니다.
 - 프리릴리스 태그(이름에 `-`가 든 태그)는 npm 에 `next`로 게시하고 Pages 는 갱신하지 않습니다. Pages 의 기본 묶음이 `latest` 패키지와 같은 버전을 가리키게 하기 위해서입니다(결정 4번의 취지).
+
+## 세 번째 후속 사용자 결정 (2026-12-09)
+
+1. 쇼케이스 사이트를 GitHub Pages(`https://b-hs.github.io/Sharpening/`)에 올립니다.
+2. skills 설치 안내 페이지를 쇼케이스 안의 페이지로 통합합니다. 설치 스크립트와 묶음 파일은 같은 사이트의 최상위 경로에 그대로 둡니다.
 
 ## 미결
 

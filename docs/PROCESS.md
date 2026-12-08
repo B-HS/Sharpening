@@ -1,5 +1,15 @@
 # PROCESS
 
+## 작업: 쇼케이스 GitHub Pages 배포와 skills 설치 안내 통합 (진행 중)
+
+사용자 결정(2026-12-09): `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 세 번째 후속 절. 쇼케이스를 GitHub Pages 에 올리고, skills 설치 안내를 쇼케이스 페이지로 통합한다.
+
+- [ ] 1. 쇼케이스 정적 내보내기 모드 — Pages 하위 경로(`/Sharpening`), 예전 경로 리다이렉트 처리, 일반 `<a>` 로 그리는 내부 링크의 하위 경로 대응, 내보낸 결과의 링크 · 자산 검사
+- [ ] 2. Pages 사이트 조립과 배포 — 쇼케이스 내보내기 + skills 묶음 파일(설치 스크립트, zip, 체크섬, manifest)을 한 사이트로, Release 워크플로 갱신, 지금 사이트를 올리는 수동 배포 경로
+- [ ] 3. skills 설치 안내 페이지를 쇼케이스에 추가(헤더 내비게이션 포함), 묶음 생성기의 별도 안내 페이지 제거, E2E 등록과 기준 이미지
+- [ ] 4. 문서 정리(배포 문서, README, HANDOFF, 색인, CHANGELOG)
+- [ ] 5. 독립 검토와 수정, 전체 검사, 커밋 · 푸시 · CI, Pages 배포와 실제 주소 확인(쇼케이스 화면, 설치 스크립트로 실제 설치)
+
 ## 작업: trusted publishing 전환 준비와 skills 배포(GitHub Pages + 설치 TUI) (완료)
 
 사용자 결정(2026-12-06): `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 두 번째 후속 절. 첫 게시만 토큰, 그 뒤 trusted publishing. skills 는 GitHub Pages 에 `.zip` 과 설치 스크립트를 올리고 터미널에서 대화형 TUI 로 설치한다. 묶음에는 다른 프로젝트용 사용자 skills 3개(설치 · 설정, 화면 만들기, 규칙 점검)와 문서 사본을 넣는다. 갱신은 버전 태그 때 npm 게시와 같은 실행에서 한다.
