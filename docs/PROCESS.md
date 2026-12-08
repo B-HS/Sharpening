@@ -1,14 +1,15 @@
 # PROCESS
 
-## 작업: 쇼케이스 GitHub Pages 배포와 skills 설치 안내 통합 (진행 중)
+## 작업: 쇼케이스 GitHub Pages 배포와 skills 설치 안내 통합 (배포 완료, 사용자 결정 1건 대기)
 
 사용자 결정(2026-12-09): `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 세 번째 후속 절. 쇼케이스를 GitHub Pages 에 올리고, skills 설치 안내를 쇼케이스 페이지로 통합한다.
 
-- [ ] 1. 쇼케이스 정적 내보내기 모드 — Pages 하위 경로(`/Sharpening`), 예전 경로 리다이렉트 처리, 일반 `<a>` 로 그리는 내부 링크의 하위 경로 대응, 내보낸 결과의 링크 · 자산 검사
-- [ ] 2. Pages 사이트 조립과 배포 — 쇼케이스 내보내기 + skills 묶음 파일(설치 스크립트, zip, 체크섬, manifest)을 한 사이트로, Release 워크플로 갱신, 지금 사이트를 올리는 수동 배포 경로
-- [ ] 3. skills 설치 안내 페이지를 쇼케이스에 추가(헤더 내비게이션 포함), 묶음 생성기의 별도 안내 페이지 제거, E2E 등록과 기준 이미지
-- [ ] 4. 문서 정리(배포 문서, README, HANDOFF, 색인, CHANGELOG)
-- [ ] 5. 독립 검토와 수정, 전체 검사, 커밋 · 푸시 · CI, Pages 배포와 실제 주소 확인(쇼케이스 화면, 설치 스크립트로 실제 설치)
+- [x] 1. 쇼케이스 정적 내보내기 모드 — `SHOWCASE_PAGES_BASE_PATH` 가 있을 때만 export · basePath, 그때는 예전 경로 리다이렉트 없음. 일반 `<a>` 로 그리던 내부 링크(데모 3개, tech-blog) 접두어 대응. 커밋 `d8e5166`
+- [x] 2. Pages 사이트 조립과 배포 — `bun run pages:build`(쇼케이스 내보내기 + skills 파일 5개, 내부 링크 9825개 검사), 묶음 생성기의 별도 안내 페이지 제거, `release.yml` 의 `pages-site` · `deploy-pages` 잡과 수동 입력 `deploy_pages`, 태그 게시는 사이트 조립 성공 뒤. 커밋 `d8e5166`
+- [x] 3. skills 설치 안내 페이지 `/skills` — 진입점은 첫 화면 버튼(모든 폭)과 헤더 셀(640px 이상), E2E 등록(2553 -> 2646건), 새 기준 이미지 25장 · 갱신 234장. 커밋 `29a7ca7`
+- [x] 4. 문서 정리 — `docs/memory/pages-site.md`(새), skills-distribution · npm-publishing · README · RULES 9절 · QA · HANDOFF · 색인 · CHANGELOG. 커밋 `4f09b9e`
+- [x] 5. 검토 · 검사 · 배포 — 독립 검토 두 관점의 지적 8건 중 7건 반영, 로컬 검사 10종 통과(darwin 전체 E2E 는 2600 통과 · 46 실패, 실패는 모두 이 Mac 의 트랙패드 겹침 스크롤바 때문에 폭 0 인 전제 조건, 해당 스펙은 바뀌지 않았고 CI Linux 에서 통과), 커밋 3개 worktree 검증 통과, CI(`48172149085`) 통과, 수동 배포(`48172202160`, `deploy_pages=true`)로 첫 배포. 실제 주소에서 라우트 · 404 · skills 파일 · 체크섬 · 실제 설치 · 페이지 이동 확인
+- [ ] 6. 사용자 결정 대기: 640px 미만 헤더의 `Skills 설치` 셀(A: 아이콘 셀로 항상 둠, 380px 기준 이미지 갱신 / B: 숨김 유지와 규칙 예외 기록)
 
 ## 작업: trusted publishing 전환 준비와 skills 배포(GitHub Pages + 설치 TUI) (완료)
 

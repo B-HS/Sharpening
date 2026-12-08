@@ -163,9 +163,8 @@ curl -fsS https://b-hs.github.io/Sharpening/manifest.txt
 
 ## 8. 확인하지 못한 것
 
-- 실제 `https://b-hs.github.io/Sharpening/`의 동작(아직 배포하지 않았습니다). `.html` 확장자 생략, `_next/static`과 `__next.*.txt`, `404` 상태와 화면, skills 파일 5개와 실제 주소에서의 설치.
-- `deploy-pages` 잡을 GitHub 에서 실행한 적이 없습니다. 태그 푸시와 `deploy_pages` `true` 수동 실행 모두입니다. 확인하지 못한 것: `push`에서 `inputs.deploy_pages`가 거짓으로 평가되는지, 건너뛰어진 `publish`의 결과가 `skipped`로 보이는지, `page_url` 출력, 수동 배포를 `main`이 아닌 브랜치에서 했을 때 environment 규칙이 막는 것과 태그 ref(`--ref v<버전>`) 수동 실행의 배포가 허용되는 것(규칙 문서 기준의 추론), 태그 푸시에서 `publish`가 `pages-site`를 기다리는 순서.
-- `gh workflow run release.yml -f deploy_pages=true`로 불리언 입력이 전달되는지.
+- 첫 배포(2026-12-09, 커밋 `4f09b9e`, 수동 실행 `48172202160`, `deploy_pages=true`)에서 확인한 것: `check` · `ci / verify` · `ci / e2e` · `pages-site` · `pack` · `publish-dry-run` · `deploy-pages`가 통과했고 `publish`는 건너뛰어졌습니다(`gh workflow run ... -f deploy_pages=true`로 불리언 입력이 전달됨). 실제 주소에서 `/`, `/components`, `/components/button`, `/examples`, `/examples/paas-console`, `/skills`가 확장자 없이 `200`, 없는 경로는 `404` 상태와 쇼케이스 404 화면, skills 파일 5개가 `200`(`install.sh`는 `application/x-sh`, zip 은 `application/x-zip-compressed`)이고 받은 zip 의 SHA-256 이 `.sha256` · `manifest.txt`와 같았습니다. 실제 `install.sh`로 임시 폴더에 Claude Code · Gemini CLI 경로 skill 6개를 설치했습니다. Playwright 로 첫 화면 -> `Skills 설치` -> `/skills`, `/examples` -> 예시 페이지와 뒤로 가기를 거쳤고 콘솔 오류 · 실패한 요청 `0`, `380px` `/skills` 가로 넘침 `0`이었습니다.
+- 태그 푸시로 시작하는 `deploy-pages`는 아직 실행한 적이 없습니다. 확인하지 못한 것: `push`에서 `inputs.deploy_pages`가 거짓으로 평가되는지, `page_url` 출력, 수동 배포를 `main`이 아닌 브랜치에서 했을 때 environment 규칙이 막는 것과 태그 ref(`--ref v<버전>`) 수동 실행의 배포가 허용되는 것(규칙 문서 기준의 추론), 태그 푸시에서 `publish`가 `pages-site`를 기다리는 순서.
 - 브라우저가 사이트 밖 `https://b-hs.github.io/favicon.ico`를 요청할 수 있습니다. 파비콘이 없고 로컬 헤드리스 Chromium 은 요청하지 않았습니다.
 - CI 에서 `pages-site` 잡의 소요 시간(로컬 `next build` 포함). 크기는 로컬 67MB 로 한도 1GB 아래입니다.
 - 시각 스냅샷은 기준 이미지가 없는 Linux 에서 확인하지 못했고 darwin 에서만 확인했습니다(`/skills` 기준 이미지 25장 포함).
