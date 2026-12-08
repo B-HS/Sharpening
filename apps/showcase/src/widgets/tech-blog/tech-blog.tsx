@@ -15,6 +15,7 @@ import { BlogArchiveExplorer } from '@features/tech-blog/blog-archive-explorer.c
 import { HorizontalSeriesStrip } from '@features/tech-blog/horizontal-series-strip.client'
 import { InteractiveCommunityPanel } from '@features/tech-blog/interactive-community-panel.client'
 import { MarkdownStudioPanel } from '@features/tech-blog/markdown-studio-panel.client'
+import { SITE_BASE_PATH } from '@shared/constants/site-base-path'
 import { Badge } from '@shared/ui/badge'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@shared/ui/breadcrumb'
 import { GoToTopRail } from '@shared/ui/go-to-top'
@@ -25,8 +26,8 @@ import { UserCard } from '@shared/ui/user-card'
 
 const AUTHOR_LINKS = [
     { id: 'github', label: 'GitHub 저장소', href: 'https://github.com', icon: <GitBranch /> },
-    { id: 'portal', label: '개발자 포털', href: '/examples/developer-portal', icon: <Code2 />, isExternal: false },
-    { id: 'web', label: 'Sharpening 홈', href: '/', icon: <Globe />, isExternal: false },
+    { id: 'portal', label: '개발자 포털', href: `${SITE_BASE_PATH}/examples/developer-portal`, icon: <Code2 />, isExternal: false },
+    { id: 'web', label: 'Sharpening 홈', href: `${SITE_BASE_PATH}/`, icon: <Globe />, isExternal: false },
     { id: 'mail', label: '이메일 문의', href: 'mailto:ops@sharpening.local', icon: <Mail />, isExternal: true },
 ] as const
 

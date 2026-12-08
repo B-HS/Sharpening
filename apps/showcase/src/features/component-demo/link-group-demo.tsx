@@ -9,7 +9,7 @@ const PROJECT_LINKS = [
 ] as const
 
 const MIXED_LINKS = [
-    { id: 'catalog', label: '컴포넌트 목록', href: '/components', icon: <LayoutGrid />, isExternal: false },
+    { id: 'catalog', label: '컴포넌트 목록', href: '../components', icon: <LayoutGrid />, isExternal: false },
     { id: 'repository', label: '저장소', href: 'https://git.example.com/platform/console', icon: <GitBranch /> },
     { id: 'changelog', label: '변경 기록', href: 'https://docs.example.com/changelog' },
 ] as const

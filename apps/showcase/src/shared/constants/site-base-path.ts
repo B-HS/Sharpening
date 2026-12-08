@@ -1,0 +1,1 @@
+export const SITE_BASE_PATH = process.env.NEXT_PUBLIC_SHOWCASE_PAGES_BASE_PATH ?? ''

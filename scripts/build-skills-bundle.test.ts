@@ -6,20 +6,16 @@ import path from 'node:path'
 import {
     buildSkillsBundle,
     createZipArchive,
-    escapeHtml,
     extractReferencePaths,
     isSafeRelativePath,
     parseBundleArgs,
     parseSkillsConfig,
-    renderSiteTemplate,
     toChecksumLine,
     toCommitOrUnknown,
     toManifestJson,
     toManifestLines,
     toManifestText,
     toSha256Hex,
-    toSkillsHtml,
-    validateSiteTemplate,
     validateSkillDocument,
 } from './build-skills-bundle'
 import { isRecord } from './lib/is-record'
@@ -29,7 +25,6 @@ const ROOT_DIR = path.resolve(import.meta.dir, '..')
 const DISTRIBUTION_DIR = path.join(ROOT_DIR, 'distribution')
 const SKILLS_CONFIG_PATH = path.join(DISTRIBUTION_DIR, 'skills', 'skills.json')
 const INSTALLER_PATH = path.join(DISTRIBUTION_DIR, 'install.sh')
-const TEMPLATE_PATH = path.join(DISTRIBUTION_DIR, 'site', 'index.html')
 const ROOT_MANIFEST_PATH = path.join(ROOT_DIR, 'package.json')
 const BUNDLE_NAME = 'sharpening-skills'
 const ZIP_FILE_NAME = `${BUNDLE_NAME}.zip`
@@ -37,27 +32,17 @@ const CHECKSUM_FILE_NAME = `${ZIP_FILE_NAME}.sha256`
 const MANIFEST_TEXT_FILE_NAME = 'manifest.txt'
 const MANIFEST_JSON_FILE_NAME = 'manifest.json'
 const INSTALLER_FILE_NAME = 'install.sh'
-const INDEX_FILE_NAME = 'index.html'
 const SKILL_FILE_NAME = 'SKILL.md'
 const REFERENCES_DIR_NAME = 'references'
-const SITE_FILE_NAMES = [
-    INDEX_FILE_NAME,
-    INSTALLER_FILE_NAME,
-    MANIFEST_JSON_FILE_NAME,
-    MANIFEST_TEXT_FILE_NAME,
-    ZIP_FILE_NAME,
-    CHECKSUM_FILE_NAME,
-].sort()
+const SITE_FILE_NAMES = [INSTALLER_FILE_NAME, MANIFEST_JSON_FILE_NAME, MANIFEST_TEXT_FILE_NAME, ZIP_FILE_NAME, CHECKSUM_FILE_NAME].sort()
 const MANIFEST_KEYS = ['format', 'name', 'version', 'commit', 'zip', 'sha256', 'bytes']
 const INNER_MANIFEST_KEYS = ['format', 'name', 'version', 'commit', 'zip']
 const SKILL_LINE_KEY = 'skill'
 const TEST_COMMIT = '0123456789abcdef0123456789abcdef01234567'
 const OTHER_COMMIT = 'fedcba9876543210fedcba9876543210fedcba98'
 const UNKNOWN_COMMIT = 'unknown'
-const INSTALL_COMMAND = 'curl -fsSL https://b-hs.github.io/Sharpening/install.sh | sh'
 const SHA256_PATTERN = /^[0-9a-f]{64}$/
 const CHECKSUM_LINE_PATTERN = /^[0-9a-f]{64} {2}sharpening-skills\.zip\n$/
-const PLACEHOLDER_LEFTOVER_PATTERN = /\{\{[A-Z0-9_]+\}\}/
 const ZIP_LOCAL_HEADER_MAGIC = 'PK\u0003\u0004'
 const LINE_BREAK = '\n'
 const TAB = '\t'
@@ -138,12 +123,9 @@ const createFixture = async ({ references = [FIXTURE_REFERENCE], skillSource = V
     const rootDir = await mkdtemp(path.join(workRoot, 'fixture-'))
     const skillsDir = path.join(rootDir, 'distribution', 'skills')
     await Promise.all(
-        [
-            path.join(skillsDir, FIXTURE_SKILL),
-            path.join(rootDir, 'distribution', 'site'),
-            path.join(rootDir, 'docs'),
-            ...extraDirectories.map((name) => path.join(skillsDir, name)),
-        ].map((directory) => mkdir(directory, { recursive: true })),
+        [path.join(skillsDir, FIXTURE_SKILL), path.join(rootDir, 'docs'), ...extraDirectories.map((name) => path.join(skillsDir, name))].map(
+            (directory) => mkdir(directory, { recursive: true }),
+        ),
     )
     await Promise.all([
         writeFile(path.join(rootDir, 'package.json'), JSON.stringify({ name: 'fixture', version: FIXTURE_VERSION })),
@@ -153,7 +135,6 @@ const createFixture = async ({ references = [FIXTURE_REFERENCE], skillSource = V
         ),
         writeFile(path.join(skillsDir, FIXTURE_SKILL, SKILL_FILE_NAME), skillSource),
         writeFile(path.join(rootDir, 'distribution', INSTALLER_FILE_NAME), '#!/bin/sh\n'),
-        writeFile(path.join(rootDir, 'distribution', 'site', INDEX_FILE_NAME), await readFile(TEMPLATE_PATH)),
         writeFile(path.join(rootDir, FIXTURE_REFERENCE), '# Guide\n'),
     ])
 
@@ -340,39 +321,6 @@ describe('SKILL.md 검증', () => {
     })
 })
 
-describe('안내 페이지', () => {
-    const values = { VERSION: '1.0.0', COMMIT: TEST_COMMIT, SHA256: 'b'.repeat(64), INSTALL_COMMAND: 'cmd', SKILLS: '<li>x</li>' }
-
-    test('HTML 특수 문자를 이스케이프한다', () => {
-        expect(escapeHtml(`<a href="x">Tom & Jerry's</a>`)).toBe('&lt;a href=&quot;x&quot;&gt;Tom &amp; Jerry&#39;s&lt;/a&gt;')
-    })
-
-    test('skill 목록 조각은 값마다 이스케이프한다', () => {
-        expect(toSkillsHtml([{ name: 'a-skill', title: 'A & B', summary: '<b>bold</b>' }])).toBe(
-            '<li class="skill"><div class="skill-head"><h3>A &amp; B</h3><code class="skill-name">a-skill</code></div><p class="skill-summary">&lt;b&gt;bold&lt;/b&gt;</p></li>',
-        )
-    })
-
-    test('저장소 템플릿에는 계약의 자리표시 다섯 개만 있다', async () => {
-        expect(validateSiteTemplate(await readFile(TEMPLATE_PATH, 'utf8'))).toEqual([])
-    })
-
-    test('자리표시를 한 번에 바꾸고 값 안의 자리표시는 다시 바꾸지 않는다', () => {
-        const template = '{{VERSION}} {{COMMIT}} {{SHA256}} {{INSTALL_COMMAND}} {{SKILLS}} {{VERSION}}'
-
-        expect(renderSiteTemplate(template, { ...values, INSTALL_COMMAND: '{{VERSION}}' })).toBe(
-            `1.0.0 ${TEST_COMMIT} ${'b'.repeat(64)} {{VERSION}} <li>x</li> 1.0.0`,
-        )
-    })
-
-    test('빠진 자리표시나 알 수 없는 자리표시가 있으면 실패한다', () => {
-        expect(validateSiteTemplate('{{VERSION}} {{COMMIT}} {{SHA256}} {{INSTALL_COMMAND}} {{SKILLS}} {{UNKNOWN}}')).toEqual([
-            '안내 페이지 템플릿에 알 수 없는 자리표시 {{UNKNOWN}} 가 있습니다.',
-        ])
-        expect(() => renderSiteTemplate('{{VERSION}}', values)).toThrow('{{COMMIT}}')
-    })
-})
-
 describe('zip 쓰기', () => {
     const encoder = new TextEncoder()
     const entries = [
@@ -429,7 +377,7 @@ describe('저장소 원본으로 묶음 만들기', () => {
         await buildSkillsBundle({ outputDir: secondOutputDir(), commit: TEST_COMMIT })
     })
 
-    test('계약의 파일 6개만 만든다', async () => {
+    test('계약의 파일 5개만 만들고 안내 페이지(index.html)는 만들지 않는다', async () => {
         expect((await readdir(firstOutputDir())).sort()).toEqual(SITE_FILE_NAMES)
     })
 
@@ -458,14 +406,13 @@ describe('저장소 원본으로 묶음 만들기', () => {
         )
     })
 
-    test('manifest.json · .sha256 · install.sh · index.html 이 같은 묶음을 가리킨다', async () => {
-        const [manifestJson, checksum, zipBytes, installer, sourceInstaller, page] = await Promise.all([
+    test('manifest.json · .sha256 · install.sh 가 같은 묶음을 가리킨다', async () => {
+        const [manifestJson, checksum, zipBytes, installer, sourceInstaller] = await Promise.all([
             readFile(path.join(firstOutputDir(), MANIFEST_JSON_FILE_NAME), 'utf8'),
             readFile(path.join(firstOutputDir(), CHECKSUM_FILE_NAME), 'utf8'),
             Bun.file(path.join(firstOutputDir(), ZIP_FILE_NAME)).bytes(),
             Bun.file(path.join(firstOutputDir(), INSTALLER_FILE_NAME)).bytes(),
             Bun.file(INSTALLER_PATH).bytes(),
-            readFile(path.join(firstOutputDir(), INDEX_FILE_NAME), 'utf8'),
         ])
         const sha256 = toSha256Hex(zipBytes)
         const manifest = parseJson(manifestJson)
@@ -475,14 +422,6 @@ describe('저장소 원본으로 묶음 만들기', () => {
         expect(manifest.skills).toEqual(skills.map(({ name, title, summary }) => ({ name, title, summary })))
         expect(checksum).toBe(`${sha256}  ${ZIP_FILE_NAME}\n`)
         expect(toSha256Hex(installer)).toBe(toSha256Hex(sourceInstaller))
-        expect(page).not.toMatch(PLACEHOLDER_LEFTOVER_PATTERN)
-        expect(page).toContain(sha256)
-        expect(page).toContain(TEST_COMMIT)
-        expect(page).toContain(escapeHtml(INSTALL_COMMAND))
-        skills.forEach(({ name, title }) => {
-            expect(page).toContain(`<code class="skill-name">${name}</code>`)
-            expect(page).toContain(escapeHtml(title))
-        })
     })
 
     test('같은 입력으로 두 번 만들면 모든 파일이 같은 바이트다', async () => {
@@ -579,14 +518,16 @@ describe('검증 실패', () => {
         expect(await Bun.file(path.join(rootDir, 'package.json')).exists()).toBe(true)
     })
 
-    test('묶음 원본 폴더(distribution) 안은 출력 폴더로 지우지 않고 안내 페이지 템플릿을 남긴다', async () => {
+    test('묶음 원본 폴더(distribution) 안은 출력 폴더로 지우지 않고 원본 install.sh 를 남긴다', async () => {
         const rootDir = await createFixture()
-        const templatePath = path.join(rootDir, 'distribution', 'site', INDEX_FILE_NAME)
-        const template = await readFile(templatePath)
+        const installerPath = path.join(rootDir, 'distribution', INSTALLER_FILE_NAME)
+        const installer = await readFile(installerPath)
 
-        await expect(buildSkillsBundle({ rootDir, outputDir: path.dirname(templatePath) })).rejects.toThrow('묶음 원본 폴더(distribution) 안')
+        await expect(buildSkillsBundle({ rootDir, outputDir: path.join(rootDir, 'distribution', 'site') })).rejects.toThrow(
+            '묶음 원본 폴더(distribution) 안',
+        )
         await expect(buildSkillsBundle({ rootDir, outputDir: path.join(rootDir, 'distribution') })).rejects.toThrow('묶음 원본 폴더(distribution) 안')
-        expect(await readFile(templatePath)).toEqual(template)
+        expect(await readFile(installerPath)).toEqual(installer)
     })
 })
 

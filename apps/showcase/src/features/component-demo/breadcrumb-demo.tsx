@@ -50,7 +50,9 @@ export const BreadcrumbDemo: FC = () => (
             <Breadcrumb>
                 <BreadcrumbList>
                     <BreadcrumbItem>
-                        <BreadcrumbLink href='/examples/workspace-settings'>ACME 워크스페이스</BreadcrumbLink>
+                        <BreadcrumbLink asChild>
+                            <Link href='/examples/workspace-settings'>ACME 워크스페이스</Link>
+                        </BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator>
                         <Slash />
@@ -62,7 +64,9 @@ export const BreadcrumbDemo: FC = () => (
                         <Slash />
                     </BreadcrumbSeparator>
                     <BreadcrumbItem>
-                        <BreadcrumbLink href='/examples/paas-console'>sharpening-console</BreadcrumbLink>
+                        <BreadcrumbLink asChild>
+                            <Link href='/examples/paas-console'>sharpening-console</Link>
+                        </BreadcrumbLink>
                     </BreadcrumbItem>
                     <BreadcrumbSeparator>
                         <Slash />

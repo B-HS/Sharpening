@@ -9,12 +9,10 @@ import { parseSemver, readManifestIdentity } from './release'
 const ROOT_DIR = path.resolve(import.meta.dir, '..')
 const DISTRIBUTION_DIR_NAME = 'distribution'
 const SOURCE_SKILLS_DIR_NAME = 'skills'
-const SITE_TEMPLATE_DIR_NAME = 'site'
 const SKILLS_CONFIG_FILE_NAME = 'skills.json'
 const SKILLS_CONFIG_LABEL = `${DISTRIBUTION_DIR_NAME}/${SOURCE_SKILLS_DIR_NAME}/${SKILLS_CONFIG_FILE_NAME}`
 const ROOT_MANIFEST_FILE_NAME = 'package.json'
 const INSTALLER_FILE_NAME = 'install.sh'
-const SITE_INDEX_FILE_NAME = 'index.html'
 const SKILL_FILE_NAME = 'SKILL.md'
 const REFERENCES_DIR_NAME = 'references'
 const BUNDLE_SKILLS_DIR_NAME = 'skills'
@@ -25,16 +23,7 @@ const ZIP_FILE_NAME = `${BUNDLE_NAME}.zip`
 const CHECKSUM_FILE_NAME = `${ZIP_FILE_NAME}.sha256`
 const MANIFEST_TEXT_FILE_NAME = 'manifest.txt'
 const MANIFEST_JSON_FILE_NAME = 'manifest.json'
-const SITE_FILE_NAMES = [
-    SITE_INDEX_FILE_NAME,
-    INSTALLER_FILE_NAME,
-    MANIFEST_JSON_FILE_NAME,
-    MANIFEST_TEXT_FILE_NAME,
-    ZIP_FILE_NAME,
-    CHECKSUM_FILE_NAME,
-]
-const DEFAULT_BASE_URL = 'https://b-hs.github.io/Sharpening/'
-const INSTALL_COMMAND = `curl -fsSL ${DEFAULT_BASE_URL}${INSTALLER_FILE_NAME} | sh`
+const SITE_FILE_NAMES = [INSTALLER_FILE_NAME, MANIFEST_JSON_FILE_NAME, MANIFEST_TEXT_FILE_NAME, ZIP_FILE_NAME, CHECKSUM_FILE_NAME]
 const UNKNOWN_COMMIT = 'unknown'
 const COMMIT_PATTERN = /^[0-9a-f]{40}$/
 const COMMIT_ENV = 'GITHUB_SHA'
@@ -68,16 +57,6 @@ const TOOL_ONLY_SYNTAX_PATTERNS = [/\$ARGUMENTS/, /\$\{CLAUDE_/, /\$\d/, /!`/]
 const REFERENCE_MENTION_PATTERN = /(?<![\w./-])references\/([\w./-]*[\w/-])/g
 const DIRECTORY_SUFFIX = '/'
 const HIDDEN_ENTRY_PREFIX = '.'
-const SITE_PLACEHOLDERS = ['VERSION', 'COMMIT', 'SHA256', 'INSTALL_COMMAND', 'SKILLS'] as const
-const PLACEHOLDER_PATTERN = /\{\{([A-Z0-9_]+)\}\}/g
-const HTML_SPECIAL_CHARACTER_PATTERN = /[&<>"']/g
-const HTML_ESCAPES = new Map([
-    ['&', '&amp;'],
-    ['<', '&lt;'],
-    ['>', '&gt;'],
-    ['"', '&quot;'],
-    ["'", '&#39;'],
-])
 const UINT16_BYTES = 2
 const UINT32_BYTES = 4
 const ZIP_LOCAL_HEADER_SIGNATURE = 0x04034b50
@@ -101,8 +80,8 @@ const DEFLATE_LEVEL = 9
 
 const USAGE = [
     '사용법: bun run scripts/build-skills-bundle.ts [--out-dir=<폴더>]',
-    '  distribution/skills 의 사용자용 skills 와 references 문서, distribution/install.sh, distribution/site/index.html 로',
-    '  GitHub Pages 에 올릴 묶음(install.sh, sharpening-skills.zip, .sha256, manifest.txt, manifest.json, index.html)을 만든다.',
+    '  distribution/skills 의 사용자용 skills 와 references 문서, distribution/install.sh 로',
+    '  GitHub Pages 에 올릴 묶음(install.sh, sharpening-skills.zip, .sha256, manifest.txt, manifest.json)을 만든다.',
     '  기본 출력 폴더는 dist/skills-site 이고 만들기 전에 이전 출력을 지운다. 검증에 하나라도 어긋나면 아무것도 만들지 않고 실패한다.',
     `  버전은 루트 package.json, 커밋은 환경 변수 ${COMMIT_ENV} 또는 git rev-parse HEAD(알 수 없으면 ${UNKNOWN_COMMIT})다.`,
 ].join(LINE_BREAK)
@@ -141,8 +120,6 @@ export type ZipEntry = {
     path: string
     data: Uint8Array
 }
-
-export type SitePlaceholder = (typeof SITE_PLACEHOLDERS)[number]
 
 export type BuildSkillsBundleOptions = {
     rootDir?: string
@@ -394,51 +371,6 @@ export const validateSkillDocument = (skill: Pick<BundleSkill, 'name' | 'referen
     ]
 }
 
-/**
- * Escapes `&`, `<`, `>`, `"` and `'` for use in HTML text and attribute values.
- */
-export const escapeHtml = (text: string) => text.replace(HTML_SPECIAL_CHARACTER_PATTERN, (character) => HTML_ESCAPES.get(character) ?? character)
-
-/**
- * Returns the `{{SKILLS}}` fragment of the site page: one escaped list item per skill, in manifest order.
- */
-export const toSkillsHtml = (skills: readonly ManifestSkill[]) =>
-    skills
-        .map(
-            ({ name, title, summary }) =>
-                `<li class="skill"><div class="skill-head"><h3>${escapeHtml(title)}</h3><code class="skill-name">${escapeHtml(name)}</code></div><p class="skill-summary">${escapeHtml(summary)}</p></li>`,
-        )
-        .join(LINE_BREAK)
-
-const isSitePlaceholder = (name: string): name is SitePlaceholder => SITE_PLACEHOLDERS.some((placeholder) => placeholder === name)
-
-/**
- * Returns the problems of the site template: a contract placeholder that does not appear, or a `{{...}}` placeholder that is not in the contract.
- */
-export const validateSiteTemplate = (template: string) => {
-    const found = new Set(Array.from(template.matchAll(PLACEHOLDER_PATTERN), (match) => match[1] ?? ''))
-
-    return [
-        ...SITE_PLACEHOLDERS.filter((placeholder) => !found.has(placeholder)).map(
-            (placeholder) => `안내 페이지 템플릿에 {{${placeholder}}} 가 없습니다.`,
-        ),
-        ...[...found].filter((name) => !isSitePlaceholder(name)).map((name) => `안내 페이지 템플릿에 알 수 없는 자리표시 {{${name}}} 가 있습니다.`),
-    ]
-}
-
-/**
- * Replaces the contract placeholders of the site template in one pass. Values are inserted as given, so plain text must go through
- * {@link escapeHtml} first. Throws when {@link validateSiteTemplate} finds a problem.
- */
-export const renderSiteTemplate = (template: string, values: Record<SitePlaceholder, string>) => {
-    const errors = validateSiteTemplate(template)
-    if (errors.length > 0) {
-        throw new Error(errors.join(LINE_BREAK))
-    }
-
-    return template.replace(PLACEHOLDER_PATTERN, (token, name: string) => (isSitePlaceholder(name) ? values[name] : token))
-}
-
 const uint16 = (value: number) => [UINT16_BYTES, value] as const
 const uint32 = (value: number) => [UINT32_BYTES, value] as const
 
@@ -679,10 +611,9 @@ const parseJsonOrUndefined = (text: string) => {
 const readBundleSources = async (rootDir: string) => {
     const distributionDir = path.join(rootDir, DISTRIBUTION_DIR_NAME)
     const skillsDir = path.join(distributionDir, SOURCE_SKILLS_DIR_NAME)
-    const [configText, installer, template, rootManifest, skillsDirEntries] = await Promise.all([
+    const [configText, installer, rootManifest, skillsDirEntries] = await Promise.all([
         readFile(path.join(skillsDir, SKILLS_CONFIG_FILE_NAME), 'utf8'),
         readFile(path.join(distributionDir, INSTALLER_FILE_NAME)),
-        readFile(path.join(distributionDir, SITE_TEMPLATE_DIR_NAME, SITE_INDEX_FILE_NAME), 'utf8'),
         readFile(path.join(rootDir, ROOT_MANIFEST_FILE_NAME), 'utf8'),
         readdir(skillsDir, { withFileTypes: true }),
     ])
@@ -702,7 +633,6 @@ const readBundleSources = async (rootDir: string) => {
             : []),
         ...skillSources.flatMap((source) => source.errors),
         ...(parseSemver(version) ? [] : [`루트 package.json 의 version 이 SemVer 가 아닙니다: ${version}`]),
-        ...validateSiteTemplate(template),
     ]
 
     if (errors.length > 0) {
@@ -712,7 +642,6 @@ const readBundleSources = async (rootDir: string) => {
     return {
         version,
         installer: new Uint8Array(installer),
-        template,
         skills: skillSources.flatMap(({ skill, document, references }) => (document === undefined ? [] : [{ skill, document, references }])),
     }
 }
@@ -720,8 +649,8 @@ const readBundleSources = async (rootDir: string) => {
 const toBundlePath = (...segments: readonly string[]) => [BUNDLE_NAME, ...segments].join('/')
 
 /**
- * Validates the sources and writes the skills site into `outputDir` (default `dist/skills-site`): `install.sh`, `sharpening-skills.zip`,
- * its `.sha256`, `manifest.txt`, `manifest.json` and `index.html`. The previous output is removed first; the build refuses to remove a
+ * Validates the sources and writes the skills site files into `outputDir` (default `dist/skills-site`): `install.sh`, `sharpening-skills.zip`,
+ * its `.sha256`, `manifest.txt` and `manifest.json`. The previous output is removed first; the build refuses to remove a
  * directory that holds anything other than these files, that contains `rootDir`, or that is inside the `distribution` source folder.
  * Throws, listing every problem, when validation fails.
  */
@@ -747,16 +676,6 @@ export const buildSkillsBundle = async ({ rootDir = ROOT_DIR, outputDir, commit 
     ])
     const zip = { sha256: toSha256Hex(zipBytes), bytes: zipBytes.byteLength }
     const siteFiles = [
-        {
-            name: SITE_INDEX_FILE_NAME,
-            data: renderSiteTemplate(sources.template, {
-                VERSION: escapeHtml(identity.version),
-                COMMIT: escapeHtml(identity.commit),
-                SHA256: escapeHtml(zip.sha256),
-                INSTALL_COMMAND: escapeHtml(INSTALL_COMMAND),
-                SKILLS: toSkillsHtml(skills),
-            }),
-        },
         { name: INSTALLER_FILE_NAME, data: sources.installer },
         { name: MANIFEST_JSON_FILE_NAME, data: toManifestJson(identity, skills, zip) },
         { name: MANIFEST_TEXT_FILE_NAME, data: toManifestText(identity, skills, zip) },

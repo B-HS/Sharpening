@@ -43,7 +43,7 @@ export const PaginatorDemo: FC = () => {
                     totalPages={ARTICLE_PAGE_COUNT}
                     windowSize={ARTICLE_WINDOW_SIZE}
                     hasEdgeButtons={false}
-                    getHref={(page) => `/docs/articles?page=${page}`}
+                    getHref={(page) => `?page=${page}`}
                     onPageChange={setArticlePage}
                 />
             </section>
