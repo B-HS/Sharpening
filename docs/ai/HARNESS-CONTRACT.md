@@ -22,6 +22,7 @@ Claude Code, Codex, Gemini, Cursor, OpenCode, Pi 등 어떤 AI 코딩 하네스�
     - 토큰 값을 바꿨다면: 먼저 `bun run tokens:build`를 실행하고 생성 파일 4개를 함께 커밋합니다.
     - 기존 컴포넌트 소스(`packages/shadcn/components/*`), `docs/components/*.md`(`CATALOG.md` 포함), `CHANGELOG.md`, 내용 파일(`apps/showcase/src/entities/component-doc/content/*`), 데모 파일(`apps/showcase/src/features/component-demo/*`)을 바꿨다면: `bun run components:build`(새 컴포넌트 편입 중이면 `--strict`)로 생성물 3개를 갱신해 함께 커밋합니다. 갱신하지 않으면 `bun test`(`scripts/build-component-docs.test.ts`)가 실패하므로 생성물이 최신인지는 이 테스트로 확인합니다. `bun run components:build -- --check`는 문서 원천의 계약 위반만 보고 생성물은 비교하지 않습니다.
     - `packages/*` 소스나 빌드 스크립트를 바꿨다면: `bun run build:packages`, `bun run test:consumer`.
+    - 쇼케이스의 라우트 · 내부 링크 · `next.config.ts`, `scripts/build-pages-site.ts`, `scripts/build-skills-bundle.ts`, `release.yml`의 Pages 잡을 바꿨다면: `bun run pages:build`(정적 내보내기와 링크 검사, 규칙은 `docs/memory/pages-site.md`). 이 명령은 `apps/showcase/.next`를 내보내기 빌드로 덮어쓰므로 그 뒤 `bun run build`를 다시 실행하고 E2E 서버(포트 3288)가 떠 있는 동안에는 실행하지 않습니다. 브랜치 CI 의 게이트는 아니며 `Release` 워크플로의 `pages-site` 잡이 같은 명령을 실행하고, 태그 푸시의 npm 게시(`publish`)는 이 잡이 성공해야 실행됩니다.
     - 화면·레이아웃·상호작용을 바꿨다면: `bun run test:e2e:ci`(`@visual` 제외, Linux 에서도 실행 가능). darwin 에서는 그 대신 `bun run test:e2e`를 실행합니다(시각 스냅샷 포함, `test:e2e:ci`의 테스트를 모두 포함). 기준 이미지는 `apps/showcase/e2e/__screenshots__/darwin/`에만 있어 다른 플랫폼에서는 `@visual`을 통과할 수 없습니다. 의도한 시각 변경의 기준 이미지 갱신 절차는 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`를 따릅니다.
     - `docs/ai/CHECKLIST.md`의 항목을 자가 점검합니다.
 
@@ -139,7 +140,7 @@ Claude Code, Codex, Gemini, Cursor, OpenCode, Pi 등 어떤 AI 코딩 하네스�
 
 ### 3.4 사용자용 skills (다른 프로젝트에 배포)
 
-3.1 의 skills 4개는 이 저장소에서 작업하는 에이전트용입니다. 이와 별개로 다른 프로젝트에서 Sharpening 을 쓰는 사용자용 skills 3개가 `distribution/skills/`에 있고, GitHub Pages 에 `.zip` 묶음과 설치 스크립트로 배포합니다. 배포 방식과 절차의 정본은 `docs/memory/skills-distribution.md`입니다. 결정 기록은 `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`의 두 번째 후속 사용자 결정입니다.
+3.1 의 skills 4개는 이 저장소에서 작업하는 에이전트용입니다. 이와 별개로 다른 프로젝트에서 Sharpening 을 쓰는 사용자용 skills 3개가 `distribution/skills/`에 있고, GitHub Pages 에 `.zip` 묶음과 설치 스크립트로 배포하고 설치 안내는 쇼케이스 `/skills` 페이지가 맡습니다. 묶음의 정본은 `docs/memory/skills-distribution.md`, 사이트 조립과 배포의 정본은 `docs/memory/pages-site.md`입니다. 결정 기록은 `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`의 두 번째 후속 사용자 결정입니다.
 
 | skill                  | 쓰는 때                                                                   |
 | ---------------------- | ------------------------------------------------------------------------- |
@@ -150,4 +151,4 @@ Claude Code, Codex, Gemini, Cursor, OpenCode, Pi 등 어떤 AI 코딩 하네스�
 - 이름은 3.1 의 저장소 skills 4개와 겹치지 않습니다. `.claude/skills`에 두지 않으므로 `scripts/skills.test.ts`와 `EXPECTED_SKILL_NAMES`의 대상이 아니고, 이 저장소의 에이전트가 읽는 skills 목록에도 나오지 않습니다.
 - 사용자용 skill 은 `distribution/skills/<이름>/SKILL.md`와 `distribution/skills/skills.json`이 원본입니다. 묶음 생성기(`bun run skills:bundle`, `scripts/build-skills-bundle.ts`)가 아래를 검사하고 어긋나면 아무것도 만들지 않고 실패합니다: 3.3 의 frontmatter · 본문 길이 · 도구 전용 문법 기준, `skills.json`의 형식과 `references`의 실제 존재, 본문이 가리키는 `references/...` 경로가 그 skill 의 `references` 목록에 있는지, skill 폴더에 `SKILL.md` 외의 파일이 없는지, `skills.json`에 없는 폴더가 없는지.
 - 사용자용 skill 본문은 사용자의 프로젝트에서 읽힙니다. 이 저장소 전용 절차(E2E, 기준 이미지, `components:build`, `tokens:build`, `verify-system`, 생성 파일)와 운영 문서(`docs/PROCESS.md`, `docs/HANDOFF.md`, `docs/bug`, `docs/feedback`, `docs/acknowledge`, `docs/quality-assurance`, `docs/memory`)를 읽으라고 쓰지 않습니다. 문서는 `references/<저장소 경로>`로 가리키고, 그 문서를 `skills.json`의 `references`에 넣습니다.
-- 사용자용 skill 을 고치거나 더하면 `docs/memory/skills-distribution.md` 1절 표와 3절, `README.md`의 skills 절, 이 소절의 표를 함께 고칩니다. 검증은 `bun run skills:bundle`과 `bun test scripts/build-skills-bundle.test.ts`입니다.
+- 사용자용 skill 을 고치거나 더하면 `docs/memory/skills-distribution.md` 1절 표와 3절, `README.md`의 skills 절, 이 소절의 표를 함께 고치고(쇼케이스 `/skills`의 skill 목록은 `skills.json`에서 읽습니다) 설치 스크립트의 옵션 · 위치를 바꿨으면 `/skills` 페이지의 손으로 적은 문구도 고칩니다. 검증은 `bun run skills:bundle`과 `bun test scripts/build-skills-bundle.test.ts`입니다.

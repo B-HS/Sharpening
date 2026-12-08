@@ -110,7 +110,7 @@ Three agent skills help you use Sharpening in your own project with Claude Code,
 | `sharpening-ui`        | Builds screens and widgets, or fixes their look and layout, following the Sharpening rules                      |
 | `sharpening-ui-review` | Reviews your UI code against the rules and reports violations with file, line, and a fix (read-only by default) |
 
-Install them from a terminal. The command opens an interactive installer where you pick the scope (this project or your user account), the tools, and the skills.
+Install them from a terminal. The command opens an interactive installer where you pick the scope (this project or your user account), the tools, and the skills. The same steps, the options, and the install locations are described in Korean on the showcase page <https://b-hs.github.io/Sharpening/skills>.
 
 ```bash
 curl -fsSL https://b-hs.github.io/Sharpening/install.sh | sh
@@ -136,11 +136,11 @@ sh install.sh --help
 - Project scope installs into `.claude/skills` (Claude Code) and `.agents/skills` (Gemini CLI) of the project folder. User scope installs into `~/.claude/skills` and `~/.agents/skills`. OpenCode reads both folders, so it gets its own folder (`.opencode/skills` or `~/.config/opencode/skills`) only when it is the only tool you choose.
 - The installer checks the SHA-256 checksum and the size of the download before it installs anything. The checksum is read from the same site, so it catches damaged downloads but is not a signature.
 - Run the same command again to update. Only folders that the installer created (marked by a `.sharpening-skills` file) are overwritten or removed.
-- The skills are published on GitHub Pages when a version is released. Before the first release the address above may not exist yet.
+- The installer and the skills bundle are served from the same GitHub Pages site as the showcase (see [Showcase](#showcase)). Until the site is deployed for the first time, the addresses above may not exist yet.
 
 ## Showcase
 
-`apps/showcase` is a Next.js App Router app with a home page (`/`), component documentation (`/components`, `/components/<slug>`), and six page examples (`/examples/paas-console`, `/examples/ai-workbench`, `/examples/workspace-settings`, `/examples/media-studio`, `/examples/developer-portal`, `/examples/tech-blog`). Its text is in Korean. It is not deployed anywhere; clone the repository and run it locally.
+`apps/showcase` is a Next.js App Router app with a home page (`/`), component documentation (`/components`, `/components/<slug>`), and six page examples (`/examples/paas-console`, `/examples/ai-workbench`, `/examples/workspace-settings`, `/examples/media-studio`, `/examples/developer-portal`, `/examples/tech-blog`). Its text is in Korean. The showcase is published on GitHub Pages at <https://b-hs.github.io/Sharpening/> as a static export (the old redirects from `/paas-console` and similar paths are not part of it), together with the skills installer files and the install guide page at <https://b-hs.github.io/Sharpening/skills>. Until the first deployment that address may not exist yet. To run it locally, clone the repository.
 
 ```bash
 bun install
@@ -178,20 +178,21 @@ bun test
 bun run build
 ```
 
-| Command                    | What it does                                                                                          |
-| -------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `bun run tokens:build`     | Generates the CSS, Tailwind theme, React Native tokens, and token dictionary from `tokens/*.json`     |
-| `bun run components:build` | Regenerates the showcase component documentation data                                                 |
-| `bun run build:packages`   | Builds the four packages                                                                              |
-| `bun run pack:packages`    | Builds the four packages and packs them as `.tgz` files in `dist/packages/`                           |
-| `bun run test:consumer`    | Installs the `.tgz` files into an empty Next.js app and checks typecheck, build, and browser behavior |
-| `bun run test:e2e`         | Runs the showcase Playwright E2E tests                                                                |
+| Command                    | What it does                                                                                                                 |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `bun run tokens:build`     | Generates the CSS, Tailwind theme, React Native tokens, and token dictionary from `tokens/*.json`                            |
+| `bun run components:build` | Regenerates the showcase component documentation data                                                                        |
+| `bun run build:packages`   | Builds the four packages                                                                                                     |
+| `bun run pack:packages`    | Builds the four packages and packs them as `.tgz` files in `dist/packages/`                                                  |
+| `bun run test:consumer`    | Installs the `.tgz` files into an empty Next.js app and checks typecheck, build, and browser behavior                        |
+| `bun run test:e2e`         | Runs the showcase Playwright E2E tests                                                                                       |
+| `bun run pages:build`      | Builds the GitHub Pages site (showcase static export and the skills bundle files) in `dist/pages-site/` and checks its links |
 
 `docs/ai/HARNESS-CONTRACT.md` section 1 lists which checks to run for each kind of change.
 
 ## Releases
 
-Pushing a version tag makes GitHub Actions publish the four packages to npm under that version once the checks pass. The procedure is in `docs/memory/npm-publishing.md`.
+Pushing a version tag makes GitHub Actions publish the four packages to npm under that version once the checks pass, and then deploy the GitHub Pages site (the showcase and the skills installer files). The procedure is in `docs/memory/npm-publishing.md`; how the Pages site is assembled and deployed (including the manual `deploy_pages` input) is in `docs/memory/pages-site.md`.
 
 ## License
 

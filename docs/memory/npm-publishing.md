@@ -1,6 +1,6 @@
 # npm 게시 절차 (`@sharpening/*`)
 
-`@sharpening/css`, `@sharpening/scrollbar-toc`, `@sharpening/native`, `@sharpening/shadcn` 네 패키지를 npm 공개 레지스트리에 올리는 절차입니다. 게시 방식은 `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`의 후속 사용자 결정 1번과 두 번째 후속 사용자 결정 1번입니다. 버전 태그를 올려 검증이 끝날 때마다 GitHub Actions 가 그 태그 버전으로 게시합니다. 첫 게시만 사용자가 저장소 시크릿으로 제공한 npm 토큰으로 하고, 그 뒤에는 trusted publishing(OIDC)으로 옮기며 옮긴 뒤에는 토큰 시크릿을 지웁니다(12절). 같은 `Release` 실행이 skills 묶음도 GitHub Pages 에 배포합니다(2절, 절차는 `docs/memory/skills-distribution.md`). 명령은 모두 저장소 루트에서 실행합니다.
+`@sharpening/css`, `@sharpening/scrollbar-toc`, `@sharpening/native`, `@sharpening/shadcn` 네 패키지를 npm 공개 레지스트리에 올리는 절차입니다. 게시 방식은 `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`의 후속 사용자 결정 1번과 두 번째 후속 사용자 결정 1번입니다. 버전 태그를 올려 검증이 끝날 때마다 GitHub Actions 가 그 태그 버전으로 게시합니다. 첫 게시만 사용자가 저장소 시크릿으로 제공한 npm 토큰으로 하고, 그 뒤에는 trusted publishing(OIDC)으로 옮기며 옮긴 뒤에는 토큰 시크릿을 지웁니다(12절). 같은 `Release` 실행이 쇼케이스와 skills 묶음을 GitHub Pages 한 사이트로 배포합니다(2절, 절차는 `docs/memory/pages-site.md`, skills 묶음 계약은 `docs/memory/skills-distribution.md`). 명령은 모두 저장소 루트에서 실행합니다.
 
 ## 1. 현재 상태 (2026-12-06)
 
@@ -8,22 +8,22 @@
 - 게시 워크플로는 `.github/workflows/release.yml`(이름 `Release`)이고 게시 스크립트는 `bun run publish:packages`(`scripts/publish-packages.ts`)입니다. 2026-12-06 에 게시 없는 수동 실행(실행 `47618910049`)으로 `check` · `ci / verify` · `ci / e2e` · `pack` · `publish-dry-run`이 모두 통과했고 `publish`는 건너뛰어졌습니다. 태그 푸시로 실제 게시한 적은 아직 없습니다(11절).
 - 네 패키지의 `package.json`에는 `private`이 없고 `license`(`MIT`), `repository`(`directory`에 패키지 경로), `homepage`, `bugs`, `publishConfig.access`(`public`)가 있습니다. `repository.url`은 `git+https://github.com/B-HS/Sharpening.git`입니다.
 - `scripts/release.ts`는 버전과 `CHANGELOG.md`만 바꿉니다. npm 에 게시하지 않고 git 태그도 만들지 않습니다.
-- `release.yml`에 skills 묶음용 잡 둘(`skills-bundle`, `deploy-skills`)이 더해졌습니다. `actionlint` `1.7.12`로만 확인했고 GitHub Actions 에서 실행한 적은 없습니다. 이 저장소의 Pages 는 아직 켜지 않았습니다(`docs/memory/skills-distribution.md` 7절).
+- `release.yml`에 Pages 사이트용 잡 둘(`pages-site`, `deploy-pages`)이 있습니다. `actionlint` `1.7.12`로만 확인했고 GitHub Actions 에서 실행한 적은 없습니다. 이 저장소의 Pages 는 2026-12-06 에 Actions 방식으로 켰습니다(`docs/memory/pages-site.md` 5절).
 - 게시 방식의 전환 계획은 12절입니다. 첫 게시가 끝나기 전까지는 토큰 방식이 유일한 방식입니다.
 
 ## 2. 게시 흐름
 
 `v<버전>` 태그를 푸시하면 `Release` 워크플로가 아래 잡을 차례로 실행합니다. 앞 잡이 실패하거나 건너뛰어지면 그 잡을 `needs`로 가진 뒤 잡은 건너뛰어집니다.
 
-| 잡                | 실행 조건                                   | 하는 일                                                                                                                                                                                                                                                |
-| ----------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `check`           | 태그 푸시, 수동 실행                        | 태그가 `v` + SemVer(프리릴리스 허용, 빌드 메타데이터 불가)인지, 루트 · `packages/*` · `apps/*`의 `package.json` 6개 `version`이 모두 태그 버전과 같은지 봅니다(`bun run publish:packages --check --git-tag=<태그>`). 의존성을 설치하지 않고 실행합니다 |
-| `ci`              | `check` 통과                                | `.github/workflows/ci.yml`을 `workflow_call`로 같은 커밋에서 실행합니다(`ci / verify`, `ci / e2e`). 브랜치 푸시의 CI 와 같은 잡입니다                                                                                                                  |
-| `pack`            | `ci` 통과                                   | 의존성을 설치하고(`bun install --frozen-lockfile`) 패키지를 묶어(`bun run pack:packages`) `dist/packages/*.tgz` 4개를 아티팩트 `npm-packages`로 올립니다                                                                                               |
-| `publish`         | 태그 푸시, `pack` 통과                      | 아티팩트의 tarball 을 받아 의존성 설치 없이 의존 순서대로 게시합니다. 이미 게시된 버전은 건너뜁니다(6절)                                                                                                                                               |
-| `publish-dry-run` | 수동 실행, `pack` 통과                      | `publish`와 같은 단계를 토큰 없이 `npm publish --dry-run`으로 실행합니다. 레지스트리에 올리지 않습니다(8절)                                                                                                                                            |
-| `skills-bundle`   | `check`, `ci` 통과                          | `bun run skills:bundle`로 `dist/skills-site`를 만듭니다. 태그 푸시는 Pages 아티팩트로 올리고, 수동 실행은 일반 아티팩트 `skills-site`로만 남깁니다(배포하지 않음). `pack` · `publish`와 따로 돕니다                                                    |
-| `deploy-skills`   | 태그 푸시, `skills-bundle` · `publish` 통과 | `github-pages` environment 로 `actions/deploy-pages@v5`가 묶음을 Pages 에 배포합니다. npm 게시가 성공한 뒤에만 돕니다                                                                                                                                  |
+| 잡                | 실행 조건                                         | 하는 일                                                                                                                                                                                                                                                                                                                           |
+| ----------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `check`           | 태그 푸시, 수동 실행                              | 태그가 `v` + SemVer(프리릴리스 허용, 빌드 메타데이터 불가)인지, 루트 · `packages/*` · `apps/*`의 `package.json` 6개 `version`이 모두 태그 버전과 같은지 봅니다(`bun run publish:packages --check --git-tag=<태그>`). 의존성을 설치하지 않고 실행합니다                                                                            |
+| `ci`              | `check` 통과                                      | `.github/workflows/ci.yml`을 `workflow_call`로 같은 커밋에서 실행합니다(`ci / verify`, `ci / e2e`). 브랜치 푸시의 CI 와 같은 잡입니다                                                                                                                                                                                             |
+| `pack`            | `ci` 통과                                         | 의존성을 설치하고(`bun install --frozen-lockfile`) 패키지를 묶어(`bun run pack:packages`) `dist/packages/*.tgz` 4개를 아티팩트 `npm-packages`로 올립니다                                                                                                                                                                          |
+| `publish`         | 태그 푸시, `pack` · `pages-site` 통과             | 아티팩트의 tarball 을 받아 의존성 설치 없이 의존 순서대로 게시합니다. 이미 게시된 버전은 건너뜁니다(6절)                                                                                                                                                                                                                          |
+| `publish-dry-run` | 수동 실행, `pack` 통과                            | `publish`와 같은 단계를 토큰 없이 `npm publish --dry-run`으로 실행합니다. 레지스트리에 올리지 않습니다(8절)                                                                                                                                                                                                                       |
+| `pages-site`      | `check`, `ci` 통과                                | `bun run pages:build`로 쇼케이스 정적 내보내기와 skills 묶음 파일을 합친 `dist/pages-site`를 만듭니다. 태그 푸시와 `deploy_pages`를 켠 수동 실행은 Pages 아티팩트로 올리고, 그 밖의 수동 실행은 일반 아티팩트 `pages-site`로만 남깁니다(배포하지 않음). `pack`과 나란히 돌고, 태그 푸시의 `publish`는 이 잡이 성공해야 실행됩니다 |
+| `deploy-pages`    | 정식 태그 푸시, 또는 수동 실행(`deploy_pages` 켬) | `github-pages` environment 로 `actions/deploy-pages@v5`가 사이트를 배포합니다. 태그 푸시는 `pages-site` · `publish`가 성공한 뒤에만 돌고(프리릴리스 태그는 건너뜀), 수동 실행은 `publish`가 건너뛰어진 채 지금 커밋의 사이트를 npm 게시 없이 배포합니다                                                                           |
 
 - `ci.yml`의 `push` 트리거는 브랜치(`branches: ['**']`)만 받습니다. 공식 문서상 `branches`만 정의하면 태그 푸시에는 실행되지 않으므로, 태그 푸시 한 번에 CI 는 `Release` 안에서 한 번만 돕니다. 브랜치 푸시와 PR 의 CI 는 전과 같습니다.
 - `ci.yml`의 `concurrency` 그룹은 `ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}`이고 `cancel-in-progress: true`입니다. 공식 문서는 호출된 워크플로가 `github.workflow`에 호출한 쪽 워크플로 이름을 쓰고 `github` 컨텍스트가 늘 호출한 쪽과 연결된다고 적습니다. 따라서 `Release` 안에서는 태그 푸시 실행이 `ci-Release-push-<ref>`, 수동 실행이 `ci-Release-workflow_dispatch-<ref>`가 되어, 같은 태그에서 수동 실행을 해도 진행 중인 게시 실행의 CI 를 취소하지 않고 브랜치 CI(`ci-CI-push-<ref>`)와도 겹치지 않습니다. 브랜치 푸시와 풀 리퀘스트는 이벤트 이름이 늘 같으므로 묶이는 방식이 전과 같습니다. 실제 값은 첫 실행에서 확인합니다.
@@ -31,9 +31,10 @@
 - `publish` 잡은 저장소 전체에 하나인 `concurrency` 그룹 `release-publish`에 `cancel-in-progress: false`를 둡니다. 서로 다른 버전 태그의 게시도 한 번에 하나만 돌고 진행 중인 게시는 취소되지 않습니다. 두 버전의 게시가 섞이면 한 버전이 일부 패키지만 게시된 채 남을 수 있기 때문입니다(npm 은 정식 버전에서 더 높은 버전이 이미 있으면 `latest`를 붙이지 않고 거부합니다, 6절). 공식 문서상 한 그룹에는 실행 중인 잡 하나와 대기 중인 잡 하나만 있을 수 있고, 새 잡이 대기열에 들어오면 이미 대기 중이던 잡은 취소됩니다. 그래서 다음 버전 태그는 앞 `Release`가 끝난 뒤 푸시합니다(4-5절).
 - 토큰은 `publish` 잡의 마지막 단계에만 `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}`으로 넘깁니다. `actions/setup-node`가 `registry-url`로 만든 `.npmrc`가 이 환경 변수를 읽습니다. 스크립트는 토큰을 읽거나 출력하지 않습니다. GitHub Actions 는 로그에 찍힌 시크릿 값을 가리지만, 값을 변형하면 가림이 보장되지 않습니다(GitHub 문서).
 - 태그 삭제도 `push` 이벤트(`deleted: true`)가 됩니다. `check` 잡과 `publish` 잡은 이때 실행하지 않습니다.
-- `deploy-skills`는 `skills-bundle`과 `publish`를 `needs`로 가집니다. 그래서 npm 게시가 실패하면 Pages 는 갱신되지 않고(게시한 버전과 설치 스크립트가 어긋나지 않게 하려는 순서), 이미 게시된 버전이라 `publish`가 모두 건너뛰기로 끝나도 성공이면 배포는 이어집니다. `deploy-skills`의 권한은 `pages: write`와 `id-token: write`이고 `concurrency` 그룹은 `release-pages`(`cancel-in-progress: false`)입니다. Pages 아티팩트(이름 `github-pages`)는 한 실행에서 한 번만 올립니다.
-- 처음 한 번은 `deploy-skills`가 실패할 수 있습니다. Pages 가 꺼져 있거나 `github-pages` environment 가 `v*` 태그의 배포를 허용하지 않으면 npm 게시가 끝난 뒤에 이 잡만 멈춥니다. 이때 패키지는 이미 올라간 상태이므로 설정을 고친 뒤 이 잡만 다시 실행합니다(`docs/memory/skills-distribution.md` 7절). 첫 태그를 푸시하기 전에 Pages 설정을 먼저 끝내 두는 편이 안전합니다.
-- Pages 아티팩트의 보관 기간 기본값은 1일입니다(`actions/upload-pages-artifact@v5`의 `action.yml`). 그래서 하루가 지난 뒤에는 `deploy-skills`만 다시 실행하면 아티팩트를 못 찾을 수 있습니다. 이 동작은 입력 기본값에서 도출한 것이고 실행으로 확인하지 못했습니다. 그때는 모든 잡을 다시 실행합니다.
+- `deploy-pages`는 `pages-site`와 `publish`를 `needs`로 가집니다. 그래서 태그 실행에서 npm 게시가 실패하면 Pages 는 갱신되지 않고(게시한 버전과 설치 스크립트가 어긋나지 않게 하려는 순서), 이미 게시된 버전이라 `publish`가 모두 건너뛰기로 끝나도 성공이면 배포는 이어집니다. 수동 실행의 `publish`는 건너뛰어지므로 `if`가 `!cancelled()`로 시작해 `deploy_pages`를 켠 실행만 배포합니다(식과 설명은 `docs/memory/pages-site.md` 4절). `deploy-pages`의 권한은 `pages: write`와 `id-token: write`이고 `concurrency` 그룹은 `release-pages`(`cancel-in-progress: false`)입니다. Pages 아티팩트(이름 `github-pages`)는 한 실행에서 한 번만 올립니다.
+- `publish`는 `pages-site`를 `needs`로 가집니다. 정적 내보내기나 링크 검사가 실패하는 커밋은 npm 에도 게시하지 않아, 게시한 버전과 Pages 의 skills 묶음 · 쇼케이스가 어긋난 채 남지 않습니다. 브랜치 CI 는 `pages:build`를 실행하지 않으므로 쇼케이스 라우트 · 링크 · `next.config.ts`를 바꾼 커밋은 태그 전에 로컬에서 `bun run pages:build`를 실행합니다(`docs/memory/pages-site.md` 4절).
+- 처음 한 번은 `deploy-pages`가 실패할 수 있습니다. Pages 가 꺼져 있거나 `github-pages` environment 가 `v*` 태그의 배포를 허용하지 않으면 npm 게시가 끝난 뒤에 이 잡만 멈춥니다. 이때 패키지는 이미 올라간 상태이므로 설정을 고친 뒤 이 잡만 다시 실행합니다(`docs/memory/pages-site.md` 5절). 첫 태그를 푸시하기 전에 Pages 설정을 먼저 끝내 두는 편이 안전합니다.
+- Pages 아티팩트의 보관 기간 기본값은 1일입니다(`actions/upload-pages-artifact@v5`의 `action.yml`). 그래서 하루가 지난 뒤에는 `deploy-pages`만 다시 실행하면 아티팩트를 못 찾을 수 있습니다. 이 동작은 입력 기본값에서 도출한 것이고 실행으로 확인하지 못했습니다. 그때는 모든 잡을 다시 실행하거나, npm 게시 없이 태그 시점의 사이트만 다시 배포하는 수동 실행 `gh workflow run release.yml --ref v<버전> -f deploy_pages=true`를 씁니다(`docs/memory/pages-site.md` 4절, 실행으로 확인하지 못함).
 
 ## 3. 사용자가 한 번만 하는 일
 
@@ -100,7 +101,7 @@ git push origin v<버전>
 ### 4-6. Release 실행 확인
 
 - GitHub 의 `Actions` 탭에서 `Release` 실행을 엽니다. 자기 터미널에서는 `gh run list --workflow release.yml`로 실행 번호를 찾고 `gh run watch <run-id>`로 지켜봅니다.
-- 잡 순서는 `check` -> `ci / verify` · `ci / e2e` -> `pack` -> `publish`이고, `skills-bundle`은 `ci` 뒤에 `pack`과 따로 돌며, `deploy-skills`는 `skills-bundle`과 `publish`가 끝난 뒤에 돕니다. 실행 요약(Summary) 화면에 패키지별 결과 표(게시함 · 이미 게시된 버전이라 건너뜀 · 실패)가 붙습니다.
+- 잡 순서는 `check` -> `ci / verify` · `ci / e2e` -> `pack` -> `publish`이고, `pages-site`는 `ci` 뒤에 `pack`과 따로 돌며, `deploy-pages`는 `pages-site`와 `publish`가 끝난 뒤에 돕니다. 실행 요약(Summary) 화면에 패키지별 결과 표(게시함 · 이미 게시된 버전이라 건너뜀 · 실패)가 붙습니다.
 
 ### 4-7. 게시 뒤 확인
 
@@ -123,7 +124,7 @@ curl -I https://unpkg.com/@sharpening/shadcn@<버전>/dist/r/button.json
 
 - 새 Next.js 프로젝트에서 CDN 주소로 레지스트리 설치와 `scrollbar-toc` 아이템 설치를 확인합니다. 항목과 재현 조건은 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-6절 3 · 4번에 있습니다(주소 형식은 `docs/adapters/nextjs-shadcn.md` 1-1절 레지스트리 방식).
 - 새 프로젝트에서 npm 설치(`bun add @sharpening/shadcn @sharpening/css @sharpening/scrollbar-toc`)가 되는지 봅니다.
-- skills 묶음이 Pages 에 올랐는지는 `docs/memory/skills-distribution.md` 7절의 확인 항목으로 봅니다(`deploy-skills` 잡 결과, `https://b-hs.github.io/Sharpening/manifest.txt`의 `version=`이 태그 버전인지).
+- 쇼케이스와 skills 묶음이 Pages 에 올랐는지는 `docs/memory/pages-site.md` 6절과 `docs/memory/skills-distribution.md` 7절의 확인 항목으로 봅니다(`deploy-pages` 잡 결과, `https://b-hs.github.io/Sharpening/manifest.txt`의 `version=`이 태그 버전인지).
 
 ## 5. 첫 릴리스 버전 정하기
 
@@ -196,7 +197,7 @@ curl -I https://unpkg.com/@sharpening/shadcn@<버전>/dist/r/button.json
 
 - 확인한 것(2026-12-06, Bun `1.4.5`, npm `11.20.0`, 사용자 npm 설정을 빈 파일로 대신해 실행): `actionlint` `1.7.12`가 두 워크플로에서 오류 없음, `bun run pack:packages`, `bun run publish:packages`와 `--git-tag=v0.1.0`의 dry-run(네 패키지 `npm view`가 `E404`, `npm publish <tarball> --dry-run` 통과, `GITHUB_STEP_SUMMARY` 파일에 요약 기록), `--check`가 `node_modules` 없이 실행되는 것, `node_modules` 없이 `package.json` · `CHANGELOG.md` · `scripts/`와 tarball 만 둔 사본에서 `--git-tag=v0.1.0` dry-run 이 네 패키지 모두 통과하는 것(`publish` 잡의 실행 조건), 태그 버전이 다를 때(`v0.2.0`) 종료 코드 `1`로 멈추는 것, `--publish`가 `--git-tag` 없이 거부되는 것, npm 설정을 읽지 못해 `npm view`가 실패하면 `레지스트리 조회 실패`와 종료 코드 `1`로 끝나는 것, `publishTarballs`의 순서 제어(6절 실패 처리)를 가짜 명령 실행기로 확인하는 단위 테스트 5건.
 - 원격에서 확인한 것(2026-12-06, 게시 없는 수동 실행 `47618910049`, 커밋 `8320c6d`): `workflow_dispatch` 로 `check`(7초) -> `ci / verify` · `ci / e2e`(`workflow_call`, 약 16분) -> `pack`(아티팩트 올리기) -> `publish-dry-run`(아티팩트 받기, 의존성 설치 없이 네 패키지 `npm publish --dry-run` 통과)이 모두 통과했고 `publish` 잡은 건너뛰어졌습니다. 러너는 Ubuntu `26.04.1`, Node `v24.22.3`, npm `11.19.1`입니다(trusted publishing 조건인 npm `11.5.1` 이상 · Node `22.14.0` 이상을 충족). 같은 커밋의 브랜치 푸시 CI(실행 `47618888837`)도 `branches` 트리거로 정상 실행돼 통과했습니다.
-- 확인하지 못한 것: 태그 푸시로 시작하는 `Release` 실행(태그 트리거, 태그 실행에서 호출된 CI 의 `concurrency` 그룹 값, 재실행에서 앞 시도의 아티팩트를 받는지, `setup-node`가 만든 `.npmrc`로 인증, 태그 삭제 이벤트 처리), 실제 게시와 게시 모드의 실패 경로, tarball 대상 provenance 생성, 스코프만 고른 토큰의 새 패키지 첫 게시, 조직 이름 `sharpening`을 쓸 수 있는지, 두 CDN 이 이 패키지 파일을 서빙하는지, npm 에서 받는 설치, trusted publishing 전환(12절), `skills-bundle` · `deploy-skills` 잡의 실제 실행(`actionlint`만 확인).
+- 확인하지 못한 것: 태그 푸시로 시작하는 `Release` 실행(태그 트리거, 태그 실행에서 호출된 CI 의 `concurrency` 그룹 값, 재실행에서 앞 시도의 아티팩트를 받는지, `setup-node`가 만든 `.npmrc`로 인증, 태그 삭제 이벤트 처리), 실제 게시와 게시 모드의 실패 경로, tarball 대상 provenance 생성, 스코프만 고른 토큰의 새 패키지 첫 게시, 조직 이름 `sharpening`을 쓸 수 있는지, 두 CDN 이 이 패키지 파일을 서빙하는지, npm 에서 받는 설치, trusted publishing 전환(12절), `pages-site` · `deploy-pages` 잡의 실제 실행(`actionlint`만 확인).
 
 ## 12. trusted publishing 전환
 
@@ -216,14 +217,14 @@ curl -I https://unpkg.com/@sharpening/shadcn@<버전>/dist/r/button.json
 - `publish` 잡의 권한은 `contents: read`와 `id-token: write`입니다(`release.yml`). 러너는 `ubuntu-latest`, Node `24`(`NODE_VERSION`)입니다.
 - 2026-12-06 수동 실행(실행 `47618910049`)의 `publish-dry-run` 잡 로그에 Node `v24.22.3`, npm `11.19.1`이 찍혔습니다. 두 값 모두 조건(npm `11.5.1` 이상, Node `22.14.0` 이상)을 넘습니다. `publish` 잡은 같은 `actions/setup-node@v7` 설정(Node `24`)을 쓰지만 실제로 실행한 적이 없어 그 잡의 값은 확인하지 못했습니다. 이 잡 안에 `npm --version` 출력 단계가 있으므로 첫 태그 실행에서 볼 수 있습니다.
 - 게시 명령은 `bun run publish:packages --publish --provenance`이고 스크립트는 `npm publish ./dist/packages/<파일> --access public`을 부릅니다(6절). 스크립트는 토큰과 npm 설정을 읽지 않고 npm 의 인증에 맡기므로(6절 인증) 전환 때 스크립트를 고칠 필요는 없습니다.
-- trusted publisher 설정의 `environment`는 비웁니다. `publish` 잡은 GitHub environment 를 쓰지 않습니다. 같은 파일의 `deploy-skills`는 `github-pages` environment 를 쓰지만 npm 게시와 무관한 별도 잡입니다.
+- trusted publisher 설정의 `environment`는 비웁니다. `publish` 잡은 GitHub environment 를 쓰지 않습니다. 같은 파일의 `deploy-pages`는 `github-pages` environment 를 쓰지만 npm 게시와 무관한 별도 잡입니다.
 - 확인하지 못한 것: trusted publishing 이 `npm publish <tarball>`(디렉터리가 아닌 tarball 게시)에서도 OIDC 로 인증되는지 문서에 적혀 있지 않고 실행해 보지 못했습니다. 첫 전환 태그 실행이 이를 처음 확인합니다.
 
 ### 12-3. 토큰이 없을 때 `publish` 단계가 어떻게 되는지
 
 - `publish` 잡의 게시 단계는 `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}`를 넘깁니다. 시크릿을 지우면 이 값은 빈 문자열이 될 것으로 보이지만 이 점은 확인하지 못했습니다. `actions/setup-node`는 `registry-url`이 있으면 `.npmrc`를 만들고 그 파일이 `NODE_AUTH_TOKEN`을 읽습니다. setup-node 문서는 `registry-url`이 있고 `NODE_AUTH_TOKEN`이 없으면 더미 값 폴백이 빠지고 OIDC 는 영향이 없다고 적습니다.
 - 값이 비어 있는 `NODE_AUTH_TOKEN`이 npm 의 OIDC 시도를 막는지는 확인하지 못했습니다. 로컬 npm `11.20.0`에서 `npm config get`으로 토큰 항목을 읽어 보려 했으나 npm 이 이 항목을 보호 항목이라며 읽기를 거부해 값을 볼 수 없었습니다.
-- OIDC 도 토큰도 없으면 npm 이 `This command requires you to be logged in`(`ENEEDAUTH`)으로 멈춥니다(npm `11.20.0` 소스, 9절 표). 게시 스크립트는 첫 실패에서 멈추므로 `css`에서 실패하면 아무 패키지도 올라가지 않고, 뒤 패키지는 `실행하지 않음(앞 패키지 실패)`으로 적히며 종료 코드는 `1`입니다(6절). 그러면 `deploy-skills`도 `needs` 때문에 건너뛰어집니다. 설정을 고친 뒤 같은 태그에서 재실행하면 됩니다(9절).
+- OIDC 도 토큰도 없으면 npm 이 `This command requires you to be logged in`(`ENEEDAUTH`)으로 멈춥니다(npm `11.20.0` 소스, 9절 표). 게시 스크립트는 첫 실패에서 멈추므로 `css`에서 실패하면 아무 패키지도 올라가지 않고, 뒤 패키지는 `실행하지 않음(앞 패키지 실패)`으로 적히며 종료 코드는 `1`입니다(6절). 그러면 `deploy-pages`도 `needs` 때문에 건너뛰어집니다. 설정을 고친 뒤 같은 태그에서 재실행하면 됩니다(9절).
 - 그래서 전환이 끝나면 `release.yml`의 게시 단계에서 `env: NODE_AUTH_TOKEN: ...` 줄과 그 위 주석을 지우는 커밋을 따로 만드는 것을 추천합니다(`registry-url`은 남깁니다). 첫 게시가 끝나기 전에는 지우지 않습니다. 이 변경은 워크플로 수정이므로 `docs/ai/HARNESS-CONTRACT.md`의 검증 게이트와 `actionlint`를 거칩니다.
 
 ### 12-4. 절차

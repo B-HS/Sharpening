@@ -7,7 +7,8 @@
 
 - 처음 진입하는 모든 AI 하네스 · 새 세션: `AGENTS.md` -> `docs/PROCESS.md` -> `docs/HANDOFF.md` -> 이 문서(필요한 범위만) -> `docs/ai/HARNESS-CONTRACT.md` -> `docs/ai/RULES.md` -> `docs/ai/DECISION-MATRIX.md`(정본은 `docs/ai/HARNESS-CONTRACT.md` 1절)
 - 화면을 만들거나 점검하거나 시스템을 바꾸거나 검증할 때(skills, 실제 파일은 `.claude/skills/<이름>/SKILL.md`이고 `.agents/skills`는 그곳으로 가는 링크): 화면 · 위젯 만들기와 화면의 모양 · 배치 고치기 `sharpening-design`, 규칙 대조 점검과 어긋나 보인다는 제보의 원인 확인 `sharpening-review`, 패키지 컴포넌트 추가 · 수정과 토큰 변경 `sharpening-extend`, 완료 전 검증과 검사 실패 진단 `sharpening-verify`. skills 는 절차와 읽을 문서의 위치만 담고 규칙 본문은 `docs/`가 정본입니다 -> 쓰는 때의 요약과 도구별 연결은 `docs/ai/HARNESS-CONTRACT.md` 3절 -> 결정은 `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`
-- 다른 프로젝트에 배포하는 사용자용 skills(`distribution/skills/` 3개 · `skills.json`, 저장소 skills 4개와 별개) 고치기 · 묶음 만들기(`bun run skills:bundle`, `scripts/build-skills-bundle.ts`) · 설치 스크립트(`distribution/install.sh`) · GitHub Pages 배포(`.github/workflows/release.yml`의 `skills-bundle` · `deploy-skills`): `docs/memory/skills-distribution.md` -> `docs/ai/HARNESS-CONTRACT.md` 3.4절 -> `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`(두 번째 후속 사용자 결정)
+- 다른 프로젝트에 배포하는 사용자용 skills(`distribution/skills/` 3개 · `skills.json`, 저장소 skills 4개와 별개) 고치기 · 묶음 만들기(`bun run skills:bundle`, `scripts/build-skills-bundle.ts`) · 설치 스크립트(`distribution/install.sh`) · 쇼케이스 `/skills` 설치 안내 페이지(`apps/showcase/src/widgets/skills-guide`): `docs/memory/skills-distribution.md` -> `docs/ai/HARNESS-CONTRACT.md` 3.4절 -> `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`(두 번째 후속 사용자 결정)
+- 쇼케이스를 GitHub Pages 에 올리기(정적 내보내기와 skills 묶음 파일을 한 사이트로 조립하는 `bun run pages:build`, `/Sharpening` 경로 접두어와 내부 링크 규칙, `.github/workflows/release.yml`의 `pages-site` · `deploy-pages`, 수동 `deploy_pages` 입력, Pages 설정, 배포 뒤 확인): `docs/memory/pages-site.md` -> `scripts/build-pages-site.ts` -> `docs/memory/skills-distribution.md` -> `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`(세 번째 후속 사용자 결정)
 - 다음 단계 계획 · 후속 과제 확인: `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md`(미결 사항 11절) -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md`(미결 사항 6절) -> `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`(미결 절: 배포 이름 · 라이선스 · 레지스트리 소비자 처리는 결정됨, 실제 첫 게시는 사용자 작업으로 남음)
 - 토큰 값 추가 · 변경: `docs/foundations/design-tokens.md` -> `tokens/*.json` -> `bun run tokens:build`(`scripts/build-tokens.ts`, 생성 파일 `packages/css/tokens.css` · `packages/shadcn/theme.css` · `packages/native/tokens.ts` · `docs/tokens.json`은 손으로 고치지 않음)
 - 설계 근거·출처 확인: `docs/foundations/PROVENANCE.md` -> `docs/tokens.json`
@@ -39,8 +40,9 @@
 - `docs/PROCESS.md`: 진행 중·누적 작업 체크리스트
 - `CHANGELOG.md`: Keep a Changelog 형식 변경 이력(`scripts/release.ts`가 `[Unreleased]`를 릴리스 섹션으로 옮김)
 - `docs/tokens.json`: 기계 판독용 전체 토큰 사전 (OKLCH + HEX + 치수 + 모션 + 불변식)
-- `docs/memory/npm-publishing.md`: npm 게시 절차(태그 기반 자동 게시 흐름과 skills Pages 배포 잡, 사용자가 한 번만 하는 일, 릴리스마다 하는 일, 첫 릴리스 버전, 실패와 재실행, 확인한 것과 확인하지 못한 것, 12절 trusted publishing 전환)
-- `docs/memory/skills-distribution.md`: 사용자용 skills 배포(GitHub Pages 주소와 묶음 계약, skill · 참조 문서 고치는 법, 로컬 묶음 생성과 설치 시험, 설치 스크립트 옵션과 도구별 설치 위치, 표시 파일 · 갱신 · 제거, Pages 설정, 확인한 것과 확인하지 못한 것)
+- `docs/memory/npm-publishing.md`: npm 게시 절차(태그 기반 자동 게시 흐름과 Pages 배포 잡, 사용자가 한 번만 하는 일, 릴리스마다 하는 일, 첫 릴리스 버전, 실패와 재실행, 확인한 것과 확인하지 못한 것, 12절 trusted publishing 전환)
+- `docs/memory/skills-distribution.md`: 사용자용 skills 배포(GitHub Pages 주소와 묶음 계약, skill · 참조 문서 고치는 법, 로컬 묶음 생성과 설치 시험, 설치 스크립트 옵션과 도구별 설치 위치, 표시 파일 · 갱신 · 제거, 배포 때 skills 에만 해당하는 사항, 확인한 것과 확인하지 못한 것)
+- `docs/memory/pages-site.md`: Pages 사이트 운영(쇼케이스 정적 내보내기와 skills 묶음 파일 구성, 주소 · `/Sharpening` 접두어, `bun run pages:build`와 로컬 확인 서버, 접두어 없는 링크를 만들지 않는 규칙과 검사, 정식 태그 · 수동 `deploy_pages` 배포 흐름, Pages 설정, 확인한 것과 확인하지 못한 것)
 - `docs/ai/HARNESS-CONTRACT.md`: 멀티 하네스 일관성 실행 계약 및 드리프트 방지표
 - `docs/ai/RULES.md`: 디자인·모션·스크롤·2단 헤더·CSS 계층·SSR/CSR·코드 절대 불변식
 - `docs/ai/DECISION-MATRIX.md`: 레이아웃·Server/Client 경계·컴포넌트 선택 의사결정 트리
@@ -74,7 +76,7 @@
 - `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`: `scrollbar-toc` 원본 소스를 워크스페이스 패키지 `packages/scrollbar-toc`로 이전하고 코어 · DOM 컨트롤러로 나눈 결정과 원본 결함 수정 기록
 - `docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`: RTL 에서 한쪽 여백 · 상태색 강조선 · 표면 안 배치 · 쇼케이스 구분선을 논리 방향으로 쓰는 정책과 `ScrollbarToc` 가 트랙에 넘칠 때 이웃 항목을 포개는 정책
 - `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`: Sharpening skills 4개(`sharpening-design` · `sharpening-review` · `sharpening-extend` · `sharpening-verify`)와 도구별 연결, 교훈 정제 문서(`docs/ai/PITFALLS.md`), `SpBadge` `0` 표시 예외 · 카드 목록 격자 · `font-mono` 허용 목록 결정 기록과 미결
-- `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`: 이름을 GitHub 저장소 이름(Sharpening)으로 바꾸고 npm 공개 레지스트리에 `@sharpening` 스코프 · MIT 로 올리기로 한 결정, 후속 사용자 결정(태그 기반 게시, 영어 `README`, `author`, 레지스트리 CDN), npm 이름 조회 결과, 두 번째 후속 사용자 결정(첫 게시만 토큰 뒤에 trusted publishing, skills 를 GitHub Pages 의 `.zip` 과 설치 스크립트로 배포, 사용자용 skills 3개), 미결(조직 생성 · 토큰 · 시크릿 · 첫 태그는 사용자 작업)
+- `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`: 이름을 GitHub 저장소 이름(Sharpening)으로 바꾸고 npm 공개 레지스트리에 `@sharpening` 스코프 · MIT 로 올리기로 한 결정, 후속 사용자 결정(태그 기반 게시, 영어 `README`, `author`, 레지스트리 CDN), npm 이름 조회 결과, 두 번째 후속 사용자 결정(첫 게시만 토큰 뒤에 trusted publishing, skills 를 GitHub Pages 의 `.zip` 과 설치 스크립트로 배포, 사용자용 skills 3개), 세 번째 후속 사용자 결정(쇼케이스를 GitHub Pages 에 올리고 skills 설치 안내를 쇼케이스 `/skills` 로 통합), 미결(조직 생성 · 토큰 · 시크릿 · 첫 태그는 사용자 작업)
 - `docs/quality-assurance/phase-8-playwright-visual-geometry.md`: Phase 8 Playwright 스냅샷·기하·인터랙션 E2E 구성, 실행 명령, 기준 이미지 갱신 절차, 테스트 부채
 - `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`: Phase 6 · 8 · 9와 후속 라운드(E2E 범위 확장 · 소비자 검증)의 검증하지 못한 항목의 재현 조건·생략 이유·남은 위험·필요 시점, 해소된 부채
 - `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`: `packages/scrollbar-toc` 이전 · 고도화의 기준선과 검증하지 못한 항목의 재현 조건 · 생략 이유 · 남은 위험 · 필요 시점

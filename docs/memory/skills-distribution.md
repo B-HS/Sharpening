@@ -2,6 +2,8 @@
 
 다른 프로젝트에서 Sharpening 을 쓰는 사용자에게 AI 코딩 도구용 skills 를 나눠 주는 방식입니다. 결정은 `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`의 두 번째 후속 사용자 결정 2 ~ 5번입니다. skills 를 `.zip` 묶음과 설치 스크립트(`.sh`)로 GitHub Pages 에 올리고, 사용자가 터미널에서 설치 스크립트를 실행해 설치합니다. 설치 화면은 대화형 TUI 입니다. 이 저장소 안에서 쓰는 skills 4개(`.claude/skills`)는 별개이며 이 문서의 대상이 아닙니다(`docs/ai/HARNESS-CONTRACT.md` 3절). 명령은 모두 저장소 루트에서 실행합니다.
 
+설치 안내 페이지는 쇼케이스의 `/skills`(`https://b-hs.github.io/Sharpening/skills`)이고, 묶음 파일은 쇼케이스 정적 내보내기와 같은 사이트의 최상위에 올라갑니다(2026-12-09 사용자 결정, 사이트 조립 · 링크 규칙 · 배포 흐름 · Pages 설정은 `docs/memory/pages-site.md`).
+
 ## 1. 무엇을 어디에 배포하는가
 
 - 주소는 `https://b-hs.github.io/Sharpening/`입니다. 호스트(`b-hs.github.io`)는 소문자이고 경로의 `Sharpening`은 `S`가 대문자여야 합니다(같은 소유자의 다른 저장소 `Breaktime`에서 `/breaktime/`이 `404`, 호스트는 대소문자 무관인 것을 확인했습니다).
@@ -19,7 +21,7 @@
 
 ## 2. 묶음 계약
 
-`bun run skills:bundle`이 `dist/skills-site/`에 아래 6개 파일을 만듭니다(`dist`는 git 에 들어가지 않습니다). Pages 에는 이 폴더가 그대로 올라갑니다.
+`bun run skills:bundle`이 `dist/skills-site/`에 아래 5개 파일을 만듭니다(`dist`는 git 에 들어가지 않습니다). Pages 에는 `bun run pages:build`가 이 5개 파일을 쇼케이스 내보내기 결과와 합쳐 올립니다(`docs/memory/pages-site.md`). 생성기는 안내 페이지를 만들지 않습니다.
 
 | 파일                           | 내용                                                                                                                                               |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -28,7 +30,6 @@
 | `sharpening-skills.zip.sha256` | `<64자 소문자 hex>  sharpening-skills.zip` 한 줄(`sha256sum` 형식)                                                                                 |
 | `manifest.txt`                 | 설치 스크립트가 읽는 줄 단위 `key=value`                                                                                                           |
 | `manifest.json`                | `manifest.txt`와 같은 정보(`format`, `name`, `version`, `commit`, `zip`{`file`, `sha256`, `bytes`}, `skills`[{`name`, `title`, `summary`}])        |
-| `index.html`                   | 안내 페이지(영어). 템플릿의 `{{VERSION}}` `{{COMMIT}}` `{{SHA256}}` `{{INSTALL_COMMAND}}` `{{SKILLS}}`를 채운 것                                   |
 
 `manifest.txt`의 줄은 아래 순서이고 값에 줄바꿈이 없습니다.
 
@@ -47,18 +48,19 @@ skill=<name><TAB><title><TAB><summary>
 - zip 안의 `manifest.txt` · `manifest.json`에는 zip 자신의 `sha256` · `bytes`가 없습니다(자기 참조가 불가능하기 때문). 나머지 키는 같습니다.
 - 커밋은 환경 변수 `GITHUB_SHA`, 없으면 `git rev-parse HEAD`에서 읽고 40자 hex 가 아니면 `unknown`입니다.
 - zip 은 `node:zlib`의 `crc32`와 `deflateRawSync`로 직접 씁니다. 항목은 경로 사전순, 디렉터리 항목 없음, 수정 시각 `1980-01-01 00:00`, 유닉스 모드 `0644`, UTF-8 플래그로 고정해서 같은 입력이면 같은 바이트가 나옵니다. Bun `1.4.5`의 `Bun.Archive`는 zip 을 쓰지 못하고(tar 가 나옴), `zip` 명령은 파일 수정 시각 · 시간대 · 파일 모드에 따라 바이트가 달라지기 때문입니다. deflate 출력은 zlib 구현에 의존하므로 같은 바이트라는 보장은 같은 Bun 버전 안에서만 확인했습니다.
-- 체크섬은 같은 출처에서 받으므로 전송 오류와 캐시 불일치를 잡는 용도이고 공급망 보호(서명)가 아닙니다. 안내 페이지에도 그렇게 적혀 있습니다.
+- 체크섬은 같은 출처에서 받으므로 전송 오류와 캐시 불일치를 잡는 용도이고 공급망 보호(서명)가 아닙니다. 쇼케이스 `/skills` 페이지에도 그렇게 적혀 있습니다.
 
 ## 3. 원본 배치와 skill · 문서를 고치는 법
 
-| 경로                                   | 내용                                                                                                |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `distribution/skills/<skill>/SKILL.md` | 사용자용 skill 원본. 한국어 합니다체                                                                |
-| `distribution/skills/skills.json`      | `{"skills":[{"name","title","summary","references":["docs/...md", ...]}]}`. title · summary 는 영어 |
-| `distribution/install.sh`              | 설치 스크립트(POSIX sh, 영어 TUI)                                                                   |
-| `distribution/site/index.html`         | 안내 페이지 템플릿(영어)                                                                            |
-| `scripts/build-skills-bundle.ts`       | 생성기. 단위 테스트는 `scripts/build-skills-bundle.test.ts`                                         |
-| `scripts/skills-installer.test.ts`     | 설치 스크립트 실행 테스트(셸 3종, 로컬 서버, 의사 터미널로 대화형 화면 구동)                        |
+| 경로                                                                              | 내용                                                                                                                                                                                                                                                                                              |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `distribution/skills/<skill>/SKILL.md`                                            | 사용자용 skill 원본. 한국어 합니다체                                                                                                                                                                                                                                                              |
+| `distribution/skills/skills.json`                                                 | `{"skills":[{"name","title","summary","references":["docs/...md", ...]}]}`. title · summary 는 영어                                                                                                                                                                                               |
+| `distribution/install.sh`                                                         | 설치 스크립트(POSIX sh, 영어 TUI)                                                                                                                                                                                                                                                                 |
+| `apps/showcase/src/app/skills/page.tsx` · `widgets/skills-guide/skills-guide.tsx` | 쇼케이스 설치 안내 페이지 `/skills`(한국어)                                                                                                                                                                                                                                                       |
+| `apps/showcase/src/entities/skills-bundle/skills-bundle.constant.ts`              | 페이지가 빌드 때 읽는 루트 `package.json`의 `version`과 `skills.json`의 name · title · summary · references 개수(쇼케이스 `tsconfig` alias `@shared/repo/package.json` · `@shared/repo/distribution/skills/skills.json`), 배포 주소의 파일 4개, Pages 빌드에서만 채워지는 묶음 커밋 · zip SHA-256 |
+| `scripts/build-skills-bundle.ts`                                                  | 생성기. 단위 테스트는 `scripts/build-skills-bundle.test.ts`                                                                                                                                                                                                                                       |
+| `scripts/skills-installer.test.ts`                                                | 설치 스크립트 실행 테스트(셸 3종, 로컬 서버, 의사 터미널로 대화형 화면 구동)                                                                                                                                                                                                                      |
 
 사용자용 skill 은 `scripts/skills.test.ts`가 아니라 생성기가 검사합니다(`skills.test.ts`는 `.claude/skills`만 봅니다). 하나라도 어긋나면 생성기가 모든 문제를 모아 한 번에 실패하고 아무것도 쓰지 않습니다.
 
@@ -66,15 +68,16 @@ skill=<name><TAB><title><TAB><summary>
 - skill 폴더: `skills.json`에 있는 이름마다 폴더가 있고 `SKILL.md` 하나만 들어 있어야 합니다(숨김 파일 제외). 목록에 없는 폴더, `SKILL.md` 밖의 다른 파일은 오류입니다(묶음에서 조용히 빠지는 것을 막기 위해서입니다).
 - frontmatter 는 `scripts/skills.test.ts`와 같은 기준입니다: `name` · `description` 두 필드만, `name`은 폴더 이름과 같음, `description` 1 ~ 1024자에 `: ` · 꺾쇠 · YAML 지시 문자 시작 없음, 본문 500줄 미만, 도구 전용 문법 없음(상세는 `docs/ai/HARNESS-CONTRACT.md` 3.3절).
 - 본문이 가리키는 `references/...` 경로는 그 skill 의 `references` 목록에 모두 있어야 합니다. 자리표시(`<name>`)로 잘린 경로는 디렉터리 접두사로 보고 목록의 어떤 항목이 그 접두사로 시작하면 통과합니다. 목록의 모든 항목이 본문에 쓰이는지는 생성기가 검사하지 않습니다.
-- 안내 페이지 템플릿에는 자리표시 5개가 정확히 있어야 합니다. 버전은 SemVer 여야 합니다.
+- 버전은 SemVer 여야 합니다.
 
 고치는 방법은 아래와 같습니다.
 
 1. skill 본문을 고칠 때는 `distribution/skills/<skill>/SKILL.md`만 고칩니다. 본문에서 문서를 가리킬 때는 저장소 경로를 `references/<저장소 경로>` 형태로 적고(예: `references/docs/ai/RULES.md`), 모든 skill 이 "사본 안의 `docs/...` 경로는 skill 폴더의 `references/` 아래 같은 경로에 있다"는 규칙 한 줄을 1절에 둡니다.
 2. 새 문서를 읽게 하려면 `skills.json`의 그 skill `references`에 저장소 경로를 더합니다. 사본은 저장소 파일을 그대로 복사하므로 원본 문서를 고치면 다음 묶음부터 바뀝니다.
-3. skill 을 더하거나 이름을 바꾸면 폴더, `skills.json` 항목(순서가 설치 화면 순서), 이 문서 1절 표, `docs/ai/HARNESS-CONTRACT.md` 3.4절, `README.md`의 skills 절을 함께 고칩니다. 설치 스크립트 테스트(`scripts/skills-installer.test.ts`)는 자체 시험용 묶음을 만들어 쓰므로 실제 skill 이름과 무관합니다.
+3. skill 을 더하거나 이름을 바꾸면 폴더, `skills.json` 항목(순서가 설치 화면 순서), 이 문서 1절 표(쇼케이스 `/skills`의 skill 목록과 개수는 `skills.json`에서 빌드 때 읽으므로 따로 고치지 않습니다), `docs/ai/HARNESS-CONTRACT.md` 3.4절, `README.md`의 skills 절을 함께 고칩니다. 설치 스크립트 테스트(`scripts/skills-installer.test.ts`)는 자체 시험용 묶음을 만들어 쓰므로 실제 skill 이름과 무관합니다.
 4. 저장소 skills 4개의 이름과 겹치게 만들지 않습니다.
-5. 고친 뒤 `bun run skills:bundle`과 `bun test scripts/build-skills-bundle.test.ts`를 실행합니다(4절).
+5. 설치 스크립트의 옵션 · 설치 위치 · 화면 단계를 바꾸면 쇼케이스 `/skills`(`widgets/skills-guide/skills-guide.tsx`의 옵션 표 · 설치 위치 표 · 설치 화면 단계)와 `README.md`의 skills 절을 함께 고칩니다. 이 부분은 `install.sh`에서 읽어 오지 않고 손으로 적은 문구입니다.
+6. 고친 뒤 `bun run skills:bundle`과 `bun test scripts/build-skills-bundle.test.ts`를 실행합니다(4절). 안내 페이지를 고쳤으면 `bun run pages:build`도 실행합니다.
 
 ## 4. 로컬에서 묶음을 만들고 설치를 시험하는 법
 
@@ -85,7 +88,7 @@ bun run skills:bundle
 bun run skills:bundle --out-dir=<출력 폴더>
 ```
 
-- 기본 출력은 `dist/skills-site/`입니다. `--out-dir`을 주면 그 폴더에 씁니다. 생성기는 쓰기 전에 출력 폴더를 비우는데, 그 폴더가 저장소 루트이거나 그 상위이거나, 묶음 원본 폴더 `distribution/` 안이거나(안내 페이지 템플릿 `distribution/site/index.html`이 사이트 파일 이름과 같아 지워지지 않게), 위 6개 파일 말고 다른 파일이 있으면 거부합니다. 검증이 실패하면 이전 산출물도 남기지 않습니다(오래된 파일이 실수로 올라가지 않게).
+- 기본 출력은 `dist/skills-site/`입니다. `--out-dir`을 주면 그 폴더에 씁니다. 생성기는 쓰기 전에 출력 폴더를 비우는데, 그 폴더가 저장소 루트이거나 그 상위이거나, 묶음 원본 폴더 `distribution/` 안이거나(`distribution/install.sh` 같은 원본이 지워지지 않게), 위 5개 파일 말고 다른 파일이 있으면 거부합니다(예전 생성기가 만든 `index.html`이 남아 있으면 그 파일을 한 번 지웁니다). 검증이 실패하면 이전 산출물도 남기지 않습니다(오래된 파일이 실수로 올라가지 않게).
 - 끝에 버전, 커밋, zip 의 바이트 수와 sha256, skill 별 references 수를 요약해 출력합니다.
 
 설치를 시험합니다. 서버는 `127.0.0.1`의 빈 포트에만 띄우고 끝나면 종료합니다. 기본 주소가 아닌 `http` 주소는 `127.0.0.1`과 `localhost`만 허용됩니다.
@@ -168,7 +171,7 @@ TUI 의 흐름은 머리말(이름, 버전, 커밋 7자, 받는 주소) 다음�
 
 풀기 도구는 있는 것을 `unzip`, `bsdtar`(없으면 bsdtar 인 `tar`), `python3 -I`의 `zipfile` 순서로 후보에 넣고, 내려받은 zip 의 항목 목록(`unzip -Z1`, `-tf`, `namelist()`)을 처음으로 읽어 낸 도구로 항목 검사와 풀기를 합니다. BusyBox 의 `unzip`은 `-Z`를 지원하지 않으므로(소스 `archival/unzip.c`의 옵션 문자열 `-d:lnotpqxjvK`, 모르는 옵션은 `bb_show_usage()`로 사용법 출력) 다음 후보로 넘어갑니다. 목록을 읽는 명령이 성공해도 출력이 비어 있으면 실패로 봅니다. 후보가 모두 실패하면 checksum 은 맞았다는 점과 Info-ZIP `unzip` · `bsdtar` · `python3` 중 하나를 설치하라는 안내를 출력하고 아무것도 설치하지 않습니다. 풀기 도구가 하나도 없으면 내려받기 전에 같은 안내로 끝납니다.
 
-`curl -fsSL ... | sh`의 한계는 안내 페이지에도 적혀 있습니다. `curl`이 실패해도 파이프라인 종료 코드는 `sh`의 `0`이고, 스크립트가 중간에서 잘려 도착하면 앞부분이 이미 실행됩니다. 그래서 스크립트 본문 전체가 함수 안에 있고 마지막 줄 `main "$@"`에서만 실행되며, 안의 모든 명령은 표준 입력을 읽지 않게 `</dev/null` 또는 `</dev/tty`를 붙였습니다. 더 조심하려는 사용자를 위해 안내 페이지에 "내려받은 `install.sh`를 확인한 뒤 `sh`로 실행"하는 두 단계 방법을 함께 적었습니다.
+`curl -fsSL ... | sh`에는 한계가 있습니다. `curl`이 실패해도 파이프라인 종료 코드는 `sh`의 `0`이고, 스크립트가 중간에서 잘려 도착하면 앞부분이 이미 실행됩니다. 그래서 스크립트 본문 전체가 함수 안에 있고 마지막 줄 `main "$@"`에서만 실행되며, 안의 모든 명령은 표준 입력을 읽지 않게 `</dev/null` 또는 `</dev/tty`를 붙였습니다. 쇼케이스 `/skills` 페이지는 이 한계를 설명하지 않고, 더 조심하려는 사용자를 위해 "내려받은 `install.sh`를 확인한 뒤 `sh`로 실행"하는 두 단계 방법만 안내합니다.
 
 구현에서 알아 둘 플랫폼 함정은 아래와 같습니다.
 
@@ -189,40 +192,15 @@ TUI 의 흐름은 머리말(이름, 버전, 커밋 7자, 받는 주소) 다음�
 
 ## 7. 배포 흐름과 Pages 설정
 
-배포 흐름은 아래와 같습니다. 절차 전체는 `docs/memory/npm-publishing.md` 2절의 잡 표와 같은 실행입니다.
+사이트 조립(`bun run pages:build`), 배포 흐름(`pages-site` · `deploy-pages` 잡, 정식 버전 태그와 수동 `deploy_pages` 입력), Pages 설정 명령, 배포 뒤 확인은 `docs/memory/pages-site.md`가 정본입니다. skills 에만 해당하는 사항은 아래와 같습니다.
 
-1. `v<버전>` 태그를 푸시합니다(사용자 작업, `docs/memory/npm-publishing.md` 4-5절).
-2. `Release`의 `check` -> `ci` 뒤에 `skills-bundle`이 `bun run skills:bundle`로 `dist/skills-site`를 만들고 `actions/upload-pages-artifact@v5`로 올립니다. 이 잡은 `pack` · `publish`와 따로 돕니다. 수동 실행(`workflow_dispatch`)에서는 `actions/upload-artifact@v7`로 아티팩트 `skills-site`만 남기고 배포하지 않습니다.
-3. npm `publish`가 성공하면 `deploy-skills`가 `github-pages` environment 로 `actions/deploy-pages@v5`를 실행해 Pages 를 갱신합니다. npm 게시가 실패하면 Pages 는 갱신하지 않습니다.
-4. Pages 는 `cache-control: max-age=600`으로 응답하므로 갱신이 보이기까지 최대 10분이 걸릴 수 있습니다. 이 사이에 `manifest.txt`와 zip 이 서로 다른 버전으로 내려오면 설치 스크립트가 체크섬 오류로 멈춥니다(확인하지 못함, 8절).
-5. 프리릴리스 태그(`v1.0.0-rc.1`처럼 이름에 `-`가 든 태그)에서는 `deploy-skills`를 건너뜁니다(`if`의 `!contains(github.ref_name, '-')`). npm 은 프리릴리스를 `--tag next`로 올려 `latest`를 지키고(`docs/memory/npm-publishing.md` 6절), `sharpening-setup`은 `latest` 패키지를 설치하게 하므로, Pages 의 기본 묶음도 마지막 정식 버전에 맞춰 둡니다. `skills-bundle` 잡은 프리릴리스에서도 묶음을 만들고 Pages 아티팩트를 올리지만 배포하지 않습니다.
+- 정식 버전 태그에서는 npm 게시가 성공한 뒤에만 Pages 를 배포합니다. 게시가 실패하면 Pages 의 묶음은 바뀌지 않아 게시한 버전과 설치 스크립트가 어긋나지 않습니다. 반대로 사이트를 만들지 못하면(`pages-site` 실패) npm 게시도 하지 않습니다. 수동 실행에서 `deploy_pages`를 켜면 npm 게시 없이 지금 커밋의 사이트(묶음 포함)를 배포하므로, 묶음 버전은 지금 커밋의 루트 `package.json` `version`입니다. 아직 게시되지 않은 버전이 묶음에 들어갈 수 있다는 뜻이므로 `sharpening-setup`이 설치하게 하는 `latest` 패키지와 묶음 버전이 다를 수 있습니다.
+- 프리릴리스 태그(`v1.0.0-rc.1`처럼 이름에 `-`가 든 태그)에서는 `deploy-pages`를 건너뜁니다. npm 은 프리릴리스를 `--tag next`로 올려 `latest`를 지키고(`docs/memory/npm-publishing.md` 6절), `sharpening-setup`은 `latest` 패키지를 설치하게 하므로, Pages 의 기본 묶음도 마지막 정식 버전에 맞춰 둡니다. `pages-site` 잡은 프리릴리스에서도 사이트를 만들지만 배포하지 않습니다.
+- Pages 는 `cache-control: max-age=600`으로 응답하므로 갱신이 보이기까지 최대 10분이 걸릴 수 있습니다. 이 사이에 `manifest.txt`와 zip 이 서로 다른 버전으로 내려오면 설치 스크립트가 체크섬 오류로 멈춥니다(확인하지 못함, 8절).
 
-Pages 설정(결정 5번)은 2026-12-06 에 메인 세션이 `gh`로 끝냈습니다. 아래 명령을 그 순서대로 실행했습니다. 첫 줄은 `build_type: workflow`와 주소 `https://b-hs.github.io/Sharpening/`을 돌려주었고, 그 즉시 `github-pages` environment 가 `custom_branch_policies: true`와 정책 `main`(branch) 하나로 생겼습니다. 넷째 줄로 `v*`(tag) 규칙을 더해 지금 정책은 `main`(branch)과 `v*`(tag) 두 개입니다. 저장소를 새로 만들거나 Pages 를 다시 켤 때만 이 명령이 다시 필요합니다. 설정이 없으면 npm 게시가 끝난 뒤 `deploy-skills`만 실패합니다(`docs/memory/npm-publishing.md` 2절).
+배포 뒤에는 `docs/memory/pages-site.md` 6절의 확인에 더해 아래를 봅니다.
 
-```bash
-gh api -X POST repos/B-HS/Sharpening/pages -f build_type=workflow
-gh api repos/B-HS/Sharpening/environments
-gh api repos/B-HS/Sharpening/environments/github-pages/deployment-branch-policies
-gh api -X POST repos/B-HS/Sharpening/environments/github-pages/deployment-branch-policies -f name='v*' -f type=tag
-```
-
-- 첫 줄은 Pages 를 Actions 방식으로 켭니다. `build_type`만 보내는 요청으로 켜졌습니다(2026-12-06). 계정은 이 저장소의 관리자여야 합니다.
-- 둘째 줄로 `github-pages` environment 가 생겼는지 봅니다. 2026-12-06 에는 켜는 즉시 생겼습니다. 없으면 `gh api -X PUT repos/B-HS/Sharpening/environments/github-pages -F 'deployment_branch_policy[protected_branches]=false' -F 'deployment_branch_policy[custom_branch_policies]=true'`로 만듭니다(사전 조건: 태그 규칙은 `custom_branch_policies`가 `true`여야 하고 아니면 `404`).
-- 셋째 줄로 기본 정책(같은 소유자의 `Breaktime`에서는 `main`(branch) 하나였습니다)을 확인하고 `main`이 없으면 같은 형식으로 `-f name=main -f type=branch`를 더합니다.
-- 넷째 줄이 태그 규칙입니다. `v*`는 Ruby `File.fnmatch` 문법이라 `v0.2.0`과 `v1.0.0-rc.1`에 맞습니다. 이 규칙이 없으면 태그 푸시 실행의 `deploy-skills`가 `... is not allowed to deploy to github-pages due to environment protection rules`로 막힙니다.
-- 사이트 크기 한도는 1GB, 배포 제한 시간은 10분입니다. 지금 산출물은 약 330KB 의 zip 이 중심이라 한참 아래입니다. 숨김 파일은 `upload-pages-artifact`가 기본으로 빼지만 산출물에 숨김 파일이 없습니다.
-- `configure-pages`는 쓰지 않습니다. 사이트가 정적 파일이고 `base_url`을 쓰지 않기 때문입니다.
-- Actions 버전은 2026-12-06 `gh api`로 확인한 최신 메이저입니다(`upload-pages-artifact` v5.0.0, `deploy-pages` v5.0.1).
-
-실제 배포 뒤에는 아래를 확인합니다.
-
-```bash
-curl -fsS https://b-hs.github.io/Sharpening/manifest.txt
-curl -fsSI https://b-hs.github.io/Sharpening/install.sh
-curl -fsSI https://b-hs.github.io/Sharpening/sharpening-skills.zip
-```
-
-- `manifest.txt`의 `version=`이 태그 버전이고 `commit=`이 태그 커밋인지, `.zip` · `.sh`의 `content-type`이 무엇인지(`curl | sh`에는 영향이 없을 것으로 보이지만 브라우저 다운로드 링크는 이때 확인), 안내 페이지가 열리는지 봅니다.
+- `manifest.txt`의 `version=`이 배포한 버전이고 `commit=`이 배포한 커밋인지, `.zip` · `.sh`의 `content-type`이 무엇인지(`curl | sh`에는 영향이 없을 것으로 보이지만 브라우저 다운로드 링크는 이때 확인), `/skills` 페이지가 열리고 파일 링크 4개가 열리는지 봅니다.
 - 그다음 임시 `HOME`과 `--dir`로 실제 주소의 `install.sh`를 실행해 봅니다(4절의 명령에서 `--base-url`만 뺍니다).
 
 ## 8. 확인한 것과 확인하지 못한 것
@@ -235,8 +213,8 @@ curl -fsSI https://b-hs.github.io/Sharpening/sharpening-skills.zip
         - 비대화형 15건: 설치, 갱신, 건너뜀과 `--force`, 체크섬 불일치, 잘못된 manifest, 묶음 밖 경로 · 심볼릭 링크가 든 zip 거부, `unzip`이 목록을 읽지 못할 때 다음 풀기 도구로 넘어감, 제거, 터미널 없음, 사용자 범위와 OpenCode 단독, 잘못된 옵션, 공백 든 `--dir`, `--list` · `--version`, 끝 슬래시 없는 `SHARPENING_SKILLS_BASE_URL`과 `--base-url` 우선, `curl | sh`.
         - 대화형(pty) 3건: 엔터와 `y`로 설치, `q` · `Ctrl-C` · `Ctrl-\` 취소(종료 코드 `1` · `130` · `131`), 대화형 제거.
         - 정적 검사 2건.
-    - `scripts/build-skills-bundle.test.ts` 39건: 묶음 두 번 생성의 바이트 동일, 전 구성 파일, 실패 경로(출력 폴더가 `distribution/` 안이면 거부 포함), 실제 묶음을 로컬 서버로 서빙한 설치 통합 1건.
-- `bun run skills:bundle`: 6개 파일 생성, zip 53개 항목(manifest 2, `SKILL.md` 3, references 48: setup 7, ui 21, ui-review 20). 1초 간격으로 두 번 만든 6개 파일이 `cmp`로 동일하고, `unzip -t`, `bsdtar -tf`, Python `zipfile`이 모두 읽습니다.
+    - `scripts/build-skills-bundle.test.ts` 34건(안내 페이지 템플릿 테스트 5건 제거 뒤): 묶음 두 번 생성의 바이트 동일, 전 구성 파일, 실패 경로(출력 폴더가 `distribution/` 안이면 거부 포함), 실제 묶음을 로컬 서버로 서빙한 설치 통합 1건.
+- `bun run skills:bundle`: 5개 파일 생성(안내 페이지 제거 뒤 2026-12-09 에 다시 확인), zip 항목은 2026-12-06 에 53개(manifest 2, `SKILL.md` 3, references 48: setup 7, ui 21, ui-review 20)를 확인했습니다. 1초 간격으로 두 번 만든 파일이 `cmp`로 동일하고, `unzip -t`, `bsdtar -tf`, Python `zipfile`이 모두 읽습니다.
 - 생성기 산출물(`dist/skills-site`)을 로컬 `python3` 서버(`127.0.0.1` 빈 포트)에 올리고 `/bin/sh`와 `/bin/dash`로 임시 `HOME` · `--dir`에서 확인한 것:
     - Claude Code + Gemini CLI 설치(두 경로에 각 54개 파일, `.opencode` 없음), 같은 명령 재실행(`reinstalled` 6개), `--list`, `--version`, `curl | <셸> -s --` 재설치.
     - 표시 파일 없는 폴더 건너뜀과 `--force` 교체, 체크섬 불일치 거부(산출물 zip 끝에 바이트를 붙인 사본, 아무것도 쓰지 않음).
@@ -245,17 +223,17 @@ curl -fsSI https://b-hs.github.io/Sharpening/sharpening-skills.zip
     - 풀기 · checksum 대체 경로: `PATH`를 좁혀 `python3` `zipfile` + `openssl dgst`(LibreSSL `3.3.6`), bsdtar 인 `tar` + `shasum`으로 설치까지 성공했습니다. `-Z`를 거부하는 가짜 `unzip`만 있으면 checksum 은 맞았다는 안내와 함께 종료 코드 `1`로 끝나고 아무것도 쓰지 않습니다.
 - 의사 터미널(pty)에서 설치 스크립트를 파이프로 넘겨 화면 모델로 확인한 것: `/bin/dash`와 `/bin/sh`의 방향키 · `k`/`j` · 스페이스 · `a` · 엔터 · `q` · `Esc` · `Ctrl-C` · `Ctrl-\` · 애플리케이션 모드 방향키 · `F5` 무시, 커서와 자동 줄바꿈 복원, 임시 폴더 정리. 40x12 터미널에서 `Step 3`의 다시 그리기가 줄인 블록으로 화면 안에 머물고 스크롤백에 단계 제목이 쌓이지 않는 것, 키 안내가 두 줄로 나뉘는 것, 0.15초씩 늦춘 서버에서 30칸 · 44칸 터미널의 진행 표시가 스크롤백에 쌓이지 않는 것을 확인했습니다.
 - 원격 문자열 정리: 이름 필드에 `ESC ] 0 ; ... BEL ESC [ 2 J`를 넣은 manifest 와 키 이름에 `ESC`를 넣은 manifest 로 `--version`을 실행해 표준 오류에 `ESC`가 나가지 않고 `?`로 바뀌는 것을 확인했습니다.
-- 안내 페이지 `index.html`을 Chrome 에서 1440px 와 500px 로 봤습니다(가로 넘침 없음, 글자 굵기 최대 600, 그림자 0, 반경 0 · 2px).
+- 설치 안내는 쇼케이스 `/skills`로 옮겼습니다. 2026-12-09 에 확인한 것: 페이지의 내용 · 복사 버튼 · 내비게이션 E2E 6건과 5개 뷰포트 시각 스냅샷, 내보낸 사이트에서의 클라이언트 이동과 복사, `sha256sum -c`와 `shasum -a 256 -c`의 `OK`(`docs/memory/pages-site.md` 7 · 8절). 설치 스크립트는 임시 `HOME` · `TMPDIR`와 로컬 서버(`--base-url`)로 `--yes --scope user --tools claude,opencode --skills sharpening-ui,sharpening-ui-review`, `--list`, `--uninstall --yes --scope user`, `--yes --tools claude,gemini --dir <임시 폴더>`를 실행했습니다. 페이지에 적힌 `--yes` 단독(현재 폴더에 설치)과 대화형 `--uninstall`은 그 형태 그대로는 실행하지 않았습니다.
 - 워크플로 `actionlint` `1.7.12` 통과.
 
 확인하지 못한 것:
 
-- 2026-12-06 게시 없는 수동 실행(실행 `47648629472`)에서 `skills-bundle` 잡은 통과했고 `deploy-skills`는 의도대로 건너뛰었습니다. 확인하지 못한 것은 `deploy-skills` 잡을 실제로 실행한 것, `deploy-pages`의 `page_url` 출력, 태그 실행에서 environment 보호 규칙(`v*` tag)이 실제로 배포를 허용하는지. Pages 설정 명령의 응답과 environment 가 생기는 시점은 2026-12-06 에 확인했습니다(7절).
+- 2026-12-06 게시 없는 수동 실행(실행 `47648629472`)에서 (당시 이름) `skills-bundle` 잡은 통과했고 `deploy-skills`는 의도대로 건너뛰었습니다. 확인하지 못한 것은 배포 잡(지금 이름 `deploy-pages`)을 GitHub 에서 실제로 실행한 것과 그 세부(`pages-site` 잡으로 바뀐 뒤의 실행 포함)입니다(`docs/memory/pages-site.md` 8절). Pages 설정 명령의 응답과 environment 가 생기는 시점은 2026-12-06 에 확인했습니다(`docs/memory/pages-site.md` 5절).
 - 실제 주소 `https://b-hs.github.io/Sharpening/`에서의 설치(아직 게시 전), `.zip` · `.sh`의 `Content-Type`, 10분 캐시 때문에 `manifest.txt`와 zip 이 다른 버전으로 내려올 때 체크섬 오류 안내가 나오는지.
 - Linux 의 실제 터미널과 GNU `stty` · GNU `dd` · BusyBox, Debian `dash` 의 버전 차이(macOS 의 `/bin/dash`로만 실행). 자동 테스트(`scripts/skills-installer.test.ts`, `scripts/build-skills-bundle.test.ts`)는 2026-12-06 CI(실행 `47648593786`, Ubuntu 러너, `/bin/sh`는 `dash`)에서 통과했습니다. 그 러너에서는 `/bin/sh`와 `dash`가 같은 파일이라 셸별 테스트가 한 번만 돌아 전체가 488건입니다(macOS 는 506건). 대화형 화면을 Linux 실제 터미널에서 본 적은 없습니다.
 - `wget` 대체 경로(로컬에 없음), OpenSSL `3.x`의 `openssl dgst` 출력 형식(LibreSSL 로만 실행), 실제 BusyBox `unzip`에서 다음 풀기 도구로 넘어가는 것(BusyBox 소스와 가짜 `unzip`으로만 확인, Docker 금지라 Alpine 에서 실행하지 못함).
 - Gemini CLI 가 설치된 skill 폴더를 실제로 인식하는지(설치돼 있지 않아 문서와 소스 기준), 그리고 세 도구에서 설명으로 올바른 skill 이 골라지는지. Claude Code 와 OpenCode 의 인식은 2026-12-06 에 확인했습니다: 로컬 묶음을 `--yes --tools claude,gemini`로 임시 프로젝트에 설치한 뒤 Claude Code(`claude -p`, Skill 도구만 켬)가 skill 목록에서 `sharpening-setup` · `sharpening-ui` · `sharpening-ui-review`를 돌려주었고, OpenCode 2.4.3(격리한 `HOME`, `OPENCODE_DISABLE_PROJECT_CONFIG` 해제, `GET /api/skill`)이 `.agents/skills`의 세 skill 을 목록에 올렸습니다(숨김 표시 파일 `.sharpening-skills`가 있어도 인식).
-- 실제 GUI 터미널 앱(Terminal.app, iTerm2, VS Code, Windows Terminal)에서 점자 스피너 글꼴, 자동 줄바꿈 끄기(`ESC[?7l`) 지원, 깜빡임, 창 크기를 바꾼 직후의 다시 그리기(`SIGWINCH`는 잡지 않고 다음 키 입력 때 크기를 다시 읽음). 안내 페이지의 380px 와 3840px 화면, Safari · Firefox 의 `user-select: all`.
+- 실제 GUI 터미널 앱(Terminal.app, iTerm2, VS Code, Windows Terminal)에서 점자 스피너 글꼴, 자동 줄바꿈 끄기(`ESC[?7l`) 지원, 깜빡임, 창 크기를 바꾼 직후의 다시 그리기(`SIGWINCH`는 잡지 않고 다음 키 입력 때 크기를 다시 읽음). Safari · Firefox 에서의 `/skills` 페이지 표시.
 - `Ctrl-Z`(`SIGTSTP`)로 멈추면 터미널이 raw 상태로 남습니다(trap 하지 않음, `fg`로 돌아오면 계속 동작). 실행으로 확인하지 않았습니다.
 - zip 이 다른 Bun 버전 사이에서도 같은 바이트인지(같은 `1.4.5` 안에서만 확인).
 - 사용자용 skill 본문의 `grep` 금지 패턴(`sharpening-ui-review`)은 BSD grep 과 ugrep 에서만 실행했고 GNU grep 은 로컬에 없어 실행하지 못했습니다.
