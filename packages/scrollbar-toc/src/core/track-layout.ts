@@ -1,15 +1,15 @@
 /**
- * Distance in px kept between each end of the track and the indicator groups.
+ * Gap in px kept between neighboring items that would otherwise touch, as collapsed bars and as expanded labels.
  */
-export const TRACK_INSET_PX = 8
+export const ITEM_GAP_PX = 4
 
 /**
- * Gap in px between the stacked items of one indicator group.
+ * Height in px of a collapsed bar. Bars closer than this plus `ITEM_GAP_PX` are moved apart, and an expanded label centers on its bar.
  */
-export const GROUP_ITEM_GAP_PX = 4
+export const MARKER_HEIGHT_PX = 2
 
 /**
- * Measurements that place indicator items on the track, which spans the viewport height.
+ * Measurements that place indicator items along the scrollbar track.
  */
 export type TrackLayoutInput = {
     /**
@@ -25,83 +25,51 @@ export type TrackLayoutInput = {
      */
     viewportHeight: number
     /**
-     * Height in px of the fixed chrome over the top of the viewport. The track starts `TRACK_INSET_PX` below it.
+     * Height in px of the fixed chrome over the top of the viewport, which is also the distance left above a heading after navigation.
      */
     scrollOffset: number
     /**
-     * Expanded item height in px. Items closer than this on the track share a group, and groups keep this distance between their expanded extents.
+     * Expanded label height in px. The track holds as many labels as fit before neighbors fold.
      */
     buttonHeight: number
+    /**
+     * Distance in px between the fixed chrome and the track start, and between the track end and the viewport bottom.
+     */
+    trackInset: number
+    /**
+     * Smallest length in px of the scrollbar thumb that travels the track.
+     */
+    minThumbLength: number
 }
 
 /**
- * Indicator group placed on the track: its top in viewport px and its stacked items in document order.
- * Each item lists the indexes of the headings it stands for, in document order. An item of several headings is a folded indicator
- * that stands for its first heading.
+ * Indicator item placed on the track. `headingIndexes` lists the headings it stands for in document order: an item of several headings
+ * is a folded indicator that stands for its first heading. `markerTop` is the top of its collapsed bar and `labelTop` the top of its
+ * expanded label, both in viewport px.
  */
-export type TrackGroup = {
-    top: number
-    items: readonly (readonly number[])[]
+export type TrackItem = {
+    headingIndexes: readonly number[]
+    markerTop: number
+    labelTop: number
 }
 
-type TrackItem = {
+type TrackCandidate = {
     top: number
     headingIndexes: readonly number[]
 }
 
-const TRACK_DISTANCE_TIE_PX = 1e-6
-
-const readFirstHeadingIndex = (item: TrackItem) => item.headingIndexes[0]
-
-const readGroupBottom = (group: TrackGroup, buttonHeight: number) =>
-    group.top + group.items.length * (buttonHeight + GROUP_ITEM_GAP_PX) - GROUP_ITEM_GAP_PX
-
-const groupNearbyItems = (items: readonly TrackItem[], buttonHeight: number) =>
-    items.reduce<TrackGroup[]>((groups, item) => {
-        const matchIndex = groups.findIndex((group) => Math.abs(group.top - item.top) < buttonHeight)
-
-        if (matchIndex === -1) {
-            return [...groups, { top: item.top, items: [item.headingIndexes] }]
-        }
-
-        return groups.map((group, groupIndex) => (groupIndex === matchIndex ? { ...group, items: [...group.items, item.headingIndexes] } : group))
-    }, [])
-
-const pushGroupsDown = (groups: readonly TrackGroup[], buttonHeight: number) =>
-    groups.reduce<TrackGroup[]>((placed, group) => {
-        const previous = placed.at(-1)
-
-        if (previous === undefined) {
-            return [group]
-        }
-
-        const minimumTop = readGroupBottom(previous, buttonHeight) + buttonHeight
-
-        return [...placed, group.top < minimumTop ? { ...group, top: minimumTop } : group]
-    }, [])
-
-const pullGroupsUp = (groups: readonly TrackGroup[], buttonHeight: number, viewportHeight: number, trackBottom: number) =>
-    groups.reduceRight<TrackGroup[]>((placed, group) => {
-        const next = placed[0]
-        const bottom = readGroupBottom(group, buttonHeight)
-
-        if (next === undefined) {
-            return [bottom > viewportHeight ? { ...group, top: group.top - (bottom - trackBottom) } : group]
-        }
-
-        return [bottom + buttonHeight > next.top ? { ...group, top: group.top - (bottom + buttonHeight - next.top) } : group, ...placed]
-    }, [])
-
-const placeItems = (trackOrderItems: readonly TrackItem[], buttonHeight: number, viewportHeight: number, trackBottom: number) => {
-    const documentOrderItems = [...trackOrderItems].sort((left, right) => readFirstHeadingIndex(left) - readFirstHeadingIndex(right))
-    const sortedGroups = groupNearbyItems(documentOrderItems, buttonHeight).sort((left, right) => left.top - right.top)
-
-    return pullGroupsUp(pushGroupsDown(sortedGroups, buttonHeight), buttonHeight, viewportHeight, trackBottom)
+type PooledLevel = {
+    sum: number
+    count: number
 }
 
-const foldClosestNeighbors = (trackOrderItems: readonly TrackItem[]) => {
-    const [firstPair, ...otherPairs] = trackOrderItems.slice(1).map((lower, index) => {
-        const upper = trackOrderItems[index]
+const TRACK_DISTANCE_TIE_PX = 1e-6
+
+const readFirstHeadingIndex = (candidate: TrackCandidate) => candidate.headingIndexes[0]
+
+const foldClosestNeighbors = (trackOrderCandidates: readonly TrackCandidate[]) => {
+    const [firstPair, ...otherPairs] = trackOrderCandidates.slice(1).map((lower, index) => {
+        const upper = trackOrderCandidates[index]
 
         return {
             index,
@@ -113,7 +81,7 @@ const foldClosestNeighbors = (trackOrderItems: readonly TrackItem[]) => {
     })
 
     if (firstPair === undefined) {
-        return trackOrderItems
+        return trackOrderCandidates
     }
 
     const closest = otherPairs.reduce((best, pair) => {
@@ -128,49 +96,109 @@ const foldClosestNeighbors = (trackOrderItems: readonly TrackItem[]) => {
         headingIndexes: [...closest.upper.headingIndexes, ...closest.lower.headingIndexes].sort((left, right) => left - right),
     }
 
-    return [...trackOrderItems.slice(0, closest.index), folded, ...trackOrderItems.slice(closest.index + 2)]
+    return [...trackOrderCandidates.slice(0, closest.index), folded, ...trackOrderCandidates.slice(closest.index + 2)]
+}
+
+const keepMarkersApart = (tops: readonly number[], pitch: number, firstTop: number, lastTop: number) => {
+    const pushedDown = tops.reduce<number[]>((placed, top) => {
+        const previous = placed.at(-1)
+
+        return [...placed, previous === undefined ? top : Math.max(top, previous + pitch)]
+    }, [])
+
+    return pushedDown
+        .reduceRight<number[]>((placed, top) => {
+            const next = placed[0]
+
+            return [Math.min(top, next === undefined ? lastTop : next - pitch), ...placed]
+        }, [])
+        .map((top) => Math.max(firstTop, top))
+}
+
+const poolDescendingLevels = (levels: readonly PooledLevel[]): readonly PooledLevel[] => {
+    const last = levels.at(-1)
+    const previous = levels.at(-2)
+
+    if (last === undefined || previous === undefined || previous.sum / previous.count <= last.sum / last.count) {
+        return levels
+    }
+
+    return poolDescendingLevels([...levels.slice(0, -2), { sum: previous.sum + last.sum, count: previous.count + last.count }])
+}
+
+const spreadLabels = (idealTops: readonly number[], pitch: number, firstTop: number, lastTop: number) => {
+    const lastStackTop = Math.max(firstTop, lastTop - (idealTops.length - 1) * pitch)
+
+    return idealTops
+        .reduce<readonly PooledLevel[]>(
+            (levels, idealTop, index) => poolDescendingLevels([...levels, { sum: idealTop - index * pitch, count: 1 }]),
+            [],
+        )
+        .flatMap((level) => Array.from({ length: level.count }, () => level.sum / level.count))
+        .map((stackTop, index) => Math.min(Math.max(stackTop, firstTop), lastStackTop) + index * pitch)
 }
 
 /**
- * Maps headings onto the track and stacks nearby ones into groups.
- * An item sits at `(documentTop - scrollOffset) / documentHeight * viewportHeight`, never above `scrollOffset + TRACK_INSET_PX`.
- * Groups are pushed down so their expanded extents keep `buttonHeight` apart. When the expanded extent of the last group then crosses the
- * viewport bottom, the groups are pulled back up so it ends `TRACK_INSET_PX` above the viewport bottom, so a long document never pushes groups
- * out of the viewport. Layouts whose expanded groups already end inside the viewport are returned unchanged.
- * When the expanded groups cannot fit between both track ends, the two items closest to each other on the track fold into one item, the pair
- * holding the earlier heading first on equal distances, until the groups fit. A folded item sits where its first heading in document order sits.
- * Only when a single item cannot fit either does the top end win.
- * Returns no groups when the document does not scroll.
+ * Places headings along the track of a scrollbar and returns one item per indicator, ordered from the track start.
+ * The track runs from `scrollOffset + trackInset` to `trackInset` above the viewport bottom. Its thumb is `viewportHeight / documentHeight`
+ * of the track long, rounded to whole px and at least `minThumbLength`, and travels the rest of the track over the scroll range.
+ * A bar sits where the top of that thumb rests once the window has scrolled to its heading: `(documentTop - scrollOffset)` px of scroll
+ * past the track start. Headings above the scroll offset sit at the track start and the last bar ends at the track end.
+ * Bars closer than `MARKER_HEIGHT_PX + ITEM_GAP_PX` are moved apart: the upper bar keeps its place and the lower one moves down, or up when
+ * the track end is in the way.
+ * Expanded labels are `buttonHeight` tall and keep `ITEM_GAP_PX` between them. Each label centers on its bar, and labels that would overlap
+ * shift as a stack by the smallest total squared distance, staying inside the track.
+ * When the labels cannot fit the track, the two items closest to each other on the track fold into one item, the pair holding the earlier
+ * heading first on equal distances, until they fit. A folded item sits where its first heading in document order sits.
+ * Only when a single label cannot fit either does the track start win.
+ * Returns no items when the document does not scroll.
  */
-export const layoutTrack = ({ documentTops, documentHeight, viewportHeight, scrollOffset, buttonHeight }: TrackLayoutInput): TrackGroup[] => {
+export const layoutTrack = ({
+    documentTops,
+    documentHeight,
+    viewportHeight,
+    scrollOffset,
+    buttonHeight,
+    trackInset,
+    minThumbLength,
+}: TrackLayoutInput): TrackItem[] => {
     if (documentHeight <= viewportHeight) {
         return []
     }
 
-    const trackBottom = viewportHeight - TRACK_INSET_PX
-    const trackTop = Math.min(scrollOffset + TRACK_INSET_PX, trackBottom)
-    const trackOrderItems = documentTops
+    const trackEnd = viewportHeight - trackInset
+    const trackStart = Math.min(scrollOffset + trackInset, trackEnd)
+    const trackLength = trackEnd - trackStart
+    const thumbLength = Math.min(trackLength, Math.max(minThumbLength, Math.round((viewportHeight / documentHeight) * trackLength)))
+    const thumbTravelPerScrollPx = (trackLength - thumbLength) / (documentHeight - viewportHeight)
+    const lastMarkerTop = Math.max(trackStart, trackEnd - MARKER_HEIGHT_PX)
+    const trackOrderCandidates = documentTops
         .map((documentTop, index) => ({
-            top: Math.max(trackTop, Math.min((documentTop - scrollOffset) / documentHeight, 1) * viewportHeight),
+            top: Math.min(lastMarkerTop, trackStart + Math.max(0, documentTop - scrollOffset) * thumbTravelPerScrollPx),
             headingIndexes: [index],
         }))
         .sort((left, right) => left.top - right.top)
-    const maximumFittingItemCount = buttonHeight > 0 ? Math.max(1, Math.floor((viewportHeight - trackTop) / buttonHeight)) : trackOrderItems.length
-    const unfittableItemCount = Math.max(0, trackOrderItems.length - maximumFittingItemCount)
-    const prefoldedItems = Array.from({ length: unfittableItemCount }).reduce<readonly TrackItem[]>(
-        (items) => foldClosestNeighbors(items),
-        trackOrderItems,
+    const fittingItemCount = Math.max(1, Math.floor((trackLength + ITEM_GAP_PX) / (Math.max(buttonHeight, MARKER_HEIGHT_PX) + ITEM_GAP_PX)))
+    const fittingCandidates = Array.from({ length: Math.max(0, trackOrderCandidates.length - fittingItemCount) }).reduce<readonly TrackCandidate[]>(
+        (candidates) => foldClosestNeighbors(candidates),
+        trackOrderCandidates,
+    )
+    const markerTops = keepMarkersApart(
+        fittingCandidates.map((candidate) => candidate.top),
+        MARKER_HEIGHT_PX + ITEM_GAP_PX,
+        trackStart,
+        lastMarkerTop,
+    )
+    const labelTops = spreadLabels(
+        markerTops.map((markerTop) => markerTop + (MARKER_HEIGHT_PX - buttonHeight) / 2),
+        buttonHeight + ITEM_GAP_PX,
+        trackStart,
+        Math.max(trackStart, trackEnd - buttonHeight),
     )
 
-    const placeFittingItems = (items: readonly TrackItem[]): TrackGroup[] => {
-        const groups = placeItems(items, buttonHeight, viewportHeight, trackBottom)
-
-        if (items.length <= 1 || groups.every((group) => group.top >= trackTop)) {
-            return groups
-        }
-
-        return placeFittingItems(foldClosestNeighbors(items))
-    }
-
-    return placeFittingItems(prefoldedItems).map((group) => (group.top < trackTop ? { ...group, top: trackTop } : group))
+    return fittingCandidates.map((candidate, index) => ({
+        headingIndexes: candidate.headingIndexes,
+        markerTop: markerTops[index],
+        labelTop: labelTops[index],
+    }))
 }

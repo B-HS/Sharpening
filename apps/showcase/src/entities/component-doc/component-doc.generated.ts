@@ -8313,7 +8313,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             summary: '네이티브 스크롤 위에 자동 숨김 오버레이 스크롤바와 마우스 드래그 스와이프 · 관성 · 휠 가로 변환을 얹는 스크롤 컨테이너입니다.',
             description: [
                 '`children`을 감싸면 `container` 모드로 자체 뷰포트(`data-slot="virtual-scroll-viewport"`)를 만들고, `children` 없이 두면 `window` 모드로 문서 전체 스크롤에 고정 위치 트랙만 붙입니다. 실제 스크롤은 브라우저 네이티브 스크롤이고, 네이티브 스크롤바는 숨긴 채(`[scrollbar-width:none]`) 오버레이 트랙(`virtual-scroll-track-x` · `virtual-scroll-track-y`)과 썸(`virtual-scroll-thumb-x` · `virtual-scroll-thumb-y`)을 그립니다.',
-                '`orientation`은 `vertical` · `horizontal` · `both` 중 하나로 스크롤 축과 트랙을 정합니다. 썸은 끌어서 스크롤하고, 트랙의 빈 곳을 누르면 그 비율 위치로 부드럽게 이동합니다. 썸의 최소 길이는 `28px`입니다. `both`에서는 세로 트랙이 아래쪽 `10px`, 가로 트랙이 오른쪽 `10px`을 비워 두 썸이 오른쪽 아래 모서리에서 겹치지 않습니다.',
+                '`orientation`은 `vertical` · `horizontal` · `both` 중 하나로 스크롤 축과 트랙을 정합니다. 썸은 끌어서 스크롤하고, 트랙의 빈 곳을 누르면 그 비율 위치로 부드럽게 이동합니다. 썸의 최소 길이는 `28px`이고 트랙 양 끝 `4px` 안쪽을 움직입니다. `window` 모드의 세로 트랙은 `html`의 `scroll-padding-top` 계산값(`@sharpening/css/reset`이 두는 고정 헤더 · 고정 서브 바 높이)에서 시작해, 썸이 고정 크롬을 덮지 않고 `ScrollbarToc` 막대와 같은 트랙을 씁니다. `both`에서는 세로 트랙이 아래쪽 `10px`, 가로 트랙이 오른쪽 `10px`을 비워 두 썸이 오른쪽 아래 모서리에서 겹치지 않습니다.',
                 '가로 축이 있는 `container` 모드에서는 마우스로 뷰포트를 끌어 스크롤할 수 있습니다. `4px` 데드존을 넘으면 포인터를 캡처하고 `data-dragging="true"`가 되며, 손을 떼면 `requestAnimationFrame` 기반 지수 마찰 감쇠로 관성 이동합니다. 드래그 직후의 클릭 한 번은 억제됩니다. 터치 포인터와 `input` · `textarea` · `select` · `[contenteditable="true"]` 안에서 시작한 포인터는 이 경로에 들어가지 않고 네이티브 스크롤로 통과합니다.',
                 '가로 스크롤 영역 위의 세로 휠 입력은 가로 이동으로 바뀌고, 좌우 끝에 닿은 뒤에는 문서 세로 스크롤로 넘어갑니다. 스크롤 · 드래그 · 관성 중에는 React 상태를 바꾸지 않고 썸의 `transform`과 트랙의 `data-visible`만 직접 갱신합니다.',
             ],
@@ -8345,8 +8345,36 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '추가',
+                text: "`ScrollbarToc` 레일 호버 펼침: 레일(`data-slot='scrollbar-toc-rail'`) 위에 포인터가 올라가면 `2px` 막대에 닿지 않아도 모든 라벨이 펼쳐집니다(`packages/css/components.css`의 `body:has([data-slot='scrollbar-toc-rail']:hover, ...)`). 전역 스크롤바(`VirtualScroll mode='window'`)의 세로 트랙이 보이는 동안에는 그 트랙 위에 포인터를 올려도 펼쳐집니다. 항목 호버와 키보드 포커스 펼침은 그대로입니다",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '`@sharpening/scrollbar-toc` 옵션 `trackInset`(기본 `8`)과 `minThumbLength`(기본 `0`): 인디케이터 옆에 놓인 스크롤바의 트랙 여백과 썸 최소 길이를 넘기면 막대가 그 스크롤바의 썸과 같은 높이에 놓입니다. `ScrollbarToc`는 `VirtualScroll`의 값(`4`, `28`)을 넘깁니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: "`VirtualScroll`: `window` 모드의 세로 트랙이 주 헤더 높이가 아니라 `html`의 `scroll-padding-top` 계산값에서 시작합니다. 고정 서브 바(`data-sticky-chrome='sub-bar'`)가 있는 화면에서는 `84px`에서 시작해 썸이 서브 바의 줄 끝 셀을 덮지 않고, `ScrollbarToc`와 같은 트랙을 씁니다. 트랙 여백과 썸 최소 길이는 `internal/virtual-scroll-physics.ts`의 `SCROLL_TRACK_MARGIN_PX`(`4`) · `SCROLL_THUMB_MIN_SIZE_PX`(`28`)로 옮겼고 값은 그대로입니다",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '수정',
                 text: '`VirtualScroll`: 2축(`orientation="both"`) 스크롤에서 두 썸 트랙이 오른쪽 아래 모서리에서 겹치던 문제(각 트랙 끝을 상대 트랙 두께 `10px`만큼 비움)(`docs/bug/2026-12-04-virtual-scroll-corner-thumb-overlap.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: "`ScrollbarToc`: 막대의 세로 위치가 전역 스크롤바(`VirtualScroll mode='window'`) 썸과 맞지 않던 문제. 막대는 뷰포트 전체 높이에 비례 배치하고 썸은 주 헤더 아래 트랙을 움직여, 항목을 눌러 이동한 뒤 썸의 위쪽 끝이 막대에서 `1440x900` 기준 `-36px` ~ `+33px` 벗어났고, 펼친 라벨 자리에 막대를 그려 묶인 항목과 밀린 묶음도 실제 위치에서 벗어났습니다. 막대와 썸이 같은 트랙을 쓰고 접힌 막대와 펼친 라벨의 자리를 따로 계산해, 헤딩으로 이동하면 썸의 위쪽 끝이 그 헤딩의 막대와 같은 높이(`0.5px` 이내)에 놓입니다(`docs/bug/2026-12-13-scrollbar-toc-markers-off-window-scrollbar-thumb.md`)",
                 match: 'mention',
             },
             {
@@ -8375,7 +8403,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/shadcn/components/scrollbar-toc',
         registryItemName: '@sharpening/scrollbar-toc',
-        dependencies: { npm: ['@sharpening/scrollbar-toc'], registry: [], internal: [] },
+        dependencies: { npm: ['@sharpening/scrollbar-toc'], registry: [], internal: ['internal/virtual-scroll-physics'] },
         exports: [
             { name: 'ScrollbarTocProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -8417,7 +8445,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: '8',
                         origin: 'own',
-                        description: '인디케이터 묶음을 뷰포트 오른쪽 끝(문서가 `dir="rtl"`이면 왼쪽 끝)에서 띄우는 거리(px)입니다.',
+                        description: '인디케이터 항목을 뷰포트 오른쪽 끝(문서가 `dir="rtl"`이면 왼쪽 끝)에서 띄우는 거리(px)입니다.',
                     },
                     {
                         name: 'buttonHeight',
@@ -8426,7 +8454,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: '22',
                         origin: 'own',
                         description:
-                            '인디케이터 묶음을 나누는 간격 기준(px)으로, 계산된 위치가 이 값보다 가까운 항목들은 한 묶음으로 쌓이고 펼친 항목이 트랙에 다 들어가지 않으면 이웃 항목을 포갭니다.',
+                            '펼친 라벨의 높이(px)로, 라벨이 서로 겹치지 않게 배치하는 기준이며 라벨이 트랙에 다 들어가지 않으면 이웃 항목을 포갭니다.',
                     },
                     {
                         name: 'exceptLevel',
@@ -8454,24 +8482,25 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         content: {
             summary: '본문 헤딩의 문서 위치를 뷰포트 오른쪽 가장자리에 짧은 막대로 표시하고, 누르면 그 헤딩으로 이동하는 스크롤바 목차입니다.',
             description: [
-                '`@sharpening/scrollbar-toc`의 `createScrollbarToc`(`@sharpening/scrollbar-toc/dom`)로 인디케이터를 만들고, 효과 정리 때 `destroy`로 지우는 래퍼입니다. 컴포넌트 자체는 `null`을 렌더링하고, 인디케이터 묶음(`div[data-slot="scrollbar-toc-group"]`, `position: fixed`)을 `document.body`에 직접 붙입니다.',
-                '항목은 `button[type="button"][data-bscroll-toc="true"][data-heading-level="1".."6"]`이고 텍스트는 앞뒤 공백을 다듬은 헤딩 텍스트입니다. 텍스트가 없거나 상자를 그리지 않는(`display: none`, `hidden`) 헤딩은 항목을 만들지 않습니다. 접힌 상태에서는 높이 `2px` 막대(폭 `h1` `18px`, `h2` `14px`, `h3` `10px`, 그 외 `12px`)이고, 어느 항목에든 포인터를 올리거나 키보드 포커스가 오면 모든 항목이 `168x22px` 라벨로 펼쳐집니다.',
-                '인디케이터의 세로 위치는 `(헤딩 문서 위치 - scrollOffset) / 문서 높이 × 뷰포트 높이`이며 `scrollOffset + 8px`보다 위로 올라가지 않습니다. 펼친 묶음이 뷰포트 아래 끝을 넘으면 아래 끝 `8px` 위에서 끝나도록 당기므로, 헤딩이 많은 긴 문서에서도 묶음이 뷰포트 밖으로 밀려나지 않습니다. 이미 뷰포트 안에서 끝나는 묶음은 위 공식 그대로 둡니다.',
-                '펼친 인디케이터가 트랙에 다 들어가지 않으면 트랙 위에서 서로 가장 가까운 이웃 둘을 인디케이터 하나로 포개기를 다 들어갈 때까지 반복합니다(거리가 같으면 문서 앞쪽부터). 포갠 인디케이터는 포갠 헤딩 중 문서에서 가장 앞선 헤딩의 라벨을 쓰고 누르면 그 헤딩으로 이동하며, 포갠 헤딩 수를 `data-heading-count`로 노출하고 그중 하나가 현재 위치이면 활성입니다. 다 들어가는 문서는 포개지 않습니다.',
+                '`@sharpening/scrollbar-toc`의 `createScrollbarToc`(`@sharpening/scrollbar-toc/dom`)로 인디케이터를 만들고, 효과 정리 때 `destroy`로 지우는 래퍼입니다. 컴포넌트 자체는 `null`을 렌더링하고, 항목을 모두 담은 인디케이터 요소(`div[data-slot="scrollbar-toc"]`, `position: fixed`) 하나를 `document.body`에 직접 붙입니다.',
+                '항목은 `button[type="button"][data-bscroll-toc="true"][data-heading-level="1".."6"]`이고 텍스트는 앞뒤 공백을 다듬은 헤딩 텍스트입니다. 텍스트가 없거나 상자를 그리지 않는(`display: none`, `hidden`) 헤딩은 항목을 만들지 않습니다. 접힌 상태에서는 높이 `2px` 막대(폭 `h1` `18px`, `h2` `14px`, `h3` `10px`, 그 외 `12px`)이고, 레일(`data-slot="scrollbar-toc-rail"`)이나 전역 스크롤바 트랙, 어느 항목에든 포인터를 올리거나 항목에 키보드 포커스가 오면 모든 항목이 `168x22px` 라벨로 펼쳐집니다. 막대에 정확히 닿지 않아도 레일 위에 포인터를 올리면 목차가 보입니다.',
+                '접힌 막대의 위쪽 끝은 그 헤딩으로 이동했을 때 전역 스크롤바(`VirtualScroll mode="window"`) 썸의 위쪽 끝이 놓이는 자리입니다. 막대와 썸은 같은 트랙(`scrollOffset + 4px`부터 뷰포트 아래 끝 `4px` 위까지, 썸 최소 길이 `28px`)을 쓰므로, 스크롤하다 썸의 위쪽 끝이 막대를 지나는 순간 그 막대가 활성이 됩니다. 위쪽 끝이 `6px`보다 가까운 막대는 위 막대를 그대로 두고 아래 막대를 `6px` 아래로 밉니다. 끝까지 스크롤해도 닿지 못하는 헤딩의 막대는 같은 비율로 이어진 자리, 곧 문서 끝에 멈춘 썸의 안쪽에 놓입니다.',
+                '펼친 라벨은 막대와 따로 배치합니다. 라벨은 자기 막대의 세로 가운데에 맞고, 겹칠 라벨은 `4px` 간격으로 쌓아 막대들에서 가장 덜 움직이는 자리에 두며 트랙 밖으로 나가지 않습니다. 항목은 막대 자리에 고정되고, 펼칠 때 `--scrollbar-toc-label-offset`만큼 `translate`로 옮겨집니다.',
+                '펼친 라벨이 트랙에 다 들어가지 않으면 트랙 위에서 서로 가장 가까운 이웃 둘을 인디케이터 하나로 포개기를 다 들어갈 때까지 반복합니다(거리가 같으면 문서 앞쪽부터). 포갠 인디케이터는 포갠 헤딩 중 문서에서 가장 앞선 헤딩의 라벨을 쓰고 누르면 그 헤딩으로 이동하며, 포갠 헤딩 수를 `data-heading-count`로 노출하고 그중 하나가 현재 위치이면 활성입니다. 다 들어가는 문서는 포개지 않습니다.',
                 '항목을 누르면 그 시점의 헤딩 위치에서 `scrollOffset`을 뺀 곳(최대 스크롤로 제한)으로 `window.scrollTo` 합니다. `prefers-reduced-motion: reduce`이면 즉시(`instant`), 아니면 부드럽게(`smooth`) 이동합니다. 기준선(`scrollOffset`)을 지난 마지막 헤딩이 활성 항목이 되어 `data-active="true"`와 `aria-current="location"`을 받고, 스크롤 중에는 React 상태 없이 DOM 속성만 바꿉니다.',
                 '컨테이너 · 문서 · `body` 크기 변화(`ResizeObserver`), 컨테이너 내용 변화(`MutationObserver`), 창 `resize`가 있으면 다음 프레임에 인디케이터를 다시 그립니다. 다시 그릴 때마다 `containerRef`와 `containerSelector`로 컨테이너를 새로 찾으므로, 본문 요소가 교체되거나 나중에 나타나도 새 요소의 헤딩을 그립니다. 문서가 스크롤되지 않으면(최대 스크롤 `0`) 인디케이터를 그리지 않습니다.',
             ],
             usageNotes: [
                 '`scrollOffset`은 넘기지 않는 것이 기본입니다. 넘기지 않으면 `html`의 `scroll-padding-block-start` 계산값을 읽어 쓰므로, 클릭 이동 위치가 해시 이동 · 키보드 포커스 이동과 같은 기준(고정 헤더 바로 아래)에 놓입니다. `@sharpening/css/reset`은 이 값을 주 헤더 높이(모바일 `40px`, `md` 이상 `44px`)로 두고, `md` 이상에서 `data-sticky-chrome="sub-bar"`인 고정 보조 헤더가 문서에 있으면 보조 헤더 높이(`40px`)를 더합니다.',
-                '`scrollOffset`을 직접 넘길 때는 양수로, 고정 헤더 높이 합을 줍니다. 이 값이 클릭 이동 위치와 활성 판정 기준선을 정하고, 인디케이터는 그보다 `8px` 아래에서 시작합니다. 클릭하면 헤딩 요소의 상단이 기준선에 오므로, 바 안에 놓인 헤딩은 헤딩 요소가 바 높이를 채우게 합니다.',
-                '인디케이터는 뷰포트 오른쪽 `rightOffset` + 최대 폭 `18px` 띠를 화면 전체 높이로 차지합니다. 문서(`html`)가 오른쪽에서 왼쪽으로 쓰는 방향(`dir="rtl"`)이면 같은 띠가 왼쪽에 놓입니다. 풀블리드 화면에서는 `lg` 이상에서 본문 행의 마지막 열로 전체 높이의 레일(`border-s border-border bg-sidebar`)을 두어 본문 컨트롤과 겹치지 않게 합니다.',
-                '한 화면에 인스턴스를 둘 이상 두면 인디케이터가 같은 오른쪽 띠에 섞이고, 한 항목에 포인터를 올리면 모든 인스턴스의 라벨이 함께 펼쳐집니다. 두 번째 인스턴스가 필요하면 `rightOffset`을 달리하고 필요할 때만 마운트합니다.',
+                '`scrollOffset`을 직접 넘길 때는 양수로, 고정 헤더 높이 합을 줍니다. 이 값이 클릭 이동 위치와 활성 판정 기준선을 정하고, 인디케이터 트랙은 그보다 `4px` 아래에서 시작합니다. 전역 스크롤바의 트랙은 `html`의 `scroll-padding-block-start`에서 시작하므로, 다른 값을 넘기면 막대와 썸의 위치가 어긋납니다. 클릭하면 헤딩 요소의 상단이 기준선에 오므로, 바 안에 놓인 헤딩은 헤딩 요소가 바 높이를 채우게 합니다.',
+                '인디케이터는 뷰포트 오른쪽 `rightOffset` + 최대 폭 `18px` 띠를 화면 전체 높이로 차지합니다. 문서(`html`)가 오른쪽에서 왼쪽으로 쓰는 방향(`dir="rtl"`)이면 같은 띠가 왼쪽에 놓입니다. 풀블리드 화면에서는 `lg` 이상에서 본문 행의 마지막 열로 전체 높이의 레일(`data-slot="scrollbar-toc-rail"`, `w-10 border-s border-border bg-sidebar`, `aria-hidden`)을 두어 본문 컨트롤과 겹치지 않게 합니다. 이 레일이 라벨을 펼치는 포인터 영역이므로 `data-slot`을 빠뜨리지 않습니다.',
+                '한 화면에 인스턴스를 둘 이상 두면 인디케이터가 같은 오른쪽 띠에 섞이고, 레일이나 한 항목에 포인터를 올리면 모든 인스턴스의 라벨이 함께 펼쳐집니다. 두 번째 인스턴스가 필요하면 `rightOffset`을 달리하고 필요할 때만 마운트합니다.',
                 '인디케이터는 헤딩의 문서 위치로 계산하므로, 헤딩을 내부 스크롤 영역(`overflow-auto`) 안에 두지 않고 문서 흐름 안에 둡니다.',
                 '본문을 바꾸었는데 문서 높이가 그대로라 관찰자가 감지하지 못하는 경우에는 `contentKey`를 바꾸어 다시 조립하게 합니다.',
             ],
             accessibility: [
                 '항목은 네이티브 `<button type="button">`이고 접근성 이름은 헤딩 텍스트입니다. 포갠 인디케이터의 이름은 포갠 헤딩 중 문서에서 가장 앞선 헤딩의 텍스트입니다. 활성 항목에는 `aria-current="location"`이 붙습니다.',
-                '인디케이터 묶음은 `document.body` 끝에 붙으므로 키보드 포커스 순서에서 페이지 내용 뒤에 옵니다. 항목에 키보드 포커스가 오면 모든 라벨이 펼쳐지고, 포커스 항목은 테두리 색(`--sp-ring`) 한 줄로 표시됩니다.',
+                '인디케이터 요소는 `document.body` 끝에 붙으므로 키보드 포커스 순서에서 페이지 내용 뒤에 오고, 항목은 트랙 위에서 아래 순서입니다. 항목에 키보드 포커스가 오면 모든 라벨이 펼쳐지고, 포커스 항목은 테두리 색(`--sp-ring`) 한 줄로 표시됩니다.',
                 '뷰포트 폭 `1023px` 이하와 굵은 포인터(`pointer: coarse`, 터치) 기기에서는 CSS(`display: none`)로 숨어 포커스를 받지 않습니다. `2px` 막대는 `44px` 터치 영역을 둘 수 없기 때문입니다.',
             ],
         },
@@ -8535,6 +8564,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '추가',
                 text: '`ScrollbarToc` E2E 12건(`interaction/scrollbar-toc.e2e.ts`): 굵은 포인터 숨김, 키보드 포커스 펼침과 한 줄 포커스 표시, 키보드 포커스를 둔 채 다시 그린 뒤 포커스 · 펼침 유지, RTL 문서의 왼쪽 배치, 동작 줄이기에서 클릭 즉시 이동, `document` 버블 클릭 전달, 문서 순서와 화면 순서가 다른 같은 제목 헤딩의 이동, 숨은 · 빈 헤딩 제외, `containerSelector`로 찾은 본문 요소가 교체된 뒤 새 요소의 헤딩과 변화를 따름, 넘침 포개기(헤딩 200개를 더한 긴 문서에서 인디케이터가 트랙 안에서 겹치지 않음, 포갠 인디케이터의 이동과 활성, 다시 포갠 뒤 포커스 유지)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: "`ScrollbarToc` 레일 호버 펼침: 레일(`data-slot='scrollbar-toc-rail'`) 위에 포인터가 올라가면 `2px` 막대에 닿지 않아도 모든 라벨이 펼쳐집니다(`packages/css/components.css`의 `body:has([data-slot='scrollbar-toc-rail']:hover, ...)`). 전역 스크롤바(`VirtualScroll mode='window'`)의 세로 트랙이 보이는 동안에는 그 트랙 위에 포인터를 올려도 펼쳐집니다. 항목 호버와 키보드 포커스 펼침은 그대로입니다",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '`@sharpening/scrollbar-toc` 옵션 `trackInset`(기본 `8`)과 `minThumbLength`(기본 `0`): 인디케이터 옆에 놓인 스크롤바의 트랙 여백과 썸 최소 길이를 넘기면 막대가 그 스크롤바의 썸과 같은 높이에 놓입니다. `ScrollbarToc`는 `VirtualScroll`의 값(`4`, `28`)을 넘깁니다',
                 match: 'mention',
             },
             {
@@ -8617,6 +8660,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             {
                 version: 'Unreleased',
                 date: null,
+                category: '변경',
+                text: "`ScrollbarToc` 배치와 DOM 계약(`docs/acknowledge/2026-12-13-scrollbar-toc-rail-hover-and-thumb-alignment.md`): 접힌 막대의 위쪽 끝은 그 헤딩으로 이동했을 때 스크롤바 썸의 위쪽 끝이 놓이는 자리이고(트랙은 `scrollOffset + trackInset`부터 뷰포트 아래 끝 `trackInset` 위까지), `6px`보다 가까운 막대만 아래로 밉니다. 펼친 라벨은 따로 배치해 막대의 세로 가운데에 맞추고 겹칠 라벨만 `4px` 간격으로 쌓습니다. 묶음 요소 `div[data-slot='scrollbar-toc-group']`가 없어지고 인스턴스마다 `div[data-slot='scrollbar-toc']` 하나가 항목을 담으며, 항목은 `position: fixed`와 막대의 `top`, 펼친 라벨까지의 거리 `--scrollbar-toc-label-offset`을 인라인 스타일로 가집니다. `@sharpening/scrollbar-toc/core/track-layout`의 `layoutTrack`은 `TrackItem[]`(`{ headingIndexes, markerTop, labelTop }`)를 돌려주고 입력에 `trackInset` · `minThumbLength`를 받으며, 상수는 `ITEM_GAP_PX` · `MARKER_HEIGHT_PX`입니다(`TrackGroup`, `TRACK_INSET_PX`, `GROUP_ITEM_GAP_PX` 없음). `ScrollbarToc`의 props 는 그대로입니다",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: "`VirtualScroll`: `window` 모드의 세로 트랙이 주 헤더 높이가 아니라 `html`의 `scroll-padding-top` 계산값에서 시작합니다. 고정 서브 바(`data-sticky-chrome='sub-bar'`)가 있는 화면에서는 `84px`에서 시작해 썸이 서브 바의 줄 끝 셀을 덮지 않고, `ScrollbarToc`와 같은 트랙을 씁니다. 트랙 여백과 썸 최소 길이는 `internal/virtual-scroll-physics.ts`의 `SCROLL_TRACK_MARGIN_PX`(`4`) · `SCROLL_THUMB_MIN_SIZE_PX`(`28`)로 옮겼고 값은 그대로입니다",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
                 category: '제거',
                 text: '`ScrollbarToc`의 `buttonTopOffset` prop: `scrollbar-toc@1.0.3`이 `ButtonOptions` 타입에만 선언하고 `dist/index.js` · `dist/index.cjs` 어디에서도 읽지 않아 효과가 없었습니다. 넘기던 코드는 prop을 지우면 됩니다(동작 변화 없음)',
                 match: 'mention',
@@ -8654,6 +8711,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '수정',
                 text: '`ScrollbarToc`(원본 `scrollbar-toc` 라이브러리 결함): 전역 `history.pushState` · `replaceState` 패치와 매 프레임 `requestAnimationFrame` 폴링, 렌더 시점에 고정된 클릭 목표와 정수 위치, 크기 · 내용 변화 재계산 없음, `type` 없는 버튼과 텍스트 일치 대응으로 같은 제목의 다른 헤딩으로 이동하던 문제, 동작 줄이기 설정 무시, 모든 수준 제외 시 `DOMException`, `buttonHeight: 0` 무시, 헤딩이 많은 긴 문서에서 묶음이 뷰포트 밖으로 밀리던 문제(200 헤딩에서 40묶음 중 33개), 다듬지 않은 라벨 · 빈 헤딩 · 숨은 헤딩 인디케이터, 사용자가 스크롤해도 남던 문서 끝 기억(`docs/bug/2026-12-05-scrollbar-toc-library-lifecycle-and-globals.md`, `docs/bug/2026-12-05-scrollbar-toc-navigation-and-layout.md`, `docs/bug/2026-12-05-scrollbar-toc-heading-collection-and-pinned-memory.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: "`ScrollbarToc`: 막대의 세로 위치가 전역 스크롤바(`VirtualScroll mode='window'`) 썸과 맞지 않던 문제. 막대는 뷰포트 전체 높이에 비례 배치하고 썸은 주 헤더 아래 트랙을 움직여, 항목을 눌러 이동한 뒤 썸의 위쪽 끝이 막대에서 `1440x900` 기준 `-36px` ~ `+33px` 벗어났고, 펼친 라벨 자리에 막대를 그려 묶인 항목과 밀린 묶음도 실제 위치에서 벗어났습니다. 막대와 썸이 같은 트랙을 쓰고 접힌 막대와 펼친 라벨의 자리를 따로 계산해, 헤딩으로 이동하면 썸의 위쪽 끝이 그 헤딩의 막대와 같은 높이(`0.5px` 이내)에 놓입니다(`docs/bug/2026-12-13-scrollbar-toc-markers-off-window-scrollbar-thumb.md`)",
                 match: 'mention',
             },
             {

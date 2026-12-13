@@ -3,6 +3,7 @@
 import { useEffect, type FC, type RefObject } from 'react'
 import { isHeadingLevel } from '@sharpening/scrollbar-toc/core/heading-levels'
 import { createScrollbarToc } from '@sharpening/scrollbar-toc/dom'
+import { SCROLL_THUMB_MIN_SIZE_PX, SCROLL_TRACK_MARGIN_PX } from '../internal/virtual-scroll-physics'
 
 const LEVEL_SEPARATOR = ','
 
@@ -33,6 +34,8 @@ export const ScrollbarToc: FC<ScrollbarTocProps> = ({
             scrollOffset,
             inlineEndOffset: rightOffset,
             buttonHeight,
+            trackInset: SCROLL_TRACK_MARGIN_PX,
+            minThumbLength: SCROLL_THUMB_MIN_SIZE_PX,
         })
 
         return controller.destroy

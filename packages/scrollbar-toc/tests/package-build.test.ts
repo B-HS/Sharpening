@@ -28,7 +28,7 @@ const SERVER_IMPORT_SCRIPT = [
     'process.stdout.write(JSON.stringify({',
     '    hasDocument: typeof document !== "undefined",',
     '    createType: typeof createScrollbarToc,',
-    '    groups: layoutTrack({ documentTops: [2044], documentHeight: 4000, viewportHeight: 900, scrollOffset: 44, buttonHeight: 16 }),',
+    '    items: layoutTrack({ documentTops: [900], documentHeight: 1800, viewportHeight: 900, scrollOffset: 0, buttonHeight: 16, trackInset: 0, minThumbLength: 0 }),',
     '    target: resolveScrollTarget({ documentTop: 1200.78, scrollOffset: 44, maxScrollY: 3000 }),',
     '    selector: toHeadingSelector([1, 3, 4, 5, 6]),',
     '    active: resolveActiveHeading({ candidates: [{ key: "a", scrollTarget: 10 }], scrollY: 10, maxScrollY: 100, pinned: null }).activeKey,',
@@ -234,7 +234,7 @@ describe('@sharpening/scrollbar-toc tarball', () => {
         expect(imported).toEqual({
             hasDocument: false,
             createType: 'function',
-            groups: [{ top: 450, items: [[0]] }],
+            items: [{ headingIndexes: [0], markerTop: 450, labelTop: 443 }],
             target: 1156,
             selector: 'h2',
             active: 'a',

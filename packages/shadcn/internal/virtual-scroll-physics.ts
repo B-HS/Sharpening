@@ -20,6 +20,16 @@ const FRAME_MS = 16.667
 const VELOCITY_WINDOW_MS = 80
 
 /**
+ * Distance in px between each end of a scrollbar track element and the range its thumb travels.
+ */
+export const SCROLL_TRACK_MARGIN_PX = 4
+
+/**
+ * Smallest length in px of a scrollbar thumb.
+ */
+export const SCROLL_THUMB_MIN_SIZE_PX = 28
+
+/**
  * Computes custom virtual scrollbar thumb size and translation offset.
  */
 export const computeThumbMetrics = (
@@ -27,7 +37,7 @@ export const computeThumbMetrics = (
     viewportSize: number,
     contentSize: number,
     trackSize: number,
-    minThumbSize = 28,
+    minThumbSize = SCROLL_THUMB_MIN_SIZE_PX,
 ): ThumbMetrics => {
     const maxScroll = Math.max(0, contentSize - viewportSize)
 

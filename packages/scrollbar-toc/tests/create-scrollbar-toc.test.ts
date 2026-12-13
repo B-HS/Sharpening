@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, spyOn, test } from 'bun:test'
-import { TRACK_INSET_PX } from '../src/core/track-layout'
+import { MARKER_HEIGHT_PX } from '../src/core/track-layout'
 import { createScrollbarToc, type ScrollbarTocController } from '../src/dom/create-scrollbar-toc'
 import {
     emulateReducedMotion,
@@ -20,7 +20,14 @@ const DOCUMENT_HEIGHT_PX = 4000
 const MAX_SCROLL_Y = DOCUMENT_HEIGHT_PX - VIEWPORT_HEIGHT_PX
 const SCROLL_OFFSET = 44
 const ITEM_SELECTOR = '[data-bscroll-toc="true"]'
-const GROUP_SELECTOR = '[data-slot="scrollbar-toc-group"]'
+const INDICATOR_SELECTOR = '[data-slot="scrollbar-toc"]'
+const LABEL_OFFSET_PROPERTY = '--scrollbar-toc-label-offset'
+const DEFAULT_TRACK_INSET_PX = 8
+const SCROLLBAR_TRACK_MARGIN_PX = 4
+const SCROLLBAR_MIN_THUMB_LENGTH_PX = 28
+const POSITION_PRECISION_DIGITS = 6
+const PLACEMENT_TOLERANCE_PX = 1e-6
+const ITEM_STYLE_PATTERN = /^position: fixed; top: -?[\d.]+px; right: 8px; --scrollbar-toc-label-offset: -?[\d.e-]+px;$/
 const IDLE_WAIT_MS = 20
 const ARTICLE = [
     { tag: 'h1', text: 'Title', documentTop: 300 },
@@ -37,18 +44,6 @@ const FOLDED_ARTICLE = Array.from({ length: FOLDED_HEADING_COUNT }, (_, index) =
     documentTop: FOLDED_FIRST_TOP_PX + index * FOLDED_SECTION_HEIGHT_PX,
 }))
 const FOCUSED_FOLD_HEADING_INDEX = 22
-const REFOLDED_DOCUMENT_HEIGHT_PX = 6000
-const FITTING_MARKUP_ARTICLE = [
-    { tag: 'h1', text: 'Title', documentTop: 300 },
-    { tag: 'h2', text: 'Install', documentTop: 1200 },
-    { tag: 'h3', text: 'Usage', documentTop: 1210 },
-    { tag: 'h2', text: 'API', documentTop: 2400 },
-]
-const FITTING_MARKUP_GROUPS_HTML = [
-    '<div data-slot="scrollbar-toc-group" style="position: fixed; top: 57.6px; right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;"><button type="button" data-bscroll-toc="true" data-heading-level="1">Title</button></div>',
-    '<div data-slot="scrollbar-toc-group" style="position: fixed; top: 260.1px; right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;"><button type="button" data-bscroll-toc="true" data-heading-level="2">Install</button><button type="button" data-bscroll-toc="true" data-heading-level="3">Usage</button></div>',
-    '<div data-slot="scrollbar-toc-group" style="position: fixed; top: 530.1px; right: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;"><button type="button" data-bscroll-toc="true" data-heading-level="2">API</button></div>',
-]
 
 type IndicatorRange = {
     item: HTMLElement
@@ -113,7 +108,7 @@ afterEach(() => {
 })
 
 describe('인디케이터 생성과 정리', () => {
-    test('컨테이너의 헤딩마다 수준이 표시된 항목을 body 끝의 묶음에 붙인다', () => {
+    test('컨테이너의 헤딩마다 수준이 표시된 항목을 body 끝의 인디케이터 요소 하나에 담는다', () => {
         const { article } = mountScrollableArticle()
         create(article)
 
@@ -122,14 +117,18 @@ describe('인디케이터 생성과 정리', () => {
             { label: 'Install', level: '2', isActive: false },
             { label: 'Usage', level: '3', isActive: false },
         ])
-        expect(Array.from(document.querySelectorAll(GROUP_SELECTOR)).every((group) => group.parentElement === document.body)).toBe(true)
+        const indicators = Array.from(document.querySelectorAll(INDICATOR_SELECTOR))
+
+        expect(indicators.length).toBe(1)
+        expect(indicators[0] === document.body.lastElementChild).toBe(true)
+        expect(document.querySelectorAll(`${INDICATOR_SELECTOR} > ${ITEM_SELECTOR}`).length).toBe(ARTICLE.length)
     })
 
     test('헤딩이 없어도 예외 없이 아무것도 그리지 않는다', () => {
         const { article } = mountScrollableArticle([])
 
         expect(() => create(article)).not.toThrow()
-        expect(document.querySelectorAll(GROUP_SELECTOR).length).toBe(0)
+        expect(document.querySelectorAll(INDICATOR_SELECTOR).length).toBe(0)
     })
 
     test('문서가 스크롤되지 않으면 그리지 않는다', () => {
@@ -151,7 +150,7 @@ describe('인디케이터 생성과 정리', () => {
         controller.destroy()
         controller.refresh()
 
-        expect(document.querySelectorAll(GROUP_SELECTOR).length).toBe(0)
+        expect(document.querySelectorAll(INDICATOR_SELECTOR).length).toBe(0)
     })
 
     test('destroy 는 window 에 붙인 리스너를 모두 뗀다', () => {
@@ -179,7 +178,7 @@ describe('인디케이터 생성과 정리', () => {
         controller.destroy()
         await waitForFrame()
 
-        expect(document.querySelectorAll(GROUP_SELECTOR).length).toBe(0)
+        expect(document.querySelectorAll(INDICATOR_SELECTOR).length).toBe(0)
     })
 
     test('같은 컨테이너의 두 인스턴스는 서로 독립적이고 정리한 인스턴스의 항목만 사라진다', () => {
@@ -199,7 +198,7 @@ describe('인디케이터 생성과 정리', () => {
         article.remove()
         controller.refresh()
 
-        expect(document.querySelectorAll(GROUP_SELECTOR).length).toBe(0)
+        expect(document.querySelectorAll(INDICATOR_SELECTOR).length).toBe(0)
     })
 
     test('전역 history 를 바꾸지 않는다', () => {
@@ -215,14 +214,14 @@ describe('인디케이터 생성과 정리', () => {
         expect(await countAnimationFrameRequests(() => create(article))).toBe(0)
     })
 
-    test('body 를 컨테이너로 써도 자기 묶음을 붙이고 떼는 변화로는 다시 그리지 않는다', async () => {
+    test('body 를 컨테이너로 써도 자기 인디케이터 요소를 붙이고 떼는 변화로는 다시 그리지 않는다', async () => {
         mountScrollableArticle()
 
         expect(await countAnimationFrameRequests(() => create(document.body).refresh())).toBe(0)
         expect(document.querySelectorAll(ITEM_SELECTOR).length).toBe(ARTICLE.length)
     })
 
-    test('body 를 컨테이너로 쓰는 인스턴스 둘이 서로의 묶음 변화로 다시 그리지 않는다', async () => {
+    test('body 를 컨테이너로 쓰는 인스턴스 둘이 서로의 인디케이터 요소 변화로 다시 그리지 않는다', async () => {
         mountScrollableArticle()
 
         expect(
@@ -251,7 +250,7 @@ describe('컨테이너 함수', () => {
     test('처음에 컨테이너가 없으면 그리지 않고 나중에 생긴 컨테이너를 창 크기 변화 뒤에 그린다', async () => {
         setDocumentHeight(DOCUMENT_HEIGHT_PX)
         expect(() => create(findArticle)).not.toThrow()
-        expect(document.querySelectorAll(GROUP_SELECTOR).length).toBe(0)
+        expect(document.querySelectorAll(INDICATOR_SELECTOR).length).toBe(0)
 
         mountArticle(ARTICLE)
         window.dispatchEvent(new Event('resize'))
@@ -340,9 +339,9 @@ describe('클릭 이동', () => {
             ]).article,
             { scrollOffset: SCROLL_OFFSET },
         )
-        const [upperItem] = Array.from(document.querySelectorAll(GROUP_SELECTOR))
-            .sort((left, right) => readGroupTop(left) - readGroupTop(right))
-            .flatMap((group) => Array.from(group.querySelectorAll('button')))
+        const [upperItem] = Array.from(document.querySelectorAll<HTMLElement>(ITEM_SELECTOR)).sort(
+            (left, right) => readItemTop(left) - readItemTop(right),
+        )
         const scrolls = recordWindowScrolls()
         upperItem?.click()
         scrolls.restore()
@@ -389,53 +388,101 @@ describe('클릭 이동', () => {
     })
 })
 
-const readGroupTop = (group: Element) => (group instanceof HTMLElement ? Number.parseFloat(group.style.top) : Number.NaN)
+const readItemTop = (item: HTMLElement) => Number.parseFloat(item.style.top)
+
+const readLabelTop = (item: HTMLElement) => readItemTop(item) + Number.parseFloat(item.style.getPropertyValue(LABEL_OFFSET_PROPERTY))
+
+const readItems = () => Array.from(document.querySelectorAll<HTMLElement>(ITEM_SELECTOR))
 
 describe('배치', () => {
-    test('묶음은 오른쪽 끝에서 inlineEndOffset 만큼 띄우고 오른쪽에서 왼쪽으로 쓰는 문서에서는 왼쪽 끝에서 띄운다', () => {
+    test('항목은 오른쪽 끝에서 inlineEndOffset 만큼 띄우고 오른쪽에서 왼쪽으로 쓰는 문서에서는 왼쪽 끝에서 띄운다', () => {
         const { article } = mountScrollableArticle()
         const controller = create(article, { inlineEndOffset: 8 })
-        const readSides = () =>
-            Array.from(document.querySelectorAll(GROUP_SELECTOR)).map((group) =>
-                group instanceof HTMLElement ? { left: group.style.left, right: group.style.right } : null,
-            )
-        expect(readSides().every((side) => side?.right === '8px' && side.left === '')).toBe(true)
+        const readSides = () => readItems().map((item) => ({ left: item.style.left, right: item.style.right }))
+        expect(readSides().every((side) => side.right === '8px' && side.left === '')).toBe(true)
 
         document.documentElement.style.direction = 'rtl'
         controller.refresh()
 
         expect(readSides().length).toBeGreaterThan(0)
-        expect(readSides().every((side) => side?.left === '8px' && side.right === '')).toBe(true)
+        expect(readSides().every((side) => side.left === '8px' && side.right === '')).toBe(true)
     })
 
-    test('헤딩 200개짜리 긴 문서에서도 모든 묶음이 뷰포트 안 트랙에서 시작한다', () => {
+    test('막대는 그 헤딩으로 이동했을 때 trackInset 과 minThumbLength 로 정한 스크롤바 썸의 위쪽 끝이 놓이는 자리에 고정된다', () => {
+        create(mountScrollableArticle().article, {
+            scrollOffset: SCROLL_OFFSET,
+            trackInset: SCROLLBAR_TRACK_MARGIN_PX,
+            minThumbLength: SCROLLBAR_MIN_THUMB_LENGTH_PX,
+        })
+        const trackStart = SCROLL_OFFSET + SCROLLBAR_TRACK_MARGIN_PX
+        const trackLength = VIEWPORT_HEIGHT_PX - SCROLLBAR_TRACK_MARGIN_PX - trackStart
+        const thumbLength = Math.max(SCROLLBAR_MIN_THUMB_LENGTH_PX, Math.round((VIEWPORT_HEIGHT_PX / DOCUMENT_HEIGHT_PX) * trackLength))
+        const readThumbTopAt = (scrollY: number) => trackStart + (scrollY / MAX_SCROLL_Y) * (trackLength - thumbLength)
+        const tops = readItems().map(readItemTop)
+
+        expect(tops.length).toBe(ARTICLE.length)
+        ARTICLE.forEach((heading, index) =>
+            expect(tops[index]).toBeCloseTo(readThumbTopAt(heading.documentTop - SCROLL_OFFSET), POSITION_PRECISION_DIGITS),
+        )
+    })
+
+    test('trackInset 과 minThumbLength 를 생략하면 트랙 양 끝을 8px 띄우고 뷰포트 비율 그대로의 썸으로 계산한다', () => {
+        create(mountScrollableArticle([{ text: 'Top', documentTop: SCROLL_OFFSET }, ...ARTICLE]).article, { scrollOffset: SCROLL_OFFSET })
+        const trackStart = SCROLL_OFFSET + DEFAULT_TRACK_INSET_PX
+        const trackLength = VIEWPORT_HEIGHT_PX - DEFAULT_TRACK_INSET_PX - trackStart
+        const thumbLength = Math.round((VIEWPORT_HEIGHT_PX / DOCUMENT_HEIGHT_PX) * trackLength)
+        const [topItemTop, titleItemTop] = readItems().map(readItemTop)
+
+        expect(topItemTop).toBe(trackStart)
+        expect(titleItemTop).toBeCloseTo(
+            trackStart + ((ARTICLE[0].documentTop - SCROLL_OFFSET) / MAX_SCROLL_Y) * (trackLength - thumbLength),
+            POSITION_PRECISION_DIGITS,
+        )
+    })
+
+    test('헤딩 200개짜리 긴 문서에서도 모든 막대와 펼친 라벨이 뷰포트 안 트랙에 놓인다', () => {
         setDocumentHeight(60000)
         create(mountArticle(Array.from({ length: 200 }, (_, index) => ({ text: `Section ${index}`, documentTop: 200 + index * 295 }))).article, {
             scrollOffset: SCROLL_OFFSET,
-            buttonHeight: 22,
+            buttonHeight: FOLDED_BUTTON_HEIGHT_PX,
         })
-        const tops = Array.from(document.querySelectorAll(GROUP_SELECTOR)).map(readGroupTop)
+        const trackStart = SCROLL_OFFSET + DEFAULT_TRACK_INSET_PX
+        const trackEnd = VIEWPORT_HEIGHT_PX - DEFAULT_TRACK_INSET_PX
         const ranges = readIndicatorRanges()
 
         expect(ranges.length).toBeLessThan(200)
         expect(ranges.reduce((headingCount, range) => headingCount + range.count, 0)).toBe(200)
-        expect(tops.filter((top) => !(top >= SCROLL_OFFSET + TRACK_INSET_PX && top <= VIEWPORT_HEIGHT_PX - TRACK_INSET_PX))).toEqual([])
+        expect(
+            readItems()
+                .map(readItemTop)
+                .filter((top) => !(top >= trackStart && top + MARKER_HEIGHT_PX <= trackEnd)),
+        ).toEqual([])
+        expect(
+            readItems()
+                .map(readLabelTop)
+                .filter((top) => !(top >= trackStart - PLACEMENT_TOLERANCE_PX && top + FOLDED_BUTTON_HEIGHT_PX <= trackEnd + PLACEMENT_TOLERANCE_PX)),
+        ).toEqual([])
     })
 
-    test('다 들어가는 문서의 인디케이터 마크업은 포개기 도입 전과 같다', () => {
-        setDocumentHeight(DOCUMENT_HEIGHT_PX)
-        create(mountArticle(FITTING_MARKUP_ARTICLE).article, { scrollOffset: SCROLL_OFFSET, inlineEndOffset: 8, buttonHeight: 22 })
+    test('항목의 인라인 스타일은 고정 위치와 펼친 라벨까지의 이동량뿐이다', () => {
+        create(mountScrollableArticle().article, { scrollOffset: SCROLL_OFFSET, inlineEndOffset: 8, buttonHeight: FOLDED_BUTTON_HEIGHT_PX })
+        const itemStyles = readItems().map((item) => item.getAttribute('style') ?? '')
 
-        expect(Array.from(document.querySelectorAll(GROUP_SELECTOR)).map((group) => group.outerHTML)).toEqual(FITTING_MARKUP_GROUPS_HTML)
+        expect(document.querySelector(INDICATOR_SELECTOR)?.getAttribute('style')).toBe('position: fixed; top: 0px; right: 0px;')
+        expect(itemStyles.length).toBe(ARTICLE.length)
+        expect(itemStyles.filter((style) => !ITEM_STYLE_PATTERN.test(style))).toEqual([])
+        readItems().forEach((item) =>
+            expect(readLabelTop(item) - readItemTop(item)).toBeCloseTo((MARKER_HEIGHT_PX - FOLDED_BUTTON_HEIGHT_PX) / 2, POSITION_PRECISION_DIGITS),
+        )
     })
 })
 
 describe('포갠 인디케이터', () => {
     const mountFoldedArticle = () => {
         setDocumentHeight(DOCUMENT_HEIGHT_PX)
-        const { article } = mountArticle(FOLDED_ARTICLE)
+        const { article, headings } = mountArticle(FOLDED_ARTICLE)
 
-        return create(article, { scrollOffset: SCROLL_OFFSET, buttonHeight: FOLDED_BUTTON_HEIGHT_PX })
+        return { controller: create(article, { scrollOffset: SCROLL_OFFSET, buttonHeight: FOLDED_BUTTON_HEIGHT_PX }), headings }
     }
 
     const readUnclampedFoldedTarget = (headingIndex: number) => {
@@ -517,13 +564,13 @@ describe('포갠 인디케이터', () => {
         expect(readActiveLabels()).toEqual([lastRange.label])
     })
 
-    test('포커스가 있던 포갠 버튼은 다시 그려 포갠 묶음이 바뀌어도 그 버튼이 대표하던 헤딩을 품은 새 버튼으로 포커스를 옮긴다', () => {
-        const controller = mountFoldedArticle()
+    test('포커스가 있던 포갠 버튼은 다시 그려 포갠 짝이 바뀌어도 그 버튼이 대표하던 헤딩을 품은 새 버튼으로 포커스를 옮긴다', () => {
+        const { controller, headings } = mountFoldedArticle()
         const focusedRange = findFoldedRange((candidate) => candidate.start === FOCUSED_FOLD_HEADING_INDEX)
         focusedRange.item.focus()
         expect(document.activeElement).toBe(focusedRange.item)
 
-        setDocumentHeight(REFOLDED_DOCUMENT_HEIGHT_PX)
+        placeHeading(headings[FOCUSED_FOLD_HEADING_INDEX - 1], FOLDED_ARTICLE[FOCUSED_FOLD_HEADING_INDEX].documentTop - 1)
         controller.refresh()
         const containingRange = readIndicatorRanges().find(
             (range) => range.start <= FOCUSED_FOLD_HEADING_INDEX && FOCUSED_FOLD_HEADING_INDEX < range.end,

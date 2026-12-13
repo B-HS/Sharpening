@@ -12,6 +12,8 @@ import {
 import {
     computeReleaseVelocity,
     computeThumbMetrics,
+    SCROLL_THUMB_MIN_SIZE_PX,
+    SCROLL_TRACK_MARGIN_PX,
     shouldTranslateWheelToHorizontal,
     stepInertiaFrame,
     type PointerVelocitySample,
@@ -19,8 +21,6 @@ import {
 import { cn } from '../lib/cn'
 
 const DRAG_DEADZONE_PX = 4
-const THUMB_MIN_SIZE_PX = 28
-const TRACK_MARGIN_PX = 4
 
 export type VirtualScrollOrientation = 'vertical' | 'horizontal' | 'both'
 
@@ -200,17 +200,22 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
         const element = getScrollElement()
 
         if (hasVertical && verticalTrackRef.current && verticalThumbRef.current) {
+            if (resolvedMode === 'window') {
+                const scrollPaddingTop = Number.parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop)
+                verticalTrackRef.current.style.top = Number.isFinite(scrollPaddingTop) ? `${scrollPaddingTop}px` : ''
+            }
+
             const scrollTop = element ? element.scrollTop : window.scrollY || document.documentElement.scrollTop || 0
             const viewportHeight = element ? element.clientHeight : window.innerHeight
             const contentHeight = element ? element.scrollHeight : document.documentElement.scrollHeight
-            const trackHeight = Math.max(0, verticalTrackRef.current.clientHeight - TRACK_MARGIN_PX * 2)
-            const metrics = computeThumbMetrics(scrollTop, viewportHeight, contentHeight, trackHeight, THUMB_MIN_SIZE_PX)
+            const trackHeight = Math.max(0, verticalTrackRef.current.clientHeight - SCROLL_TRACK_MARGIN_PX * 2)
+            const metrics = computeThumbMetrics(scrollTop, viewportHeight, contentHeight, trackHeight, SCROLL_THUMB_MIN_SIZE_PX)
 
             verticalTrackRef.current.dataset.scrollable = metrics.canScroll ? 'true' : 'false'
 
             if (metrics.canScroll) {
                 verticalThumbRef.current.style.height = `${metrics.thumbSize}px`
-                verticalThumbRef.current.style.transform = `translate3d(0, ${TRACK_MARGIN_PX + metrics.thumbOffset}px, 0)`
+                verticalThumbRef.current.style.transform = `translate3d(0, ${SCROLL_TRACK_MARGIN_PX + metrics.thumbOffset}px, 0)`
             } else {
                 verticalTrackRef.current.dataset.visible = 'false'
             }
@@ -220,14 +225,14 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
             const scrollLeft = element ? element.scrollLeft : window.scrollX || document.documentElement.scrollLeft || 0
             const viewportWidth = element ? element.clientWidth : window.innerWidth
             const contentWidth = element ? element.scrollWidth : document.documentElement.scrollWidth
-            const trackWidth = Math.max(0, horizontalTrackRef.current.clientWidth - TRACK_MARGIN_PX * 2)
-            const metrics = computeThumbMetrics(scrollLeft, viewportWidth, contentWidth, trackWidth, THUMB_MIN_SIZE_PX)
+            const trackWidth = Math.max(0, horizontalTrackRef.current.clientWidth - SCROLL_TRACK_MARGIN_PX * 2)
+            const metrics = computeThumbMetrics(scrollLeft, viewportWidth, contentWidth, trackWidth, SCROLL_THUMB_MIN_SIZE_PX)
 
             horizontalTrackRef.current.dataset.scrollable = metrics.canScroll ? 'true' : 'false'
 
             if (metrics.canScroll) {
                 horizontalThumbRef.current.style.width = `${metrics.thumbSize}px`
-                horizontalThumbRef.current.style.transform = `translate3d(${TRACK_MARGIN_PX + metrics.thumbOffset}px, 0, 0)`
+                horizontalThumbRef.current.style.transform = `translate3d(${SCROLL_TRACK_MARGIN_PX + metrics.thumbOffset}px, 0, 0)`
             } else {
                 horizontalTrackRef.current.dataset.visible = 'false'
             }
@@ -460,7 +465,7 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
             return
         }
 
-        const trackSpan = (isVerticalAxis ? trackEl.clientHeight : trackEl.clientWidth) - TRACK_MARGIN_PX * 2
+        const trackSpan = (isVerticalAxis ? trackEl.clientHeight : trackEl.clientWidth) - SCROLL_TRACK_MARGIN_PX * 2
         const thumbSpan = isVerticalAxis ? thumbEl.clientHeight : thumbEl.clientWidth
         const maxThumbTravel = Math.max(1, trackSpan - thumbSpan)
 

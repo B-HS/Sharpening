@@ -4,7 +4,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     summary: '네이티브 스크롤 위에 자동 숨김 오버레이 스크롤바와 마우스 드래그 스와이프 · 관성 · 휠 가로 변환을 얹는 스크롤 컨테이너입니다.',
     description: [
         '`children`을 감싸면 `container` 모드로 자체 뷰포트(`data-slot="virtual-scroll-viewport"`)를 만들고, `children` 없이 두면 `window` 모드로 문서 전체 스크롤에 고정 위치 트랙만 붙입니다. 실제 스크롤은 브라우저 네이티브 스크롤이고, 네이티브 스크롤바는 숨긴 채(`[scrollbar-width:none]`) 오버레이 트랙(`virtual-scroll-track-x` · `virtual-scroll-track-y`)과 썸(`virtual-scroll-thumb-x` · `virtual-scroll-thumb-y`)을 그립니다.',
-        '`orientation`은 `vertical` · `horizontal` · `both` 중 하나로 스크롤 축과 트랙을 정합니다. 썸은 끌어서 스크롤하고, 트랙의 빈 곳을 누르면 그 비율 위치로 부드럽게 이동합니다. 썸의 최소 길이는 `28px`입니다. `both`에서는 세로 트랙이 아래쪽 `10px`, 가로 트랙이 오른쪽 `10px`을 비워 두 썸이 오른쪽 아래 모서리에서 겹치지 않습니다.',
+        '`orientation`은 `vertical` · `horizontal` · `both` 중 하나로 스크롤 축과 트랙을 정합니다. 썸은 끌어서 스크롤하고, 트랙의 빈 곳을 누르면 그 비율 위치로 부드럽게 이동합니다. 썸의 최소 길이는 `28px`이고 트랙 양 끝 `4px` 안쪽을 움직입니다. `window` 모드의 세로 트랙은 `html`의 `scroll-padding-top` 계산값(`@sharpening/css/reset`이 두는 고정 헤더 · 고정 서브 바 높이)에서 시작해, 썸이 고정 크롬을 덮지 않고 `ScrollbarToc` 막대와 같은 트랙을 씁니다. `both`에서는 세로 트랙이 아래쪽 `10px`, 가로 트랙이 오른쪽 `10px`을 비워 두 썸이 오른쪽 아래 모서리에서 겹치지 않습니다.',
         '가로 축이 있는 `container` 모드에서는 마우스로 뷰포트를 끌어 스크롤할 수 있습니다. `4px` 데드존을 넘으면 포인터를 캡처하고 `data-dragging="true"`가 되며, 손을 떼면 `requestAnimationFrame` 기반 지수 마찰 감쇠로 관성 이동합니다. 드래그 직후의 클릭 한 번은 억제됩니다. 터치 포인터와 `input` · `textarea` · `select` · `[contenteditable="true"]` 안에서 시작한 포인터는 이 경로에 들어가지 않고 네이티브 스크롤로 통과합니다.',
         '가로 스크롤 영역 위의 세로 휠 입력은 가로 이동으로 바뀌고, 좌우 끝에 닿은 뒤에는 문서 세로 스크롤로 넘어갑니다. 스크롤 · 드래그 · 관성 중에는 React 상태를 바꾸지 않고 썸의 `transform`과 트랙의 `data-visible`만 직접 갱신합니다.',
     ],

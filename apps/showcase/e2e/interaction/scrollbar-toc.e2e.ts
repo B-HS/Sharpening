@@ -17,7 +17,7 @@ import { gotoStable, waitForLayoutFrames } from '../support/navigation'
 import { applyViewport } from '../support/viewport'
 
 const TOC_ITEM_SELECTOR = '[data-bscroll-toc="true"]'
-const TOC_GROUP_SLOT = 'scrollbar-toc-group'
+const TOC_INDICATOR_SLOT = 'scrollbar-toc'
 const TOC_RAIL_SLOT = 'scrollbar-toc-rail'
 const ARTICLE_HEADING_SELECTOR = '#markdown-article article :is(h1, h2, h3, h4, h5, h6)'
 const TOC_SCROLL_OFFSET_PX = HEADER_HEIGHT_DESKTOP_PX
@@ -46,7 +46,6 @@ const TOC_TRANSITION_DURATION = '0.15s'
 const TOC_TRANSITION_TIMING_FUNCTION = 'cubic-bezier(0.2, 0, 0, 1)'
 const REDUCED_MOTION_TRANSITION_DURATION = '1e-05s'
 const ARTICLE_SELECTOR = '#markdown-article article'
-const TOC_GROUP_SELECTOR = `[data-slot="${TOC_GROUP_SLOT}"]`
 const DEFAULT_RIGHT_OFFSET_PX = 8
 const MAX_COLLAPSED_WIDTH_PX = 18
 const RIGHT_TO_LEFT = 'rtl'
@@ -67,9 +66,27 @@ const DUPLICATE_SECTION_HEIGHT_PX = 1200
 const DUPLICATE_HEADING_COUNT = 2
 const FOCUS_RESTORE_ITEM_INDEX = 1
 const TOC_HEADING_COUNT_ATTRIBUTE = 'data-heading-count'
-const TOC_TRACK_INSET_PX = 8
+const TOC_TRACK_INSET_PX = 4
 const TOC_TRACK_TOP_PX = TOC_SCROLL_OFFSET_PX + TOC_TRACK_INSET_PX
 const SHORTER_TRACK_VIEWPORT_HEIGHT_PX = 720
+const TOC_LABEL_OFFSET_PROPERTY = '--scrollbar-toc-label-offset'
+const TOC_COLLAPSED_HEIGHT = Number.parseFloat(TOC_COLLAPSED_HEIGHT_PX)
+const TOC_EXPANDED_HEIGHT = Number.parseFloat(TOC_EXPANDED_HEIGHT_PX)
+const TOC_LABEL_CENTERING_OFFSET_PX = (TOC_COLLAPSED_HEIGHT - TOC_EXPANDED_HEIGHT) / 2
+const TOC_ITEM_GAP_PX = 4
+const TOC_MARKER_PITCH_PX = TOC_COLLAPSED_HEIGHT + TOC_ITEM_GAP_PX
+const WINDOW_SCROLL_TRACK_SELECTOR = '[data-slot="virtual-scroll"][data-mode="window"] [data-slot="virtual-scroll-track-y"]'
+const WINDOW_SCROLL_THUMB_SELECTOR = '[data-slot="virtual-scroll"][data-mode="window"] [data-slot="virtual-scroll-thumb-y"]'
+const THUMB_ALIGNMENT_TOLERANCE_PX = 0.5
+const STICKY_SUB_BAR_SCROLL_PADDING_PX = 84
+const DOC_HEADING_SELECTOR = `${SELECTOR_CONTAINER_SELECTOR} h2`
+const POINTER_REST_POSITION = { x: 0, y: 0 }
+const SCROLLBAR_REVEAL_WHEEL_DELTA_PX = 120
+const SCROLL_TRACK_VISIBLE_STATE = 'true'
+const SCROLL_TRACK_POINTER_INSET_PX = 3
+const WINDOW_SCROLLBAR_SLOTS = ['virtual-scroll-track-y', 'virtual-scroll-thumb-y']
+const LAYOUT_UNIT_PX = 1 / 64
+const CONTENT_POINTER_OFFSET_PX = 200
 
 const readArticleHeadings = (page: Page) =>
     page
@@ -195,12 +212,12 @@ const readTocItemTops = (page: Page) => page.locator(TOC_ITEM_SELECTOR).evaluate
 
 const readTocItemPlacements = (page: Page) =>
     page.locator(TOC_ITEM_SELECTOR).evaluateAll(
-        (items, groupSlot) =>
+        (items, indicatorSlot) =>
             items.map((item) => {
                 const rect = item.getBoundingClientRect()
                 const underlying = document
                     .elementsFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
-                    .find((element) => !element.closest(`[data-slot="${groupSlot}"]`))
+                    .find((element) => !element.closest(`[data-slot="${indicatorSlot}"]`))
 
                 return {
                     top: rect.top,
@@ -210,7 +227,7 @@ const readTocItemPlacements = (page: Page) =>
                     underlyingSlot: underlying?.getAttribute('data-slot') ?? underlying?.tagName ?? '',
                 }
             }),
-        TOC_GROUP_SLOT,
+        TOC_INDICATOR_SLOT,
     )
 
 test.describe('ScrollbarToc 클릭 이동', () => {
@@ -646,12 +663,12 @@ test.describe('ScrollbarToc 현재 위치 표시', () => {
     })
 })
 
-const readTocGroupRects = (page: Page) =>
-    page.locator(TOC_GROUP_SELECTOR).evaluateAll((groups) =>
-        groups.map((group) => {
-            const rect = group.getBoundingClientRect()
+const readTocItemRects = (page: Page) =>
+    page.locator(TOC_ITEM_SELECTOR).evaluateAll((items) =>
+        items.map((item) => {
+            const rect = item.getBoundingClientRect()
 
-            return { top: rect.top, left: rect.left, right: rect.right }
+            return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right }
         }),
     )
 
@@ -733,19 +750,19 @@ test.describe('ScrollbarToc 입력 방식과 방향', () => {
 
         test('오른쪽에서 왼쪽으로 쓰는 문서에서는 인디케이터를 왼쪽 가장자리에서 rightOffset 만큼 띄운다', async ({ page }) => {
             await gotoStable(page, ROUTE_PATH.TECH_BLOG)
-            const groupCount = (await readTocGroupRects(page)).length
-            expect(groupCount).toBeGreaterThan(0)
+            const itemCount = (await readTocItemRects(page)).length
+            expect(itemCount).toBeGreaterThan(0)
 
             await page.evaluate((direction) => {
                 document.documentElement.dir = direction
                 window.dispatchEvent(new Event('resize'))
             }, RIGHT_TO_LEFT)
             await waitForLayoutFrames(page)
-            const groupRects = await readTocGroupRects(page)
+            const itemRects = await readTocItemRects(page)
 
-            expect(groupRects.length).toBe(groupCount)
-            expect(groupRects.filter((rect) => rect.left !== DEFAULT_RIGHT_OFFSET_PX)).toEqual([])
-            expect(groupRects.filter((rect) => rect.right > DEFAULT_RIGHT_OFFSET_PX + MAX_COLLAPSED_WIDTH_PX)).toEqual([])
+            expect(itemRects.length).toBe(itemCount)
+            expect(itemRects.filter((rect) => rect.left !== DEFAULT_RIGHT_OFFSET_PX)).toEqual([])
+            expect(itemRects.filter((rect) => rect.right > DEFAULT_RIGHT_OFFSET_PX + MAX_COLLAPSED_WIDTH_PX)).toEqual([])
         })
     })
 })
@@ -905,11 +922,12 @@ const appendLongDocumentSections = (page: Page) =>
 
 const readTocIndicatorRanges = (page: Page) =>
     page.locator(TOC_ITEM_SELECTOR).evaluateAll(
-        (items, countAttribute) =>
-            items.reduce<{ label: string; start: number; count: number; end: number; hasCountAttribute: boolean; isFirstInGroup: boolean }[]>(
+        (items, { countAttribute, labelOffsetProperty, markerHeight, labelHeight }) =>
+            items.reduce<{ label: string; start: number; count: number; end: number; hasCountAttribute: boolean; isLabelOverMarker: boolean }[]>(
                 (ranges, item) => {
                     const start = ranges.at(-1)?.end ?? 0
                     const count = Number(item.getAttribute(countAttribute) ?? 1)
+                    const labelOffset = item instanceof HTMLElement ? Number.parseFloat(item.style.getPropertyValue(labelOffsetProperty)) : Number.NaN
 
                     return [
                         ...ranges,
@@ -919,13 +937,18 @@ const readTocIndicatorRanges = (page: Page) =>
                             count,
                             end: start + count,
                             hasCountAttribute: item.hasAttribute(countAttribute),
-                            isFirstInGroup: item.previousElementSibling === null,
+                            isLabelOverMarker: labelOffset <= 0 && labelOffset >= markerHeight - labelHeight,
                         },
                     ]
                 },
                 [],
             ),
-        TOC_HEADING_COUNT_ATTRIBUTE,
+        {
+            countAttribute: TOC_HEADING_COUNT_ATTRIBUTE,
+            labelOffsetProperty: TOC_LABEL_OFFSET_PROPERTY,
+            markerHeight: TOC_COLLAPSED_HEIGHT,
+            labelHeight: TOC_EXPANDED_HEIGHT,
+        },
     )
 
 const readTocItemBoxes = (page: Page) =>
@@ -967,13 +990,18 @@ test.describe('ScrollbarToc 넘침 포개기', () => {
             expect(ranges.filter((range) => range.count > 1).length).toBeGreaterThan(0)
             expect(ranges.filter((range) => range.hasCountAttribute === range.count < 2)).toEqual([])
             expect(ranges.map((range) => range.label)).toEqual(ranges.map((range) => headings[range.start]?.text))
-            expect((await readTocGroupRects(page)).filter((rect) => rect.top < TOC_TRACK_TOP_PX || rect.top >= VIEWPORT.DESKTOP.height)).toEqual([])
+            const trackBottom = VIEWPORT.DESKTOP.height - TOC_TRACK_INSET_PX
+            const markerRects = await readTocItemRects(page)
+            expect(markerRects.filter((rect) => rect.top < TOC_TRACK_TOP_PX || rect.bottom > trackBottom)).toEqual([])
+            expect(
+                markerRects.slice(1).filter((rect, index) => rect.top - markerRects[index].top < TOC_MARKER_PITCH_PX - THUMB_ALIGNMENT_TOLERANCE_PX),
+            ).toEqual([])
 
             await page.locator(TOC_ITEM_SELECTOR).first().hover()
             await expect(page.locator(TOC_ITEM_SELECTOR).last()).toHaveCSS('height', TOC_EXPANDED_HEIGHT_PX)
             const boxes = await readTocItemBoxes(page)
             expect(boxes.length).toBe(ranges.length)
-            expect(boxes.filter((box) => box.top < TOC_TRACK_TOP_PX || box.bottom > VIEWPORT.DESKTOP.height)).toEqual([])
+            expect(boxes.filter((box) => box.top < TOC_TRACK_TOP_PX - LAYOUT_UNIT_PX || box.bottom > trackBottom + LAYOUT_UNIT_PX)).toEqual([])
             expect(boxes.slice(1).filter((box, index) => box.top < boxes[index].bottom)).toEqual([])
             expect(boxes.filter((box) => !box.isTopmostAtCenter)).toEqual([])
         })
@@ -985,7 +1013,7 @@ test.describe('ScrollbarToc 넘침 포개기', () => {
             await appendLongDocumentAndWaitForFolding(page)
             const targets = await readHeadingScrollTargets(page)
             const candidates = (await readTocIndicatorRanges(page)).flatMap((range, index) =>
-                range.count > 1 && range.isFirstInGroup && range.start > 0 && targets[range.end - 1].scrollY < targets[range.end - 1].maxScrollY
+                range.count > 1 && range.isLabelOverMarker && range.start > 0 && targets[range.end - 1].scrollY < targets[range.end - 1].maxScrollY
                     ? [{ range, index }]
                     : [],
             )
@@ -1036,6 +1064,195 @@ test.describe('ScrollbarToc 넘침 포개기', () => {
                 }
             }, TOC_ITEM_SELECTOR)
             expect(focusedItem).toEqual({ isTocItem: true, label: containingRange?.label ?? null, isFocusVisible: true })
+        })
+    })
+})
+
+const findRailPointAwayFromItems = async (page: Page) => {
+    const railRect = await readRect(page.locator(SLOT.SCROLLBAR_TOC_RAIL))
+    const itemRects = await readTocItemRects(page)
+    const viewportHeight = await page.evaluate(() => window.innerHeight)
+    const edges = [Math.max(railRect.top, 0), ...itemRects.flatMap((rect) => [rect.top, rect.bottom]), Math.min(railRect.bottom, viewportHeight)]
+    const [widestGap] = edges
+        .slice(1)
+        .flatMap((edge, index) => (index % 2 === 0 ? [{ top: edges[index], bottom: edge }] : []))
+        .sort((left, right) => right.bottom - right.top - (left.bottom - left.top))
+
+    return { x: railRect.left + railRect.width / 2, y: (widestGap.top + widestGap.bottom) / 2, gap: widestGap.bottom - widestGap.top }
+}
+
+const readElementSlotAt = (page: Page, point: { x: number; y: number }) =>
+    page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.getAttribute('data-slot') ?? null, point)
+
+test.describe('ScrollbarToc 레일 호버', () => {
+    for (const viewport of TOC_RAIL_VIEWPORTS) {
+        test.describe(viewport.id, () => {
+            applyViewport(viewport)
+
+            test('레일 위에 커서를 올리면 항목에 닿지 않아도 모든 라벨이 펼쳐지고 레일을 벗어나면 접힌다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                await page.mouse.move(POINTER_REST_POSITION.x, POINTER_REST_POSITION.y)
+                const tocItems = page.locator(TOC_ITEM_SELECTOR)
+                const itemCount = (await readArticleHeadings(page)).length
+                await expect(tocItems).toHaveCount(itemCount)
+                const railPoint = await findRailPointAwayFromItems(page)
+                expect(railPoint.gap).toBeGreaterThan(TOC_EXPANDED_HEIGHT * 2)
+                expect(await readElementSlotAt(page, railPoint)).toBe(TOC_RAIL_SLOT)
+
+                await page.mouse.move(railPoint.x, railPoint.y)
+
+                for (const index of Array.from({ length: itemCount }, (_, itemIndex) => itemIndex)) {
+                    await expect(tocItems.nth(index)).toHaveCSS('height', TOC_EXPANDED_HEIGHT_PX)
+                    await expect(tocItems.nth(index)).toHaveCSS('width', TOC_EXPANDED_WIDTH_PX)
+                }
+                expect(await readElementSlotAt(page, railPoint)).toBe(TOC_RAIL_SLOT)
+
+                await page.mouse.move(railPoint.x - CONTENT_POINTER_OFFSET_PX, railPoint.y)
+
+                for (const index of Array.from({ length: itemCount }, (_, itemIndex) => itemIndex)) {
+                    await expect(tocItems.nth(index)).toHaveCSS('height', TOC_COLLAPSED_HEIGHT_PX)
+                }
+            })
+
+            test('window 스크롤바 트랙이 보이는 동안 뷰포트 줄 끝의 트랙 위에 포인터를 올려도 모든 라벨이 펼쳐진다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                await page.mouse.move(POINTER_REST_POSITION.x, POINTER_REST_POSITION.y)
+                const tocItems = page.locator(TOC_ITEM_SELECTOR)
+                const itemCount = (await readArticleHeadings(page)).length
+                await expect(tocItems).toHaveCount(itemCount)
+
+                await page.mouse.wheel(0, SCROLLBAR_REVEAL_WHEEL_DELTA_PX)
+                await expect(page.locator(WINDOW_SCROLL_TRACK_SELECTOR)).toHaveAttribute('data-visible', SCROLL_TRACK_VISIBLE_STATE)
+                expect((await readWindowScroll(page)).scrollY).toBeGreaterThan(0)
+                const railPoint = await findRailPointAwayFromItems(page)
+                const trackPoint = { x: viewport.width - SCROLL_TRACK_POINTER_INSET_PX, y: railPoint.y }
+                expect(railPoint.gap).toBeGreaterThan(TOC_EXPANDED_HEIGHT * 2)
+                expect(WINDOW_SCROLLBAR_SLOTS).toContain(await readElementSlotAt(page, trackPoint))
+
+                await page.mouse.move(trackPoint.x, trackPoint.y)
+
+                for (const index of Array.from({ length: itemCount }, (_, itemIndex) => itemIndex)) {
+                    await expect(tocItems.nth(index)).toHaveCSS('height', TOC_EXPANDED_HEIGHT_PX)
+                    await expect(tocItems.nth(index)).toHaveCSS('width', TOC_EXPANDED_WIDTH_PX)
+                }
+                expect(WINDOW_SCROLLBAR_SLOTS).toContain(await readElementSlotAt(page, trackPoint))
+            })
+
+            test('펼친 라벨은 자기 막대를 세로 가운데에 두고 서로 겹치지 않는다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                await page.mouse.move(POINTER_REST_POSITION.x, POINTER_REST_POSITION.y)
+                const tocItems = page.locator(TOC_ITEM_SELECTOR)
+                await expect(tocItems).toHaveCount((await readArticleHeadings(page)).length)
+                const markerRects = await readTocItemRects(page)
+                expect(
+                    markerRects.slice(1).filter((rect, index) => rect.top - markerRects[index].top < TOC_EXPANDED_HEIGHT + TOC_ITEM_GAP_PX),
+                ).toEqual([])
+                const railPoint = await findRailPointAwayFromItems(page)
+
+                await page.mouse.move(railPoint.x, railPoint.y)
+                await expect(tocItems.last()).toHaveCSS('height', TOC_EXPANDED_HEIGHT_PX)
+                const labelRects = await readTocItemRects(page)
+
+                expect(labelRects.map((rect, index) => rect.top - markerRects[index].top)).toEqual(
+                    markerRects.map(() => TOC_LABEL_CENTERING_OFFSET_PX),
+                )
+                expect(labelRects.slice(1).filter((rect, index) => rect.top < labelRects[index].bottom + TOC_ITEM_GAP_PX)).toEqual([])
+            })
+        })
+    }
+})
+
+const readWindowScrollbar = (page: Page) =>
+    page.evaluate(
+        ({ trackSelector, thumbSelector }) => ({
+            trackTop: document.querySelector(trackSelector)?.getBoundingClientRect().top ?? Number.NaN,
+            thumbTop: document.querySelector(thumbSelector)?.getBoundingClientRect().top ?? Number.NaN,
+            scrollPadding: Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop),
+        }),
+        { trackSelector: WINDOW_SCROLL_TRACK_SELECTOR, thumbSelector: WINDOW_SCROLL_THUMB_SELECTOR },
+    )
+
+const readThumbAlignments = async (page: Page, scrollTargets: readonly number[]) => {
+    const alignments: { index: number; markerTop: number; thumbTop: number }[] = []
+
+    for (const [index, scrollTarget] of scrollTargets.entries()) {
+        await scrollWindowTo(page, scrollTarget)
+        await waitForLayoutFrames(page)
+        const markerTop = (await readTocItemRects(page))[index]?.top ?? Number.NaN
+        alignments.push({ index, markerTop, thumbTop: (await readWindowScrollbar(page)).thumbTop })
+    }
+
+    return alignments
+}
+
+test.describe('ScrollbarToc 스크롤바 썸 위치 정합', () => {
+    for (const viewport of LG_UP_VIEWPORTS) {
+        test.describe(viewport.id, () => {
+            applyViewport(viewport)
+
+            test('헤딩으로 이동하면 window 스크롤바 썸의 위쪽 끝이 그 헤딩의 막대 위쪽 끝과 같은 높이에 놓인다', async ({ page }) => {
+                await gotoStable(page, ROUTE_PATH.TECH_BLOG)
+                await appendTrailingScrollRoom(page)
+                await page.mouse.move(POINTER_REST_POSITION.x, POINTER_REST_POSITION.y)
+                const targets = await readHeadingScrollTargets(page)
+                expectDistinctReachableTargets(targets)
+                await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(targets.length)
+                const scrollbar = await readWindowScrollbar(page)
+                expect(scrollbar.scrollPadding).toBe(TOC_SCROLL_OFFSET_PX)
+                expect(scrollbar.trackTop).toBe(TOC_SCROLL_OFFSET_PX)
+
+                const alignments = await readThumbAlignments(
+                    page,
+                    targets.map((target) => target.scrollY),
+                )
+
+                expect(alignments.length).toBe(targets.length)
+                expect(
+                    alignments.filter((alignment) => !(Math.abs(alignment.markerTop - alignment.thumbTop) <= THUMB_ALIGNMENT_TOLERANCE_PX)),
+                ).toEqual([])
+            })
+        })
+    }
+
+    test.describe(`${VIEWPORT.DESKTOP.id} 고정 서브 바`, () => {
+        applyViewport(VIEWPORT.DESKTOP)
+
+        test('고정 서브 바가 있는 문서에서는 window 스크롤바 트랙이 스크롤 패딩 아래에서 시작하고 막대와 썸이 같은 높이에 놓인다', async ({
+            page,
+        }) => {
+            await gotoStable(page, SELECTOR_CONTAINER_DOC.path)
+            await page.mouse.move(POINTER_REST_POSITION.x, POINTER_REST_POSITION.y)
+            const scrollbar = await readWindowScrollbar(page)
+            expect(scrollbar.scrollPadding).toBe(STICKY_SUB_BAR_SCROLL_PADDING_PX)
+            expect(scrollbar.trackTop).toBe(STICKY_SUB_BAR_SCROLL_PADDING_PX)
+            const targets = await page.locator(DOC_HEADING_SELECTOR).evaluateAll((headings, scrollOffset) => {
+                const maxScrollY = document.documentElement.scrollHeight - window.innerHeight
+
+                return headings.map((heading) => ({
+                    scrollY: Math.floor(heading.getBoundingClientRect().top + window.scrollY - scrollOffset),
+                    maxScrollY,
+                }))
+            }, STICKY_SUB_BAR_SCROLL_PADDING_PX)
+            await expect(page.locator(TOC_ITEM_SELECTOR)).toHaveCount(targets.length)
+            const markerRects = await readTocItemRects(page)
+            expect(markerRects.filter((rect) => rect.top < STICKY_SUB_BAR_SCROLL_PADDING_PX + TOC_TRACK_INSET_PX)).toEqual([])
+            const reachableTargets = targets.filter((target) => target.scrollY <= target.maxScrollY)
+            expect(reachableTargets.length).toBeGreaterThan(1)
+
+            const alignments = await readThumbAlignments(
+                page,
+                reachableTargets.map((target) => target.scrollY),
+            )
+            const offsets = alignments.map((alignment) => alignment.markerTop - alignment.thumbTop)
+            const isFirstAtTarget = (index: number) => index === 0 || reachableTargets[index].scrollY !== reachableTargets[index - 1].scrollY
+
+            expect(offsets.filter((offset, index) => isFirstAtTarget(index) && !(Math.abs(offset) <= THUMB_ALIGNMENT_TOLERANCE_PX))).toEqual([])
+            expect(
+                offsets.filter(
+                    (offset, index) => !isFirstAtTarget(index) && !(Math.abs(offset - TOC_MARKER_PITCH_PX) <= THUMB_ALIGNMENT_TOLERANCE_PX),
+                ),
+            ).toEqual([])
+            expect(offsets.filter((_, index) => !isFirstAtTarget(index)).length).toBeGreaterThan(0)
         })
     })
 })

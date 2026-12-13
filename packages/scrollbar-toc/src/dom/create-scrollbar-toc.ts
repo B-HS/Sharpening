@@ -3,10 +3,12 @@ import type { HeadingLevel } from '../core/heading-levels'
 import { resolveMaxScrollY, resolveScrollTarget } from '../core/scroll-target'
 import { layoutTrack } from '../core/track-layout'
 import { collectHeadings, readDocumentTop, readLayoutTop } from './headings'
-import { GROUP_SLOT, renderGroups, type TocEntry } from './render-groups'
+import { INDICATOR_SLOT, renderItems, type TocEntry } from './render-items'
 
 const DEFAULT_BUTTON_HEIGHT_PX = 16
 const DEFAULT_INLINE_END_OFFSET_PX = 0
+const DEFAULT_TRACK_INSET_PX = 8
+const DEFAULT_MIN_THUMB_LENGTH_PX = 0
 const ACTIVE_ATTRIBUTE = 'data-active'
 const ACTIVE_ARIA_CURRENT = 'location'
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
@@ -30,20 +32,30 @@ export type ScrollbarTocOptions = {
      */
     exceptLevels?: readonly HeadingLevel[]
     /**
-     * Distance in px left above a heading after navigation, which is also the baseline of the active heading and moves the track below fixed chrome.
+     * Distance in px left above a heading after navigation, which is also the baseline of the active heading and where the track starts below fixed chrome.
      * Defaults to the computed `scroll-padding-top` of the root element, read on every refresh.
      */
     scrollOffset?: number
     /**
-     * Distance in px between the indicator groups and the inline end of the viewport: the right edge, or the left edge when the root element is right-to-left.
+     * Distance in px between the indicator items and the inline end of the viewport: the right edge, or the left edge when the root element is right-to-left.
      * Defaults to `0`.
      */
     inlineEndOffset?: number
     /**
-     * Expanded item height in px. Items closer than this on the track share a group, and the track holds as many expanded items as fit
-     * before neighbors fold. Defaults to `16`.
+     * Expanded label height in px. Labels keep clear of each other by this height, and the track holds as many labels as fit before
+     * neighbors fold. Defaults to `16`.
      */
     buttonHeight?: number
+    /**
+     * Distance in px between the fixed chrome and the start of the track, and between the end of the track and the viewport bottom.
+     * Set it to the margin of the scrollbar the indicator sits beside. Defaults to `8`.
+     */
+    trackInset?: number
+    /**
+     * Smallest length in px of the thumb of the scrollbar the indicator sits beside. A thumb held at this length shortens its travel,
+     * and the bars follow. Defaults to `0`, a thumb that is always proportional to the viewport.
+     */
+    minThumbLength?: number
     /**
      * Scroll behavior of item navigation. Defaults to `'instant'` under `prefers-reduced-motion: reduce` and `'smooth'` otherwise, decided on every click.
      */
@@ -73,10 +85,13 @@ const readRootScrollPadding = () => {
 const readMaxScrollY = () => resolveMaxScrollY(document.documentElement.scrollHeight, window.innerHeight)
 
 /**
- * Draws a scrollbar-style table of contents for the headings inside `container`: short fixed bars at the inline end of the viewport,
- * placed where each heading sits in the document. Pressing a bar scrolls to its heading as measured at that moment, and the bar of the
- * heading under the scroll offset carries `data-active='true'` and `aria-current='location'`.
- * When the expanded bars cannot fit on the track, neighboring bars fold into one bar that stands for its first heading in document order,
+ * Draws a scrollbar-style table of contents for the headings inside `container`: short fixed bars at the inline end of the viewport.
+ * A bar sits where the top of a scrollbar thumb rests once the window has scrolled to its heading, for a scrollbar whose track runs from
+ * `scrollOffset + trackInset` to `trackInset` above the viewport bottom. Pressing a bar scrolls to its heading as measured at that moment,
+ * and the bar of the heading under the scroll offset carries `data-active='true'` and `aria-current='location'`.
+ * Every bar carries `--scrollbar-toc-label-offset`, the distance to move it by while it shows as an expanded label, so that labels
+ * center on their bars without overlapping.
+ * When the expanded labels cannot fit on the track, neighboring bars fold into one bar that stands for its first heading in document order,
  * carries `data-heading-count` with the number of folded headings and is active while any of them is.
  * The indicator follows size changes of the container, the root element and `body`, content changes of the container and window resizes,
  * redrawing once per animation frame. Pass a resolver as `container` when the container element can change while the indicator lives.
@@ -84,7 +99,7 @@ const readMaxScrollY = () => resolveMaxScrollY(document.documentElement.scrollHe
  */
 export const createScrollbarToc = (container: ScrollbarTocContainer, options: ScrollbarTocOptions = {}): ScrollbarTocController => {
     let observedContainer: HTMLElement | null | undefined
-    let groupElements: HTMLElement[] = []
+    let indicatorElement: HTMLElement | null = null
     let entries: TocEntry[] = []
     let activeButton: HTMLButtonElement | null = null
     let pinned: PinnedHeading<HTMLElement> | null = null
@@ -148,9 +163,9 @@ export const createScrollbarToc = (container: ScrollbarTocContainer, options: Sc
         }
     }
 
-    const removeGroups = () => {
-        groupElements.forEach((groupElement) => groupElement.remove())
-        groupElements = []
+    const removeIndicator = () => {
+        indicatorElement?.remove()
+        indicatorElement = null
         entries = []
     }
 
@@ -163,18 +178,20 @@ export const createScrollbarToc = (container: ScrollbarTocContainer, options: Sc
 
         const focusedHeading = entries.find((entry) => entry.button === document.activeElement)?.heading.element
         const currentContainer = typeof container === 'function' ? container() : container
-        removeGroups()
+        removeIndicator()
         observeContainer(currentContainer)
         scrollOffset = options.scrollOffset ?? readRootScrollPadding()
 
         const headings = currentContainer?.isConnected ? collectHeadings(currentContainer, options.exceptLevels) : []
-        const rendered = renderGroups(
+        const rendered = renderItems(
             layoutTrack({
                 documentTops: headings.map((heading) => readLayoutTop(heading.element)),
                 documentHeight: document.documentElement.scrollHeight,
                 viewportHeight: window.innerHeight,
                 scrollOffset,
                 buttonHeight: options.buttonHeight ?? DEFAULT_BUTTON_HEIGHT_PX,
+                trackInset: options.trackInset ?? DEFAULT_TRACK_INSET_PX,
+                minThumbLength: options.minThumbLength ?? DEFAULT_MIN_THUMB_LENGTH_PX,
             }),
             headings,
             {
@@ -184,9 +201,13 @@ export const createScrollbarToc = (container: ScrollbarTocContainer, options: Sc
             },
         )
 
-        groupElements = rendered.groupElements
+        indicatorElement = rendered.indicatorElement
         entries = rendered.entries
-        document.body.append(...groupElements)
+
+        if (indicatorElement !== null) {
+            document.body.append(indicatorElement)
+        }
+
         entries.find((entry) => entry.heading.element === focusedHeading)?.button.focus({ preventScroll: true })
         syncActiveItem()
     }
@@ -200,14 +221,14 @@ export const createScrollbarToc = (container: ScrollbarTocContainer, options: Sc
         refreshFrame = window.requestAnimationFrame(refresh)
     }
 
-    const isIndicatorGroupMutation = (record: MutationRecord) => {
+    const isIndicatorMutation = (record: MutationRecord) => {
         const changedNodes = [...Array.from(record.addedNodes), ...Array.from(record.removedNodes)]
 
-        return changedNodes.length > 0 && changedNodes.every((node) => node instanceof HTMLElement && node.dataset.slot === GROUP_SLOT)
+        return changedNodes.length > 0 && changedNodes.every((node) => node instanceof HTMLElement && node.dataset.slot === INDICATOR_SLOT)
     }
 
     const handleContainerMutation = (records: readonly MutationRecord[]) => {
-        if (records.every(isIndicatorGroupMutation)) {
+        if (records.every(isIndicatorMutation)) {
             return
         }
 
@@ -273,7 +294,7 @@ export const createScrollbarToc = (container: ScrollbarTocContainer, options: Sc
         window.removeEventListener('keydown', handleKeyDown)
         resizeObserver?.disconnect()
         mutationObserver?.disconnect()
-        removeGroups()
+        removeIndicator()
         activeButton = null
         pinned = null
     }
