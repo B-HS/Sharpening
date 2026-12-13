@@ -35,6 +35,7 @@
 - **V-05** 사용처가 요소 위치로 직접 `scrollTo`할 때는 목표를 동작 시점에 계산합니다. `offsetTop` 대신 `getBoundingClientRect().top + window.scrollY`를 쓰고, 오프셋은 `html`의 `scroll-padding-top` 계산값으로 두며, `Math.floor(문서 위치 - 오프셋)`를 `0`과 최대 스크롤 사이로 제한합니다. 미리 계산한 좌표는 위쪽 레이아웃이 바뀌면 낡고, 정수로 반올림되는 `offsetTop`은 목표를 고정 헤더 밑으로 밀어 넣습니다. 근거: `docs/bug/2026-12-04-scrollbar-toc-stale-position-after-layout-shift.md`, `docs/bug/2026-12-05-scrollbar-toc-navigation-and-layout.md`, `docs/bug/2026-12-05-scrollbar-toc-heading-under-header-subpixel.md`
 - **M-02** JS 로 `scrollTo`에 `behavior: 'smooth'`를 줄 때는 동작 시점마다 `matchMedia('(prefers-reduced-motion: reduce)')`를 판정해 맞으면 `'instant'` 또는 `'auto'`로 바꿉니다(`ScrollbarToc`, `GoToTop`). 명시한 `'smooth'`는 `reset.css`의 `scroll-behavior: auto !important`를 덮습니다(`'auto'`는 CSS 값을 따름). 근거: `docs/bug/2026-12-05-scrollbar-toc-navigation-and-layout.md`
 - **E-27** `@sharpening/css/reset`은 `html`과 `body`의 네이티브 스크롤바를 숨깁니다(`scrollbar-width: none`, `::-webkit-scrollbar { display: none }`). 스크롤 위치 표시가 필요하면 앱이 `VirtualScroll mode='window'`를 전역에 둡니다. 이 숨김이 있어 모달이 열려도 문서 스크롤바 폭만큼 화면이 밀리지 않습니다(숨김을 지운 변형에서는 `position: fixed` 요소가 `15px` 이동). 근거: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 3.4절
+- **S-10** 뷰포트에 고정해 스크롤 위치를 나타내는 표시(`ScrollbarToc` 막대, `VirtualScroll mode='window'` 썸)는 스크롤 위치를 좌표로 옮기는 구간(시작, 끝, 여백, 썸 최소 길이)을 한 출처에서 가져옵니다. 화면에서는 `ScrollbarToc`에 `scrollOffset`을 따로 넘기지 않고(넘기면 `html`의 `scroll-padding-top`에서 시작하는 스크롤바 트랙과 어긋남), `ScrollbarToc`를 두는 풀블리드 화면에는 레일 `data-slot='scrollbar-toc-rail'`을 함께 둡니다(레일이 라벨 펼침의 포인터 영역). 근거: `docs/bug/2026-12-13-scrollbar-toc-markers-off-window-scrollbar-thumb.md`
 
 ### 타이포그래피 · 한글 줄바꿈 · 말줄임
 
@@ -90,6 +91,7 @@
 - **O-12** 층(`@layer`) 없이 들어오는 서드파티 CSS 규칙을 덮어야 할 때는 그 규칙과 같은 미디어 조건 · 방향 변형으로 범위를 좁힌 뒤 `!`로 덮고 값은 라이브러리 변수를 씁니다. 층 밖 규칙은 명시도와 관계없이 층 안의 유틸리티를 이깁니다. 근거: `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`
 - **K-07** 외부 코드를 저장소 패키지로 옮기면 저장소 컨벤션(arrow 함수, `any` · 검증용 `as` 제거, `??` 기본값, 한국어 테스트 설명)으로 다시 쓰고, 새 패키지의 소스 · 테스트 · 스크립트 디렉터리를 `scripts/verify-system.ts` 검사 대상과 루트 `typecheck`에 넣습니다. 검사 대상에 들어 있지 않은 소스는 규칙과 달라도 걸리지 않습니다. 근거: `docs/bug/2026-12-05-scrollbar-toc-library-lifecycle-and-globals.md`
 - **V-10** 래퍼의 동작을 라이브러리로 옮길 때는 래퍼가 언제 무엇을 다시 읽었는지(재계산마다 다시 찾던 값)를 목록으로 만들어 옮깁니다. 다시 그릴 때마다 찾던 컨테이너를 한 번만 찾게 되면 본문 요소가 교체될 때 인디케이터가 사라집니다. 근거: `docs/bug/2026-12-05-scrollbar-toc-migration-review-regressions.md`
+- **V-11** 접힌 모양과 펼친 모양이 다른 표시(막대와 라벨)는 두 모양의 자리를 따로 계산합니다. 펼친 모양이 겹치지 않게 잡은 자리에 접힌 모양을 그리면 접힌 모양이 나타내야 할 위치에서 벗어납니다. 같은 값을 나타내는 다른 표시가 있으면 두 표시의 좌표가 같은지 E2E 로 잽니다. 근거: `docs/bug/2026-12-13-scrollbar-toc-markers-off-window-scrollbar-thumb.md`
 - **K-06** 의존 라이브러리의 새 API 를 쓰기 전에 그 API 가 `peerDependencies` 하한 버전에도 있는지 확인합니다. 없으면 하한을 올리고 `CHANGELOG.md`에 적거나 하한에도 있는 API 로 구현합니다. `Slot.Slottable`의 렌더 함수 형태는 `radix-ui` `1.5.0`부터 있는데 `@sharpening/shadcn`의 peer 범위는 `^1.0.0`입니다. 근거: `docs/bug/2026-12-04-sidebar-nav-item-as-child-throws.md`
 
 ### 유틸리티 출력 순서 · 토큰 · 순수 CSS · 네이티브 · 기본값
@@ -127,6 +129,7 @@
 - **E-17** 포커스 복귀를 검증할 때는 문서를 내린 상태(`scrollY > 0`)에서 `window.scrollY`가 그대로인지도 함께 봅니다. 포인터로 여는 경로를 재현할 때는 좌표 클릭 `page.mouse.click(x, y)`를 씁니다. `locator.click()`은 클릭 전에 스스로 스크롤해 증상을 가립니다. 근거: `docs/bug/2026-12-05-focus-in-sticky-chrome-scrolls-page.md`
 - **E-21** 글자 잘림을 전수 확인할 때는 처음 화면만 재지 않고 닫혀 있던 표면을 연 상태로도 잽니다. 포털로 그리는 `Sheet` · `HoverCard`의 내용은 열기 전 화면에 없어 스캔에 잡히지 않습니다. 모든 열린 표면을 순회하는 스캔은 없습니다(QA 문서 8절). 근거: `docs/bug/2026-12-04-truncate-leading-none-clips-descenders.md`
 - **E-25** DOM 전역이 필요한 단위 테스트는 `bunfig` preload 대신 파일마다 `@happy-dom/global-registrator`를 `beforeAll`에서 등록하고 `afterAll`에서 해제합니다. happy-dom 은 `fetch` · `URL` · `setTimeout`까지 바꾸고 `bun test`는 파일 사이에 전역이 남습니다. 근거: `docs/bug/2026-12-05-scrollbar-toc-library-lifecycle-and-globals.md`
+- **E-28** `bun test`의 `expect`에는 happy-dom 요소를 그대로 넣지 않고 원시 값(좌표, 속성, 텍스트)으로 바꿔 비교합니다. 요소 배열을 `toEqual([])`로 단언했다가 실패하면 차이 출력이 노드 그래프를 따라가 테스트 프로세스가 끝나지 않고 메모리를 수십 GB 씁니다. 테스트가 멈추면 `describe` 단위(`-t`)로 나눠 시간 제한을 두고 돌려 실패한 단언을 찾습니다. 근거: `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md` 0-1절
 
 ## 4. 작업 절차
 

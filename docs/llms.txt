@@ -21,7 +21,7 @@
 - 패키지 묶음(`.tgz`) · 외부 소비자 설치 검증: `bun run pack:packages`(`scripts/pack-packages.ts`, 산출물 `dist/packages/*.tgz`) -> `bun run test:consumer`(`scripts/consumer-smoke.ts`, 템플릿 `fixtures/consumer-next`) -> `docs/adapters/nextjs-shadcn.md` 패키지 방식 검증 절 -> 실패 원인은 `docs/bug/2026-12-04-consumer-fixture-masks-missing-peers.md`, 남은 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-1절
 - E2E(Playwright 스냅샷·기하·인터랙션) 검증 · 실패 분석: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` -> `bun run test:e2e:ci` / `bun run test:e2e` -> 관련 `docs/bug/*.md` -> 테스트 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`, `docs/quality-assurance/2026-12-05-rtl-logical-direction-test-debt.md`
 - Linux CI(`ubuntu-latest`) E2E 재현 · 한국어 글꼴 전제: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 7.1절 -> `docs/acknowledge/2026-12-05-linux-ci-korean-font.md` -> `.github/workflows/ci.yml`
-- `@sharpening/scrollbar-toc` 패키지(`packages/scrollbar-toc`, 코어 `core` + DOM 컨트롤러 `dom`) 작업 · `ScrollbarToc` 래퍼 수정: `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md` -> `docs/components/editorial-and-scroll.md` -> `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`
+- `@sharpening/scrollbar-toc` 패키지(`packages/scrollbar-toc`, 코어 `core` + DOM 컨트롤러 `dom`) 작업 · `ScrollbarToc` 래퍼 수정: `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md` -> `docs/acknowledge/2026-12-13-scrollbar-toc-rail-hover-and-thumb-alignment.md`(막대 위치를 전역 스크롤바 썸에 맞추는 기준, 레일 호버 펼침, DOM 계약) -> `docs/components/editorial-and-scroll.md` -> `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`
 - 컴포넌트 문서(`/components/<slug>`) 생성기 · 새 컴포넌트 편입: `docs/ai/EXTENDING-SHADCN.md` 10단계 -> `bun run components:build -- --check` / `--strict`(`scripts/build-component-docs.ts`) -> `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 3.7절. 기존 컴포넌트 소스 · `docs/components/*.md` · `CHANGELOG.md` · 내용 · 데모 파일을 고쳐도 `bun run components:build`로 생성물을 갱신합니다(`docs/ai/HARNESS-CONTRACT.md` 1절 4번)
 - 향후 새 shadcn/ui 컴포넌트를 추가할 때: `docs/ai/EXTENDING-SHADCN.md`(이 저장소 안에서 `shadcn add`를 실행하지 않는 이유는 `docs/acknowledge/2026-12-04-e2e-expansion-defect-cleanup-and-consumer-smoke.md` 9절)
 - 구현 완료 전 자가 점검: `docs/ai/CHECKLIST.md` + `docs/ai/HARNESS-CONTRACT.md` 1절 4번(검증 게이트 정본) + `scripts/verify-system.ts`
@@ -77,6 +77,7 @@
 - `docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`: RTL 에서 한쪽 여백 · 상태색 강조선 · 표면 안 배치 · 쇼케이스 구분선을 논리 방향으로 쓰는 정책과 `ScrollbarToc` 가 트랙에 넘칠 때 이웃 항목을 포개는 정책
 - `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`: Sharpening skills 4개(`sharpening-design` · `sharpening-review` · `sharpening-extend` · `sharpening-verify`)와 도구별 연결, 교훈 정제 문서(`docs/ai/PITFALLS.md`), `SpBadge` `0` 표시 예외 · 카드 목록 격자 · `font-mono` 허용 목록 결정 기록과 미결
 - `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`: 이름을 GitHub 저장소 이름(Sharpening)으로 바꾸고 npm 공개 레지스트리에 `@sharpening` 스코프 · MIT 로 올리기로 한 결정, 후속 사용자 결정(태그 기반 게시, 영어 `README`, `author`, 레지스트리 CDN), npm 이름 조회 결과, 두 번째 후속 사용자 결정(첫 게시만 토큰 뒤에 trusted publishing, skills 를 GitHub Pages 의 `.zip` 과 설치 스크립트로 배포, 사용자용 skills 3개), 세 번째 후속 사용자 결정(쇼케이스를 GitHub Pages 에 올리고 skills 설치 안내를 쇼케이스 `/skills` 로 통합), 미결(조직 생성 · 토큰 · 시크릿 · 첫 태그는 사용자 작업)
+- `docs/acknowledge/2026-12-13-scrollbar-toc-rail-hover-and-thumb-alignment.md`: `ScrollbarToc` 라벨을 레일 호버로 펼치고 막대 위치를 전역 `VirtualScroll` 썸에 맞추는 결정(같은 트랙, 접힌 막대와 펼친 라벨의 자리 분리, `div[data-slot='scrollbar-toc']` DOM 계약)
 - `docs/quality-assurance/phase-8-playwright-visual-geometry.md`: Phase 8 Playwright 스냅샷·기하·인터랙션 E2E 구성, 실행 명령, 기준 이미지 갱신 절차, 테스트 부채
 - `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`: Phase 6 · 8 · 9와 후속 라운드(E2E 범위 확장 · 소비자 검증)의 검증하지 못한 항목의 재현 조건·생략 이유·남은 위험·필요 시점, 해소된 부채
 - `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`: `packages/scrollbar-toc` 이전 · 고도화의 기준선과 검증하지 못한 항목의 재현 조건 · 생략 이유 · 남은 위험 · 필요 시점
@@ -124,6 +125,7 @@
 - `docs/bug/2026-12-05-floating-surface-viewport-edge-margin.md`: 화면 끝 트리거에서 팝오버 · 메뉴가 뷰포트 끝에 붙던 문제와 `collisionPadding` 기본 `8` 기록
 - `docs/bug/2026-12-05-go-to-top-covers-end-of-document.md`: 문서 끝에서 전역 `GoToTop` 버튼이 마지막 콘텐츠를 가리던 문제와 `GoToTopRail` 배치 규칙 기록
 - `docs/bug/2026-12-05-components-overview-cards-stretch-on-uhd.md`: `/components` 개요의 카드 격자가 `3840x2160`에서 남는 화면 높이를 받아 카드 행이 내용보다 늘어나던 문제 기록
+- `docs/bug/2026-12-13-scrollbar-toc-markers-off-window-scrollbar-thumb.md`: `ScrollbarToc` 막대의 세로 위치가 전역 스크롤바 썸과 맞지 않던 문제 기록(트랙 불일치, 고정 크롬 하한, 펼친 라벨 자리에 그린 막대)
 - `docs/feedback/2026-12-03-resizer-hairline-width.md`: 리사이저 및 모든 구분선 `1px` 단일 두께 일원화 피드백
 - `docs/feedback/2026-12-03-same-row-control-height-parity.md`: 동일 행 이종 컨트롤 높이 일치 교정 피드백
 - `docs/feedback/2026-12-03-icon-text-center-and-toast-row.md`: 텍스트+SVG 중앙 정렬 및 토스트 수평 배치 교정 피드백

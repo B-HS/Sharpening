@@ -1,5 +1,19 @@
 # PROCESS
 
+## 작업: ScrollbarToc 레일 호버 펼침과 스크롤바 썸 위치 정합 (완료)
+
+사용자 지시(2026-12-13): `docs/acknowledge/2026-12-13-scrollbar-toc-rail-hover-and-thumb-alignment.md`. 레일에 커서가 올라가면 목차를 펼치고, 인디케이터와 스크롤바의 위치를 정확히 맞춘다.
+
+- [x] 1. 원인 측정과 결정 기록 — 스크롤바는 전역 `VirtualScroll mode='window'`. 막대는 뷰포트 전체 높이에, 썸은 주 헤더 아래 트랙에 놓여 `1440x900`에서 `-36px` ~ `+33px` 어긋남. 결정 문서와 `docs/bug/2026-12-13-scrollbar-toc-markers-off-window-scrollbar-thumb.md`
+- [x] 2. 코어 배치 계산 — `layoutTrack`이 `TrackItem[]`(`headingIndexes` · `markerTop` · `labelTop`)를 돌려줌. 막대는 그 헤딩으로 이동했을 때 썸의 위쪽 끝 자리(가까우면 `6px` 간격), 라벨은 막대 가운데에 맞추고 겹칠 것만 쌓음. 입력 `trackInset` · `minThumbLength`
+- [x] 3. DOM 계층 — 묶음 요소를 없애고 `div[data-slot='scrollbar-toc']` 하나와 항목. 항목은 막대 `top`과 `--scrollbar-toc-label-offset`
+- [x] 4. CSS — 펼침 조건에 레일 호버와 window 스크롤바 트랙 호버 추가, 펼칠 때 `translate`로 라벨 자리로 이동
+- [x] 5. 래퍼와 `VirtualScroll` — window 트랙이 `html`의 `scroll-padding-top`에서 시작(고정 서브 바 화면 `84px`), 트랙 여백 `4` · 썸 최소 길이 `28`을 `internal/virtual-scroll-physics.ts`에서 함께 씀
+- [x] 6. 단위 테스트 — `bun test` 523건 통과(518 -> 523), 썸 정합 테스트 `packages/shadcn/tests/scrollbar-toc-track.test.ts` 추가
+- [x] 7. E2E 계약과 스펙, 기준 이미지 — `scrollbar-toc.e2e.ts` 55 -> 71건(레일 호버 12, 썸 정합 4), 전체 2646 -> 2662건. 새 16건은 수정 전 빌드에서 모두 실패 확인. 기준 이미지 43장 갱신(레일 안 막대 위치만 다름)
+- [x] 8. 문서 원천 · 생성물 · 버그 기록 · CHANGELOG — `editorial-and-scroll.md`, `RULES.md` 5 · 6 · 9절, `PITFALLS.md`(S-10 · V-11 · E-28), 내용 파일 2개와 생성물, 패키지 `README`, 테스트 부채 2절 7 ~ 11번과 0-1절, E2E QA 문서, 색인
+- [x] 9. 검증 게이트 — `format:check` · `typecheck` · `lint` · `verify`(위반 0건) · `bun test` · `build:packages` · `test:consumer` · `components:build` · `test:e2e`(2662건, darwin 시각 포함) 통과. Linux E2E 는 푸시 뒤 CI 로 확인. 구현 커밋 `2bdc066`
+
 ## 작업: 쇼케이스 GitHub Pages 배포와 skills 설치 안내 통합 (배포 완료, 사용자 결정 1건 대기)
 
 사용자 결정(2026-12-09): `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 세 번째 후속 절. 쇼케이스를 GitHub Pages 에 올리고, skills 설치 안내를 쇼케이스 페이지로 통합한다.
