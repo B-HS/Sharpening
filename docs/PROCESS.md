@@ -12,7 +12,7 @@
 - [x] 6. 단위 테스트 — `bun test` 523건 통과(518 -> 523), 썸 정합 테스트 `packages/shadcn/tests/scrollbar-toc-track.test.ts` 추가
 - [x] 7. E2E 계약과 스펙, 기준 이미지 — `scrollbar-toc.e2e.ts` 55 -> 71건(레일 호버 12, 썸 정합 4), 전체 2646 -> 2662건. 새 16건은 수정 전 빌드에서 모두 실패 확인. 기준 이미지 43장 갱신(레일 안 막대 위치만 다름)
 - [x] 8. 문서 원천 · 생성물 · 버그 기록 · CHANGELOG — `editorial-and-scroll.md`, `RULES.md` 5 · 6 · 9절, `PITFALLS.md`(S-10 · V-11 · E-28), 내용 파일 2개와 생성물, 패키지 `README`, 테스트 부채 2절 7 ~ 11번과 0-1절, E2E QA 문서, 색인
-- [x] 9. 검증 게이트 — `format:check` · `typecheck` · `lint` · `verify`(위반 0건) · `bun test` · `build:packages` · `test:consumer` · `components:build` · `test:e2e`(2662건, darwin 시각 포함) 통과. Linux E2E 는 푸시 뒤 CI 로 확인. 구현 커밋 `2bdc066`
+- [x] 9. 검증 게이트 — `format:check` · `typecheck` · `lint` · `verify`(위반 0건) · `bun test` · `build:packages` · `test:consumer` · `components:build` · `test:e2e`(2662건, darwin 시각 포함) 통과. 구현 커밋 `2bdc066`, 문서 커밋 `65568c5`. 푸시 뒤 CI(`49087550590`)의 `verify` · `e2e`(Linux) 잡 통과
 
 ## 작업: 쇼케이스 GitHub Pages 배포와 skills 설치 안내 통합 (배포 완료, 사용자 결정 1건 대기)
 

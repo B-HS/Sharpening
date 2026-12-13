@@ -15,7 +15,7 @@
 - `bun test`: 523건 통과(28개 파일). `packages/scrollbar-toc`의 `track-layout.test.ts` · `render-items.test.ts`(이전 `render-groups.test.ts`) · `create-scrollbar-toc.test.ts`의 `배치`를 새 배치 규칙으로 다시 썼고, `packages/shadcn/tests/scrollbar-toc-track.test.ts`가 `layoutTrack`의 막대 위치와 `computeThumbMetrics`의 썸 위치를 뷰포트 4종 x 문서 길이 6종 x 스크롤 패딩 4종에서 비교합니다(썸이 최소 길이로 고정되는 긴 문서 포함).
 - macOS E2E: 새 프로덕션 빌드에서 `bun run test:e2e` 2662건 통과(`@visual` 513건 포함). `interaction/scrollbar-toc.e2e.ts`는 71건(새 16건)입니다. 새 16건은 수정 전 빌드에서 모두 실패합니다(`docs/quality-assurance/phase-8-playwright-visual-geometry.md`의 ScrollbarToc 절). 기준 이미지는 43장을 갱신했고(`/examples/tech-blog` 15장, `/components/button` · `dialog` · `slider` 첫 화면 28장) 차이는 레일 안 막대의 세로 위치뿐입니다.
 - `bun run test:consumer`: tarball 4개 설치, 타입체크, `next build --webpack`, `next start`, Playwright 2건 통과(macOS).
-- Linux E2E 와 Linux 소비자 검증은 이 라운드에서 로컬로 실행하지 않았습니다. 푸시 뒤 CI 의 `e2e` 잡 결과로 확인합니다.
+- Linux E2E 는 로컬로 실행하지 않고 푸시 뒤 CI(`49087550590`)로 확인했습니다. `verify` 잡과 `e2e` 잡(`bun run test:e2e:ci`, 새 16건 포함)이 통과했습니다. Linux 소비자 검증은 이 라운드에서 실행하지 않았습니다.
 - 작업 중 `create-scrollbar-toc.test.ts`의 새 단언이 happy-dom 요소 배열을 `toEqual([])`와 비교했다가 실패했을 때, `bun test`가 차이를 출력하지 못하고 CPU `100%`로 메모리를 `31GB`까지 쓰며 끝나지 않았습니다. 요소를 좌표 값으로 바꿔 비교하도록 고쳤습니다(`docs/ai/PITFALLS.md` E-28).
 
 ## 1. 실행 환경
