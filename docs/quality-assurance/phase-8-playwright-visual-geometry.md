@@ -283,6 +283,18 @@
     - 입력을 바꾼 이유: 이전 입력 `Input.synthesizeScrollGesture`(`gestureSourceType: 'touch'`, `preventFling`)는 Linux 헤드리스 셸에서 네이티브 패닝을 시작하지 않아 CI 에서 `pointerup:touch`로 실패했습니다(7.1절, `docs/bug/2026-12-05-e2e-touch-swipe-synthesized-gesture-no-pan-on-linux.md`).
     - 판별력(2026-12-05 Linux 컨테이너): 바꾼 입력으로 정상 코드는 `--repeat-each=10` 10건이 통과했고, 뷰포트의 터치 가드(`pointerType === 'touch'`)를 지운 변형은 기록에 `data-dragging:false->true`, `data-dragging:true->false`가 끼어, 뷰포트에 `touch-action: pan-y`를 준 변형은 `pointerup:touch`로 실패했습니다. macOS 에서도 같은 결과입니다(2026-12-05 통합 단계, 7.1절).
 
+#### CodeBlock 가로 가상 스크롤 (`code-block-scroll.e2e.ts`, 7건, `1440x900`)
+
+`/components/code-block`의 미리보기 무대에서 긴 줄 블록(`regions.ts`)과 짧은 줄 블록(`redeploy.ts`)을 씁니다.
+
+- [x] 넘치는 블록만 호버에서 가로 트랙이 보이고(`opacity` 1), 넘치지 않는 블록은 `data-scrollable='false'`로 숨은 상태를 유지하며, 뷰포트의 `scrollbar-width`는 `none`입니다.
+- [x] 썸의 위쪽 끝이 마지막 코드 줄의 아래쪽 끝보다 위로 올라오지 않고, 썸을 끌면 `scrollLeft`가 늘어납니다.
+- [x] 코드 위 세로 휠은 문서를 같은 양만큼 스크롤하고 코드의 `scrollLeft`는 `0`입니다.
+- [x] 코드 위 마우스 드래그는 글자를 선택하고 `data-dragging`과 `scrollLeft`는 바뀌지 않습니다. 좌표는 정수로 줍니다(`docs/acknowledge/2026-12-17-code-block-virtual-scroll.md`).
+- [x] 블록이 고정 헤더 아래로 지나갈 때 트랙 자리의 맨 위 요소가 트랙이 아닙니다.
+- [x] `html`이 `dir='rtl'`이어도 뷰포트 방향은 `ltr`, `scrollLeft`는 `0`, 썸은 왼쪽 절반에 있습니다.
+- [x] 문서 응답 HTML 에 코드 글자와 `virtual-scroll-viewport`가 들어 있습니다.
+
 #### Editor Undo/Redo (`editor.e2e.ts`, 5건, `1440x900`)
 
 - [x] 첫 진입 시 `실행 취소`, `다시 실행` 버튼이 모두 비활성입니다.
@@ -547,6 +559,8 @@
     - 갱신 전에 수정 후 빌드로 `visual/component-docs.e2e.ts` 164건과 `visual/snapshot-matrix.e2e.ts` 160건을 실행해 이 4건만 실패함을 확인했습니다. 수정 전 소스로 만든 빌드에서는 `/components` 첫 화면 20건이 기존 기준 이미지와 차이 0이었습니다.
     - 4장 모두 차이 영역이 `x 256 ~ 3840`, `y 432 ~ 2160`입니다. 사이드바와 `y 264` 위(주 헤더 · 보조 헤더 · 개요 머리)는 같습니다. 기대 · 실제 · 차이 이미지를 열어, 카드 행 높이가 내용 높이로 줄고(9행 합계 `325.375px`) 마지막 카테고리 아래 같은 높이가 페이지 바탕이 된 것 말고 달라진 곳이 없음을 확인했습니다(`docs/bug/2026-12-05-components-overview-cards-stretch-on-uhd.md`).
     - 파일 크기는 프리셋 순서대로 `697,843 -> 692,854`, `709,831 -> 707,807`, `843,772 -> 840,529`, `851,434 -> 847,584`바이트입니다. 활성 기준 이미지 합계는 487장, 77,774,363바이트입니다. 위 기록에서 삭제 대기라고 적은 예전 경로 폴더 6개(258장)는 E2E 재구성 커밋에서 지워져 지금은 없습니다(`__screenshots__/darwin/chromium` 아래는 `components` · `examples` · `home` · `not-found`).
+- 2026-12-17 `CodeBlock`의 `VirtualScroll` 적용에서 기준 이미지 7장을 갱신했습니다(추가 · 삭제 없음). `examples/developer-portal/mobile-380x812--{neutral-dark,neutral-light,warm-dark,warm-light,neutral-dark-sharp}.png`와 `examples/tech-blog/editor-bold-tooltip/desktop-1440x900--{neutral-dark,neutral-light}.png`입니다.
+    - 변경 전 소스에서는 같은 검사가 모두 통과했고, 변경 뒤에는 이 7건만 실패했습니다. 크기는 같고 채널 차이는 최대 `6`(툴팁 2장은 `1`)입니다. 막대가 별도 합성 층을 쓰면서 그 뒤에 그려지는 글자 가장자리의 밝기만 달라진 것으로, 확대해 봐도 위치와 모양은 같습니다.
 - 2026-12-09 skills 설치 안내 페이지(`/skills`) 단계에서 기준 이미지 25장을 새로 만들고 234장을 갱신했습니다. 나머지 253장은 바이트 단위로 그대로입니다. 활성 기준 이미지 합계는 512장, 88,444,772바이트입니다.
     - 새 25장: `skills/<뷰포트>--<프리셋>.png` 20장과 `skills/<뷰포트>--neutral-dark-sharp.png` 5장(`--update-snapshots=missing`, 합계 10,370,572바이트). `1440` `neutral-dark` 전체, `380` `neutral-dark`과 sharp, `768` `neutral-light`의 구간을 원본 크기로, `3840` `warm-light`를 절반 크기로 열어 잘림 · 겹침 · 이중 선 · 글자 접힘이 없음을 확인했습니다. `2560` · `3840`은 3열 구역 격자가 남는 높이를 받아 칸 아래가 비는 모습입니다(구역 격자 `flex-1`, `docs/ai/RULES.md` 6절).
     - 갱신 234장: 갱신 전에 실패한 234건 모두 실제 · 기준 이미지의 RGB 차이 범위(`bbox`)를 재 분류했습니다. 이미지 크기가 바뀐 것은 0장이고 예상 밖 변화는 없었습니다. 갱신한 파일 목록이 분류한 234건과 정확히 같은 것도 확인했습니다.

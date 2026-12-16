@@ -1,5 +1,14 @@
 # PROCESS
 
+## 작업: CodeBlock 가로 스크롤을 VirtualScroll 로 (완료)
+
+사용자 지시(2026-12-17): `docs/acknowledge/2026-12-17-code-block-virtual-scroll.md`.
+
+- [x] 1. 가능 여부 확인과 결정 — 서버 렌더링 유지, 드래그 스와이프 · 휠 변환 끔, 층 가두기, 방향 고정 위치
+- [x] 2. `packages/shadcn/components/code-block.tsx` 수정, 문서 원천 · 생성물 · CHANGELOG · PITFALLS R-03 · DECISION-MATRIX
+- [x] 3. E2E `code-block-scroll.e2e.ts` 7건 추가(전체 2662 -> 2669건), 기준 이미지 7장 갱신
+- [x] 4. 검증 게이트 — `format:check` · `typecheck` · `lint` · `verify`(위반 0건) · `bun test` 523건 · `build:packages` · `test:consumer` · `test:e2e`(2662 통과, 아래 7장만 다름 -> 갱신 뒤 해당 검사 통과)
+
 ## 작업: ScrollbarToc 레일 호버 펼침과 스크롤바 썸 위치 정합 (완료)
 
 사용자 지시(2026-12-13): `docs/acknowledge/2026-12-13-scrollbar-toc-rail-hover-and-thumb-alignment.md`. 레일에 커서가 올라가면 목차를 펼치고, 인디케이터와 스크롤바의 위치를 정확히 맞춘다.

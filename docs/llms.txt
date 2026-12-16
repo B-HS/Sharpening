@@ -78,6 +78,7 @@
 - `docs/acknowledge/2026-12-05-skills-harness-and-lessons-distillation.md`: Sharpening skills 4개(`sharpening-design` · `sharpening-review` · `sharpening-extend` · `sharpening-verify`)와 도구별 연결, 교훈 정제 문서(`docs/ai/PITFALLS.md`), `SpBadge` `0` 표시 예외 · 카드 목록 격자 · `font-mono` 허용 목록 결정 기록과 미결
 - `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`: 이름을 GitHub 저장소 이름(Sharpening)으로 바꾸고 npm 공개 레지스트리에 `@sharpening` 스코프 · MIT 로 올리기로 한 결정, 후속 사용자 결정(태그 기반 게시, 영어 `README`, `author`, 레지스트리 CDN), npm 이름 조회 결과, 두 번째 후속 사용자 결정(첫 게시만 토큰 뒤에 trusted publishing, skills 를 GitHub Pages 의 `.zip` 과 설치 스크립트로 배포, 사용자용 skills 3개), 세 번째 후속 사용자 결정(쇼케이스를 GitHub Pages 에 올리고 skills 설치 안내를 쇼케이스 `/skills` 로 통합), 미결(조직 생성 · 토큰 · 시크릿 · 첫 태그는 사용자 작업)
 - `docs/acknowledge/2026-12-13-scrollbar-toc-rail-hover-and-thumb-alignment.md`: `ScrollbarToc` 라벨을 레일 호버로 펼치고 막대 위치를 전역 `VirtualScroll` 썸에 맞추는 결정(같은 트랙, 접힌 막대와 펼친 라벨의 자리 분리, `div[data-slot='scrollbar-toc']` DOM 계약)
+- `docs/acknowledge/2026-12-17-code-block-virtual-scroll.md`: `CodeBlock`의 가로 스크롤을 `VirtualScroll`로 바꾼 결정(드래그는 글자 선택, 세로 휠은 문서 스크롤, 막대 층 가두기, 방향 고정 위치)
 - `docs/quality-assurance/phase-8-playwright-visual-geometry.md`: Phase 8 Playwright 스냅샷·기하·인터랙션 E2E 구성, 실행 명령, 기준 이미지 갱신 절차, 테스트 부채
 - `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`: Phase 6 · 8 · 9와 후속 라운드(E2E 범위 확장 · 소비자 검증)의 검증하지 못한 항목의 재현 조건·생략 이유·남은 위험·필요 시점, 해소된 부채
 - `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`: `packages/scrollbar-toc` 이전 · 고도화의 기준선과 검증하지 못한 항목의 재현 조건 · 생략 이유 · 남은 위험 · 필요 시점
