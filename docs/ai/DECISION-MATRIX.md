@@ -15,12 +15,12 @@ UI 요구사항을 받았을 때 모호한 추측 없이 정확한 레이아웃,
 
 ## 2. Next.js Server / Client 경계 선택
 
-| 컴포넌트 역할                                                                | 배치 및 지시어                                              | 연결 패턴                                             |
-| ---------------------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------- |
-| 라우트 엔트리, 섹션 골격, KPI 격자, 정적 표, 문서 본문                       | `app/`, `widgets/` (Server Component)                       | 직접 렌더링                                           |
-| 코드 블록(`CodeBlock`), 페이지네이션(`Pagination`), 브레드크럼(`Breadcrumb`) | `@shared/ui/*` (Server Component)                           | 복사 버튼만 내부 리프 분리, 링크는 `asChild` + `Link` |
-| 접이식 사이드바 셸, 하단 드로어 래퍼                                         | `features/*/*.client.tsx` (`'use client'`)                  | `{children}` 인터리빙으로 서버 본문 수용              |
-| 필터 바, 폼(`useForm` + Zod), 모달 트리거+본문, 슬라이더 인스펙터            | `features/*/*.client.tsx` (`'use client'`, 1파일 1컴포넌트) | 필요한 직렬화 데이터만 props로 수신                   |
+| 컴포넌트 역할                                                                | 배치 및 지시어                                              | 연결 패턴                                                                           |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 라우트 엔트리, 섹션 골격, KPI 격자, 정적 표, 문서 본문                       | `app/`, `widgets/` (Server Component)                       | 직접 렌더링                                                                         |
+| 코드 블록(`CodeBlock`), 페이지네이션(`Pagination`), 브레드크럼(`Breadcrumb`) | `@shared/ui/*` (Server Component)                           | 복사 버튼과 코드 본문의 `VirtualScroll`만 내부 리프 분리, 링크는 `asChild` + `Link` |
+| 접이식 사이드바 셸, 하단 드로어 래퍼                                         | `features/*/*.client.tsx` (`'use client'`)                  | `{children}` 인터리빙으로 서버 본문 수용                                            |
+| 필터 바, 폼(`useForm` + Zod), 모달 트리거+본문, 슬라이더 인스펙터            | `features/*/*.client.tsx` (`'use client'`, 1파일 1컴포넌트) | 필요한 직렬화 데이터만 props로 수신                                                 |
 
 ## 3. 데이터 표현 및 상태 선택
 
@@ -34,7 +34,7 @@ UI 요구사항을 받았을 때 모호한 추측 없이 정확한 레이아웃,
 
 - **헤더 `sticky` 및 모바일 높이**: 최상단 헤더는 `sticky top-0 z-30 h-header-mobile md:h-header`(모바일 `40px` / 데스크톱 `44px`)를 적용합니다. 모바일에서는 주 헤더 1개만 `sticky`로 고정하고 서브 바·필터 바는 `static`으로 흘려 콘텐츠 가시 영역을 보호하며, 데스크톱 2단 `sticky` 시 서브 바에 `md:sticky md:top-header`와 `data-sticky-chrome='sub-bar'`를 붙이고, 섹션 · 헤딩에는 `scroll-mt-*`를 두지 않습니다(해시 · 포커스 이동 오프셋은 `@sharpening/css/reset`의 `html` `scroll-padding-block-start` 하나가 정함, `docs/ai/RULES.md` 5절).
 - **헤더 개수, 상하 바 정렬 및 2단 헤더==사이드바 헤더 높이**: 화면당 단일 헤더를 기본으로 설계하고, 상하 2개 바가 닿아야 하는 경우 좌측 `md:w-rail`(`256px`)·셀 `xl:w-bar-cell`(`232px`)·우측 `w-20`(`80px`) 열 폭을 맞춰 수직선이 `1자`로 뻗게 합니다. 좌측에 `Sidebar`가 있는 2단 헤더에서는 좌측 `Sidebar` 헤더와 우측 2단 헤더 높이를 모두 `h-sub-bar`(`40px`)로 통일해 수평 `border-b` 단차를 `0px`으로 유지합니다.
-- **가로·세로 스크롤 및 물리 스와이프(`VirtualScroll`)**: 전역 세로 인디케이터는 `VirtualScroll mode='window'`, 가로 카드 레일·시리즈 스트립은 `VirtualScroll orientation='horizontal'`(`enableWheelHorizontal`, `enableDragSwipe`, `alwaysVisible` 선택)을 사용합니다. 긴 기술 문서는 `Markdown` + `ScrollbarToc` + `GoToTop` 조합을 사용합니다.
+- **가로·세로 스크롤 및 물리 스와이프(`VirtualScroll`)**: 전역 세로 인디케이터는 `VirtualScroll mode='window'`, 가로 카드 레일·시리즈 스트립은 `VirtualScroll orientation='horizontal'`(`enableWheelHorizontal`, `enableDragSwipe`, `alwaysVisible` 선택)을 사용합니다. 글자를 선택해야 하는 본문(`CodeBlock`)은 `enableDragSwipe={false}`, 문서 흐름 안에 여러 번 놓이는 본문은 `enableWheelHorizontal={false}`로 둡니다. 긴 기술 문서는 `Markdown` + `ScrollbarToc` + `GoToTop` 조합을 사용합니다.
 - **바(Bar) 내부 액션 통합, 이중 보더 방지 및 말단 `border-r` 판별**:
     - 같은 바 영역의 버튼·토글은 `gap-0` 단일 스트립으로 붙이고, 바 버튼(`size='bar*'`)은 기본 `border-0` 위 인접 분할 면(논리 방향 `border-s` 또는 `border-e`) 하나만 선언해 이중 보더를 차단합니다.
     - 줄 끝 쪽에 빈 바 트랙이 남는 오픈형 헤더·섹션 탭(`TabsList variant='bar'`, `Menubar`, `NavigationMenu`, `SiteNav`)은 마지막 요소도 줄 끝 쪽 선을 **유지**하고, 카드·인스펙터 내부 전폭 탭(`TabsList variant='fitted'`)·외곽 보더 그룹(`ToggleGroup`/`ButtonGroup`)·줄 끝 액션 클러스터는 마지막 요소의 줄 끝 쪽 선을 **제거(`last:border-e-0`)**합니다. `TabsTrigger`만 `border-r` · `last:border-r-0` + `rtl:` 변형을 유지합니다(`docs/ai/RULES.md` 5절).

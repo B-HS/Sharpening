@@ -32,5 +32,5 @@
 
 ## 5. Code Block & Typography (`code-block`, `typography`)
 
-- `CodeBlock`: **Server Component**. 줄 번호와 `<pre><code>` 마크업은 서버에서 렌더링되고, 복사 버튼만 내부 `CodeBlockCopy` 클라이언트 리프(`try/catch` 및 언마운트 타이머 정리 내장)로 분리되어 있습니다.
+- `CodeBlock`: **Server Component**. 줄 번호와 `<pre><code>` 마크업은 서버에서 렌더링되고, 복사 버튼(내부 `CodeBlockCopy`, `try/catch` 및 언마운트 타이머 정리 내장)과 본문을 감싸는 `VirtualScroll`만 클라이언트 리프입니다. 본문은 `VirtualScroll orientation='horizontal' enableDragSwipe={false} enableWheelHorizontal={false}`라 브라우저 스크롤바 대신 가상 막대가 호버 · 스크롤 중에 나타나고, 마우스 드래그는 글자 선택, 세로 휠은 문서 스크롤로 남습니다. 루트의 `isolate`가 막대의 층을 블록 안에 가둬 고정 헤더 위로 올라오지 않게 하고, 방향 고정(`dir='ltr'`)은 스크롤 영역을 감싼 요소가 가집니다.
 - `Typography`: **Server Component**. `variant`에 따라 시맨틱 태그(`display/h1 -> h1`, `h2 -> h2`, `h3 -> h3`, `code -> code`, 나머지 `p`)를 자동 선택하며 `asChild` 오버라이드를 지원합니다.

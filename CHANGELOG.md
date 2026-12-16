@@ -66,6 +66,7 @@
 
 ### 변경
 
+- `CodeBlock`의 긴 줄 가로 스크롤이 브라우저 스크롤바 대신 `VirtualScroll` 가로 막대를 씁니다. 막대는 호버와 스크롤 중에만 본문 아래 여백에 나타나고, 넘치지 않는 블록에는 나타나지 않습니다. 마우스 드래그는 글자 선택, 세로 휠은 문서 스크롤로 그대로 두며(`enableDragSwipe={false}`, `enableWheelHorizontal={false}`), 루트에 `isolate`를 더해 막대가 고정 헤더 위로 올라오지 않습니다. `Markdown`의 코드 블록에도 같이 적용됩니다
 - 쇼케이스는 더 이상 배포하지 않는 앱이 아니라 GitHub Pages 에 올라가는 정적 사이트로도 만들어집니다(`README.md`와 문서의 '배포하지 않는다' 서술을 고쳤습니다). `paginator-demo`의 페이지 링크는 어디에도 없던 `/docs/articles?page=N` 대신 현재 페이지의 `?page=N`을 가리킵니다
 - 이름을 GitHub 저장소 이름에 맞춰 Sharpening 으로 바꿨습니다. 패키지는 `@sharpening/css` · `@sharpening/shadcn` · `@sharpening/native` · `@sharpening/scrollbar-toc`, CSS 진입 파일은 `sharpening.css`, 네이티브 토큰 상수는 `SHARPENING_NATIVE_TOKENS`, skills 는 `sharpening-design` · `sharpening-review` · `sharpening-extend` · `sharpening-verify`입니다. 토큰과 클래스 접두사(`--sp-*`, `.sp-*`)는 그대로입니다. 쇼케이스 문서 머리의 레지스트리 이름은 스코프와 이름 사이에서 줄바꿈되고, 기준 이미지 335장을 갱신했습니다(`docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`)
 - `@sharpening/shadcn`의 `@sharpening/css`를 `dependencies`에서 `peerDependencies`(`workspace:^`, pack 후 `^0.1.0`)로 옮기고 개발용 `workspace:*`를 추가: bun · pnpm · npm이 tarball을 설치할 수 있게 함

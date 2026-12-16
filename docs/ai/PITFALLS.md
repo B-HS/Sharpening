@@ -62,7 +62,7 @@
 ### 쓰기 방향
 
 - **R-05** 컴포넌트 기본 클래스를 사용처에서 덮어쓸 때는 기본값과 같은 방향 계열(물리 또는 논리)로 씁니다(`GoToTop` 기본 `right-4`는 `right-auto left-4`로 덮음). `tailwind-merge`는 한쪽 물리 방향 클래스와 한쪽 논리 방향 클래스를 같은 충돌 그룹으로 보지 않아, 다른 계열로 덮으면 기본 클래스가 남습니다. 근거: `docs/bug/2026-12-05-showcase-rtl-physical-direction.md`
-- **R-03** 코드 블록 본문과 그 줄 번호처럼 방향이 고정된 내용에는 `dir='ltr'`을 줍니다(`CodeBlock`의 `pre`). 헤더(언어, 파일 이름, 복사 버튼)는 주변 방향을 따르고, 문단 안 인라인 코드(`Markdown`의 `code`)는 대상이 아닙니다. 코드는 문서 방향과 상관없이 왼쪽에서 오른쪽으로 읽습니다. 근거: `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`
+- **R-03** 코드 블록 본문과 그 줄 번호처럼 방향이 고정된 내용에는 `dir='ltr'`을 줍니다(`CodeBlock`은 `VirtualScroll`을 감싼 요소. 스크롤 영역 안쪽에만 주면 RTL 문서에서 스크롤 시작점이 오른쪽이 됩니다). 헤더(언어, 파일 이름, 복사 버튼)는 주변 방향을 따르고, 문단 안 인라인 코드(`Markdown`의 `code`)는 대상이 아닙니다. 코드는 문서 방향과 상관없이 왼쪽에서 오른쪽으로 읽습니다. 근거: `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`
 
 ### 오버레이 · 하이드레이션
 
