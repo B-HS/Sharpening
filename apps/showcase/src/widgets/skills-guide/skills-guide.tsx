@@ -209,7 +209,7 @@ const GuideSection: FC<GuideSectionProps> = ({ id, title, aside, className, chil
         id={id}
         aria-labelledby={`${id}-heading`}
         className={cn(
-            'flex min-w-0 flex-col bg-card [&_[data-slot=table-container]:focus-visible]:-outline-offset-1 [&_pre:focus-visible]:-outline-offset-1',
+            'flex min-w-0 flex-col bg-card [&_[data-slot=table-container]_[data-slot=virtual-scroll-viewport]:focus-visible]:-outline-offset-1 [&_pre:focus-visible]:-outline-offset-1',
             className,
         )}>
         <div className='flex h-9 shrink-0 items-center justify-between gap-3 border-b border-border px-4'>

@@ -1,9 +1,12 @@
 import type { ComponentProps, FC } from 'react'
 import { cn } from '../lib/cn'
+import { VirtualScroll } from './virtual-scroll'
 
 export const Table: FC<ComponentProps<'table'>> = ({ className, ...props }) => (
-    <div data-slot='table-container' className='relative w-full overflow-x-auto overflow-y-hidden'>
-        <table data-slot='table' className={cn('w-full border-collapse text-xs tabular-nums', className)} {...props} />
+    <div data-slot='table-container' className='isolate w-full'>
+        <VirtualScroll orientation='horizontal' enableDragSwipe={false} enableWheelHorizontal={false} viewportClassName='relative'>
+            <table data-slot='table' className={cn('w-full border-collapse text-xs tabular-nums', className)} {...props} />
+        </VirtualScroll>
     </div>
 )
 

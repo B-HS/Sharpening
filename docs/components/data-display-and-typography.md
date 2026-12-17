@@ -22,7 +22,7 @@
 
 ## 3. Table & Data Table (`table`, `data-table`)
 
-- `Table`: Server Component. `TableHead`의 기본 글자 정렬은 `text-start`라 `dir='rtl'`에서 머리글이 셀 글자와 같은 오른쪽에 섭니다(순수 CSS `.sp-table` 셀은 `text-align: start`). 숫자 열은 사용처가 `TableHead` · `TableCell`에 `text-end`를 줍니다.
+- `Table`: Server Component. 표는 `isolate w-full` 래퍼(`data-slot='table-container'`) 안의 `VirtualScroll orientation='horizontal' enableDragSwipe={false} enableWheelHorizontal={false} viewportClassName='relative'`에 놓입니다. 넘치는 표는 브라우저 스크롤바 대신 가상 막대가 호버 · 스크롤 중에 나타나고, 마우스 드래그는 글자 선택, 세로 휠은 문서 스크롤로 남습니다. 막대는 마지막 행 셀의 아래 패딩(`8px`) 안에 놓여 높이를 늘리지 않고, `isolate`가 막대의 층을 고정 헤더 아래에 가두며, 뷰포트의 `relative`가 셀 안 절대 위치 요소를 가둡니다. 방향은 고정하지 않고 문서 방향을 따릅니다(`VirtualScroll`이 RTL 의 음수 `scrollLeft`를 다룸). `TableHead`의 기본 글자 정렬은 `text-start`라 `dir='rtl'`에서 머리글이 셀 글자와 같은 오른쪽에 섭니다(순수 CSS `.sp-table` 셀은 `text-align: start`). 숫자 열은 사용처가 `TableHead` · `TableCell`에 `text-end`를 줍니다.
 - `DataTable`: Client Component. 숫자와 문자열을 구분해 정렬(`12ms -> 18ms -> 64ms -> 142ms`)하며, 정렬 가능한 `<TableHead>`에 `aria-sort`(`ascending` / `descending` / `none`)를 자동 부여합니다. `align: 'right'` 열은 머리글과 셀이 줄 끝 쪽(`text-end`, LTR 오른쪽 · RTL 왼쪽)에 정렬됩니다.
 
 ## 4. Chart & Carousel (`chart`, `carousel`)

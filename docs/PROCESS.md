@@ -1,5 +1,15 @@
 # PROCESS
 
+## 작업: Table 가로 스크롤을 VirtualScroll 로 (완료)
+
+결정 기록: `docs/acknowledge/2026-12-17-table-virtual-scroll.md`.
+
+- [x] 1. 사용처 · 계약 확인과 결정 — `table-container` 유지, 층 가두기, 막대와 마지막 행, RTL
+- [x] 2. `table.tsx` · `virtual-scroll.tsx`(RTL 범위) 수정, 쇼케이스 포커스 선택자 2곳
+- [x] 3. 문서 원천 · 생성물 · CHANGELOG · PITFALLS Y-15 · DECISION-MATRIX · CodeBlock 결정 기록의 '바꾸지 않은 것'
+- [x] 4. E2E `table-scroll.e2e.ts` 7건 추가(전체 2669 -> 2676건), 기준 이미지 1장 갱신
+- [x] 5. 검증 게이트 — `format:check` · `typecheck` · `lint` · `verify`(위반 0건) · `bun test` 523건 · `build:packages` · `test:consumer` · `test:e2e`(2675 통과, `components/table` 무대 1장만 다름 -> 갱신 뒤 해당 검사 통과)
+
 ## 작업: CodeBlock 가로 스크롤을 VirtualScroll 로 (완료)
 
 사용자 지시(2026-12-17): `docs/acknowledge/2026-12-17-code-block-virtual-scroll.md`.

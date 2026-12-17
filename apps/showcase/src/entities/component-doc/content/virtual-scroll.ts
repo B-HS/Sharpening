@@ -13,6 +13,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '세로 · 양방향 컨테이너는 넘침이 생기도록 `viewportClassName`에 고정 높이(예: `h-48`)를 줍니다. 루트(`className`)는 `relative min-w-0`이라 트랙이 루트 기준으로 놓입니다.',
         '가로 레일 안의 카드처럼 드래그 대상이 되는 항목에는 `select-none`을 주어 끄는 동안 글자가 선택되지 않게 합니다.',
         '`alwaysVisible`이면 내용이 넘치지 않아도 뷰포트에 스크롤바 자리(가로 `pb-3`, 세로 `pr-3`, `12px`)를 예약하므로, 레이아웃이 그만큼 줄어드는 것을 감안합니다. 넘치지 않으면 트랙 자체는 표시되지 않습니다.',
+        '컨테이너 모드의 가로 스크롤은 뷰포트의 쓰기 방향을 따릅니다. `dir="rtl"`에서는 `scrollLeft`가 `-max ~ 0`이고 썸이 오른쪽 끝에서 시작합니다. 방향을 고정해야 하는 내용(코드)은 `VirtualScroll`을 감싼 요소에 `dir="ltr"`을 줍니다.',
         '`prefers-reduced-motion: reduce`에서는 관성 이동을 시작하지 않고, 휠 변환은 가속 없이 `scrollLeft`에 `deltaY`를 그대로 더합니다.',
     ],
     accessibility: [

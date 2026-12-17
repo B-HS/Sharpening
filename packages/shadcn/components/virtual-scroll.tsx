@@ -69,6 +69,12 @@ const readAxisContentSpan = (axis: 'vertical' | 'horizontal', element: HTMLEleme
     return element ? element.scrollWidth : document.documentElement.scrollWidth
 }
 
+const readHorizontalScrollRange = (element: HTMLElement) => {
+    const maxScroll = Math.max(0, element.scrollWidth - element.clientWidth)
+
+    return window.getComputedStyle(element).direction === 'rtl' ? { min: -maxScroll, max: 0 } : { min: 0, max: maxScroll }
+}
+
 export const VirtualScroll: FC<VirtualScrollProps> = ({
     mode,
     orientation = 'vertical',
@@ -222,7 +228,9 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
         }
 
         if (hasHorizontal && horizontalTrackRef.current && horizontalThumbRef.current) {
-            const scrollLeft = element ? element.scrollLeft : window.scrollX || document.documentElement.scrollLeft || 0
+            const scrollLeft = element
+                ? element.scrollLeft - readHorizontalScrollRange(element).min
+                : window.scrollX || document.documentElement.scrollLeft || 0
             const viewportWidth = element ? element.clientWidth : window.innerWidth
             const contentWidth = element ? element.scrollWidth : document.documentElement.scrollWidth
             const trackWidth = Math.max(0, horizontalTrackRef.current.clientWidth - SCROLL_TRACK_MARGIN_PX * 2)
@@ -269,8 +277,8 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
         let isStillMoving = false
 
         if (hasHorizontal && Math.abs(inertiaStateRef.current.vx) > 0) {
-            const maxScrollLeft = Math.max(0, element.scrollWidth - element.clientWidth)
-            const nextX = stepInertiaFrame(element.scrollLeft, inertiaStateRef.current.vx, dtMs, 0, maxScrollLeft, friction)
+            const { min, max } = readHorizontalScrollRange(element)
+            const nextX = stepInertiaFrame(element.scrollLeft, inertiaStateRef.current.vx, dtMs, min, max, friction)
             element.scrollLeft = nextX.position
             inertiaStateRef.current.vx = nextX.velocityPxPerMs
             if (!nextX.isStopped) {
@@ -471,10 +479,11 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
 
         const viewportSpan = readAxisViewportSpan(drag.axis, element)
         const contentSpan = readAxisContentSpan(drag.axis, element)
-        const maxScroll = Math.max(0, contentSpan - viewportSpan)
+        const scrollRange = !isVerticalAxis && element ? readHorizontalScrollRange(element) : { min: 0, max: Math.max(0, contentSpan - viewportSpan) }
+        const maxScroll = scrollRange.max - scrollRange.min
 
         const pointerDelta = (isVerticalAxis ? event.clientY : event.clientX) - drag.startPointerPos
-        const nextScroll = Math.max(0, Math.min(maxScroll, drag.startScrollPos + (pointerDelta / maxThumbTravel) * maxScroll))
+        const nextScroll = Math.max(scrollRange.min, Math.min(scrollRange.max, drag.startScrollPos + (pointerDelta / maxThumbTravel) * maxScroll))
 
         if (isVerticalAxis) {
             if (element) {
@@ -532,13 +541,11 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
             return
         }
 
-        const maxScroll = element
-            ? Math.max(0, element.scrollWidth - element.clientWidth)
-            : Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
-
         if (element) {
-            element.scrollTo({ left: ratio * maxScroll, behavior: 'smooth' })
+            const { min, max } = readHorizontalScrollRange(element)
+            element.scrollTo({ left: min + ratio * (max - min), behavior: 'smooth' })
         } else {
+            const maxScroll = Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
             window.scrollTo({ left: ratio * maxScroll, behavior: 'smooth' })
         }
     }
@@ -560,8 +567,8 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
                 return
             }
 
-            const maxScrollLeft = Math.max(0, element.scrollWidth - element.clientWidth)
-            if (!shouldTranslateWheelToHorizontal(event.deltaX, event.deltaY, element.scrollLeft, maxScrollLeft)) {
+            const { min, max } = readHorizontalScrollRange(element)
+            if (!shouldTranslateWheelToHorizontal(event.deltaX, event.deltaY, element.scrollLeft - min, max - min)) {
                 return
             }
 
@@ -569,7 +576,7 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
             if (prefersReduced) {
-                element.scrollLeft = Math.max(0, Math.min(maxScrollLeft, element.scrollLeft + event.deltaY))
+                element.scrollLeft = Math.max(min, Math.min(max, element.scrollLeft + event.deltaY))
                 scheduleSync(true)
                 return
             }

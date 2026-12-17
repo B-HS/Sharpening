@@ -20,7 +20,10 @@ export const ComponentDocSection: FC<ComponentDocSectionProps> = ({ section, asi
             aria-labelledby={headingId}
             data-slot='component-doc-section'
             data-section={section}
-            className={cn('flex min-w-0 flex-col bg-card [&_[data-slot=table-container]:focus-visible]:-outline-offset-1', className)}>
+            className={cn(
+                'flex min-w-0 flex-col bg-card [&_[data-slot=table-container]_[data-slot=virtual-scroll-viewport]:focus-visible]:-outline-offset-1',
+                className,
+            )}>
             {isHeadingBarHidden ? (
                 <h2 id={headingId} className='sr-only'>
                     {title}

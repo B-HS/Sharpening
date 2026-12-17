@@ -3932,7 +3932,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: false,
         importPath: '@sharpening/shadcn/components/table',
         registryItemName: '@sharpening/table',
-        dependencies: { npm: [], registry: [], internal: ['lib/cn'] },
+        dependencies: { npm: [], registry: ['virtual-scroll'], internal: ['lib/cn'] },
         exports: [
             {
                 name: 'Table',
@@ -4002,8 +4002,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         content: {
             summary: '네이티브 표 요소를 같은 시각 언어로 감싼 구조 표로, 정적인 데이터를 행과 열로 보여 줍니다.',
             description: [
-                '`Table` · `TableHeader` · `TableBody` · `TableRow` · `TableHead` · `TableCell` 여섯 조각을 `table` · `thead` · `tbody` · `tr` · `th` · `td`에 일대일로 맞춰 조립합니다. 모두 순수 서버 컴포넌트이고 각 조각은 해당 요소의 속성을 그대로 받습니다.',
-                '`Table`은 표를 `relative overflow-x-auto overflow-y-hidden`인 전폭 래퍼(`data-slot="table-container"`)로 한 번 감쌉니다. 열이 많아 표가 넓어져도 페이지가 아니라 래퍼 안에서 가로로 스크롤됩니다. 래퍼가 `relative`라서 셀 안의 `sr-only` 같은 절대 위치 요소도 래퍼 안에서 잘립니다. 표는 `w-full border-collapse text-xs tabular-nums`입니다.',
+                '`Table` · `TableHeader` · `TableBody` · `TableRow` · `TableHead` · `TableCell` 여섯 조각을 `table` · `thead` · `tbody` · `tr` · `th` · `td`에 일대일로 맞춰 조립합니다. 모두 서버 컴포넌트이고 각 조각은 해당 요소의 속성을 그대로 받습니다. `Table` 안의 클라이언트 리프는 표를 감싸는 `VirtualScroll` 하나이며, 표를 `children`으로 받으므로 표 글자는 첫 HTML 에 들어 있습니다.',
+                '`Table`은 표를 `isolate w-full`인 전폭 래퍼(`data-slot="table-container"`)와 그 안의 `VirtualScroll orientation="horizontal"`로 감쌉니다. 열이 많아 표가 넓어져도 페이지가 아니라 `VirtualScroll`의 뷰포트(`data-slot="virtual-scroll-viewport"`, `overflow-x-auto overflow-y-hidden`) 안에서 가로로 스크롤되고, 브라우저 스크롤바 대신 가로 막대가 호버와 스크롤 중에만 표 아래쪽 안에 나타납니다. 뷰포트가 `relative`라서 셀 안의 `sr-only` 같은 절대 위치 요소도 뷰포트 안에서 잘리고, 래퍼의 `isolate`가 막대의 층을 표 안에 가둬 고정 헤더 위로 올라오지 않습니다. 표는 `w-full border-collapse text-xs tabular-nums`입니다.',
                 '`TableHead`는 높이 `32px`(`h-8`)에 `text-2xs`, `500` 굵기, 대문자, muted 색이며 줄바꿈하지 않습니다. `TableCell`은 `px-3 py-2`이고 줄바꿈하지 않습니다(`whitespace-nowrap`). 머리글 영역은 옅은 배경(`bg-muted/45`)과 아래 선을 가집니다.',
                 '`TableRow`는 아래 선을 가지고 포인터를 올리면 배경이 옅게 바뀝니다. 마지막 본문 행의 선은 `TableBody`가 지웁니다(`[&_tr:last-child]:border-0`).',
             ],
@@ -4011,10 +4011,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '표 바깥 테두리와 배경은 `Table`이 그리지 않습니다. `border border-border bg-card` 같은 컨테이너로 감싸야 하며, 마지막 행의 선이 없으므로 컨테이너 테두리와 이중 보더가 생기지 않습니다.',
                 '숫자 열은 `TableHead`와 `TableCell`에 `text-end`를 줍니다. 표 전체가 `tabular-nums`라 자릿수가 정렬되고, 값이 `0`인 셀은 `text-muted-foreground`로 낮춥니다.',
                 '해시 · 커밋 ID 같은 값은 셀에 `font-mono`를 줍니다. 행 끝의 아이콘 전용 버튼에는 `aria-label`을 붙입니다.',
+                '표 위에서 마우스로 끌면 스크롤이 아니라 글자가 선택되고, 세로 휠은 문서를 스크롤합니다. 가로로 움직이려면 막대를 끌거나 트랙패드 · `Shift` + 휠을 씁니다.',
+                '막대(높이 `6px`, 아래 끝에서 `2px`)는 마지막 행 셀의 아래 패딩(`py-2`, `8px`) 안에 놓여 글자를 덮지 않습니다. 셀의 세로 패딩을 `8px`보다 줄이는 표는 넘칠 때 막대가 마지막 행 글자 아래쪽에 겹칠 수 있습니다.',
+                '래퍼를 감싸 쓰는 곳에서 포커스 표시 등을 맞출 때 스크롤되는 요소는 `table-container`가 아니라 그 안의 `virtual-scroll-viewport`입니다.',
                 '데이터가 없을 때는 본문에 `colSpan`을 열 수만큼 준 셀 하나로 빈 메시지를 보여 줍니다. 정렬이 필요한 표는 `DataTable`을 씁니다.',
                 '데이터를 불러오는 중이나 오류 상태는 `Skeleton`과 `Alert`로 따로 구성합니다. `Table`에는 로딩 · 오류 상태가 없습니다.',
             ],
             accessibility: [
+                '가로 스크롤 영역은 브라우저 네이티브 스크롤이라 트랙패드 가로 스크롤, `Shift` + 휠, 터치 스와이프, 키보드 스크롤이 그대로 동작합니다. 표는 문서 방향을 따르므로 `dir="rtl"`에서는 오른쪽에서 시작하고 막대도 오른쪽 끝에서 시작합니다.',
                 '네이티브 표 요소를 그대로 쓰므로 `th`가 머리글 셀로, `td`가 데이터 셀로 전달되어 보조기기의 표 탐색을 지원합니다.',
                 '머리글 텍스트가 없는 열(행 액션 열)은 `TableHead` 안에 `sr-only` 텍스트를 두어 열 이름을 제공합니다.',
             ],
@@ -4025,6 +4029,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: "`Table`의 가로 스크롤이 브라우저 스크롤바 대신 `VirtualScroll` 가로 막대를 씁니다. 래퍼(`data-slot='table-container'`)는 `relative w-full overflow-x-auto overflow-y-hidden`에서 `isolate w-full`로 바뀌고, 스크롤되는 요소는 그 안의 `virtual-scroll-viewport`(`relative`)입니다. 마우스 드래그는 글자 선택, 세로 휠은 문서 스크롤로 두며(`enableDragSwipe={false}`, `enableWheelHorizontal={false}`), 막대는 마지막 행 셀의 아래 패딩 안에 나타나 표 높이를 바꾸지 않습니다. 표는 문서 방향을 따릅니다. 마이그레이션: `[data-slot=table-container]`에 `:focus-visible` 같은 스크롤 요소용 스타일을 걸던 사용처는 `[data-slot=table-container] [data-slot=virtual-scroll-viewport]`로 바꿉니다. `Markdown` 표와 `DataTable`에도 같이 적용됩니다(`docs/acknowledge/2026-12-17-table-virtual-scroll.md`)",
+                match: 'mention',
+            },
             {
                 version: 'Unreleased',
                 date: null,
@@ -4137,6 +4148,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: "`Table`의 가로 스크롤이 브라우저 스크롤바 대신 `VirtualScroll` 가로 막대를 씁니다. 래퍼(`data-slot='table-container'`)는 `relative w-full overflow-x-auto overflow-y-hidden`에서 `isolate w-full`로 바뀌고, 스크롤되는 요소는 그 안의 `virtual-scroll-viewport`(`relative`)입니다. 마우스 드래그는 글자 선택, 세로 휠은 문서 스크롤로 두며(`enableDragSwipe={false}`, `enableWheelHorizontal={false}`), 막대는 마지막 행 셀의 아래 패딩 안에 나타나 표 높이를 바꾸지 않습니다. 표는 문서 방향을 따릅니다. 마이그레이션: `[data-slot=table-container]`에 `:focus-visible` 같은 스크롤 요소용 스타일을 걸던 사용처는 `[data-slot=table-container] [data-slot=virtual-scroll-viewport]`로 바꿉니다. `Markdown` 표와 `DataTable`에도 같이 적용됩니다(`docs/acknowledge/2026-12-17-table-virtual-scroll.md`)",
+                match: 'mention',
+            },
             {
                 version: 'Unreleased',
                 date: null,
@@ -8331,6 +8349,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '세로 · 양방향 컨테이너는 넘침이 생기도록 `viewportClassName`에 고정 높이(예: `h-48`)를 줍니다. 루트(`className`)는 `relative min-w-0`이라 트랙이 루트 기준으로 놓입니다.',
                 '가로 레일 안의 카드처럼 드래그 대상이 되는 항목에는 `select-none`을 주어 끄는 동안 글자가 선택되지 않게 합니다.',
                 '`alwaysVisible`이면 내용이 넘치지 않아도 뷰포트에 스크롤바 자리(가로 `pb-3`, 세로 `pr-3`, `12px`)를 예약하므로, 레이아웃이 그만큼 줄어드는 것을 감안합니다. 넘치지 않으면 트랙 자체는 표시되지 않습니다.',
+                '컨테이너 모드의 가로 스크롤은 뷰포트의 쓰기 방향을 따릅니다. `dir="rtl"`에서는 `scrollLeft`가 `-max ~ 0`이고 썸이 오른쪽 끝에서 시작합니다. 방향을 고정해야 하는 내용(코드)은 `VirtualScroll`을 감싼 요소에 `dir="ltr"`을 줍니다.',
                 '`prefers-reduced-motion: reduce`에서는 관성 이동을 시작하지 않고, 휠 변환은 가속 없이 `scrollLeft`에 `deltaY`를 그대로 더합니다.',
             ],
             accessibility: [
@@ -8369,6 +8388,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 version: 'Unreleased',
                 date: null,
                 category: '변경',
+                text: "`Table`의 가로 스크롤이 브라우저 스크롤바 대신 `VirtualScroll` 가로 막대를 씁니다. 래퍼(`data-slot='table-container'`)는 `relative w-full overflow-x-auto overflow-y-hidden`에서 `isolate w-full`로 바뀌고, 스크롤되는 요소는 그 안의 `virtual-scroll-viewport`(`relative`)입니다. 마우스 드래그는 글자 선택, 세로 휠은 문서 스크롤로 두며(`enableDragSwipe={false}`, `enableWheelHorizontal={false}`), 막대는 마지막 행 셀의 아래 패딩 안에 나타나 표 높이를 바꾸지 않습니다. 표는 문서 방향을 따릅니다. 마이그레이션: `[data-slot=table-container]`에 `:focus-visible` 같은 스크롤 요소용 스타일을 걸던 사용처는 `[data-slot=table-container] [data-slot=virtual-scroll-viewport]`로 바꿉니다. `Markdown` 표와 `DataTable`에도 같이 적용됩니다(`docs/acknowledge/2026-12-17-table-virtual-scroll.md`)",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
                 text: '`CodeBlock`의 긴 줄 가로 스크롤이 브라우저 스크롤바 대신 `VirtualScroll` 가로 막대를 씁니다. 막대는 호버와 스크롤 중에만 본문 아래 여백에 나타나고, 넘치지 않는 블록에는 나타나지 않습니다. 마우스 드래그는 글자 선택, 세로 휠은 문서 스크롤로 그대로 두며(`enableDragSwipe={false}`, `enableWheelHorizontal={false}`), 루트에 `isolate`를 더해 막대가 고정 헤더 위로 올라오지 않습니다. `Markdown`의 코드 블록에도 같이 적용됩니다',
                 match: 'mention',
             },
@@ -8377,6 +8403,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '변경',
                 text: "`VirtualScroll`: `window` 모드의 세로 트랙이 주 헤더 높이가 아니라 `html`의 `scroll-padding-top` 계산값에서 시작합니다. 고정 서브 바(`data-sticky-chrome='sub-bar'`)가 있는 화면에서는 `84px`에서 시작해 썸이 서브 바의 줄 끝 셀을 덮지 않고, `ScrollbarToc`와 같은 트랙을 씁니다. 트랙 여백과 썸 최소 길이는 `internal/virtual-scroll-physics.ts`의 `SCROLL_TRACK_MARGIN_PX`(`4`) · `SCROLL_THUMB_MIN_SIZE_PX`(`28`)로 옮겼고 값은 그대로입니다",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`VirtualScroll` 컨테이너 모드의 가로 썸이 RTL 뷰포트(음수 `scrollLeft`)에서 왼쪽 끝에 머물고, 썸 끌기 · 트랙 클릭이 `0 ~ max`로 잘려 움직이지 않던 문제. 썸 위치 · 끌기 · 트랙 클릭 · 관성 · 휠 변환이 뷰포트의 계산된 `direction`에 따라 `-max ~ 0` 범위를 씁니다',
                 match: 'mention',
             },
             {
@@ -9115,6 +9148,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: "`Table`의 가로 스크롤이 브라우저 스크롤바 대신 `VirtualScroll` 가로 막대를 씁니다. 래퍼(`data-slot='table-container'`)는 `relative w-full overflow-x-auto overflow-y-hidden`에서 `isolate w-full`로 바뀌고, 스크롤되는 요소는 그 안의 `virtual-scroll-viewport`(`relative`)입니다. 마우스 드래그는 글자 선택, 세로 휠은 문서 스크롤로 두며(`enableDragSwipe={false}`, `enableWheelHorizontal={false}`), 막대는 마지막 행 셀의 아래 패딩 안에 나타나 표 높이를 바꾸지 않습니다. 표는 문서 방향을 따릅니다. 마이그레이션: `[data-slot=table-container]`에 `:focus-visible` 같은 스크롤 요소용 스타일을 걸던 사용처는 `[data-slot=table-container] [data-slot=virtual-scroll-viewport]`로 바꿉니다. `Markdown` 표와 `DataTable`에도 같이 적용됩니다(`docs/acknowledge/2026-12-17-table-virtual-scroll.md`)",
+                match: 'mention',
+            },
             {
                 version: 'Unreleased',
                 date: null,
