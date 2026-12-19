@@ -13,8 +13,8 @@ const ROUTE_GROUP_PREFIX = '('
 const PACKAGE_NODE_PREFIX = 'pkg:@sharpening/'
 const TEST_KEY_LENGTH = 16
 const TEST_LIST_SEPARATOR = ' › '
-const TESTS_PER_SHARD = 400
-const MAX_SHARDS = 6
+const TESTS_PER_SHARD = 300
+const MAX_SHARDS = 8
 
 const SELECTION_SOURCE_PATTERN = /^scripts\/(select-e2e|build-e2e-route-map)\.ts$|^scripts\/lib\/e2e-[^/]+\.ts$/
 const PACKAGE_SOURCE_PATTERN = /^packages\/(scrollbar-toc)\/(src|scripts)\//
@@ -310,7 +310,7 @@ export const toTestListLines = (tests: readonly ListedTest[], selected: readonly
 }
 
 /**
- * Splits a test count into one-based shard indexes: one shard per 400 tests, at most six, and none when nothing runs.
+ * Splits a test count into one-based shard indexes: one shard per 300 tests, at most eight, and none when nothing runs.
  * @param testCount - number of tests to run
  */
 export const planShards = (testCount: number) =>

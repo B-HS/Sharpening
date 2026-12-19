@@ -229,13 +229,13 @@ describe('테스트 목록과 샤드', () => {
         ])
     })
 
-    test('테스트 400건마다 샤드 하나를 쓰고 여섯 개를 넘지 않는다', () => {
+    test('테스트 300건마다 샤드 하나를 쓰고 여덟 개를 넘지 않는다', () => {
         expect(planShards(0)).toEqual([])
         expect(planShards(1)).toEqual([1])
-        expect(planShards(400)).toEqual([1])
-        expect(planShards(401)).toEqual([1, 2])
-        expect(planShards(2163)).toEqual([1, 2, 3, 4, 5, 6])
-        expect(planShards(100_000)).toHaveLength(6)
+        expect(planShards(300)).toEqual([1])
+        expect(planShards(301)).toEqual([1, 2])
+        expect(planShards(2163)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
+        expect(planShards(100_000)).toHaveLength(8)
     })
 })
 

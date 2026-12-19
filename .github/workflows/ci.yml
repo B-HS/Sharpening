@@ -137,6 +137,21 @@ jobs:
             - name: Unit tests
               run: bun run test
 
+    # 패키지 빌드, 소비자 검증, 쇼케이스 빌드는 verify 와 나란히 돈다
+    build:
+        name: build
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: ${{ env.BUN_VERSION }}
+
+            - name: Install dependencies
+              run: bun install --frozen-lockfile
+
             - name: Build packages
               run: bun run build:packages
 
@@ -151,7 +166,7 @@ jobs:
             - name: Build showcase
               run: bun run build
 
-    # 고른 테스트를 400건마다 러너 하나로 나눠(최대 6개) 나란히 실행한다. 고른 테스트가 없으면 건너뛴다
+    # 고른 테스트를 300건마다 러너 하나로 나눠(최대 8개) 나란히 실행한다. 고른 테스트가 없으면 건너뛴다
     e2e:
         name: e2e (${{ matrix.shard }}/${{ needs.select.outputs.shard_total }})
         needs: select
