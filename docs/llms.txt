@@ -80,6 +80,7 @@
 - `docs/acknowledge/2026-12-13-scrollbar-toc-rail-hover-and-thumb-alignment.md`: `ScrollbarToc` 라벨을 레일 호버로 펼치고 막대 위치를 전역 `VirtualScroll` 썸에 맞추는 결정(같은 트랙, 접힌 막대와 펼친 라벨의 자리 분리, `div[data-slot='scrollbar-toc']` DOM 계약)
 - `docs/acknowledge/2026-12-17-code-block-virtual-scroll.md`: `CodeBlock`의 가로 스크롤을 `VirtualScroll`로 바꾼 결정(드래그는 글자 선택, 세로 휠은 문서 스크롤, 막대 층 가두기, 방향 고정 위치)
 - `docs/acknowledge/2026-12-17-table-virtual-scroll.md`: `Table`의 가로 스크롤을 `VirtualScroll`로 바꾼 결정(`table-container` 계약, 막대와 마지막 행, 문서 방향과 `VirtualScroll`의 RTL 범위 수정)
+- `docs/acknowledge/2026-12-19-ci-e2e-selection-and-sharding.md`: CI 의 E2E 를 변경 영향 기준으로 고르고 러너 여러 대로 나눈 결정(측정, 캐시를 더하지 않은 근거, 기준 커밋, 전체 실행을 남기는 곳, `verify` 분리와 `Release` 병렬화)
 - `docs/quality-assurance/phase-8-playwright-visual-geometry.md`: Phase 8 Playwright 스냅샷·기하·인터랙션 E2E 구성, 실행 명령, 기준 이미지 갱신 절차, 테스트 부채
 - `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`: Phase 6 · 8 · 9와 후속 라운드(E2E 범위 확장 · 소비자 검증)의 검증하지 못한 항목의 재현 조건·생략 이유·남은 위험·필요 시점, 해소된 부채
 - `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`: `packages/scrollbar-toc` 이전 · 고도화의 기준선과 검증하지 못한 항목의 재현 조건 · 생략 이유 · 남은 위험 · 필요 시점
@@ -128,6 +129,7 @@
 - `docs/bug/2026-12-05-go-to-top-covers-end-of-document.md`: 문서 끝에서 전역 `GoToTop` 버튼이 마지막 콘텐츠를 가리던 문제와 `GoToTopRail` 배치 규칙 기록
 - `docs/bug/2026-12-05-components-overview-cards-stretch-on-uhd.md`: `/components` 개요의 카드 격자가 `3840x2160`에서 남는 화면 높이를 받아 카드 행이 내용보다 늘어나던 문제 기록
 - `docs/bug/2026-12-13-scrollbar-toc-markers-off-window-scrollbar-thumb.md`: `ScrollbarToc` 막대의 세로 위치가 전역 스크롤바 썸과 맞지 않던 문제 기록(트랙 불일치, 고정 크롬 하한, 펼친 라벨 자리에 그린 막대)
+- `docs/bug/2026-12-19-modal-layout-stability-overlay-scrollbar.md`: E2E `modal-layout-stability` 스펙이 macOS 의 덮어쓰기 스크롤 막대에서 전제 단언으로 전부 실패하던 문제 기록(Chromium 인자로 OS 설정과 분리)
 - `docs/feedback/2026-12-03-resizer-hairline-width.md`: 리사이저 및 모든 구분선 `1px` 단일 두께 일원화 피드백
 - `docs/feedback/2026-12-03-same-row-control-height-parity.md`: 동일 행 이종 컨트롤 높이 일치 교정 피드백
 - `docs/feedback/2026-12-03-icon-text-center-and-toast-row.md`: 텍스트+SVG 중앙 정렬 및 토스트 수평 배치 교정 피드백

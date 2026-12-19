@@ -614,9 +614,9 @@
 
 - 기준 이미지는 macOS(darwin) 전용입니다. 생성 환경은 macOS 27.2, Apple Silicon, Playwright 1.65.2 의 Chromium headless shell 입니다. 경로에 `{platform}`을 넣어 다른 운영체제의 기준 이미지가 섞이지 않게 했습니다.
 - 앱은 웹폰트를 내려받지 않고 시스템 폰트로 대체합니다. 생성 환경에는 `Pretendard`, `JetBrains Mono`가 설치돼 있지 않아 `.SF NS`, `Apple SD Gothic Neo`, `Menlo`로 렌더링됐습니다. 두 폰트가 설치된 macOS 에서는 글리프가 달라져 스냅샷 전체가 실패할 수 있습니다.
-- CI(Linux)는 `bun run test:e2e:ci`(`--grep-invert @visual`)로 스냅샷을 제외하고 기하 · 하이드레이션 · 인터랙션 단언만 실행합니다. Linux 기준 이미지는 아직 없으므로 Linux 에서 `bun run test:e2e`를 그대로 실행하면 `@visual` 513건이 기준 이미지 누락으로 실패합니다.
+- CI(Linux)는 `bun run test:e2e:ci`(`--grep-invert @visual`)로 스냅샷을 제외하고 기하 · 하이드레이션 · 인터랙션 단언만 실행합니다. Linux 기준 이미지는 아직 없으므로 Linux 에서 `bun run test:e2e`를 그대로 실행하면 `@visual` 513건이 기준 이미지 누락으로 실패합니다. 브랜치 푸시와 풀 리퀘스트에서는 그 가운데 변경이 영향을 주는 테스트만 골라 러너 여러 대로 나눠 실행합니다(7.2절).
 - CI 에서 `bunx playwright install --with-deps chromium` 으로 브라우저를 설치해야 합니다.
-- `modal-layout-stability.e2e.ts`는 스크롤바를 숨기지 않은 브라우저에서 네이티브 스크롤바 폭이 `0`보다 크다고 먼저 단언합니다. macOS 헤드리스 셸에서는 `15px`입니다. Linux 헤드리스(2026-12-05 CI 와 Linux 진단 컨테이너)에서도 46건이 통과해 폭이 `0`보다 큼을 확인했습니다(값은 재지 않음).
+- `modal-layout-stability.e2e.ts`는 스크롤바를 숨기지 않은 브라우저에서 네이티브 스크롤바 폭이 `0`보다 크다고 먼저 단언합니다. macOS 헤드리스 셸에서는 `15px`입니다. Linux 헤드리스(2026-12-05 CI 와 Linux 진단 컨테이너)에서도 46건이 통과해 폭이 `0`보다 큼을 확인했습니다(값은 재지 않음). 2026-12-19 부터 이 스펙은 `--disable-features=OverlayScrollbar`도 함께 넘깁니다. macOS 가 덮어쓰기 스크롤 막대를 쓰는 동안에는 폭이 `0`이 되어 46건이 이 전제 단언에서 실패했기 때문입니다(`docs/bug/2026-12-19-modal-layout-stability-overlay-scrollbar.md`). 이 인자를 넣은 Linux CI(실행 `50488853883`)에서도 46건이 통과했습니다.
 
 ### 7.1 Linux 실행 전제
 
@@ -652,6 +652,46 @@ docker exec sharpening-linux bash -lc 'export PATH=/root/.bun/bin:$PATH; cd /wor
 - 2026-12-05 진단 기록: 원본 작업 트리에서 2003건 중 10건 실패(`9.6분`, 콜드 Turbopack 빌드 포함), 글꼴 단계만 적용하면 3건 실패(`8.1분`), 글꼴 단계와 두 E2E 수정을 모두 적용하면 2003건 통과(`7.8분`)였습니다. 워커 2개로 반복하면 수정 전 `NavigationMenu` 호버 테스트는 50건 중 7건 · 10건이 실패했고, 호버 뒤 `400ms` 지연을 넣으면 뷰포트 5종이 모두 실패했습니다.
 - 2026-12-05 통합 단계 기록(같은 이미지, `--cpus=4`, `CI=true`, `bun run test:e2e:ci --workers=2`, `ci.yml`의 글꼴 단계 스크립트를 그대로 실행해 `Noto Sans CJK KR` 확인): 수정 3종을 넣은 작업 트리에서 첫 실행 2003건 통과, 두 번째 실행에서 `Editor 굵게 Tooltip` 호버 테두리 1건이 `instant-open`으로 실패했습니다(`docs/bug/2026-12-05-e2e-navigation-menu-hover-then-enter-closes.md` '후속 수정'). `openEditorTab`을 고친 작업 트리와, 404 제목 단언을 역할 기준으로 바꾼 최종 작업 트리에서 각각 2003건 통과(둘 다 `7.9분`, 콜드 Turbopack 빌드 포함, 호스트 부하 없음)였습니다. 이어서 터치 스와이프 `--repeat-each=10` 10건, `NavigationMenu` · `Editor 굵게 Tooltip` 호버 테두리 `--repeat-each=10` 100건이 통과했고, 호버 뒤 `400ms` 지연 변형에서 호버로 여는 대상 9개 x 뷰포트 5종 45건이 통과했습니다(고치기 전 `openEditorTab`으로는 `Editor 굵게 Tooltip` 5건 실패). 터치 판별력 변형(터치 가드 제거, `touch-action: pan-y`)도 Linux 에서 각각 `data-dragging` 기록과 `pointerup:touch`로 실패했습니다.
 - 2026-12-05 scrollbar-toc 라운드 기록: CI e2e 잡 조건(`mcr.microsoft.com/playwright:v1.65.2-noble` aarch64, `--cpus=4`, `CI=true`, 워커 2)을 재현한 Linux 컨테이너에서 `bun run test:e2e:ci` 2013건(전체 2501건에서 `@visual` 488건 제외)이 통과했습니다(`docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md` 0절).
+
+### 7.2 CI 의 E2E 선별과 분할
+
+`.github/workflows/ci.yml`의 `select` 잡이 실행할 테스트를 고르고 `e2e` 잡이 그것을 러너 여러 대로 나눠 실행합니다(2026-12-19). 결정과 측정은 `docs/acknowledge/2026-12-19-ci-e2e-selection-and-sharding.md`에 있습니다.
+
+- 범위: 브랜치 푸시와 풀 리퀘스트는 변경이 영향을 주는 테스트만 실행합니다. `Release` 워크플로가 부르는 CI(버전 태그, 수동 실행)와 `CI`의 수동 실행 기본값은 전체입니다. 로컬 게이트(`bun run test:e2e`, `bun run test:e2e:ci`)는 전과 같이 전체입니다.
+- 기준 커밋: 푸시는 그 브랜치에서 마지막으로 성공한 `CI` 푸시 실행의 커밋이고, 풀 리퀘스트는 대상 브랜치의 커밋입니다. 직전 커밋을 쓰지 않는 까닭은 새 푸시가 앞 실행을 취소하고(`cancel-in-progress`) 실패한 실행의 변경도 다음 실행이 다시 봐야 하기 때문입니다. 기준이 없거나 그 커밋과의 차이를 읽지 못하면 전체를 실행합니다.
+- 바뀐 파일 분류(`scripts/lib/e2e-impact.ts`의 `classifyChangedFile`). 어느 규칙에도 맞지 않는 경로는 전체 실행입니다.
+
+| 분류          | 대상                                                                                                                                                                                                                                             |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 영향 없음     | `docs/`, `*.md`, `.claude/`, `.agents/`, `fixtures/`, `packages/native/`, `distribution/`(`skills/skills.json` 제외), `*.test.ts(x)`, `packages/*/tests/`, 기준 이미지(`__screenshots__`), 경로 지도, `LICENSE`, `.gitignore`, `.prettierignore` |
+| import 그래프 | `apps/showcase/src`의 `ts` · `tsx` · `json`, `apps/showcase/e2e`의 `ts`, `packages/shadcn`의 `components` · `internal` · `lib`, `distribution/skills/skills.json`, `packages/scrollbar-toc`의 `src` · `scripts`                                  |
+| 전체 실행     | 그 밖의 모든 경로. 워크플로, `package.json`과 `bun.lock`, 설정 파일, 스타일시트(`*.css`), `tokens/`, `scripts/`의 테스트가 아닌 파일(선별 코드 포함)                                                                                             |
+
+- import 그래프(`scripts/lib/e2e-import-graph.ts`): 쇼케이스 · shadcn 소스 · E2E 코드의 import 를 두 `tsconfig`의 경로 별칭으로 풀어 거꾸로 따라갑니다. 바뀐 파일에서 올라가 닿는 `app` 파일이 영향 받는 경로를 정합니다.
+    - `page.tsx`는 자기 경로, `layout.tsx`는 그 아래 전체, 동적 구간(`[slug]`) 아래 파일은 하위 경로, 루트 `not-found.tsx`는 앱에 없는 주소입니다. 루트 `layout.tsx`에 닿으면 전체 실행입니다.
+    - 생성된 데모 로더 2개에서 데모 파일로 가는 import 는 뺍니다. 데모 파일은 로더에 적힌 slug 의 `/components/<slug>` 경로에만 닿습니다.
+    - `packages/scrollbar-toc`의 변경은 `@sharpening/scrollbar-toc`를 import 하는 모듈에서 올라갑니다.
+    - 루트 레이아웃은 컴포넌트 문서 생성물(`component-doc.generated.ts`)과 `ThemeBar` · 공급자를 import 합니다. 그래서 컴포넌트 소스 · 문서 원천 · `CHANGELOG.md`로 생성물이 바뀌는 변경과 토스트 · 전역 스크롤처럼 레이아웃이 그리는 컴포넌트의 변경은 전체 실행이 됩니다.
+- 경로 지도(`apps/showcase/e2e/route-map.json`): 테스트마다 방문한 경로의 기록입니다. `gotoStable`이 `observeRoutes`로 그 페이지의 주 프레임 이동(링크 클릭 같은 클라이언트 이동 포함)을 `route` 주석으로 남기고, Playwright 설정의 JSON 리포터가 `apps/showcase/test-results/e2e-report.json`에 씁니다. `bun run test:e2e:routes`가 그 결과에서 지도를 만듭니다.
+    - 지도는 스펙마다 해시를 함께 적습니다. 해시는 스펙 파일과 그것이 import 하는 `e2e` 안 모듈의 내용에서 나옵니다. 선별할 때 해시가 지금과 다르거나 지도에 없는 테스트는 기록을 믿지 않고 실행합니다. 지도가 낡으면 느려질 뿐 검사가 줄지는 않습니다.
+    - 테스트 키는 스펙 경로와 제목 경로의 SHA-256 앞 16자입니다. 제목을 바꾸면 새 테스트로 봅니다.
+    - `page.goto`를 직접 부르는 스펙은 그 전에 `observeRoutes(page)`를 부릅니다(`scripts/select-e2e.test.ts`가 검사합니다).
+- 테스트 선택(`selectE2eTests`): 전체 실행 사유가 하나라도 있으면 전부, 영향이 없으면 0건입니다. 그 밖에는 (1) 바뀐 E2E 모듈을 import 하는 스펙의 테스트 전부, (2) 해시가 다른 스펙의 테스트 전부, (3) 지도에 없는 테스트, (4) 영향 받는 경로를 방문한 테스트를 고릅니다. 고른 목록은 Playwright `--test-list` 파일로 넘깁니다.
+- 분할(`planShards`): 고른 테스트 300건마다 샤드 1개, 최대 8개이고 `--shard=<n>/<전체>`로 나눕니다. 샤드마다 러너 1대가 쇼케이스를 빌드해 워커 2개로 실행합니다. 0건이면 `e2e` 잡을 건너뜁니다.
+- 명령: `bun run test:e2e:select --base=<커밋>`은 그 커밋과 `HEAD`의 차이로 고른 결과와 사유를 출력합니다(`--all`은 전체, `--test-list=<파일>`은 목록 파일도 씀). `bun run test:e2e:routes`는 마지막 실행 결과로 지도를 다시 만들고, 시각 스냅샷을 뺀 지금의 테스트가 모두 그 결과에 통과로 들어 있지 않으면 멈춥니다(`--run`을 붙이면 먼저 실행).
+- 스펙이나 `e2e/support` 모듈을 바꿨을 때: darwin 에서 `bun run test:e2e`가 통과한 뒤 `bun run test:e2e:routes`를 실행해 지도를 함께 커밋합니다.
+- 전제와 한계
+    - 선별은 정적 import 만 따라갑니다. 경로 문자열로 읽는 파일이나 설정처럼 그래프 밖에서 영향을 주는 변경은 분류 표의 전체 실행에 걸려야 합니다. 새 종류의 파일을 더하면 분류 표를 함께 봅니다.
+    - 고르지 않은 테스트는 마지막으로 성공한 실행에서 통과한 상태 그대로라고 봅니다. 시간이나 실행 환경에 따라 달라지는 실패는 다음 전체 실행(전체 사유가 있는 푸시, 버전 태그)에서 드러납니다.
+- 실측(2026-12-19, `ubuntu-latest` 4 vCPU, 워커 2)
+
+| 실행                                         | 고른 테스트 | 샤드 | CI 전체   | 비고                                                                  |
+| -------------------------------------------- | ----------- | ---- | --------- | --------------------------------------------------------------------- |
+| 변경 전 `50028845966`(`86db5dc`)             | 2163건      | 없음 | 17분 11초 | `Run E2E` 985초(Playwright 보고 16.4분). 같은 날 다른 실행은 24분 7초 |
+| `50488167289`(`427eaeb`, 전체, 6분할)        | 2163건      | 6    | 6분 6초   | 샤드 잡 162 ~ 321초                                                   |
+| `50489278020`(`5373f10`, 전체, 8분할)        | 2163건      | 8    | 5분 14초  | 샤드 잡 147 ~ 278초, `verify` 70초, `build` 103초, `select` 21초      |
+| `50488853883`(`9253c5d`, 스펙 1개 변경)      | 46건        | 1    | 2분 38초  | `e2e (1/1)` 107초. `verify` 분리 전이라 `verify` 150초가 하한         |
+| `Release` 수동 실행 `50489277512`(`5373f10`) | 2163건      | 8    | 5분 38초  | `pack` · `pages-site`가 CI 와 나란히 돌고 `publish-dry-run` 통과      |
 
 ## 8. 테스트 부채
 

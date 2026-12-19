@@ -99,9 +99,9 @@ Pages 는 `/Sharpening/` 아래에서 서비스되므로 접두어가 빠진 `/c
 | 수동 실행, `deploy_pages` `true`           | 건너뜀(`publish-dry-run`은 늘 실행)      | 이 커밋의 사이트를 npm 게시 없이 배포합니다                                                           |
 | 수동 실행, `deploy_pages` `false`(기본값)  | 건너뜀                                   | 사이트를 만들고 일반 아티팩트 `pages-site`로만 남깁니다. 아무것도 배포하지 않습니다                   |
 
-- `pages-site`는 `check` · `ci` 뒤에 `pack`과 나란히 돌며 `bun install --frozen-lockfile`과 `bun run pages:build`를 실행합니다(제한 20분). Pages 아티팩트(이름 `github-pages`)는 한 실행에 한 번만 올립니다.
+- `pages-site`는 `check` 뒤에 CI · `pack`과 나란히 돌며 `bun install --frozen-lockfile`과 `bun run pages:build`를 실행합니다(제한 20분). Pages 아티팩트(이름 `github-pages`)는 한 실행에 한 번만 올립니다.
 - 태그 푸시의 `publish`는 `needs`에 `pages-site`를 둡니다. 정적 내보내기나 링크 검사가 실패하는 커밋은 npm 에도 게시하지 않아, 게시한 버전과 Pages 의 skills 묶음 · 쇼케이스가 어긋난 채 남지 않습니다. 브랜치 CI(`ci.yml`)는 `pages:build`를 실행하지 않으므로 이런 실패는 태그를 푸시한 뒤에 드러납니다. 쇼케이스 라우트 · 링크 · `next.config.ts`를 바꾼 커밋은 태그 전에 로컬에서 `bun run pages:build`를 실행합니다(`docs/ai/HARNESS-CONTRACT.md` 1절 4번).
-- `deploy-pages`의 `if`는 `!cancelled()`로 시작합니다. `needs`의 `publish`가 건너뛰어진 수동 실행에서 이 잡이 같이 건너뛰어지지 않게 하기 위해서입니다. 이어서 `pages-site`가 성공이고, (a) 태그 푸시이며 삭제 이벤트가 아니고 태그 이름에 `-`가 없고 `publish`가 성공이거나 (b) 수동 실행이며 `deploy_pages`가 `true`이고 `publish`가 건너뛰어진 경우에만 실행합니다.
+- `deploy-pages`의 `if`는 `!cancelled()`로 시작합니다. `needs`의 `publish`가 건너뛰어진 수동 실행에서 이 잡이 같이 건너뛰어지지 않게 하기 위해서입니다. 이어서 `ci`와 `pages-site`가 성공이고(2026-12-19 부터 `pages-site`가 CI 를 기다리지 않아 CI 통과를 이 식이 직접 봅니다), (a) 태그 푸시이며 삭제 이벤트가 아니고 태그 이름에 `-`가 없고 `publish`가 성공이거나 (b) 수동 실행이며 `deploy_pages`가 `true`이고 `publish`가 건너뛰어진 경우에만 실행합니다.
 - 수동 배포는 `main` 브랜치와 `v*` 태그에서 됩니다. `github-pages` environment 규칙이 이 둘만 허용하므로 다른 브랜치에서 `deploy_pages`를 켜면 environment 보호 규칙으로 막힙니다(GitHub 문서: 규칙은 실행의 `GITHUB_REF`와 대조하고 `Selected branches and tags`는 이름 패턴에 맞는 브랜치와 태그만 배포할 수 있습니다. 실행으로 확인하지 못했습니다). 실행 명령은 아래와 같습니다. 첫 줄은 `main`의 지금 커밋, 둘째 줄은 태그 시점의 사이트를 npm 게시 없이 배포합니다(이 작업에서는 실행하지 않았고, 입력 전달 방식은 실행으로 확인하지 못했습니다).
 
 ```bash

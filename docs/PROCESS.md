@@ -1,5 +1,18 @@
 # PROCESS
 
+## 작업: CI 의 E2E 선별과 분할 (완료)
+
+사용자 지시(2026-12-19): CI 가 20분 가까이 걸린다. 캐시 적용을 확인하고, 파이프라인을 병렬로 돌릴 수 있는지 보고, E2E 를 git diff 기준으로 영향 받는 부분만 실행하게 바꿔 최대한 줄인다. 결정 기록: `docs/acknowledge/2026-12-19-ci-e2e-selection-and-sharding.md`, 규칙: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 7.2절.
+
+- [x] 1. 측정 — CI 17분 11초 가운데 `Run E2E` 985초(2163건, 러너 1대, 워커 2개). 의존성 설치 3 ~ 7초, 브라우저 설치 15 ~ 34초라 캐시는 더하지 않음
+- [x] 2. 경로 기록 — `gotoStable`의 `observeRoutes`가 방문 경로를 `route` 주석으로 남기고 JSON 리포터가 `test-results/e2e-report.json`에 씀
+- [x] 3. 선별 — `scripts/lib/e2e-impact.ts`(분류, 경로 범위, 선택, 샤드 계획), `scripts/lib/e2e-import-graph.ts`(import 그래프, 스펙 해시), `scripts/select-e2e.ts`(`bun run test:e2e:select`), `scripts/build-e2e-route-map.ts`(`bun run test:e2e:routes`), 경로 지도 `apps/showcase/e2e/route-map.json`(스펙 38개, 2163건), 단위 테스트 22건(전체 545건)
+- [x] 4. 워크플로 — `ci.yml`에 `select` 잡과 `e2e` 샤드 매트릭스(300건마다 1개, 최대 8개), `verify`에서 `build` 잡 분리. `release.yml`은 `e2e_scope: full`, `pack` · `pages-site`가 CI 와 나란히 돌고 `deploy-pages`가 `ci` 성공을 직접 확인
+- [x] 5. E2E 환경 결함 수정 — `modal-layout-stability` 스펙 46건이 macOS 덮어쓰기 스크롤 막대에서 전제 단언으로 실패. `--disable-features=OverlayScrollbar` 추가(`docs/bug/2026-12-19-modal-layout-stability-overlay-scrollbar.md`)
+- [x] 6. 로컬 검증 — `format:check` · `typecheck` · `lint` · `verify`(위반 0건) · `bun test` 545건 · `actionlint` · `bun run test:e2e` 2676건 통과. `--test-list` 건수가 선별 건수와 같은 것을 변경 예 8가지로 확인
+- [x] 7. 원격 확인 — 전체 6분할 `50488167289`(`427eaeb`) 6분 6초, 일부 `50488853883`(`9253c5d`) 46건 · 2분 38초, 전체 8분할 `50489278020`(`5373f10`) 5분 14초, `Release` 수동 실행 `50489277512`(게시 없음) 5분 38초. 모두 통과
+- [ ] 8. 생략 경로 확인 — 이 문서 커밋의 CI 에서 `select`가 0건을 고르고 `e2e`가 건너뛰어지는지
+
 ## 작업: 첫 npm 게시 `v0.2.0` (진행 중)
 
 사용자 지시(2026-12-19): 버전 태그가 올라갈 때마다 GitHub Actions 가 npm 에 게시한다. 워크플로(`.github/workflows/release.yml`)는 커밋 `f95fcd2` 에서 만들었고 실제 태그 게시는 이번이 처음이다. 저장소 시크릿 `NPM_TOKEN` 은 2026-12-19 에 등록됐고 토큰 만료일은 2027-03-19 이다. 절차는 `docs/memory/npm-publishing.md` 4절.
@@ -7,8 +20,8 @@
 - [x] 1. 버전 올림 — `bun run release minor --apply`(`0.1.0` -> `0.2.0`, `CHANGELOG.md` `## [0.2.0] - 2026-12-19`), `tokens:build`(변경 없음) · `components:build`(생성물 1개 갱신), `bun install`로 `bun.lock`의 워크스페이스 버전 5곳 갱신, 버전을 예로 적은 문서 9개 수정
 - [x] 2. 검증 게이트 — `format:check` · `typecheck` · `lint` · `verify`(위반 0건) · `bun test` 523건 · `build:packages` · `test:consumer` · `build` 통과. `test:e2e`는 2676건 중 시각 스냅샷 37건만 실패(버전 표기 변경) -> 기준 이미지 37장 갱신 뒤 2676건 통과
 - [x] 3. 로컬 게시 예행 — `pack:packages`(tarball 4개, `@sharpening/shadcn` peer `^0.2.0`), `publish:packages --git-tag=v0.2.0`(네 패키지 dry-run 통과), `pages:build`(파일 630개, 내부 참조 9827개 확인) 뒤 `build` 재실행
-- [ ] 4. 커밋 · `main` 푸시 · CI 확인
-- [ ] 5. 태그 `v0.2.0` 푸시와 `Release` 실행 확인
+- [x] 4. 커밋 · `main` 푸시 · CI 확인 — 릴리스 커밋 `d4c9fa1`, 기록 커밋 `92772c5`, CI `50484974392` 통과(`verify` 2분 21초, `e2e` 23분 36초). 그 뒤 CI 변경 커밋 `427eaeb` · `9253c5d` · `5373f10`도 통과
+- [ ] 5. 태그 `v0.2.0` 푸시와 `Release` 실행 확인 — 사용자 확인 대기. 게시 없는 수동 실행 `50489277512`는 통과
 - [ ] 6. 게시 뒤 확인 — `npm view`, dist-tag, CDN 응답, Pages `manifest.txt`
 - [ ] 7. trusted publishing 전환 — npmjs.com 에서 네 패키지에 `release.yml` 등록(사용자 작업), 다음 버전 태그에서 확인, `NPM_TOKEN` 삭제와 `NODE_AUTH_TOKEN` 줄 제거
 

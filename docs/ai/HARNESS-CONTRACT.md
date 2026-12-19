@@ -17,13 +17,14 @@ Claude Code, Codex, Gemini, Cursor, OpenCode, Pi 등 어떤 AI 코딩 하네스�
     - 컴포넌트 문서 생성물 3개(`apps/showcase/src/entities/component-doc/component-doc.generated.ts`, `apps/showcase/src/widgets/component-doc/component-server-demo-loaders.generated.ts`, `apps/showcase/src/features/component-doc/component-client-demo.generated.client.tsx`)도 손으로 고치지 않고 `bun run components:build`로 만듭니다.
     - 아무 동작도 하지 않는 가짜(Placebo) 필터·버튼·단축키 라벨을 만들지 않고 실제 상태·검증·키보드 핸들러를 연결합니다.
     - 신규 shadcn 컴포넌트가 필요하면 `docs/ai/EXTENDING-SHADCN.md`의 10단계 절차를 그대로 따릅니다.
-4. **Verify (기계 검증 게이트 통과)** — 아래 목록이 완료 전 검증 게이트의 정본입니다. `CLAUDE.md`, `AGENTS.md`, `docs/ai/CHECKLIST.md`, `docs/ai/EXTENDING-SHADCN.md`는 이 목록을 가리킵니다. CI(`.github/workflows/ci.yml`)와 같은 명령입니다.
+4. **Verify (기계 검증 게이트 통과)** — 아래 목록이 완료 전 검증 게이트의 정본입니다. `CLAUDE.md`, `AGENTS.md`, `docs/ai/CHECKLIST.md`, `docs/ai/EXTENDING-SHADCN.md`는 이 목록을 가리킵니다. CI(`.github/workflows/ci.yml`)와 같은 명령입니다. CI 의 E2E 만 브랜치 푸시와 풀 리퀘스트에서 변경이 영향을 주는 테스트를 골라 실행합니다(아래 E2E 스펙 항목).
     - 항상: `bun run format:check`, `bun run typecheck`, `bun run lint`, `bun run verify`(위반 0건), `bun test`, `bun run build`.
     - 토큰 값을 바꿨다면: 먼저 `bun run tokens:build`를 실행하고 생성 파일 4개를 함께 커밋합니다.
     - 기존 컴포넌트 소스(`packages/shadcn/components/*`), `docs/components/*.md`(`CATALOG.md` 포함), `CHANGELOG.md`, 내용 파일(`apps/showcase/src/entities/component-doc/content/*`), 데모 파일(`apps/showcase/src/features/component-demo/*`)을 바꿨다면: `bun run components:build`(새 컴포넌트 편입 중이면 `--strict`)로 생성물 3개를 갱신해 함께 커밋합니다. 갱신하지 않으면 `bun test`(`scripts/build-component-docs.test.ts`)가 실패하므로 생성물이 최신인지는 이 테스트로 확인합니다. `bun run components:build -- --check`는 문서 원천의 계약 위반만 보고 생성물은 비교하지 않습니다.
     - `packages/*` 소스나 빌드 스크립트를 바꿨다면: `bun run build:packages`, `bun run test:consumer`.
     - 쇼케이스의 라우트 · 내부 링크 · `next.config.ts`, `scripts/build-pages-site.ts`, `scripts/build-skills-bundle.ts`, `release.yml`의 Pages 잡을 바꿨다면: `bun run pages:build`(정적 내보내기와 링크 검사, 규칙은 `docs/memory/pages-site.md`). 이 명령은 `apps/showcase/.next`를 내보내기 빌드로 덮어쓰므로 그 뒤 `bun run build`를 다시 실행하고 E2E 서버(포트 3288)가 떠 있는 동안에는 실행하지 않습니다. 브랜치 CI 의 게이트는 아니며 `Release` 워크플로의 `pages-site` 잡이 같은 명령을 실행하고, 태그 푸시의 npm 게시(`publish`)는 이 잡이 성공해야 실행됩니다.
     - 화면·레이아웃·상호작용을 바꿨다면: `bun run test:e2e:ci`(`@visual` 제외, Linux 에서도 실행 가능). darwin 에서는 그 대신 `bun run test:e2e`를 실행합니다(시각 스냅샷 포함, `test:e2e:ci`의 테스트를 모두 포함). 기준 이미지는 `apps/showcase/e2e/__screenshots__/darwin/`에만 있어 다른 플랫폼에서는 `@visual`을 통과할 수 없습니다. 의도한 시각 변경의 기준 이미지 갱신 절차는 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`를 따릅니다.
+    - E2E 스펙이나 `apps/showcase/e2e/support` 모듈을 바꿨다면: darwin 전체 실행(`bun run test:e2e`)이 통과한 뒤 `bun run test:e2e:routes`로 경로 지도(`apps/showcase/e2e/route-map.json`)를 다시 만들어 함께 커밋합니다. CI 는 이 지도와 import 그래프로 영향 받는 E2E 만 실행하고, 버전 태그의 `Release`와 수동 실행은 전체를 실행합니다(`docs/quality-assurance/phase-8-playwright-visual-geometry.md` 7.2절). 지도가 낡은 스펙은 통째로 실행되므로 갱신을 빠뜨려도 검사가 줄지는 않습니다.
     - `docs/ai/CHECKLIST.md`의 항목을 자가 점검합니다.
 
 ## 2. 하네스 간 드리프트 방지 — 대표 금지 패턴과 정답

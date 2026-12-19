@@ -10,20 +10,21 @@
 - `scripts/release.ts`는 버전과 `CHANGELOG.md`만 바꿉니다. npm 에 게시하지 않고 git 태그도 만들지 않습니다.
 - `release.yml`에 Pages 사이트용 잡 둘(`pages-site`, `deploy-pages`)이 있습니다. `actionlint` `1.7.12`로만 확인했고 GitHub Actions 에서 실행한 적은 없습니다. 이 저장소의 Pages 는 2026-12-06 에 Actions 방식으로 켰습니다(`docs/memory/pages-site.md` 5절).
 - 게시 방식의 전환 계획은 12절입니다. 첫 게시가 끝나기 전까지는 토큰 방식이 유일한 방식입니다.
+- 2026-12-19: 저장소 시크릿 `NPM_TOKEN`이 등록됐습니다(토큰 만료일 2027-03-19). 버전은 `0.2.0`으로 올렸고(5절), `pack` · `pages-site`가 CI 와 나란히 돌게 바꾼 뒤의 게시 없는 수동 실행 `50489277512`(`5373f10`)에서 `check` · `ci`(전체 E2E 8분할) · `pack` · `pages-site` · `publish-dry-run`이 통과했습니다(5분 38초). 태그 푸시로 실제 게시한 적은 아직 없습니다.
 
 ## 2. 게시 흐름
 
 `v<버전>` 태그를 푸시하면 `Release` 워크플로가 아래 잡을 차례로 실행합니다. 앞 잡이 실패하거나 건너뛰어지면 그 잡을 `needs`로 가진 뒤 잡은 건너뛰어집니다.
 
-| 잡                | 실행 조건                                         | 하는 일                                                                                                                                                                                                                                                                                                                           |
-| ----------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `check`           | 태그 푸시, 수동 실행                              | 태그가 `v` + SemVer(프리릴리스 허용, 빌드 메타데이터 불가)인지, 루트 · `packages/*` · `apps/*`의 `package.json` 6개 `version`이 모두 태그 버전과 같은지 봅니다(`bun run publish:packages --check --git-tag=<태그>`). 의존성을 설치하지 않고 실행합니다                                                                            |
-| `ci`              | `check` 통과                                      | `.github/workflows/ci.yml`을 `workflow_call`로 같은 커밋에서 실행합니다(`ci / verify`, `ci / e2e`). 브랜치 푸시의 CI 와 같은 잡입니다                                                                                                                                                                                             |
-| `pack`            | `ci` 통과                                         | 의존성을 설치하고(`bun install --frozen-lockfile`) 패키지를 묶어(`bun run pack:packages`) `dist/packages/*.tgz` 4개를 아티팩트 `npm-packages`로 올립니다                                                                                                                                                                          |
-| `publish`         | 태그 푸시, `pack` · `pages-site` 통과             | 아티팩트의 tarball 을 받아 의존성 설치 없이 의존 순서대로 게시합니다. 이미 게시된 버전은 건너뜁니다(6절)                                                                                                                                                                                                                          |
-| `publish-dry-run` | 수동 실행, `pack` 통과                            | `publish`와 같은 단계를 토큰 없이 `npm publish --dry-run`으로 실행합니다. 레지스트리에 올리지 않습니다(8절)                                                                                                                                                                                                                       |
-| `pages-site`      | `check`, `ci` 통과                                | `bun run pages:build`로 쇼케이스 정적 내보내기와 skills 묶음 파일을 합친 `dist/pages-site`를 만듭니다. 태그 푸시와 `deploy_pages`를 켠 수동 실행은 Pages 아티팩트로 올리고, 그 밖의 수동 실행은 일반 아티팩트 `pages-site`로만 남깁니다(배포하지 않음). `pack`과 나란히 돌고, 태그 푸시의 `publish`는 이 잡이 성공해야 실행됩니다 |
-| `deploy-pages`    | 정식 태그 푸시, 또는 수동 실행(`deploy_pages` 켬) | `github-pages` environment 로 `actions/deploy-pages@v5`가 사이트를 배포합니다. 태그 푸시는 `pages-site` · `publish`가 성공한 뒤에만 돌고(프리릴리스 태그는 건너뜀), 수동 실행은 `publish`가 건너뛰어진 채 지금 커밋의 사이트를 npm 게시 없이 배포합니다                                                                           |
+| 잡                | 실행 조건                                         | 하는 일                                                                                                                                                                                                                                                                                                                                           |
+| ----------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `check`           | 태그 푸시, 수동 실행                              | 태그가 `v` + SemVer(프리릴리스 허용, 빌드 메타데이터 불가)인지, 루트 · `packages/*` · `apps/*`의 `package.json` 6개 `version`이 모두 태그 버전과 같은지 봅니다(`bun run publish:packages --check --git-tag=<태그>`). 의존성을 설치하지 않고 실행합니다                                                                                            |
+| `ci`              | `check` 통과                                      | `.github/workflows/ci.yml`을 `workflow_call`로 같은 커밋에서 실행합니다(`ci / verify`, `ci / build`, `ci / select`, `ci / e2e (n/8)`). `e2e_scope: full`을 넘겨 E2E 전체를 러너 8대로 나눠 실행합니다. 브랜치 푸시의 CI 는 같은 잡으로 변경이 영향을 주는 E2E 만 실행합니다(`docs/quality-assurance/phase-8-playwright-visual-geometry.md` 7.2절) |
+| `pack`            | `check` 통과                                      | CI 와 나란히 돕니다. 의존성을 설치하고(`bun install --frozen-lockfile`) 패키지를 묶어(`bun run pack:packages`) `dist/packages/*.tgz` 4개를 아티팩트 `npm-packages`로 올립니다                                                                                                                                                                     |
+| `publish`         | 태그 푸시, `ci` · `pack` · `pages-site` 통과      | 아티팩트의 tarball 을 받아 의존성 설치 없이 의존 순서대로 게시합니다. 이미 게시된 버전은 건너뜁니다(6절)                                                                                                                                                                                                                                          |
+| `publish-dry-run` | 수동 실행, `pack` 통과                            | `publish`와 같은 단계를 토큰 없이 `npm publish --dry-run`으로 실행합니다. 레지스트리에 올리지 않습니다(8절)                                                                                                                                                                                                                                       |
+| `pages-site`      | `check` 통과                                      | `bun run pages:build`로 쇼케이스 정적 내보내기와 skills 묶음 파일을 합친 `dist/pages-site`를 만듭니다. 태그 푸시와 `deploy_pages`를 켠 수동 실행은 Pages 아티팩트로 올리고, 그 밖의 수동 실행은 일반 아티팩트 `pages-site`로만 남깁니다(배포하지 않음). CI · `pack`과 나란히 돌고, 태그 푸시의 `publish`는 이 잡이 성공해야 실행됩니다            |
+| `deploy-pages`    | 정식 태그 푸시, 또는 수동 실행(`deploy_pages` 켬) | `github-pages` environment 로 `actions/deploy-pages@v5`가 사이트를 배포합니다. 태그 푸시는 `pages-site` · `publish`가 성공한 뒤에만 돌고(프리릴리스 태그는 건너뜀), 수동 실행은 `publish`가 건너뛰어진 채 지금 커밋의 사이트를 npm 게시 없이 배포합니다. 어느 쪽이든 `ci`가 성공해야 합니다                                                       |
 
 - `ci.yml`의 `push` 트리거는 브랜치(`branches: ['**']`)만 받습니다. 공식 문서상 `branches`만 정의하면 태그 푸시에는 실행되지 않으므로, 태그 푸시 한 번에 CI 는 `Release` 안에서 한 번만 돕니다. 브랜치 푸시와 PR 의 CI 는 전과 같습니다.
 - `ci.yml`의 `concurrency` 그룹은 `ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}`이고 `cancel-in-progress: true`입니다. 공식 문서는 호출된 워크플로가 `github.workflow`에 호출한 쪽 워크플로 이름을 쓰고 `github` 컨텍스트가 늘 호출한 쪽과 연결된다고 적습니다. 따라서 `Release` 안에서는 태그 푸시 실행이 `ci-Release-push-<ref>`, 수동 실행이 `ci-Release-workflow_dispatch-<ref>`가 되어, 같은 태그에서 수동 실행을 해도 진행 중인 게시 실행의 CI 를 취소하지 않고 브랜치 CI(`ci-CI-push-<ref>`)와도 겹치지 않습니다. 브랜치 푸시와 풀 리퀘스트는 이벤트 이름이 늘 같으므로 묶이는 방식이 전과 같습니다. 실제 값은 첫 실행에서 확인합니다.
@@ -99,12 +100,12 @@ git push origin v<버전>
 - 태그 이름은 `v<버전>`이고 `<버전>`은 `package.json`의 `version`과 같아야 합니다(예: `v0.2.0`, `v1.0.0-rc.1`). 다르면 `check` 잡이 실패하고 아무것도 게시하지 않습니다.
 - 태그는 하나씩 푸시합니다. 한 번에 태그를 셋 넘게 푸시하면 GitHub 이 태그 이벤트를 만들지 않습니다(GitHub 문서).
 - 다음 버전 태그는 앞 태그의 `Release`가 끝난 뒤 푸시합니다. `publish` 잡은 저장소 전체에서 하나씩만 돌고, 대기 중인 게시 잡은 하나만 남으며 그다음 게시 잡이 들어오면 취소됩니다(2절). 더 높은 버전이 먼저 게시되면 낮은 정식 버전의 게시는 첫 패키지에서 npm 이 거부해 아무것도 올라가지 않습니다(9절 표).
-- 태그를 푸시하면 태그 커밋에서 전체 CI 가 한 번 더 돕니다. 2026-12-06 기준 `main`의 CI 는 약 17 ~ 22분 걸렸습니다.
+- 태그를 푸시하면 태그 커밋에서 전체 CI 가 한 번 더 돕니다. 2026-12-06 기준 `main`의 CI 는 약 17 ~ 22분 걸렸고, E2E 를 8대로 나눈 2026-12-19 부터 전체 CI 는 약 5분입니다.
 
 ### 4-6. Release 실행 확인
 
 - GitHub 의 `Actions` 탭에서 `Release` 실행을 엽니다. 자기 터미널에서는 `gh run list --workflow release.yml`로 실행 번호를 찾고 `gh run watch <run-id>`로 지켜봅니다.
-- 잡 순서는 `check` -> `ci / verify` · `ci / e2e` -> `pack` -> `publish`이고, `pages-site`는 `ci` 뒤에 `pack`과 따로 돌며, `deploy-pages`는 `pages-site`와 `publish`가 끝난 뒤에 돕니다. 실행 요약(Summary) 화면에 패키지별 결과 표(게시함 · 이미 게시된 버전이라 건너뜀 · 실패)가 붙습니다.
+- `check` 뒤에 `ci`(`verify` · `build` · `select` -> `e2e (n/8)`) · `pack` · `pages-site`가 나란히 돌고, 셋이 모두 성공하면 `publish`가, 그 뒤에 `deploy-pages`가 돕니다. 실행 요약(Summary) 화면에 패키지별 결과 표(게시함 · 이미 게시된 버전이라 건너뜀 · 실패)가 붙습니다.
 
 ### 4-7. 게시 뒤 확인
 
@@ -173,7 +174,7 @@ curl -I https://unpkg.com/@sharpening/shadcn@<버전>/dist/r/button.json
 - `release.yml`이 기본 브랜치(`main`)에 들어간 뒤에만 수동 실행할 수 있습니다. GitHub 의 `Actions` -> `Release` -> `Run workflow`에서 브랜치 `main`을 고르거나, 자기 터미널에서 `gh workflow run release.yml --ref main`을 실행합니다. 한 번 실행한 뒤에는 `gh workflow run release.yml --ref v<버전>`처럼 태그에서도 실행할 수 있습니다(GitHub 문서). 태그에서 실행하면 `check` 잡이 태그 버전까지 확인합니다. 수동 실행이 부른 CI 는 태그 푸시 실행의 CI 와 `concurrency` 그룹이 달라(2절), 같은 태그의 게시 실행이 진행 중일 때 수동 실행을 해도 그 실행을 취소하지 않습니다.
 - 수동 실행은 게시하지 않습니다. `publish` 잡은 태그 푸시 이벤트에서만 돌고, `publish-dry-run` 잡에는 시크릿과 `id-token` 권한이 없으며 스크립트에 `--publish`를 넘기지 않습니다. 토큰을 쓰지 않으므로 `NPM_TOKEN` 등록 전에도 실행할 수 있습니다(로컬 dry-run 으로 확인했고 원격 실행으로는 아직 확인하지 못했습니다).
 - 결과는 실행 요약의 표로 봅니다. 이미 게시된 버전이면 `이미 게시된 버전이라 건너뜀`으로 나오므로, 게시 경로 전체를 다시 보려면 다음 버전으로 올린 커밋에서 실행합니다.
-- 수동 실행도 전체 CI(`ci / verify`, `ci / e2e`)를 돌려 20분 안팎이 걸립니다.
+- 수동 실행도 전체 CI 를 돌립니다. E2E 를 8대로 나눈 뒤의 실행 `50489277512`(2026-12-19)는 5분 38초였습니다(나누기 전에는 20분 안팎).
 
 ## 9. 실패와 재실행
 
