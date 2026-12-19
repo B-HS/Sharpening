@@ -11,7 +11,7 @@
 - [x] 5. E2E 환경 결함 수정 — `modal-layout-stability` 스펙 46건이 macOS 덮어쓰기 스크롤 막대에서 전제 단언으로 실패. `--disable-features=OverlayScrollbar` 추가(`docs/bug/2026-12-19-modal-layout-stability-overlay-scrollbar.md`)
 - [x] 6. 로컬 검증 — `format:check` · `typecheck` · `lint` · `verify`(위반 0건) · `bun test` 545건 · `actionlint` · `bun run test:e2e` 2676건 통과. `--test-list` 건수가 선별 건수와 같은 것을 변경 예 8가지로 확인
 - [x] 7. 원격 확인 — 전체 6분할 `50488167289`(`427eaeb`) 6분 6초, 일부 `50488853883`(`9253c5d`) 46건 · 2분 38초, 전체 8분할 `50489278020`(`5373f10`) 5분 14초, `Release` 수동 실행 `50489277512`(게시 없음) 5분 38초. 모두 통과
-- [ ] 8. 생략 경로 확인 — 이 문서 커밋의 CI 에서 `select`가 0건을 고르고 `e2e`가 건너뛰어지는지
+- [x] 8. 생략 경로 확인 — 문서 커밋 `50b363c`의 CI `50490246200`에서 `select`가 0건을 골라 `e2e`가 건너뛰어짐(1분 49초). 건너뛴 잡 이름에 식이 그대로 보여 `e2e` 잡의 `name`을 지움(샤드는 `e2e (1)` ~ `e2e (8)`로 표시)
 
 ## 작업: 첫 npm 게시 `v0.2.0` (진행 중)
 
