@@ -168,7 +168,6 @@ jobs:
 
     # 고른 테스트를 300건마다 러너 하나로 나눠(최대 8개) 나란히 실행한다. 고른 테스트가 없으면 건너뛴다
     e2e:
-        name: e2e (${{ matrix.shard }}/${{ needs.select.outputs.shard_total }})
         needs: select
         if: needs.select.outputs.mode != 'none'
         runs-on: ubuntu-latest
