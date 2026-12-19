@@ -1,5 +1,17 @@
 # PROCESS
 
+## 작업: 첫 npm 게시 `v0.2.0` (진행 중)
+
+사용자 지시(2026-12-19): 버전 태그가 올라갈 때마다 GitHub Actions 가 npm 에 게시한다. 워크플로(`.github/workflows/release.yml`)는 커밋 `f95fcd2` 에서 만들었고 실제 태그 게시는 이번이 처음이다. 저장소 시크릿 `NPM_TOKEN` 은 2026-12-19 에 등록됐고 토큰 만료일은 2027-03-19 이다. 절차는 `docs/memory/npm-publishing.md` 4절.
+
+- [x] 1. 버전 올림 — `bun run release minor --apply`(`0.1.0` -> `0.2.0`, `CHANGELOG.md` `## [0.2.0] - 2026-12-19`), `tokens:build`(변경 없음) · `components:build`(생성물 1개 갱신), `bun install`로 `bun.lock`의 워크스페이스 버전 5곳 갱신, 버전을 예로 적은 문서 9개 수정
+- [x] 2. 검증 게이트 — `format:check` · `typecheck` · `lint` · `verify`(위반 0건) · `bun test` 523건 · `build:packages` · `test:consumer` · `build` 통과. `test:e2e`는 2676건 중 시각 스냅샷 37건만 실패(버전 표기 변경) -> 기준 이미지 37장 갱신 뒤 2676건 통과
+- [x] 3. 로컬 게시 예행 — `pack:packages`(tarball 4개, `@sharpening/shadcn` peer `^0.2.0`), `publish:packages --git-tag=v0.2.0`(네 패키지 dry-run 통과), `pages:build`(파일 630개, 내부 참조 9827개 확인) 뒤 `build` 재실행
+- [ ] 4. 커밋 · `main` 푸시 · CI 확인
+- [ ] 5. 태그 `v0.2.0` 푸시와 `Release` 실행 확인
+- [ ] 6. 게시 뒤 확인 — `npm view`, dist-tag, CDN 응답, Pages `manifest.txt`
+- [ ] 7. trusted publishing 전환 — npmjs.com 에서 네 패키지에 `release.yml` 등록(사용자 작업), 다음 버전 태그에서 확인, `NPM_TOKEN` 삭제와 `NODE_AUTH_TOKEN` 줄 제거
+
 ## 작업: Table 가로 스크롤을 VirtualScroll 로 (완료)
 
 결정 기록: `docs/acknowledge/2026-12-17-table-virtual-scroll.md`.

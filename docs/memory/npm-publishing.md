@@ -66,11 +66,14 @@ bun run release <patch|minor|major|x.y.z> --apply
 
 - 첫 줄은 dry-run 입니다. 바뀔 `package.json` 6개와 `CHANGELOG.md`에 추가될 섹션을 출력하고 파일을 쓰지 않습니다. 확인한 뒤 `--apply`로 씁니다. 날짜를 지정하려면 `--date=YYYY-MM-DD`를 붙입니다.
 - 프리릴리스는 정확한 버전으로 지정합니다(예: `bun run release 1.0.0-rc.1`). 프리릴리스 버전에서는 `patch` · `minor` · `major`를 쓸 수 없습니다.
+- `--apply` 뒤 `bun install`을 실행해 `bun.lock`의 워크스페이스 `version` 5곳을 새 버전으로 맞춥니다. `scripts/release.ts`는 `bun.lock`을 고치지 않습니다. 맞추지 않은 상태에서도 `bun install --frozen-lockfile`은 `no changes`와 종료 코드 `0`으로 끝났습니다(2026-12-19, Bun `1.4.5`).
+- 버전을 예로 적은 문서를 새 버전으로 고칩니다. 릴리스 스크립트는 이 문서들을 고치지 않습니다. `0.2.0`에서 고친 곳은 `README.md`와 `packages/shadcn/README.md`의 레지스트리 버전 예, `docs/adapters/nextjs-shadcn.md` · `nuxt.md` · `svelte.md` · `react-native-expo.md`의 버전 예와 tarball 파일 이름, `docs/HANDOFF.md`의 tarball 파일 이름, `docs/components/editorial-and-scroll.md`의 `@sharpening/scrollbar-toc` 버전입니다.
 
 ### 4-2. 생성물과 검증 게이트
 
 - `bun run tokens:build`와 `bun run components:build`를 실행합니다. 컴포넌트 문서의 히스토리는 `CHANGELOG.md`에서 만들어지므로 버전 섹션이 생기면 생성물이 바뀔 수 있습니다.
 - 게이트의 정본은 `docs/ai/HARNESS-CONTRACT.md` 1절 4번입니다(`bun run format:check`, `bun run typecheck`, `bun run lint`, `bun run verify`, `bun test`, `bun run build`와 바꾼 대상에 따른 추가 게이트). 컴포넌트 문서 화면의 히스토리가 바뀌므로 화면 변경 게이트(`bun run test:e2e:ci`, darwin 은 `bun run test:e2e`)도 실행합니다.
+- 버전을 올리면 시각 스냅샷이 바뀌므로 darwin 에서 기준 이미지를 갱신합니다. `/skills`는 루트 `package.json`의 버전을 세 곳에 그려 올릴 때마다 25장이 바뀌고, 컴포넌트 문서 `3840` 첫 화면은 히스토리 첫 묶음이 `Unreleased`에서 버전 섹션으로 옮겨질 때 바뀝니다. `0.2.0`에서는 37장이었습니다(`docs/quality-assurance/phase-8-playwright-visual-geometry.md` 5절).
 
 ### 4-3. 로컬 게시 예행 (토큰 없이)
 
@@ -130,7 +133,8 @@ curl -I https://unpkg.com/@sharpening/shadcn@<버전>/dist/r/button.json
 
 이 절의 사실을 보고 사용자가 정합니다.
 
-- 루트 · `packages/*` · `apps/showcase`의 `package.json` 6개는 모두 `0.1.0`입니다.
+- 2026-12-19 에 `bun run release minor --apply`로 `package.json` 6개를 `0.2.0`으로 올리고 `[Unreleased]`의 변경을 `## [0.2.0] - 2026-12-19` 섹션으로 옮겼습니다. 첫 태그는 `v0.2.0`입니다. 아래 항목은 올리기 전(`0.1.0`)의 사실과 고른 근거입니다.
+- 올리기 전에는 루트 · `packages/*` · `apps/showcase`의 `package.json` 6개가 모두 `0.1.0`이었습니다.
 - `CHANGELOG.md`에는 `## [0.1.0] - 2026-12-03` 섹션이 있습니다. 이 날짜는 기준선 작업을 마친 날이고 배포일이 아닙니다(`docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 6절 3번). 그 뒤의 많은 변경(이름 변경 같은 호환이 깨지는 변경 포함)은 모두 `[Unreleased]`에 있습니다.
 - `v0.1.0`을 그대로 푸시하면 패키지에는 `[Unreleased]`의 변경까지 실리지만 `CHANGELOG.md`는 그 변경을 릴리스하지 않은 것으로, `0.1.0`은 2026-12-03 기준선으로 적은 채 남습니다. `publish:packages`는 이때 `주의: CHANGELOG.md 의 [Unreleased] 에 버전으로 옮기지 않은 변경이 있습니다.`를 출력하고 요약에도 적습니다(게시를 막지는 않습니다).
 - `bun run release`는 현재 버전보다 큰 버전만 받고, 같은 버전 섹션이 이미 있거나 `[Unreleased]`가 비어 있으면 거부합니다. `[Unreleased]`를 버전 섹션으로 옮기려면 버전을 올려야 합니다. `bun run release minor`는 `0.1.0 -> 0.2.0`과 `## [0.2.0] - <실행한 날짜>`를 계획합니다(2026-12-06 dry-run 출력).
