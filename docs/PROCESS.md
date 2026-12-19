@@ -1,5 +1,14 @@
 # PROCESS
 
+## 작업: trusted publishing 전환과 `0.3.1` 게시 (진행 중)
+
+사용자 작업(2026-12-19): npmjs.com 에서 네 패키지(`@sharpening/core` · `css` · `scrollbar-toc` · `native`)에 trusted publisher 등록(GitHub Actions, `B-HS` / `Sharpening`, `release.yml`, environment 없음, `Allow npm publish`). 등록은 2일 안에 게시가 성공해야 유효하다. 절차는 `docs/memory/npm-publishing.md` 12절.
+
+- [x] 1. `release.yml` 게시 단계에서 `NODE_AUTH_TOKEN` 을 넘기지 않게 수정(OIDC 로만 인증되는지 확인하려는 것)
+- [x] 2. `0.3.1` 버전 올림, 생성물, 검증 게이트, 기준 이미지, 게시 예행 — `format:check` · `typecheck` · `lint` · `verify` · `bun test` 545건 · `build:packages` · `test:consumer` · `build` 통과, `test:e2e`는 `/skills` 시각 스냅샷 25건만 실패(버전 표기) -> 갱신 뒤 2676건 통과, `publish:packages --git-tag=v0.3.1` 네 패키지 dry-run 통과, `pages:build` 통과
+- [ ] 3. 커밋 · 푸시 · CI, 태그 `v0.3.1` 푸시와 `Release` 확인
+- [ ] 4. 게시 뒤 확인과 기록, 토큰 정리
+
 ## 작업: 패키지 이름 `@sharpening/shadcn` -> `@sharpening/core` 와 `0.3.0` 게시 (완료)
 
 사용자 지시(2026-12-19): `@sharpening/shadcn`이 아니라 `@sharpening/core`로 배포한다. `@sharpening/shadcn@0.2.0`은 같은 날 이미 게시돼 그대로 남고, 새 이름은 다음 버전 `0.3.0`으로 게시한다. 폴더 `packages/shadcn`은 그대로 둔다.

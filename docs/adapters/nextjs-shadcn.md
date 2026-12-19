@@ -37,7 +37,7 @@ Sharpening의 네이티브 기준 구현 환경입니다. Next.js 16 App Router,
 ### 레지스트리 방식 (shadcn CLI)
 
 - 빌드 산출물: `packages/shadcn/dist/r/`에 81종 컴포넌트(`registry:ui`), 내부 모듈(`lib-cn`, `internal-*`, `registry:lib`), 테마(`theme`, `registry:theme`) 아이템 JSON과 인덱스 `registry.json`이 생성됩니다. `package.json`의 `files`에 `dist`가 있어 `@sharpening/core` 패키지 tarball에 `dist/r/`가 그대로 실립니다.
-- 호스팅: 레지스트리를 따로 호스팅하지 않고, npm 패키지의 파일을 경로 그대로 서빙하는 npm CDN 주소를 씁니다(`docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 사용자 결정 5번). `<버전>`은 쓸 패키지 버전(예: `0.3.0`)으로 바꿉니다.
+- 호스팅: 레지스트리를 따로 호스팅하지 않고, npm 패키지의 파일을 경로 그대로 서빙하는 npm CDN 주소를 씁니다(`docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 사용자 결정 5번). `<버전>`은 쓸 패키지 버전(예: `0.3.1`)으로 바꿉니다.
 
 | CDN      | `registries`에 넣는 주소                                                  |
 | -------- | ------------------------------------------------------------------------- |
@@ -123,7 +123,7 @@ bun pm pack --cwd packages/native --destination /abs/path/tarballs
 - 소비 프로젝트에서 tarball 4개를 한 명령으로 함께 설치합니다. `@sharpening/css`와 `@sharpening/scrollbar-toc`는 `@sharpening/core`의 필수 peer 의존성(저장소에서는 `workspace:^`, pack 결과에서는 `^<현재 버전>`)이고 첫 게시 전에는 npm에 없으므로 반드시 tarball로 같이 설치합니다. 빠뜨리면 `bun add`가 npm 레지스트리에서 찾지 못해 실패합니다. `@sharpening/native`는 네이티브 토큰을 쓰는 경우에 필요하며, 소비자 검증은 4개를 함께 설치한 상태를 확인합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `sonner`, `tailwind-merge`, `react-native`)은 bun, pnpm, npm이 npm 레지스트리에서 자동으로 설치합니다.
 
 ```bash
-bun add /abs/path/tarballs/sharpening-css-0.3.0.tgz /abs/path/tarballs/sharpening-scrollbar-toc-0.3.0.tgz /abs/path/tarballs/sharpening-core-0.3.0.tgz /abs/path/tarballs/sharpening-native-0.3.0.tgz
+bun add /abs/path/tarballs/sharpening-css-0.3.1.tgz /abs/path/tarballs/sharpening-scrollbar-toc-0.3.1.tgz /abs/path/tarballs/sharpening-core-0.3.1.tgz /abs/path/tarballs/sharpening-native-0.3.1.tgz
 ```
 
 - pnpm(`pnpm add <tarball>`)과 npm(`npm install <tarball>`)은 tarball 3개 시점(2026-12-04)에 pnpm 12.6.0 · npm 11.20.0으로 한 번 손으로 확인했습니다. 그때 pnpm은 파일 tarball로 설치한 `@sharpening/css`를 semver 범위와 비교하지 못해 `unmet peer` 경고를 출력했지만 설치와 모듈 해석은 정상이었습니다. `@sharpening/scrollbar-toc`가 필수 peer로 더해진 뒤의 4개 설치는 검증하지 않았습니다(`docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md` 3절 2번).

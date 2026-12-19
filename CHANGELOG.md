@@ -5,9 +5,15 @@
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-19
+
 ### 추가
 
 - npm 사용 중단 안내를 붙이는 수동 워크플로 `.github/workflows/npm-deprecate.yml`: 패키지와 버전 범위, 문구를 입력받아 `npm deprecate`를 실행합니다(문구를 비우면 안내를 지움). `@sharpening` 스코프의 패키지만 받습니다. 이 워크플로로 `@sharpening/shadcn`에 새 이름 `@sharpening/core`를 알리는 안내를 붙였습니다
+
+### 변경
+
+- npm 게시 인증을 저장소 시크릿 토큰에서 trusted publishing(OIDC)으로 바꿨습니다. `Release` 워크플로의 게시 단계가 `NODE_AUTH_TOKEN`을 넘기지 않고, npmjs.com 에 등록한 trusted publisher(`B-HS/Sharpening`의 `release.yml`)와 게시 잡의 `id-token: write`로 인증합니다
 
 ## [0.3.0] - 2026-12-19
 

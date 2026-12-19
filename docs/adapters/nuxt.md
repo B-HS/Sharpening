@@ -6,7 +6,7 @@ Nuxt 3/4 환경에서는 두 가지 방식으로 Sharpening을 적용할 수 있
 
 ## 방식 A — Non-shadcn 순수 CSS (`@sharpening/css`)
 
-패키지 `@sharpening/css`는 런타임 의존성이 없습니다. `bun add @sharpening/css`로 설치하고(2026-12-19 게시, `0.3.0` 설치 확인), `nuxt.config.ts`의 `css` 배열에 번들(`@sharpening/css` 또는 `@sharpening/css/sharpening.css`)을 등록합니다. 게시 여부는 `bun info @sharpening/css version`으로 확인합니다. 버전이 출력되면 게시된 상태이고 `404 Not Found`가 출력되고 종료 코드가 `1`이면 첫 게시 전입니다. 첫 게시 전에는 `bun pm pack --cwd packages/css --destination <출력 디렉터리>`로 만든 tarball을 `bun add <출력 디렉터리>/sharpening-css-0.3.0.tgz`로 설치합니다(tarball 절차는 `docs/adapters/nextjs-shadcn.md` 1-1절).
+패키지 `@sharpening/css`는 런타임 의존성이 없습니다. `bun add @sharpening/css`로 설치하고(2026-12-19 게시, `0.3.0` 설치 확인), `nuxt.config.ts`의 `css` 배열에 번들(`@sharpening/css` 또는 `@sharpening/css/sharpening.css`)을 등록합니다. 게시 여부는 `bun info @sharpening/css version`으로 확인합니다. 버전이 출력되면 게시된 상태이고 `404 Not Found`가 출력되고 종료 코드가 `1`이면 첫 게시 전입니다. 첫 게시 전에는 `bun pm pack --cwd packages/css --destination <출력 디렉터리>`로 만든 tarball을 `bun add <출력 디렉터리>/sharpening-css-0.3.1.tgz`로 설치합니다(tarball 절차는 `docs/adapters/nextjs-shadcn.md` 1-1절).
 
 임포트 경로는 소비 방식에 따라 고릅니다.
 

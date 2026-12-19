@@ -120,10 +120,8 @@ jobs:
                   node --version
                   npm --version
 
-            # 토큰은 이 단계의 환경 변수로만 넘기고 npm 이 setup-node 의 .npmrc 로 읽는다
+            # 인증은 npm trusted publishing(OIDC)이다. 토큰을 넘기지 않고 이 잡의 id-token: write 로 게시한다
             - name: Publish to npm
-              env:
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
               run: bun run publish:packages --publish --provenance --git-tag="$GITHUB_REF_NAME"
 
     publish-dry-run:

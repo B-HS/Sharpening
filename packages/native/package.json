@@ -1,6 +1,6 @@
 {
     "name": "@sharpening/native",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "description": "Design tokens and primitive components of the Sharpening design system for React Native",
     "author": "Hyunseok Byun",
     "license": "MIT",
