@@ -1,6 +1,6 @@
 # PROCESS
 
-## 작업: trusted publishing 전환과 `0.3.1` 게시 (게시 완료, 토큰 정리 대기)
+## 작업: trusted publishing 전환과 `0.3.1` 게시 (완료)
 
 사용자 작업(2026-12-19): npmjs.com 에서 네 패키지(`@sharpening/core` · `css` · `scrollbar-toc` · `native`)에 trusted publisher 등록(GitHub Actions, `B-HS` / `Sharpening`, `release.yml`, environment 없음, `Allow npm publish`). 등록은 2일 안에 게시가 성공해야 유효하다. 절차는 `docs/memory/npm-publishing.md` 12절.
 
@@ -9,7 +9,8 @@
 - [x] 3. 커밋 · 푸시 · CI, 태그 `v0.3.1` 푸시와 `Release` 확인 — 커밋 `6616659`, CI `50502425401` 통과, `Release` `50503028865` 통과(6분 18초). 게시 단계에 토큰을 넘기지 않은 채 네 패키지 `0.3.1` 게시와 provenance 기록
 - [x] 4. 게시 뒤 확인과 기록 — `latest` `0.3.1`, `@sharpening/core` peer `^0.3.1`, Pages `manifest.txt` `0.3.1`, `docs/memory/npm-publishing.md` 12-6절
 - [x] 5. 루트 `README.md` 를 간결한 구성으로 다시 정리(199줄 -> 153줄: 소개와 링크, 패키지, 설치 4가지, 프리셋, skills, 문서, 개발)
-- [ ] 6. 토큰 정리 — 저장소 시크릿 `NPM_TOKEN` 삭제는 사용자 확인 뒤, npm 토큰 폐기는 사용자 작업
+- [x] 6. 토큰 정리 — 사용자 확인 뒤 저장소 시크릿 `NPM_TOKEN` 삭제(`gh secret list` 비어 있음). `npm-deprecate.yml`은 임시 토큰을 등록해야 쓸 수 있음
+- 남은 사용자 작업: npm 웹사이트 Access Tokens 화면에서 그 토큰 폐기
 
 ## 작업: 패키지 이름 `@sharpening/shadcn` -> `@sharpening/core` 와 `0.3.0` 게시 (완료)
 

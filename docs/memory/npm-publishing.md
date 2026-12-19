@@ -207,7 +207,7 @@ curl -I https://unpkg.com/@sharpening/core@<버전>/dist/r/button.json
 - 사용자에게 쓰지 말라고 알리는 것이 목적이면 unpublish 대신 deprecate 를 씁니다. 형식은 `npm deprecate <패키지>@<버전 또는 범위> "<메시지>"`이고, 메시지에 빈 문자열(`""`)을 주면 해제됩니다.
 - 사용 중단 안내는 수동 워크플로 `npm deprecate`(`.github/workflows/npm-deprecate.yml`)로 붙입니다. `gh workflow run npm-deprecate.yml --ref main -f 'package=<패키지>@<버전 또는 범위>' -f 'message=<문구>'`로 실행하고, 문구를 비우면 안내를 지웁니다. `@sharpening` 스코프의 패키지만 받고 `NPM_TOKEN`으로 인증하며, 입력은 환경 변수로만 넘깁니다.
     - 2026-12-19 실행 `50499498032`: `@sharpening/shadcn@*`에 `Renamed to @sharpening/core. Use @sharpening/core instead.`를 붙였습니다. 로그에는 `0.2.0`과 `0.0.0-stage` 두 버전이 찍혔고, `npm view @sharpening/shadcn deprecated`가 그 문구를 출력합니다.
-    - trusted publishing 으로 옮겨 `NPM_TOKEN`을 지우면 이 워크플로는 인증하지 못합니다. npm 문서가 OIDC 로 다룬다고 적은 것은 게시와 dist-tag 이고 deprecate 는 적혀 있지 않습니다.
+    - 2026-12-20 에 `NPM_TOKEN`을 지웠으므로 지금 이 워크플로는 인증하지 못합니다. 다시 쓸 때는 npm 에서 쓰기 권한 토큰을 새로 발급해 `gh secret set NPM_TOKEN`으로 등록하고 실행한 뒤 `gh secret delete NPM_TOKEN`으로 지웁니다. npm 문서가 OIDC 로 다룬다고 적은 것은 게시와 dist-tag 이고 deprecate 는 적혀 있지 않습니다.
 
 ## 11. 확인한 것과 확인하지 못한 것
 
@@ -265,7 +265,7 @@ curl -I https://unpkg.com/@sharpening/core@<버전>/dist/r/button.json
 - 등록 화면의 `Allowed actions`는 `npm stage publish`를 늘 허용하고 직접 게시와 dist-tag 를 따로 고르게 합니다. 이 저장소는 `npm publish`로 바로 게시하므로 `Allow npm publish`를 켰고 `Allow npm dist-tag`는 켜지 않았습니다(워크플로가 `npm dist-tag` 명령을 쓰지 않음). 화면은 provider 와 필수 칸을 만든 뒤에는 바꿀 수 없고 지우고 다시 만들어야 한다고 안내합니다.
 - 확인 방법: 릴리스 커밋 `6616659`에서 `release.yml` 게시 단계의 `env: NODE_AUTH_TOKEN`을 지웠습니다(12-3절의 줄). 저장소 시크릿 `NPM_TOKEN`은 남아 있었지만 게시 단계에 넘어가지 않으므로, 이 실행이 인증할 수 있는 방법은 OIDC 뿐이었습니다(12-5절의 구분 문제를 이 방법으로 피했습니다).
 - 결과: 태그 `v0.3.1`의 `Release` 실행 `50503028865`(6분 18초)이 네 패키지를 `0.3.1`로 게시하고 Pages 를 배포했습니다. tarball 을 대상으로 한 `npm publish <tarball> --access public --provenance`가 OIDC 로 인증됐고, 로그에 `Signed provenance statement`와 투명성 로그 주소가 찍혔습니다. `latest`는 네 패키지 모두 `0.3.1`, `@sharpening/core@0.3.1`의 peer 는 `^0.3.1`, Pages `manifest.txt`는 `version=0.3.1`입니다. 이미 있던 패키지라 `latest`가 바뀌기까지는 게시 뒤 약 2분이 걸렸습니다.
-- 남은 것: 저장소 시크릿 `NPM_TOKEN` 삭제와 npm 토큰 폐기(12-4절 5번). 시크릿을 지우면 `npm-deprecate.yml`은 인증하지 못합니다(10절).
+- 저장소 시크릿 `NPM_TOKEN`은 2026-12-20 에 지웠습니다(`gh secret delete NPM_TOKEN`, 그 뒤 `gh secret list`가 비어 있음). 남은 것은 npm 웹사이트의 Access Tokens 화면에서 그 토큰을 폐기하는 사용자 작업입니다(만료일 2027-03-19).
 - 확인하지 못한 것: 이 설정(`Allow npm dist-tag` 끔)에서 프리릴리스의 `npm publish --tag next`가 되는지.
 
 ## 출처
