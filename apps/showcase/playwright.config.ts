@@ -17,7 +17,11 @@ export default defineConfig({
     forbidOnly: IS_CI,
     retries: 0,
     timeout: TEST_TIMEOUT_MS,
-    reporter: [['list'], ['html', { open: 'never', outputFolder: './playwright-report' }]],
+    reporter: [
+        ['list'],
+        ['html', { open: 'never', outputFolder: './playwright-report' }],
+        ['json', { outputFile: './test-results/e2e-report.json' }],
+    ],
     expect: {
         timeout: EXPECT_TIMEOUT_MS,
         toHaveScreenshot: {

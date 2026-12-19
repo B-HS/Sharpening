@@ -19,6 +19,8 @@
         "test:e2e": "bun run --filter @sharpening/showcase test:e2e",
         "test:e2e:ci": "bun run --filter @sharpening/showcase test:e2e:ci",
         "test:e2e:update": "bun run --filter @sharpening/showcase test:e2e:update",
+        "test:e2e:select": "bun run scripts/select-e2e.ts",
+        "test:e2e:routes": "bun run scripts/build-e2e-route-map.ts",
         "pack:packages": "bun run scripts/pack-packages.ts",
         "test:consumer": "bun run scripts/consumer-smoke.ts",
         "release": "bun run scripts/release.ts",

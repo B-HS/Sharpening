@@ -9,6 +9,7 @@
 
 ### 추가
 
+- CI 의 E2E 선별과 분할: `.github/workflows/ci.yml`의 선별 잡이 이 브랜치에서 마지막으로 통과한 CI 뒤에 바뀐 파일을 분류하고(`scripts/select-e2e.ts`, `bun run test:e2e:select`), 쇼케이스 · shadcn 소스 · E2E 코드의 import 그래프와 테스트별 방문 경로 지도(`apps/showcase/e2e/route-map.json`, `bun run test:e2e:routes`)로 영향 받는 테스트만 고릅니다. 문서만 바꾼 푸시는 E2E 를 건너뛰고, 전체에 영향을 주는 변경(워크플로, 의존성, 설정, 스타일시트, 루트 레이아웃에 닿는 모듈)은 전체를 실행합니다. 고른 테스트는 400건마다 러너 하나(최대 6개)로 나눠 나란히 실행합니다. 버전 태그의 `Release`와 수동 실행은 늘 전체를 실행합니다. E2E 의 `gotoStable`은 테스트가 방문한 경로를 `route` 주석으로 기록하고 Playwright 설정은 실행 결과를 `test-results/e2e-report.json`으로도 남깁니다. 단위 테스트 22건(`docs/quality-assurance/phase-8-playwright-visual-geometry.md` 7.2절)
 - Phase 6-1 `@sharpening/css` 단일 번들: `scripts/build-css.ts`가 `sharpening.css`의 `@import`를 선언 순서대로 인라인해 `packages/css/dist/sharpening.css`를 만들고, `exports`에 번들 서브패스 `./bundle`, `./bundle.css`, `./dist/sharpening.css`와 `./package.json`을 추가, `files` 화이트리스트와 `prepack` 적용
 - Phase 6-2 `@sharpening/shadcn` 레지스트리와 라이브러리 빌드: `scripts/build-registry.ts`가 `packages/shadcn/dist/r/`에 컴포넌트 81 + 지원 모듈 9 + 테마 1 + 인덱스 JSON 92개를 생성(`--base-url`, `--out-dir` 지원), `tsc` 파일 단위 ESM + `.d.ts` 빌드와 상대 import `.js` 보정, `prepack` 추가
 - Phase 6-3 `@sharpening/native` 패키징: `tsc` ESM + `.d.ts` 빌드(`packages/native/scripts/build-dist.ts`, 빌드 전 `dist` 정리)와 서브패스 exports(`./tokens`, `./components/*`, `./theme/*`, `./styles/*`), `peerDependencies`(`react ^19`, `react-native >=0.79`), tarball 검증 테스트
@@ -68,6 +69,7 @@
 
 ### 변경
 
+- `Release` 워크플로의 `pack` · `pages-site` 잡이 CI 를 기다리지 않고 CI 와 나란히 돕니다. npm 게시(`publish`)와 Pages 배포(`deploy-pages`)는 전과 같이 CI 가 통과한 뒤에만 실행합니다
 - `Table`의 가로 스크롤이 브라우저 스크롤바 대신 `VirtualScroll` 가로 막대를 씁니다. 래퍼(`data-slot='table-container'`)는 `relative w-full overflow-x-auto overflow-y-hidden`에서 `isolate w-full`로 바뀌고, 스크롤되는 요소는 그 안의 `virtual-scroll-viewport`(`relative`)입니다. 마우스 드래그는 글자 선택, 세로 휠은 문서 스크롤로 두며(`enableDragSwipe={false}`, `enableWheelHorizontal={false}`), 막대는 마지막 행 셀의 아래 패딩 안에 나타나 표 높이를 바꾸지 않습니다. 표는 문서 방향을 따릅니다. 마이그레이션: `[data-slot=table-container]`에 `:focus-visible` 같은 스크롤 요소용 스타일을 걸던 사용처는 `[data-slot=table-container] [data-slot=virtual-scroll-viewport]`로 바꿉니다. `Markdown` 표와 `DataTable`에도 같이 적용됩니다(`docs/acknowledge/2026-12-17-table-virtual-scroll.md`)
 - `CodeBlock`의 긴 줄 가로 스크롤이 브라우저 스크롤바 대신 `VirtualScroll` 가로 막대를 씁니다. 막대는 호버와 스크롤 중에만 본문 아래 여백에 나타나고, 넘치지 않는 블록에는 나타나지 않습니다. 마우스 드래그는 글자 선택, 세로 휠은 문서 스크롤로 그대로 두며(`enableDragSwipe={false}`, `enableWheelHorizontal={false}`), 루트에 `isolate`를 더해 막대가 고정 헤더 위로 올라오지 않습니다. `Markdown`의 코드 블록에도 같이 적용됩니다
 - 쇼케이스는 더 이상 배포하지 않는 앱이 아니라 GitHub Pages 에 올라가는 정적 사이트로도 만들어집니다(`README.md`와 문서의 '배포하지 않는다' 서술을 고쳤습니다). `paginator-demo`의 페이지 링크는 어디에도 없던 `/docs/articles?page=N` 대신 현재 페이지의 `?page=N`을 가리킵니다

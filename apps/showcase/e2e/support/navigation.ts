@@ -1,7 +1,36 @@
-import { expect, type Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { E2E_BASE_URL } from './constants'
 
 const HYDRATED_ATTRIBUTE = 'data-hydrated'
 const HYDRATED_VALUE = 'true'
+const ROUTE_ANNOTATION_TYPE = 'route'
+const SHOWCASE_ORIGIN = new URL(E2E_BASE_URL).origin
+const routeObservedPages = new WeakSet<Page>()
+
+/**
+ * Records every showcase path the page's main frame reaches, client-side navigations included, as `route` annotations of the running
+ * test. `scripts/build-e2e-route-map.ts` reads them to map each test to the routes it depends on.
+ * @param page - page whose main-frame navigations are recorded
+ */
+export const observeRoutes = (page: Page) => {
+    if (routeObservedPages.has(page)) {
+        return
+    }
+    routeObservedPages.add(page)
+    const { annotations } = test.info()
+
+    page.on('framenavigated', (frame) => {
+        if (frame !== page.mainFrame()) {
+            return
+        }
+        const { origin, pathname } = new URL(frame.url())
+        const isRecorded = annotations.some((annotation) => annotation.type === ROUTE_ANNOTATION_TYPE && annotation.description === pathname)
+        if (origin !== SHOWCASE_ORIGIN || isRecorded) {
+            return
+        }
+        annotations.push({ type: ROUTE_ANNOTATION_TYPE, description: pathname })
+    })
+}
 
 /**
  * Resolves after two animation frames, so ResizeObserver callbacks and the requestAnimationFrame work they schedule have run.
@@ -24,6 +53,7 @@ export const waitForLayoutFrames = (page: Page) =>
  * @param path - route path relative to the base URL
  */
 export const gotoStable = async (page: Page, path: string) => {
+    observeRoutes(page)
     const response = await page.goto(path)
     await expect(page.locator('html')).toHaveAttribute(HYDRATED_ATTRIBUTE, HYDRATED_VALUE)
     await page.evaluate(async () => {
