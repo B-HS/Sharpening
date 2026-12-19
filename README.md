@@ -80,7 +80,7 @@ export const DeployScreen = () => (
 
 ### shadcn registry
 
-To copy component sources into your project instead of installing `@sharpening/shadcn` as a dependency, register the Sharpening registry in your `components.json`. The registry JSON ships inside the `@sharpening/shadcn` npm package under `dist/r/` and is served by npm CDNs; it is not hosted anywhere else. Replace `<version>` with an exact package version, for example `0.1.0`.
+To copy component sources into your project instead of installing `@sharpening/shadcn` as a dependency, register the Sharpening registry in your `components.json`. The registry JSON ships inside the `@sharpening/shadcn` npm package under `dist/r/` and is served by npm CDNs; it is not hosted anywhere else. Replace `<version>` with an exact package version, for example `0.2.0`.
 
 ```json
 {

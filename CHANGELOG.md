@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
 ### 추가
 
 - Phase 6-1 `@sharpening/css` 단일 번들: `scripts/build-css.ts`가 `sharpening.css`의 `@import`를 선언 순서대로 인라인해 `packages/css/dist/sharpening.css`를 만들고, `exports`에 번들 서브패스 `./bundle`, `./bundle.css`, `./dist/sharpening.css`와 `./package.json`을 추가, `files` 화이트리스트와 `prepack` 적용

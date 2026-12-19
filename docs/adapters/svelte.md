@@ -6,7 +6,7 @@ Svelte 5 / SvelteKit 환경에서도 단일 토큰과 동일한 시각 계약을
 
 ## 방식 A — Non-shadcn 순수 CSS (`@sharpening/css`)
 
-첫 게시 뒤에는 `bun add @sharpening/css`로 설치합니다(게시 뒤에만 실행해 확인할 수 있습니다). 게시 여부는 `bun info @sharpening/css version`으로 확인합니다. 버전이 출력되면 게시된 상태이고 `404 Not Found`가 출력되고 종료 코드가 `1`이면 첫 게시 전입니다. 첫 게시 전에는 `bun pm pack --cwd packages/css --destination <출력 디렉터리>`로 만든 tarball을 `bun add <출력 디렉터리>/sharpening-css-0.1.0.tgz`로 설치합니다(tarball 절차는 `docs/adapters/nextjs-shadcn.md` 1-1절).
+첫 게시 뒤에는 `bun add @sharpening/css`로 설치합니다(게시 뒤에만 실행해 확인할 수 있습니다). 게시 여부는 `bun info @sharpening/css version`으로 확인합니다. 버전이 출력되면 게시된 상태이고 `404 Not Found`가 출력되고 종료 코드가 `1`이면 첫 게시 전입니다. 첫 게시 전에는 `bun pm pack --cwd packages/css --destination <출력 디렉터리>`로 만든 tarball을 `bun add <출력 디렉터리>/sharpening-css-0.2.0.tgz`로 설치합니다(tarball 절차는 `docs/adapters/nextjs-shadcn.md` 1-1절).
 
 `src/routes/+layout.svelte`에서 `@sharpening/css` 번들을 1회 import 하고, `src/app.html`에 기본 프리셋 속성을 선언합니다.
 

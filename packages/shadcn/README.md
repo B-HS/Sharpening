@@ -85,7 +85,7 @@ export const DeployCard = ({ className }: { className?: string }) => (
 
 ## Registry
 
-The registry JSON lives in the package's `dist/r/` directory: items for the components, the support modules, and the theme, plus the `registry.json` index. It is not hosted separately. Instead, register an npm CDN URL, which serves the files of the npm package as they are, under `registries` in your project's `components.json`. Replace `<version>` with the package version you want, for example `0.1.0`, and keep it pinned.
+The registry JSON lives in the package's `dist/r/` directory: items for the components, the support modules, and the theme, plus the `registry.json` index. It is not hosted separately. Instead, register an npm CDN URL, which serves the files of the npm package as they are, under `registries` in your project's `components.json`. Replace `<version>` with the package version you want, for example `0.2.0`, and keep it pinned.
 
 ```json
 {
