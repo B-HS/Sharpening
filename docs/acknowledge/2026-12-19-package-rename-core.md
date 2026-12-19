@@ -26,5 +26,5 @@
 
 ## 남은 일
 
-- npm 의 `@sharpening/shadcn`에 새 이름을 알리는 deprecate 표시는 npm 로그인이 필요한 사용자 작업입니다(`npm deprecate "@sharpening/shadcn@*" "<메시지>"`). 하지 않아도 `0.2.0`은 그대로 설치됩니다.
+- npm 의 `@sharpening/shadcn`에는 2026-12-19 에 사용 중단 안내 `Renamed to @sharpening/core. Use @sharpening/core instead.`를 붙였습니다(수동 워크플로 `npm-deprecate.yml`, `docs/memory/npm-publishing.md` 10절). `0.2.0`은 그대로 설치됩니다.
 - trusted publishing 은 `@sharpening/core`를 포함한 네 패키지에 등록합니다(`docs/memory/npm-publishing.md` 12절).

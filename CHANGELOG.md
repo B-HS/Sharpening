@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+### 추가
+
+- npm 사용 중단 안내를 붙이는 수동 워크플로 `.github/workflows/npm-deprecate.yml`: 패키지와 버전 범위, 문구를 입력받아 `npm deprecate`를 실행합니다(문구를 비우면 안내를 지움). `@sharpening` 스코프의 패키지만 받습니다. 이 워크플로로 `@sharpening/shadcn`에 새 이름 `@sharpening/core`를 알리는 안내를 붙였습니다
+
 ## [0.3.0] - 2026-12-19
 
 ### 변경

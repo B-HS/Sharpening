@@ -15,7 +15,7 @@
     - 게시 로그에 `+ <패키지>@0.2.0`이 찍힌 뒤 약 5분 동안 레지스트리 조회(`npm view`, `bun add`)가 `404`였습니다. UTC 13:16:37 ~ 13:19:38 의 조회는 모두 `404`, 13:20:10 에 두 패키지, 13:20:40 에 네 패키지가 `200`이었습니다. 처음 게시하는 패키지는 게시 직후의 `404`를 실패로 보지 않고 몇 분 뒤 다시 확인합니다.
     - 레지스트리에 보이기 전에 요청한 jsDelivr 주소는 `404`가 `max-age=600`으로 캐시됩니다. 같은 패키지의 다른 파일은 `200`이었습니다.
     - 확인한 것: 네 패키지 `dist-tags.latest` `0.2.0`, 컴포넌트 패키지의 peer `@sharpening/css` · `@sharpening/scrollbar-toc` `^0.2.0`, provenance 증명(`https://slsa.dev/provenance/v1`), unpkg `dist/r/button.json`의 `200` · `application/json`, 새 폴더에서 `bun add`로 네 패키지 설치와 `@sharpening/scrollbar-toc/core/track-layout` · `@sharpening/native/tokens` import, Pages `manifest.txt`의 `version=0.2.0`.
-- 2026-12-19 이름 변경: 컴포넌트 패키지의 게시 이름을 `@sharpening/core`로 바꿨고 `0.3.0`부터 이 이름으로 게시합니다. npm 의 `@sharpening/shadcn`은 `0.2.0`이 마지막 버전입니다(`docs/acknowledge/2026-12-19-package-rename-core.md`). 이 문서의 2026-12-19 이전 기록에 나오는 `@sharpening/core`는 그때 `@sharpening/shadcn`이라는 이름이었습니다.
+- 2026-12-19 이름 변경: 컴포넌트 패키지의 게시 이름을 `@sharpening/core`로 바꿨고 `0.3.0`부터 이 이름으로 게시합니다. npm 의 `@sharpening/shadcn`은 `0.2.0`이 마지막 버전입니다(`docs/acknowledge/2026-12-19-package-rename-core.md`). 이 문서의 2026-12-19 이전 기록에 나오는 `@sharpening/core`는 그때 `@sharpening/shadcn`이라는 이름이었습니다. 같은 날 npm 의 `@sharpening/shadcn`에 사용 중단 안내를 붙였습니다(10절).
 - 2026-12-19 둘째 게시: 태그 `v0.3.0`(`3bece93`)의 `Release` 실행 `50494901356`(6분 7초)이 네 패키지를 `0.3.0`으로 게시하고 Pages 를 배포했습니다. 컴포넌트 패키지는 새 이름 `@sharpening/core`로 처음 올라갔습니다.
     - 새 이름의 버전 주소(`/@sharpening%2fcore/0.3.0`)는 UTC 13:55:04 에 `200`이었지만 패키지 주소(`/@sharpening%2fcore`)는 13:57:29 까지 `404`였고 13:58:00 에 `200`이 됐습니다. 그 사이 `npm view`와 `bun add`는 `404`로 끝났습니다. 이미 있던 세 패키지의 `latest`는 그보다 먼저 `0.3.0`이 됐습니다.
     - 확인한 것: `latest` `0.3.0`, `@sharpening/core@0.3.0`의 peer `@sharpening/css` · `@sharpening/scrollbar-toc` `^0.3.0`, jsDelivr `dist/r/registry.json` · `button.json` · `scrollbar-toc.json`과 unpkg `dist/r/button.json`의 `200` · `application/json`, 빈 폴더에서 `bun add`로 네 패키지 설치와 Node import, Pages `manifest.txt`의 `version=0.3.0`. `vendor/` tarball 로 쓰던 다섯 프로젝트를 이 버전의 npm 설치로 바꿔 타입체크 · 테스트 · 빌드가 통과했습니다.
@@ -38,7 +38,7 @@
 - `ci.yml`의 `concurrency` 그룹은 `ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}`이고 `cancel-in-progress: true`입니다. 공식 문서는 호출된 워크플로가 `github.workflow`에 호출한 쪽 워크플로 이름을 쓰고 `github` 컨텍스트가 늘 호출한 쪽과 연결된다고 적습니다. 따라서 `Release` 안에서는 태그 푸시 실행이 `ci-Release-push-<ref>`, 수동 실행이 `ci-Release-workflow_dispatch-<ref>`가 되어, 같은 태그에서 수동 실행을 해도 진행 중인 게시 실행의 CI 를 취소하지 않고 브랜치 CI(`ci-CI-push-<ref>`)와도 겹치지 않습니다. 브랜치 푸시와 풀 리퀘스트는 이벤트 이름이 늘 같으므로 묶이는 방식이 전과 같습니다. 실제 값은 첫 실행에서 확인합니다.
 - `publish` 잡의 권한은 `contents: read`와 `id-token: write`(provenance 용, 7절)이고 나머지 잡은 `contents: read`뿐입니다. 의존성 설치와 패키지 빌드(`prepack`)는 `id-token` 권한이 없는 `pack` 잡에서만 하고, `publish` 잡은 `actions/download-artifact`로 tarball 만 받아 의존성을 설치하지 않습니다. 그래서 서드파티 설치 스크립트와 빌드 도구는 GitHub OIDC 토큰을 요청할 수 있는 잡에서 돌지 않습니다. 게시 스크립트는 `node_modules` 없이 실행되고(로컬에서 확인, 11절), npm 은 tarball 을 게시할 때 패키지의 lifecycle 스크립트를 실행하지 않습니다(npm `11.20.0` 소스, 디렉터리 게시에서만 실행).
 - `publish` 잡은 저장소 전체에 하나인 `concurrency` 그룹 `release-publish`에 `cancel-in-progress: false`를 둡니다. 서로 다른 버전 태그의 게시도 한 번에 하나만 돌고 진행 중인 게시는 취소되지 않습니다. 두 버전의 게시가 섞이면 한 버전이 일부 패키지만 게시된 채 남을 수 있기 때문입니다(npm 은 정식 버전에서 더 높은 버전이 이미 있으면 `latest`를 붙이지 않고 거부합니다, 6절). 공식 문서상 한 그룹에는 실행 중인 잡 하나와 대기 중인 잡 하나만 있을 수 있고, 새 잡이 대기열에 들어오면 이미 대기 중이던 잡은 취소됩니다. 그래서 다음 버전 태그는 앞 `Release`가 끝난 뒤 푸시합니다(4-5절).
-- 토큰은 `publish` 잡의 마지막 단계에만 `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}`으로 넘깁니다. `actions/setup-node`가 `registry-url`로 만든 `.npmrc`가 이 환경 변수를 읽습니다. 스크립트는 토큰을 읽거나 출력하지 않습니다. GitHub Actions 는 로그에 찍힌 시크릿 값을 가리지만, 값을 변형하면 가림이 보장되지 않습니다(GitHub 문서).
+- 토큰은 `publish` 잡의 마지막 단계에만 `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}`으로 넘깁니다. `actions/setup-node`가 `registry-url`로 만든 `.npmrc`가 이 환경 변수를 읽습니다. 스크립트는 토큰을 읽거나 출력하지 않습니다. GitHub Actions 는 로그에 찍힌 시크릿 값을 가리지만, 값을 변형하면 가림이 보장되지 않습니다(GitHub 문서). 그 밖에 토큰을 쓰는 곳은 수동 워크플로 `npm-deprecate.yml`의 한 단계뿐입니다(10절).
 - 태그 삭제도 `push` 이벤트(`deleted: true`)가 됩니다. `check` 잡과 `publish` 잡은 이때 실행하지 않습니다.
 - `deploy-pages`는 `pages-site`와 `publish`를 `needs`로 가집니다. 그래서 태그 실행에서 npm 게시가 실패하면 Pages 는 갱신되지 않고(게시한 버전과 설치 스크립트가 어긋나지 않게 하려는 순서), 이미 게시된 버전이라 `publish`가 모두 건너뛰기로 끝나도 성공이면 배포는 이어집니다. 수동 실행의 `publish`는 건너뛰어지므로 `if`가 `!cancelled()`로 시작해 `deploy_pages`를 켠 실행만 배포합니다(식과 설명은 `docs/memory/pages-site.md` 4절). `deploy-pages`의 권한은 `pages: write`와 `id-token: write`이고 `concurrency` 그룹은 `release-pages`(`cancel-in-progress: false`)입니다. Pages 아티팩트(이름 `github-pages`)는 한 실행에서 한 번만 올립니다.
 - `publish`는 `pages-site`를 `needs`로 가집니다. 정적 내보내기나 링크 검사가 실패하는 커밋은 npm 에도 게시하지 않아, 게시한 버전과 Pages 의 skills 묶음 · 쇼케이스가 어긋난 채 남지 않습니다. 브랜치 CI 는 `pages:build`를 실행하지 않으므로 쇼케이스 라우트 · 링크 · `next.config.ts`를 바꾼 커밋은 태그 전에 로컬에서 `bun run pages:build`를 실행합니다(`docs/memory/pages-site.md` 4절).
@@ -205,6 +205,9 @@ curl -I https://unpkg.com/@sharpening/core@<버전>/dist/r/button.json
 - 모든 버전을 지우면(패키지 전체 unpublish 는 `--force`가 필요) 24시간 동안 그 패키지의 새 버전을 올릴 수 없습니다.
 - jsDelivr 는 처음 요청된 파일을 영구 저장소에 보관하므로 unpublish 한 뒤에도 같은 주소가 계속 응답할 수 있습니다.
 - 사용자에게 쓰지 말라고 알리는 것이 목적이면 unpublish 대신 deprecate 를 씁니다. 형식은 `npm deprecate <패키지>@<버전 또는 범위> "<메시지>"`이고, 메시지에 빈 문자열(`""`)을 주면 해제됩니다.
+- 사용 중단 안내는 수동 워크플로 `npm deprecate`(`.github/workflows/npm-deprecate.yml`)로 붙입니다. `gh workflow run npm-deprecate.yml --ref main -f 'package=<패키지>@<버전 또는 범위>' -f 'message=<문구>'`로 실행하고, 문구를 비우면 안내를 지웁니다. `@sharpening` 스코프의 패키지만 받고 `NPM_TOKEN`으로 인증하며, 입력은 환경 변수로만 넘깁니다.
+    - 2026-12-19 실행 `50499498032`: `@sharpening/shadcn@*`에 `Renamed to @sharpening/core. Use @sharpening/core instead.`를 붙였습니다. 로그에는 `0.2.0`과 `0.0.0-stage` 두 버전이 찍혔고, `npm view @sharpening/shadcn deprecated`가 그 문구를 출력합니다.
+    - trusted publishing 으로 옮겨 `NPM_TOKEN`을 지우면 이 워크플로는 인증하지 못합니다. npm 문서가 OIDC 로 다룬다고 적은 것은 게시와 dist-tag 이고 deprecate 는 적혀 있지 않습니다.
 
 ## 11. 확인한 것과 확인하지 못한 것
 
@@ -245,7 +248,7 @@ curl -I https://unpkg.com/@sharpening/core@<버전>/dist/r/button.json
 
 1. 첫 게시를 토큰으로 끝내고 4-7절의 확인을 마칩니다. 네 패키지가 npm 에 있어야 합니다.
 2. 전환을 확인할 다음 버전을 준비합니다(4-1 ~ 4-4절, 커밋과 CI 통과까지). 태그는 아직 푸시하지 않습니다.
-3. 패키지 네 개(`@sharpening/css`, `@sharpening/scrollbar-toc`, `@sharpening/native`, `@sharpening/core`) 각각의 npmjs.com 패키지 설정에서 trusted publisher 를 GitHub Actions 로 등록합니다. 소유자 `B-HS`, 저장소 `Sharpening`, 워크플로 파일 이름 `release.yml`, 환경은 비웁니다. 입력 항목의 정확한 화면 문구는 확인하지 못했고 항목 구성은 npm 문서(trusted-publishers)를 따릅니다.
+3. 패키지 네 개(`@sharpening/css`, `@sharpening/scrollbar-toc`, `@sharpening/native`, `@sharpening/core`) 각각의 npmjs.com 패키지 설정에서 trusted publisher 를 GitHub Actions 로 등록합니다. 소유자 `B-HS`, 저장소 `Sharpening`, 워크플로 파일 이름 `release.yml`, 환경은 비웁니다. 입력 항목의 정확한 화면 문구는 확인하지 못했고 항목 구성은 npm 문서(trusted-publishers)를 따릅니다. 설정 화면(`https://www.npmjs.com/package/<패키지>/access`)에 들어갈 때 npm 이 계정 비밀번호를 다시 묻습니다(2026-12-19 확인).
 4. 2일 안에 3번의 다음 버전 태그를 푸시하고 `Release`의 `publish` 잡이 성공하는지 봅니다. 4-7절의 확인도 합니다.
 5. 토큰을 지웁니다. GitHub 저장소 시크릿 `NPM_TOKEN`을 지우고(웹은 3절 4번과 같은 화면에서 삭제, 터미널은 `gh secret delete NPM_TOKEN`) npm 웹사이트의 Access Tokens 화면에서 그 토큰을 폐기합니다.
 6. 12-3절의 `NODE_AUTH_TOKEN` 줄을 지우는 커밋을 올립니다. 이 뒤 문서의 토큰 설명(3절 3 ~ 5번, 9절 표의 "토큰 없음 · 만료")을 OIDC 기준으로 고칩니다.

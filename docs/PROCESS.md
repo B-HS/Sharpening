@@ -9,8 +9,9 @@
 - [x] 3. `0.3.0` 버전 올림과 검증, 게시 예행 — `bun run release minor --apply`, `bun install`, 버전 예시 문서 수정, `pack:packages`(`sharpening-core-0.3.0.tgz`, peer `^0.3.0`), `publish:packages --git-tag=v0.3.0` 네 패키지 dry-run 통과, `pages:build` 통과
 - [x] 4. 커밋 · 푸시 · CI, 태그 `v0.3.0` 푸시와 `Release` 확인 — 커밋 `3bece93`, CI `50494286225` 통과(6분 10초), 태그 `v0.3.0`의 `Release` `50494901356` 통과(6분 7초), 네 패키지 `0.3.0` 게시와 Pages 배포
 - [x] 5. 게시 뒤 확인과 기록 — `latest` `0.3.0`, `@sharpening/core` peer `^0.3.0`, 두 CDN `200`, 빈 폴더 `bun add` 설치, Pages `manifest.txt` `0.3.0`. 새 패키지 이름은 게시 뒤 약 3분 동안 패키지 주소가 `404`였음(`docs/memory/npm-publishing.md` 1절). 설치 안내 문서와 인계 문서를 게시 후 상태로 고침
-- [x] 6. `vendor/` tarball 을 쓰던 프로젝트 다섯 개를 npm 설치로 전환 — `wg-banga`(`fde3882`, `@sharpening/css` `0.3.0`), `Calendar`(`7b1a837`), `Storage`(`2ad0749`), `mail`(`1167c00`), `bblog`(`54fd275`). 각 저장소에서 타입체크 · 테스트 · 빌드 통과와 Vercel 빌드 성공 확인
-- 남은 사용자 작업: npm 의 `@sharpening/shadcn` deprecate 표시(선택), trusted publishing 전환(`docs/memory/npm-publishing.md` 12절)
+- [x] 6. `vendor/` tarball 을 쓰던 프로젝트 다섯 개를 npm 설치로 전환 — `wg-banga`(`fde3882`, `@sharpening/css` `0.3.0`), `Calendar`(`7b1a837`), `Storage`(`2ad0749`), `mail`(`1167c00`), `bblog`(`54fd275`). 각 저장소에서 타입체크 · 테스트 · 빌드 통과와 Vercel 빌드 성공 확인. `mail` · `bblog`는 `vercel`을 fast-forward 해 운영 배포 성공(기록 커밋 `bf25e06`, `7322291`)
+- [x] 7. npm 의 `@sharpening/shadcn`에 사용 중단 안내 — 수동 워크플로 `.github/workflows/npm-deprecate.yml`(커밋 `37f0b46`) 실행 `50499498032`, `npm view @sharpening/shadcn deprecated`로 문구 확인
+- 남은 사용자 작업: trusted publishing 전환(`docs/memory/npm-publishing.md` 12절). npmjs.com 의 패키지 설정 화면이 비밀번호 재확인을 요구해 등록은 사용자가 한다
 
 ## 작업: CI 의 E2E 선별과 분할 (완료)
 
