@@ -320,7 +320,7 @@ describe('레지스트리 빌드 파일 출력', () => {
     })
 })
 
-describe('@sharpening/shadcn package.json', () => {
+describe('@sharpening/core package.json', () => {
     test('@sharpening/css 와 @sharpening/scrollbar-toc 는 dependencies 가 아니라 peerDependencies 와 워크스페이스 devDependencies 로만 둔다', async () => {
         const parsed: unknown = JSON.parse(await readFile(SHADCN_PACKAGE_JSON_PATH, 'utf8'))
 

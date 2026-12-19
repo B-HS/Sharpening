@@ -1,5 +1,15 @@
 # PROCESS
 
+## 작업: 패키지 이름 `@sharpening/shadcn` -> `@sharpening/core` 와 `0.3.0` 게시 (진행 중)
+
+사용자 지시(2026-12-19): `@sharpening/shadcn`이 아니라 `@sharpening/core`로 배포한다. `@sharpening/shadcn@0.2.0`은 같은 날 이미 게시돼 그대로 남고, 새 이름은 다음 버전 `0.3.0`으로 게시한다. 폴더 `packages/shadcn`은 그대로 둔다.
+
+- [x] 1. 이름 변경 — 패키지 `name`, 워크스페이스 의존, import 경로, 테마 import, 스크립트 · 테스트 · 소비자 템플릿, 현행 문서와 skills(35개 파일 치환과 조사 · 정렬 기대값 · 도입 항목 정규식 수정). 과거 기록 문서(`docs/bug` · `docs/acknowledge` · `docs/history`)는 그대로. 결정 기록 `docs/acknowledge/2026-12-19-package-rename-core.md`
+- [x] 2. 생성물 · 검증 게이트 · 기준 이미지 · 경로 지도 — `components:build`, `format:check` · `typecheck` · `lint` · `verify` · `bun test` 545건 · `build:packages` · `test:consumer` · `build` 통과. `test:e2e`는 시각 스냅샷 99건만 실패(패키지 이름과 버전 표기) -> 기준 이미지 99장 갱신 뒤 2676건 통과, 경로 지도 다시 생성
+- [x] 3. `0.3.0` 버전 올림과 검증, 게시 예행 — `bun run release minor --apply`, `bun install`, 버전 예시 문서 수정, `pack:packages`(`sharpening-core-0.3.0.tgz`, peer `^0.3.0`), `publish:packages --git-tag=v0.3.0` 네 패키지 dry-run 통과, `pages:build` 통과
+- [ ] 4. 커밋 · 푸시 · CI, 태그 `v0.3.0` 푸시와 `Release` 확인
+- [ ] 5. 게시 뒤 확인과 기록
+
 ## 작업: CI 의 E2E 선별과 분할 (완료)
 
 사용자 지시(2026-12-19): CI 가 20분 가까이 걸린다. 캐시 적용을 확인하고, 파이프라인을 병렬로 돌릴 수 있는지 보고, E2E 를 git diff 기준으로 영향 받는 부분만 실행하게 바꿔 최대한 줄인다. 결정 기록: `docs/acknowledge/2026-12-19-ci-e2e-selection-and-sharding.md`, 규칙: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 7.2절.
@@ -13,7 +23,7 @@
 - [x] 7. 원격 확인 — 전체 6분할 `50488167289`(`427eaeb`) 6분 6초, 일부 `50488853883`(`9253c5d`) 46건 · 2분 38초, 전체 8분할 `50489278020`(`5373f10`) 5분 14초, `Release` 수동 실행 `50489277512`(게시 없음) 5분 38초. 모두 통과
 - [x] 8. 생략 경로 확인 — 문서 커밋 `50b363c`의 CI `50490246200`에서 `select`가 0건을 골라 `e2e`가 건너뛰어짐(1분 49초). 건너뛴 잡 이름에 식이 그대로 보여 `e2e` 잡의 `name`을 지움(샤드는 `e2e (1)` ~ `e2e (8)`로 표시)
 
-## 작업: 첫 npm 게시 `v0.2.0` (진행 중)
+## 작업: 첫 npm 게시 `v0.2.0` (게시 완료, trusted publishing 전환은 사용자 작업 대기)
 
 사용자 지시(2026-12-19): 버전 태그가 올라갈 때마다 GitHub Actions 가 npm 에 게시한다. 워크플로(`.github/workflows/release.yml`)는 커밋 `f95fcd2` 에서 만들었고 실제 태그 게시는 이번이 처음이다. 저장소 시크릿 `NPM_TOKEN` 은 2026-12-19 에 등록됐고 토큰 만료일은 2027-03-19 이다. 절차는 `docs/memory/npm-publishing.md` 4절.
 
@@ -21,8 +31,8 @@
 - [x] 2. 검증 게이트 — `format:check` · `typecheck` · `lint` · `verify`(위반 0건) · `bun test` 523건 · `build:packages` · `test:consumer` · `build` 통과. `test:e2e`는 2676건 중 시각 스냅샷 37건만 실패(버전 표기 변경) -> 기준 이미지 37장 갱신 뒤 2676건 통과
 - [x] 3. 로컬 게시 예행 — `pack:packages`(tarball 4개, `@sharpening/shadcn` peer `^0.2.0`), `publish:packages --git-tag=v0.2.0`(네 패키지 dry-run 통과), `pages:build`(파일 630개, 내부 참조 9827개 확인) 뒤 `build` 재실행
 - [x] 4. 커밋 · `main` 푸시 · CI 확인 — 릴리스 커밋 `d4c9fa1`, 기록 커밋 `92772c5`, CI `50484974392` 통과(`verify` 2분 21초, `e2e` 23분 36초). 그 뒤 CI 변경 커밋 `427eaeb` · `9253c5d` · `5373f10`도 통과
-- [ ] 5. 태그 `v0.2.0` 푸시와 `Release` 실행 확인 — 사용자 확인 대기. 게시 없는 수동 실행 `50489277512`는 통과
-- [ ] 6. 게시 뒤 확인 — `npm view`, dist-tag, CDN 응답, Pages `manifest.txt`
+- [x] 5. 태그 `v0.2.0` 푸시와 `Release` 실행 확인 — 사용자 확인 뒤 `4c5c549`에 태그 푸시, `Release` `50491252438` 통과(6분 36초), 네 패키지 `0.2.0` 게시와 Pages 배포
+- [x] 6. 게시 뒤 확인 — 게시 약 5분 뒤부터 레지스트리 조회 `200`, `latest` `0.2.0`, peer `^0.2.0`, provenance, unpkg `200`, 새 폴더 `bun add` 설치, Pages `manifest.txt` `0.2.0`(`docs/memory/npm-publishing.md` 1절). jsDelivr `registry.json`은 보이기 전에 요청한 `404`가 10분 캐시됨
 - [ ] 7. trusted publishing 전환 — npmjs.com 에서 네 패키지에 `release.yml` 등록(사용자 작업), 다음 버전 태그에서 확인, `NPM_TOKEN` 삭제와 `NODE_AUTH_TOKEN` 줄 제거
 
 ## 작업: Table 가로 스크롤을 VirtualScroll 로 (완료)

@@ -27,9 +27,9 @@ const COPYRIGHT_YEAR_PATTERN = /^Copyright \(c\) \d{4} /m
 const COPYRIGHT_YEAR_PLACEHOLDER = 'Copyright (c) <year> '
 const PUBLISH_ACCESS = 'public'
 const POSIX_SEPARATOR = '/'
-const PUBLISHED_PACKAGE_NAMES = ['@sharpening/css', '@sharpening/native', '@sharpening/scrollbar-toc', '@sharpening/shadcn']
-const SHADCN_PACKAGE_NAME = '@sharpening/shadcn'
-const SHADCN_WORKSPACE_PEER_NAMES = ['@sharpening/css', '@sharpening/scrollbar-toc'] as const
+const PUBLISHED_PACKAGE_NAMES = ['@sharpening/core', '@sharpening/css', '@sharpening/native', '@sharpening/scrollbar-toc']
+const CORE_PACKAGE_NAME = '@sharpening/core'
+const CORE_WORKSPACE_PEER_NAMES = ['@sharpening/css', '@sharpening/scrollbar-toc'] as const
 const TARBALL_ROOT = 'package/'
 const TARBALL_ROOT_FILES = ['package.json', 'LICENSE', 'README.md']
 const DEPENDENCY_FIELDS = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'] as const
@@ -80,7 +80,7 @@ const packWithoutScripts = async ({ directory, name }: Pick<PackManifest, 'direc
 describe('tarball 파일 이름', () => {
     test('스코프 패키지는 @ 를 빼고 / 를 - 로 바꾼 뒤 버전을 붙인다', () => {
         expect(toTarballFileName('@sharpening/css', '0.1.0')).toBe('sharpening-css-0.1.0.tgz')
-        expect(toTarballFileName('@sharpening/shadcn', '1.2.3-rc.1')).toBe('sharpening-shadcn-1.2.3-rc.1.tgz')
+        expect(toTarballFileName('@sharpening/core', '1.2.3-rc.1')).toBe('sharpening-core-1.2.3-rc.1.tgz')
     })
 
     test('스코프가 없는 패키지는 이름 그대로 쓴다', () => {
@@ -140,11 +140,11 @@ describe('묶음 순서', () => {
         const stages = toPackStages([
             { name: '@sharpening/css', dependencyNames: [] },
             { name: '@sharpening/scrollbar-toc', dependencyNames: ['@happy-dom/global-registrator'] },
-            { name: '@sharpening/shadcn', dependencyNames: ['@sharpening/css', '@sharpening/scrollbar-toc', 'react', '@sharpening/css'] },
+            { name: '@sharpening/core', dependencyNames: ['@sharpening/css', '@sharpening/scrollbar-toc', 'react', '@sharpening/css'] },
             { name: '@sharpening/native', dependencyNames: ['react'] },
         ])
 
-        expect(readStageNames(stages)).toEqual([['@sharpening/css', '@sharpening/scrollbar-toc', '@sharpening/native'], ['@sharpening/shadcn']])
+        expect(readStageNames(stages)).toEqual([['@sharpening/css', '@sharpening/scrollbar-toc', '@sharpening/native'], ['@sharpening/core']])
     })
 
     test('의존이 이어지면 단계도 이어진다', () => {
@@ -166,21 +166,21 @@ describe('묶음 순서', () => {
         ).toThrow('패키지 의존이 순환합니다: a, b')
     })
 
-    test('저장소의 네 패키지를 모두 묶고 @sharpening/shadcn 은 @sharpening/css 와 @sharpening/scrollbar-toc 다음 단계에 묶는다', async () => {
+    test('저장소의 네 패키지를 모두 묶고 @sharpening/core 는 @sharpening/css 와 @sharpening/scrollbar-toc 다음 단계에 묶는다', async () => {
         const stageIndexByName = new Map(
             toPackStages(await readPackManifests()).flatMap((stage, stageIndex) => stage.map((manifest) => [manifest.name, stageIndex] as const)),
         )
 
         expect([...stageIndexByName.keys()].sort()).toEqual([
+            '@sharpening/core',
             '@sharpening/css',
             '@sharpening/native',
             '@sharpening/scrollbar-toc',
-            '@sharpening/shadcn',
         ])
-        expect(stageIndexByName.get('@sharpening/shadcn')).toBeGreaterThan(
+        expect(stageIndexByName.get('@sharpening/core')).toBeGreaterThan(
             stageIndexByName.get('@sharpening/scrollbar-toc') ?? Number.POSITIVE_INFINITY,
         )
-        expect(stageIndexByName.get('@sharpening/shadcn')).toBeGreaterThan(stageIndexByName.get('@sharpening/css') ?? Number.POSITIVE_INFINITY)
+        expect(stageIndexByName.get('@sharpening/core')).toBeGreaterThan(stageIndexByName.get('@sharpening/css') ?? Number.POSITIVE_INFINITY)
     })
 })
 
@@ -294,16 +294,16 @@ describe('게시 대상 tarball', () => {
         expect(workspaceRanges).toEqual([])
     })
 
-    test('@sharpening/shadcn tarball 은 워크스페이스 peer 를 자기 버전의 캐럿 범위로 싣는다', () => {
-        const shadcn = tarballs.find(({ name }) => name === SHADCN_PACKAGE_NAME)
-        const peerDependencies = shadcn?.manifest.peerDependencies
+    test('@sharpening/core tarball 은 워크스페이스 peer 를 자기 버전의 캐럿 범위로 싣는다', () => {
+        const core = tarballs.find(({ name }) => name === CORE_PACKAGE_NAME)
+        const peerDependencies = core?.manifest.peerDependencies
 
-        if (shadcn === undefined || !isStringRecord(peerDependencies) || typeof shadcn.manifest.version !== 'string') {
-            throw new Error('@sharpening/shadcn tarball 의 version 과 peerDependencies 를 읽지 못했습니다')
+        if (core === undefined || !isStringRecord(peerDependencies) || typeof core.manifest.version !== 'string') {
+            throw new Error('@sharpening/core tarball 의 version 과 peerDependencies 를 읽지 못했습니다')
         }
 
-        expect(SHADCN_WORKSPACE_PEER_NAMES.map((peerName) => peerDependencies[peerName])).toEqual(
-            SHADCN_WORKSPACE_PEER_NAMES.map(() => `^${shadcn.manifest.version}`),
+        expect(CORE_WORKSPACE_PEER_NAMES.map((peerName) => peerDependencies[peerName])).toEqual(
+            CORE_WORKSPACE_PEER_NAMES.map(() => `^${core.manifest.version}`),
         )
     })
 })

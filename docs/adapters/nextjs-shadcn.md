@@ -4,17 +4,17 @@ Sharpening의 네이티브 기준 구현 환경입니다. Next.js 16 App Router,
 
 ## 1. 워크스페이스 의존성 및 Tailwind v4 스타일 연결
 
-소비 앱의 `package.json`에 `@sharpening/shadcn`과 `@sharpening/css`를 등록하고, `src/app/globals.css`에서 반드시 `@import 'tailwindcss';`를 먼저 선언한 뒤 테마와 계층화된 기본 스타일을 불러옵니다.
+소비 앱의 `package.json`에 `@sharpening/core`와 `@sharpening/css`를 등록하고, `src/app/globals.css`에서 반드시 `@import 'tailwindcss';`를 먼저 선언한 뒤 테마와 계층화된 기본 스타일을 불러옵니다.
 
 ```css
 @import 'tailwindcss';
-@import '@sharpening/shadcn/theme';
+@import '@sharpening/core/theme';
 @import '@sharpening/css/reset';
 @import '@sharpening/css/layout';
 @import '@sharpening/css/components';
 ```
 
-- `@sharpening/shadcn/theme`에는 `@source './components';`와 `@source './internal';`이 포함되어 있어 모노레포 외부 디렉터리에 있는 81종 컴포넌트의 유틸리티 클래스가 누락 없이 스캔됩니다.
+- `@sharpening/core/theme`에는 `@source './components';`와 `@source './internal';`이 포함되어 있어 모노레포 외부 디렉터리에 있는 81종 컴포넌트의 유틸리티 클래스가 누락 없이 스캔됩니다.
 - `@sharpening/css/{reset,layout,components}`는 각각 `@layer base`와 `@layer components`로 감싸져 있어 Tailwind v4의 `@layer utilities`(`border-primary`, `border-transparent`, `outline-none` 등)를 덮어쓰지 않습니다.
 - 루트 `layout.tsx`의 `<html>`에는 기본 프리셋 속성과 `suppressHydrationWarning`, 그리고 Next.js 16에서 `scroll-behavior: smooth` 라우트 전환 경고를 차단하는 **`data-scroll-behavior='smooth'`** 를 반드시 함께 선언합니다.
 - `@sharpening/css/reset`이 앱에 기대하는 계약:
@@ -27,7 +27,7 @@ Sharpening의 네이티브 기준 구현 환경입니다. Next.js 16 App Router,
 
 ## 1-1. 외부 프로젝트 설치 방법
 
-모노레포 내부 앱(`apps/showcase`)은 빌드 산출물 없이 `tsconfig` paths로 소스를 직접 소비합니다. 예외로 `ScrollbarToc`가 쓰는 `@sharpening/scrollbar-toc`는 `node_modules`를 거쳐 `dist/`로 해석되며, 이 `dist/`는 `bun install` 때 패키지의 `prepare`가 만듭니다(소스를 고친 뒤에는 `bun run --filter @sharpening/scrollbar-toc build`로 다시 만듭니다). 모노레포 밖의 Next.js 프로젝트는 아래 두 방식 중 하나를 고릅니다. 레지스트리 방식은 먼저 `bun run --filter @sharpening/shadcn build`로 `packages/shadcn/dist/`를 생성하고, 패키지 방식은 `bun pm pack`의 `prepack`이 각 패키지의 `build`를 자동으로 실행합니다.
+모노레포 내부 앱(`apps/showcase`)은 빌드 산출물 없이 `tsconfig` paths로 소스를 직접 소비합니다. 예외로 `ScrollbarToc`가 쓰는 `@sharpening/scrollbar-toc`는 `node_modules`를 거쳐 `dist/`로 해석되며, 이 `dist/`는 `bun install` 때 패키지의 `prepare`가 만듭니다(소스를 고친 뒤에는 `bun run --filter @sharpening/scrollbar-toc build`로 다시 만듭니다). 모노레포 밖의 Next.js 프로젝트는 아래 두 방식 중 하나를 고릅니다. 레지스트리 방식은 먼저 `bun run --filter @sharpening/core build`로 `packages/shadcn/dist/`를 생성하고, 패키지 방식은 `bun pm pack`의 `prepack`이 각 패키지의 `build`를 자동으로 실행합니다.
 
 | 방식       | 소스 소유                               | 갱신 방법                | 적합한 경우                        |
 | ---------- | --------------------------------------- | ------------------------ | ---------------------------------- |
@@ -36,22 +36,22 @@ Sharpening의 네이티브 기준 구현 환경입니다. Next.js 16 App Router,
 
 ### 레지스트리 방식 (shadcn CLI)
 
-- 빌드 산출물: `packages/shadcn/dist/r/`에 81종 컴포넌트(`registry:ui`), 내부 모듈(`lib-cn`, `internal-*`, `registry:lib`), 테마(`theme`, `registry:theme`) 아이템 JSON과 인덱스 `registry.json`이 생성됩니다. `package.json`의 `files`에 `dist`가 있어 `@sharpening/shadcn` 패키지 tarball에 `dist/r/`가 그대로 실립니다.
-- 호스팅: 레지스트리를 따로 호스팅하지 않고, npm 패키지의 파일을 경로 그대로 서빙하는 npm CDN 주소를 씁니다(`docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 사용자 결정 5번). `<버전>`은 쓸 패키지 버전(예: `0.2.0`)으로 바꿉니다.
+- 빌드 산출물: `packages/shadcn/dist/r/`에 81종 컴포넌트(`registry:ui`), 내부 모듈(`lib-cn`, `internal-*`, `registry:lib`), 테마(`theme`, `registry:theme`) 아이템 JSON과 인덱스 `registry.json`이 생성됩니다. `package.json`의 `files`에 `dist`가 있어 `@sharpening/core` 패키지 tarball에 `dist/r/`가 그대로 실립니다.
+- 호스팅: 레지스트리를 따로 호스팅하지 않고, npm 패키지의 파일을 경로 그대로 서빙하는 npm CDN 주소를 씁니다(`docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 사용자 결정 5번). `<버전>`은 쓸 패키지 버전(예: `0.3.0`)으로 바꿉니다.
 
-| CDN      | `registries`에 넣는 주소                                                    |
-| -------- | --------------------------------------------------------------------------- |
-| jsDelivr | `https://cdn.jsdelivr.net/npm/@sharpening/shadcn@<버전>/dist/r/{name}.json` |
-| unpkg    | `https://unpkg.com/@sharpening/shadcn@<버전>/dist/r/{name}.json`            |
+| CDN      | `registries`에 넣는 주소                                                  |
+| -------- | ------------------------------------------------------------------------- |
+| jsDelivr | `https://cdn.jsdelivr.net/npm/@sharpening/core@<버전>/dist/r/{name}.json` |
+| unpkg    | `https://unpkg.com/@sharpening/core@<버전>/dist/r/{name}.json`            |
 
-- 이 주소는 패키지가 npm에 게시된 뒤에 응답합니다. `bun info @sharpening/shadcn version`이 버전을 출력하면 게시된 상태이고, `404 Not Found`가 출력되고 종료 코드가 `1`이면 게시 전입니다.
+- 이 주소는 패키지가 npm에 게시된 뒤에 응답합니다. `bun info @sharpening/core version`이 버전을 출력하면 게시된 상태이고, `404 Not Found`가 출력되고 종료 코드가 `1`이면 게시 전입니다.
 - 버전은 정확한 버전으로 고정합니다. 범위(`@0.1`)나 태그(`@latest`)를 쓰면 새 버전이 게시될 때 받는 소스가 달라집니다.
 - 아이템 간 의존은 주소가 아니라 `@sharpening/<name>` 네임스페이스로 기록되므로 소비 프로젝트 `components.json`의 `registries`에 `@sharpening`을 등록합니다. CLI가 의존 아이템을 등록한 주소로 이어서 받으며, 두 CDN 중 어느 주소를 등록해도 같은 JSON을 받습니다. 등록하지 않으면 `Unknown registry "@sharpening"` 오류로 끝납니다.
 
 ```json
 {
     "registries": {
-        "@sharpening": "https://cdn.jsdelivr.net/npm/@sharpening/shadcn@<버전>/dist/r/{name}.json"
+        "@sharpening": "https://cdn.jsdelivr.net/npm/@sharpening/core@<버전>/dist/r/{name}.json"
     }
 }
 ```
@@ -59,7 +59,7 @@ Sharpening의 네이티브 기준 구현 환경입니다. Next.js 16 App Router,
 - `components.json`을 직접 고치는 대신 CLI로 같은 항목을 등록할 수 있습니다.
 
 ```bash
-bunx shadcn@latest registry add "@sharpening=https://cdn.jsdelivr.net/npm/@sharpening/shadcn@<버전>/dist/r/{name}.json"
+bunx shadcn@latest registry add "@sharpening=https://cdn.jsdelivr.net/npm/@sharpening/core@<버전>/dist/r/{name}.json"
 ```
 
 ```bash
@@ -71,7 +71,7 @@ bunx shadcn@latest view @sharpening/button
 - `list @sharpening`은 같은 주소의 `registry.json`(인덱스)을 읽어 아이템을 나열하고, `view`는 아이템 JSON을 출력합니다.
 - 다시 받기: `registries` 주소의 버전을 바꾼 뒤 `bunx shadcn@latest add <아이템> --overwrite`로 받습니다. `--overwrite` 없이 받으면 내용이 같은 파일은 건너뛰고, 내용이 다른 파일은 덮어쓸지 묻습니다(`--yes`를 줘도 묻습니다). 덮어쓰면 프로젝트에서 고친 내용이 사라집니다.
 - 검증 상태(2026-12-06, shadcn CLI `4.24.1`, Bun `1.4.5`):
-    - 확인한 것: `bun run pack:packages`가 만든 `sharpening-shadcn-0.1.0.tgz`를 풀어 두 CDN과 같은 경로 모양(`/npm/@sharpening/shadcn@0.1.0/dist/r/`, `/@sharpening/shadcn@0.1.0/dist/r/`)으로 로컬 정적 서버에 올리고, 새 Next.js 프로젝트의 `registries`에 그 주소를 등록해 위 명령을 실행했습니다. `theme`, `button`, `markdown`, `dialog`와 네임스페이스 의존 아이템 12개가 받아져 파일 15개가 쓰이고 npm 의존성 6개가 설치됐으며, 그 프로젝트의 `tsc --noEmit`과 `next build --webpack`이 통과했습니다.
+    - 확인한 것: `bun run pack:packages`가 만든 `sharpening-core-0.1.0.tgz`를 풀어 두 CDN과 같은 경로 모양(`/npm/@sharpening/core@0.1.0/dist/r/`, `/@sharpening/core@0.1.0/dist/r/`)으로 로컬 정적 서버에 올리고, 새 Next.js 프로젝트의 `registries`에 그 주소를 등록해 위 명령을 실행했습니다. `theme`, `button`, `markdown`, `dialog`와 네임스페이스 의존 아이템 12개가 받아져 파일 15개가 쓰이고 npm 의존성 6개가 설치됐으며, 그 프로젝트의 `tsc --noEmit`과 `next build --webpack`이 통과했습니다.
     - 확인하지 못한 것: jsDelivr · unpkg 주소로 받는 실제 설치입니다. 패키지가 게시된 뒤에만 확인할 수 있습니다. 재현 절차와 게시 뒤 확인 항목은 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-6절에 있습니다.
 - 게시 전이거나 저장소의 현재 소스를 로컬 파일로 바로 설치할 때는 네임스페이스 대신 절대 경로 의존으로 다시 빌드합니다(shadcn CLI의 네임스페이스 템플릿은 URL만 받습니다).
 
@@ -85,23 +85,23 @@ bunx shadcn@latest add /abs/path/r/theme.json /abs/path/r/button.json
 - `scrollbar-toc` 아이템은 npm 패키지 `@sharpening/scrollbar-toc@^<현재 버전>`을 의존성으로 선언합니다. CLI는 파일을 쓰기 전에 의존성을 설치하므로, 이 패키지가 npm에 게시되기 전에는 `bun add`가 `404`로 실패하고 컴포넌트 파일도 쓰이지 않습니다. tarball로 `@sharpening/scrollbar-toc`를 미리 설치해 두어도 결과는 같습니다. 게시된 뒤에는 npm에서 받게 되며, 이 경로는 게시 뒤에 확인합니다. 게시 전에 `ScrollbarToc`가 필요하면 아래 패키지 방식을 씁니다.
 - `theme` 아이템은 소비자 Tailwind CSS 파일에 `@theme inline` 매핑(덮어쓰기), `--sp-*` 토큰 선택자(`data-palette`/`data-theme`/`data-radius`), `@custom-variant dark`, `@layer base`, 모션 `@keyframes`를 병합합니다. 소스가 프로젝트 안에 있으므로 `@source` 지정은 필요 없습니다.
 
-### 패키지 방식 (`@sharpening/shadcn`)
+### 패키지 방식 (`@sharpening/core`)
 
 패키지 설치는 첫 게시 전과 뒤가 다릅니다. 게시는 버전 태그를 푸시하면 GitHub Actions 가 합니다(`docs/memory/npm-publishing.md`, 결정은 `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 후속 사용자 결정). 먼저 게시 여부를 확인합니다.
 
 ```bash
-bun info @sharpening/shadcn version
+bun info @sharpening/core version
 ```
 
 - 버전이 출력되면 게시된 상태이므로 아래 "npm 에서 설치"를 씁니다. `404 Not Found`가 출력되고 종료 코드가 `1`이면 첫 게시 전이므로 "첫 게시 전: tarball 로 설치"를 씁니다.
-- 특정 버전이 게시됐는지는 `npm view @sharpening/shadcn@<버전> version`으로 봅니다. 게시된 버전이면 그 버전을 출력하고, 없으면 종료 코드 `1`과 `npm error code E404`로 끝납니다(npm 11.20.0에서 다른 패키지로 확인한 동작이고, 이 패키지는 게시 전이라 `E404`만 확인했습니다).
+- 특정 버전이 게시됐는지는 `npm view @sharpening/core@<버전> version`으로 봅니다. 게시된 버전이면 그 버전을 출력하고, 없으면 종료 코드 `1`과 `npm error code E404`로 끝납니다(npm 11.20.0에서 다른 패키지로 확인한 동작이고, 이 패키지는 게시 전이라 `E404`만 확인했습니다).
 
 #### npm 에서 설치 (첫 게시 뒤)
 
-- 네 패키지는 같은 버전(lockstep)으로 게시됩니다. `@sharpening/shadcn`은 `@sharpening/css`와 `@sharpening/scrollbar-toc`를 필수 peer 의존성으로 요구하므로 함께 설치합니다. `@sharpening/native`는 네이티브 토큰을 쓰는 경우에만 필요합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `sonner`, `tailwind-merge`)은 `peerDependencies`에 적혀 있고 bun, pnpm, npm이 자동으로 설치합니다.
+- 네 패키지는 같은 버전(lockstep)으로 게시됩니다. `@sharpening/core`는 `@sharpening/css`와 `@sharpening/scrollbar-toc`를 필수 peer 의존성으로 요구하므로 함께 설치합니다. `@sharpening/native`는 네이티브 토큰을 쓰는 경우에만 필요합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `sonner`, `tailwind-merge`)은 `peerDependencies`에 적혀 있고 bun, pnpm, npm이 자동으로 설치합니다.
 
 ```bash
-bun add @sharpening/shadcn @sharpening/css @sharpening/scrollbar-toc
+bun add @sharpening/core @sharpening/css @sharpening/scrollbar-toc
 bun add @sharpening/native
 ```
 
@@ -110,7 +110,7 @@ bun add @sharpening/native
 
 #### 첫 게시 전: tarball 로 설치
 
-- 저장소 루트에서 네 패키지의 tarball을 만듭니다. `bun run pack:packages`가 의존 순서대로 묶어 `dist/packages/`에 `.tgz` 4개를 만듭니다(아래 검증 절). 직접 묶을 때는 `@sharpening/shadcn`의 빌드가 `@sharpening/scrollbar-toc`의 `dist/`를 읽으므로 `scrollbar-toc`를 먼저 묶습니다. `prepack`이 `build`를 먼저 실행하므로 `dist/`는 항상 현재 소스로 다시 생성됩니다.
+- 저장소 루트에서 네 패키지의 tarball을 만듭니다. `bun run pack:packages`가 의존 순서대로 묶어 `dist/packages/`에 `.tgz` 4개를 만듭니다(아래 검증 절). 직접 묶을 때는 `@sharpening/core`의 빌드가 `@sharpening/scrollbar-toc`의 `dist/`를 읽으므로 `scrollbar-toc`를 먼저 묶습니다. `prepack`이 `build`를 먼저 실행하므로 `dist/`는 항상 현재 소스로 다시 생성됩니다.
 
 ```bash
 bun pm pack --cwd packages/css --destination /abs/path/tarballs
@@ -119,15 +119,15 @@ bun pm pack --cwd packages/shadcn --destination /abs/path/tarballs
 bun pm pack --cwd packages/native --destination /abs/path/tarballs
 ```
 
-- 소비 프로젝트에서 tarball 4개를 한 명령으로 함께 설치합니다. `@sharpening/css`와 `@sharpening/scrollbar-toc`는 `@sharpening/shadcn`의 필수 peer 의존성(저장소에서는 `workspace:^`, pack 결과에서는 `^<현재 버전>`)이고 첫 게시 전에는 npm에 없으므로 반드시 tarball로 같이 설치합니다. 빠뜨리면 `bun add`가 npm 레지스트리에서 찾지 못해 실패합니다. `@sharpening/native`는 네이티브 토큰을 쓰는 경우에 필요하며, 소비자 검증은 4개를 함께 설치한 상태를 확인합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `sonner`, `tailwind-merge`, `react-native`)은 bun, pnpm, npm이 npm 레지스트리에서 자동으로 설치합니다.
+- 소비 프로젝트에서 tarball 4개를 한 명령으로 함께 설치합니다. `@sharpening/css`와 `@sharpening/scrollbar-toc`는 `@sharpening/core`의 필수 peer 의존성(저장소에서는 `workspace:^`, pack 결과에서는 `^<현재 버전>`)이고 첫 게시 전에는 npm에 없으므로 반드시 tarball로 같이 설치합니다. 빠뜨리면 `bun add`가 npm 레지스트리에서 찾지 못해 실패합니다. `@sharpening/native`는 네이티브 토큰을 쓰는 경우에 필요하며, 소비자 검증은 4개를 함께 설치한 상태를 확인합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `sonner`, `tailwind-merge`, `react-native`)은 bun, pnpm, npm이 npm 레지스트리에서 자동으로 설치합니다.
 
 ```bash
-bun add /abs/path/tarballs/sharpening-css-0.2.0.tgz /abs/path/tarballs/sharpening-scrollbar-toc-0.2.0.tgz /abs/path/tarballs/sharpening-shadcn-0.2.0.tgz /abs/path/tarballs/sharpening-native-0.2.0.tgz
+bun add /abs/path/tarballs/sharpening-css-0.3.0.tgz /abs/path/tarballs/sharpening-scrollbar-toc-0.3.0.tgz /abs/path/tarballs/sharpening-core-0.3.0.tgz /abs/path/tarballs/sharpening-native-0.3.0.tgz
 ```
 
 - pnpm(`pnpm add <tarball>`)과 npm(`npm install <tarball>`)은 tarball 3개 시점(2026-12-04)에 pnpm 12.6.0 · npm 11.20.0으로 한 번 손으로 확인했습니다. 그때 pnpm은 파일 tarball로 설치한 `@sharpening/css`를 semver 범위와 비교하지 못해 `unmet peer` 경고를 출력했지만 설치와 모듈 해석은 정상이었습니다. `@sharpening/scrollbar-toc`가 필수 peer로 더해진 뒤의 4개 설치는 검증하지 않았습니다(`docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md` 3절 2번).
-- `globals.css`는 위 1절과 같이 `@sharpening/shadcn/theme`을 불러옵니다. 테마는 토큰을 패키지 지정자 `@import '@sharpening/css/tokens.css'`로 불러오므로 peer로 설치된 `@sharpening/css`에서 해석되고, `@source './components'`, `@source './internal'`은 tarball에 포함된 소스를 스캔합니다.
-- 컴포넌트는 `@sharpening/shadcn/components/<name>`, 유틸은 `@sharpening/shadcn/lib/cn`으로 import합니다. `dist/`의 파일 단위 ESM(`.js`, 상대 import `.js` 확장자 포함)과 `.d.ts`로 해석되며 `'use client'` 디렉티브가 파일 첫 줄에 보존됩니다. `moduleResolution`은 `bundler`, `nodenext` 모두 지원합니다.
+- `globals.css`는 위 1절과 같이 `@sharpening/core/theme`을 불러옵니다. 테마는 토큰을 패키지 지정자 `@import '@sharpening/css/tokens.css'`로 불러오므로 peer로 설치된 `@sharpening/css`에서 해석되고, `@source './components'`, `@source './internal'`은 tarball에 포함된 소스를 스캔합니다.
+- 컴포넌트는 `@sharpening/core/components/<name>`, 유틸은 `@sharpening/core/lib/cn`으로 import합니다. `dist/`의 파일 단위 ESM(`.js`, 상대 import `.js` 확장자 포함)과 `.d.ts`로 해석되며 `'use client'` 디렉티브가 파일 첫 줄에 보존됩니다. `moduleResolution`은 `bundler`, `nodenext` 모두 지원합니다.
 - 소비 프로젝트에는 `transpilePackages`, `tsconfig` paths, 별도 `@source` 지정이 필요 없습니다. 서버 컴포넌트 페이지에서 `Card`, `Badge`, `Button` 같은 서버 렌더링 컴포넌트와 `Dialog` · `ScrollbarToc` 같은 `'use client'` 컴포넌트를 그대로 import해 렌더링할 수 있습니다. `ScrollbarToc`는 `@sharpening/scrollbar-toc/dom`을 import하며, 이 모듈은 import 시점 부작용이 없어 서버 렌더링 중에도 안전합니다.
 
 #### 패키지 방식 검증 (`bun run test:consumer`)
@@ -139,7 +139,7 @@ bun run pack:packages
 bun run test:consumer
 ```
 
-- `bun run pack:packages`(`scripts/pack-packages.ts`)는 `@sharpening/css`, `@sharpening/scrollbar-toc`, `@sharpening/shadcn`, `@sharpening/native`를 `prepack`(빌드 포함)과 함께 묶어 저장소 루트 `dist/packages/`에 `.tgz` 4개를 만듭니다. 각 `package.json`의 의존을 읽어 의존하는 패키지가 먼저 묶이도록 단계를 나누고, 한 단계 안의 패키지는 병렬로 묶습니다(`@sharpening/shadcn`은 `@sharpening/css` · `@sharpening/scrollbar-toc` 다음 단계). `@sharpening/scrollbar-toc`의 빌드는 시작할 때 `dist/`를 지우므로, 같은 단계에서 `@sharpening/shadcn`을 함께 묶으면 타입 검사가 `TS2307`로 실패할 수 있기 때문입니다. 실행할 때마다 이전 `.tgz`를 지우고 경로, 크기, 포함 파일 수를 출력합니다.
+- `bun run pack:packages`(`scripts/pack-packages.ts`)는 `@sharpening/css`, `@sharpening/scrollbar-toc`, `@sharpening/core`, `@sharpening/native`를 `prepack`(빌드 포함)과 함께 묶어 저장소 루트 `dist/packages/`에 `.tgz` 4개를 만듭니다. 각 `package.json`의 의존을 읽어 의존하는 패키지가 먼저 묶이도록 단계를 나누고, 한 단계 안의 패키지는 병렬로 묶습니다(`@sharpening/core`는 `@sharpening/css` · `@sharpening/scrollbar-toc` 다음 단계). `@sharpening/scrollbar-toc`의 빌드는 시작할 때 `dist/`를 지우므로, 같은 단계에서 `@sharpening/core`를 함께 묶으면 타입 검사가 `TS2307`로 실패할 수 있기 때문입니다. 실행할 때마다 이전 `.tgz`를 지우고 경로, 크기, 포함 파일 수를 출력합니다.
 - `bun run test:consumer`(`scripts/consumer-smoke.ts`)는 위 묶음을 만든 뒤 `fixtures/consumer-next` 템플릿을 OS 임시 디렉터리에 복사해 이 절의 안내대로 `bun add <tarball 4개>`로 설치하고 아래 단계를 차례로 실행합니다. 실패하면 단계 이름과 원인을 출력하고 0이 아닌 코드로 끝나며 임시 디렉터리를 남깁니다. 성공하면 임시 디렉터리를 지웁니다.
     1. `next typegen` + `tsc --noEmit` 타입체크
     2. `next build --webpack`

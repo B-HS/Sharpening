@@ -1,4 +1,4 @@
-# @sharpening/shadcn
+# @sharpening/core
 
 The React component package of the [Sharpening](https://github.com/B-HS/Sharpening) design system. It contains 81 components that follow the shadcn/ui setup (Radix UI + Tailwind CSS v4), a Tailwind CSS v4 theme, and shadcn registry JSON.
 
@@ -14,7 +14,7 @@ There are two ways to use it.
 ### Installation
 
 ```bash
-bun add @sharpening/shadcn @sharpening/css @sharpening/scrollbar-toc
+bun add @sharpening/core @sharpening/css @sharpening/scrollbar-toc
 ```
 
 `@sharpening/css` and `@sharpening/scrollbar-toc` are required peer dependencies, so install them together. Tailwind CSS v4 is not declared as a peer dependency; install and configure it in your project separately.
@@ -25,7 +25,7 @@ Import `tailwindcss` first, then the theme and the base styles. The theme scans 
 
 ```css
 @import 'tailwindcss';
-@import '@sharpening/shadcn/theme';
+@import '@sharpening/core/theme';
 @import '@sharpening/css/reset';
 @import '@sharpening/css/layout';
 @import '@sharpening/css/components';
@@ -42,9 +42,9 @@ Set the preset attributes on `<html>`. This is the root layout of a Next.js App 
 There is no barrel entry point. Import each component from its own path.
 
 ```tsx
-import { Button } from '@sharpening/shadcn/components/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@sharpening/shadcn/components/card'
-import { cn } from '@sharpening/shadcn/lib/cn'
+import { Button } from '@sharpening/core/components/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@sharpening/core/components/card'
+import { cn } from '@sharpening/core/lib/cn'
 
 export const DeployCard = ({ className }: { className?: string }) => (
     <Card className={cn('w-80', className)}>
@@ -63,12 +63,12 @@ export const DeployCard = ({ className }: { className?: string }) => (
 
 ### Entry points
 
-| Path                                                       | Contents                                                                                  |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `@sharpening/shadcn/components/<name>`                     | Components (ESM `.js` and `.d.ts`)                                                        |
-| `@sharpening/shadcn/lib/cn`                                | `cn`, the class name merge utility                                                        |
-| `@sharpening/shadcn/theme`, `@sharpening/shadcn/theme.css` | Tailwind CSS v4 theme (`@theme inline` mapping, `@custom-variant dark`, motion keyframes) |
-| `@sharpening/shadcn/registry`                              | `registry.json`, the source index of the registry                                         |
+| Path                                                   | Contents                                                                                  |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `@sharpening/core/components/<name>`                   | Components (ESM `.js` and `.d.ts`)                                                        |
+| `@sharpening/core/lib/cn`                              | `cn`, the class name merge utility                                                        |
+| `@sharpening/core/theme`, `@sharpening/core/theme.css` | Tailwind CSS v4 theme (`@theme inline` mapping, `@custom-variant dark`, motion keyframes) |
+| `@sharpening/core/registry`                            | `registry.json`, the source index of the registry                                         |
 
 ### Peer dependencies
 
@@ -85,12 +85,12 @@ export const DeployCard = ({ className }: { className?: string }) => (
 
 ## Registry
 
-The registry JSON lives in the package's `dist/r/` directory: items for the components, the support modules, and the theme, plus the `registry.json` index. It is not hosted separately. Instead, register an npm CDN URL, which serves the files of the npm package as they are, under `registries` in your project's `components.json`. Replace `<version>` with the package version you want, for example `0.2.0`, and keep it pinned.
+The registry JSON lives in the package's `dist/r/` directory: items for the components, the support modules, and the theme, plus the `registry.json` index. It is not hosted separately. Instead, register an npm CDN URL, which serves the files of the npm package as they are, under `registries` in your project's `components.json`. Replace `<version>` with the package version you want, for example `0.3.0`, and keep it pinned.
 
 ```json
 {
     "registries": {
-        "@sharpening": "https://cdn.jsdelivr.net/npm/@sharpening/shadcn@<version>/dist/r/{name}.json"
+        "@sharpening": "https://cdn.jsdelivr.net/npm/@sharpening/core@<version>/dist/r/{name}.json"
     }
 }
 ```
@@ -99,7 +99,7 @@ The registry JSON lives in the package's `dist/r/` directory: items for the comp
 bunx shadcn@latest add @sharpening/theme @sharpening/button
 ```
 
-- To use unpkg, the URL is `https://unpkg.com/@sharpening/shadcn@<version>/dist/r/{name}.json`.
+- To use unpkg, the URL is `https://unpkg.com/@sharpening/core@<version>/dist/r/{name}.json`.
 - Dependencies between items are recorded as `@sharpening/<name>`, so they are fetched through the same `registries` entry.
 - Components are placed in `aliases.ui`. Support modules are placed under `aliases.lib`, in `sharpening/cn.ts` and `sharpening/internal/*`.
 - The `theme` item merges the `@theme inline` mapping and the `--sp-*` tokens into your project's Tailwind CSS file.

@@ -70,7 +70,7 @@ export type RegistryBuildOptions = {
 }
 
 /**
- * Directory of the registry JSON inside the published `@sharpening/shadcn` package.
+ * Directory of the registry JSON inside the published `@sharpening/core` package.
  * An npm CDN serves an item at `<package>@<version>/dist/r/<item>.json`, so renaming it breaks every consumer `registries` URL.
  */
 export const REGISTRY_PACKAGE_DIRECTORY = 'dist/r'

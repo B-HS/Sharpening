@@ -64,11 +64,11 @@ To pick individual layers, import them in the order `tokens`, `reset`, `layout`,
 
 ## Using with Tailwind CSS v4
 
-`reset`, `layout`, and `components` sit inside `@layer base` and `@layer components`, so they do not override Tailwind CSS v4 utilities. The `@sharpening/shadcn` theme already imports `tokens`, so add only the other three layers.
+`reset`, `layout`, and `components` sit inside `@layer base` and `@layer components`, so they do not override Tailwind CSS v4 utilities. The `@sharpening/core` theme already imports `tokens`, so add only the other three layers.
 
 ```css
 @import 'tailwindcss';
-@import '@sharpening/shadcn/theme';
+@import '@sharpening/core/theme';
 @import '@sharpening/css/reset';
 @import '@sharpening/css/layout';
 @import '@sharpening/css/components';

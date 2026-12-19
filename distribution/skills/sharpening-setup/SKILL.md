@@ -1,6 +1,6 @@
 ---
 name: sharpening-setup
-description: 다른 프로젝트에 Sharpening 디자인 시스템을 설치하고 설정하는 절차를 안내합니다. 타깃(Next.js + Tailwind v4 + shadcn/ui, Nuxt · SvelteKit · 순수 CSS, React Native · Expo)을 판별해 어댑터 문서 하나를 고르고, @sharpening/css · @sharpening/shadcn · @sharpening/native 설치나 shadcn 레지스트리 등록, 게시 전 tarball 설치, 전역 CSS import 순서, data-palette · data-theme · data-radius 프리셋 속성, 설치 확인을 다룹니다. Sharpening 을 설치 · 적용 · 세팅해 달라거나 스타일이 적용되지 않는다는 요청에 씁니다. 화면 만들기는 sharpening-ui, 규칙 점검은 sharpening-ui-review 가 맡습니다.
+description: 다른 프로젝트에 Sharpening 디자인 시스템을 설치하고 설정하는 절차를 안내합니다. 타깃(Next.js + Tailwind v4 + shadcn/ui, Nuxt · SvelteKit · 순수 CSS, React Native · Expo)을 판별해 어댑터 문서 하나를 고르고, @sharpening/css · @sharpening/core · @sharpening/native 설치나 shadcn 레지스트리 등록, 게시 전 tarball 설치, 전역 CSS import 순서, data-palette · data-theme · data-radius 프리셋 속성, 설치 확인을 다룹니다. Sharpening 을 설치 · 적용 · 세팅해 달라거나 스타일이 적용되지 않는다는 요청에 씁니다. 화면 만들기는 sharpening-ui, 규칙 점검은 sharpening-ui-review 가 맡습니다.
 ---
 
 # sharpening-setup
@@ -33,11 +33,11 @@ description: 다른 프로젝트에 Sharpening 디자인 시스템을 설치하�
 
 4. 표에 없는 타깃(Next.js 가 아닌 React 앱 등)은 사본에 검증된 경로가 없습니다. 그 사실을 사용자에게 알리고 가장 가까운 어댑터를 따를지 묻습니다.
 5. 방식이 둘인 타깃은 사용자에게 고르게 합니다. 패키지와 레지스트리의 차이(소스 소유, 갱신 방법, 적합한 경우)는 `references/docs/adapters/nextjs-shadcn.md` 1-1절 표를 보여 줍니다.
-6. Nuxt · SvelteKit 의 방식 B 를 고르면, `@sharpening/shadcn`의 peer 에 React 계열 패키지가 있고 그 앱에서 설치를 실행해 본 적이 없다는 어댑터 문서의 안내를 사용자에게 함께 알립니다.
+6. Nuxt · SvelteKit 의 방식 B 를 고르면, `@sharpening/core`의 peer 에 React 계열 패키지가 있고 그 앱에서 설치를 실행해 본 적이 없다는 어댑터 문서의 안내를 사용자에게 함께 알립니다.
 
 ## 3. 게시 여부 확인
 
-1. 설치할 패키지의 게시 여부를 확인합니다. 네 패키지(`@sharpening/css`, `@sharpening/shadcn`, `@sharpening/scrollbar-toc`, `@sharpening/native`)는 같은 버전으로 함께 게시됩니다.
+1. 설치할 패키지의 게시 여부를 확인합니다. 네 패키지(`@sharpening/css`, `@sharpening/core`, `@sharpening/scrollbar-toc`, `@sharpening/native`)는 같은 버전으로 함께 게시됩니다.
 
 ```bash
 bun info @sharpening/css version
@@ -50,7 +50,7 @@ bun info @sharpening/css version
 ## 4. npm 에서 설치(게시 뒤)
 
 1. 타깃과 방식에 맞는 명령 하나를 실행합니다.
-    - Next.js 패키지 방식, Nuxt · SvelteKit 방식 B: `bun add @sharpening/shadcn @sharpening/css @sharpening/scrollbar-toc`. 뒤의 둘은 `@sharpening/shadcn`의 필수 peer 입니다. 나머지 peer(`radix-ui`, `lucide-react` 등)는 패키지 매니저가 설치합니다. Tailwind CSS v4 는 peer 로 선언돼 있지 않으므로 프로젝트에 따로 설치 · 설정돼 있어야 합니다.
+    - Next.js 패키지 방식, Nuxt · SvelteKit 방식 B: `bun add @sharpening/core @sharpening/css @sharpening/scrollbar-toc`. 뒤의 둘은 `@sharpening/core`의 필수 peer 입니다. 나머지 peer(`radix-ui`, `lucide-react` 등)는 패키지 매니저가 설치합니다. Tailwind CSS v4 는 peer 로 선언돼 있지 않으므로 프로젝트에 따로 설치 · 설정돼 있어야 합니다.
     - 순수 CSS(방식 A): `bun add @sharpening/css`.
     - React Native · Expo, 웹에서 네이티브 토큰을 쓸 때: `bun add @sharpening/native`.
 2. Next.js 레지스트리 방식은 패키지를 설치하지 않고 `components.json`의 `registries`에 `@sharpening` 주소를 등록합니다. 주소 형식, jsDelivr(기본)와 unpkg(대안), CLI 로 등록하는 명령은 `references/docs/adapters/nextjs-shadcn.md` 1-1절 '레지스트리 방식'에 있습니다.
@@ -73,8 +73,8 @@ bun install
 bun run pack:packages
 ```
 
-3. 원본 저장소의 `dist/packages/`에 `sharpening-css-<버전>.tgz`, `sharpening-scrollbar-toc-<버전>.tgz`, `sharpening-shadcn-<버전>.tgz`, `sharpening-native-<버전>.tgz`가 생겼는지 확인합니다.
-4. 사용자 프로젝트에서 필요한 tarball 을 절대 경로로 한 명령에 함께 설치합니다. `@sharpening/shadcn`을 쓰면 `@sharpening/css`와 `@sharpening/scrollbar-toc` tarball 을 반드시 같은 명령에 넣습니다. 빠뜨리면 npm 레지스트리에서 찾다가 실패합니다. 근거와 예시는 `references/docs/adapters/nextjs-shadcn.md` 1-1절 '첫 게시 전: tarball 로 설치'입니다.
+3. 원본 저장소의 `dist/packages/`에 `sharpening-css-<버전>.tgz`, `sharpening-scrollbar-toc-<버전>.tgz`, `sharpening-core-<버전>.tgz`, `sharpening-native-<버전>.tgz`가 생겼는지 확인합니다.
+4. 사용자 프로젝트에서 필요한 tarball 을 절대 경로로 한 명령에 함께 설치합니다. `@sharpening/core`를 쓰면 `@sharpening/css`와 `@sharpening/scrollbar-toc` tarball 을 반드시 같은 명령에 넣습니다. 빠뜨리면 npm 레지스트리에서 찾다가 실패합니다. 근거와 예시는 `references/docs/adapters/nextjs-shadcn.md` 1-1절 '첫 게시 전: tarball 로 설치'입니다.
 5. 순수 CSS 만 쓰면 `sharpening-css-<버전>.tgz` 하나를 설치합니다(`references/docs/adapters/nuxt.md` 방식 A).
 6. 레지스트리 방식은 게시 전에 CDN 주소가 응답하지 않습니다. 로컬 파일로 받는 절차와 `scrollbar-toc` 아이템이 게시 전에는 설치되지 않는 제약은 `references/docs/adapters/nextjs-shadcn.md` 1-1절 '레지스트리 방식'에 있습니다. 그 제약에 걸리면 패키지 방식을 씁니다.
 
@@ -93,7 +93,7 @@ bun run pack:packages
 ## 7. 설치 확인
 
 1. 프로젝트의 타입 검사와 빌드를 실행합니다. 명령은 `package.json`의 스크립트에서 찾고, 없으면 사용자에게 묻습니다.
-2. 화면 하나에 컴포넌트 하나를 그려 봅니다. Next.js 패키지 방식은 `@sharpening/shadcn/components/button`의 `Button`, 레지스트리 방식은 `components.json`의 `aliases.ui` 아래에 받은 `Button`, 순수 CSS 는 `.sp-btn`, React Native 는 `SpButton`입니다.
+2. 화면 하나에 컴포넌트 하나를 그려 봅니다. Next.js 패키지 방식은 `@sharpening/core/components/button`의 `Button`, 레지스트리 방식은 `components.json`의 `aliases.ui` 아래에 받은 `Button`, 순수 CSS 는 `.sp-btn`, React Native 는 `SpButton`입니다.
 3. 웹 타깃은 브라우저에서 계산 스타일을 봅니다. 기본 버튼은 높이 `32px`, 반경 `2px`이고, `html`의 `data-radius`를 `sharp`로 바꾸면 반경이 `0px`가 되며, `--sp-*` 토큰이 정의돼 있어야 합니다. 이 값은 `references/docs/adapters/nextjs-shadcn.md` 1-1절 '패키지 방식 검증'의 확인 항목입니다.
 4. 브라우저를 다루는 도구가 없으면 사용자에게 화면을 열어 같은 항목을 봐 달라고 요청합니다.
 5. React Native 는 기기 · 시뮬레이터 · Metro 번들이 원본 저장소에서도 검증되지 않았다는 점을 함께 알립니다(`references/docs/adapters/react-native-expo.md` 1-1절).

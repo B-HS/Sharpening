@@ -14,7 +14,7 @@ description: 사용자 프로젝트에서 Sharpening 디자인 시스템 규칙�
 - 사본 안에 적힌 docs 경로는 이 skill 폴더의 references 폴더 아래에 같은 경로로 들어 있습니다. 예를 들어 `docs/ai/RULES.md`는 `references/docs/ai/RULES.md`입니다.
 - 사본에 없는 docs 경로(`docs/bug`, `docs/acknowledge`, `docs/quality-assurance` 같은 근거 기록)와 `packages/`, `apps/`, `scripts/`, `tokens/`로 시작하는 경로는 원본 저장소(https://github.com/B-HS/Sharpening) 기준입니다. 사용자 프로젝트에는 없으므로 필요하면 원본 저장소에서 봅니다.
 - 사본의 `/examples/...` 화면과 `apps/showcase`의 파일은 원본 저장소의 쇼케이스입니다. 구조를 고르는 참고로만 씁니다.
-- 사본의 `@shared/ui/<이름>`은 원본 쇼케이스의 별칭입니다. 패키지 방식이면 `@sharpening/shadcn/components/<이름>`, 레지스트리 방식이면 `components.json`의 `aliases.ui` 아래 경로로 바꿔 읽습니다(`references/docs/adapters/nextjs-shadcn.md` 1-1절).
+- 사본의 `@shared/ui/<이름>`은 원본 쇼케이스의 별칭입니다. 패키지 방식이면 `@sharpening/core/components/<이름>`, 레지스트리 방식이면 `components.json`의 `aliases.ui` 아래 경로로 바꿔 읽습니다(`references/docs/adapters/nextjs-shadcn.md` 1-1절).
 - 함수 선언 방식, 주석, 폴더 구조, 폼 라이브러리 같은 코드 규칙은 사용자 프로젝트에 정해진 규칙이 먼저입니다. 정해진 것이 없으면 `references/docs/ai/RULES.md` 8절과 `references/docs/adapters/nextjs-shadcn.md` 2절 · 4절을 따릅니다.
 - 이번 대화에서 이미 읽은 문서는 다시 읽지 않습니다.
 - Sharpening 이 아직 설치되지 않았으면 `sharpening-setup`으로 넘깁니다. 고쳐 달라는 말 없이 규칙에 맞는지 점검만 하는 일은 `sharpening-ui-review`가 맡습니다.

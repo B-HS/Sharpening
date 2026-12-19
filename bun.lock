@@ -12,12 +12,12 @@
     },
     "apps/showcase": {
       "name": "@sharpening/showcase",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@hookform/resolvers": "^5.9.1",
+        "@sharpening/core": "workspace:*",
         "@sharpening/css": "workspace:*",
         "@sharpening/scrollbar-toc": "workspace:*",
-        "@sharpening/shadcn": "workspace:*",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "lucide-react": "^1.84.0",
@@ -45,11 +45,11 @@
     },
     "packages/css": {
       "name": "@sharpening/css",
-      "version": "0.2.0",
+      "version": "0.3.0",
     },
     "packages/native": {
       "name": "@sharpening/native",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "devDependencies": {
         "@types/react": "^19.3.3",
         "react": "19.3.0",
@@ -62,14 +62,14 @@
     },
     "packages/scrollbar-toc": {
       "name": "@sharpening/scrollbar-toc",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "devDependencies": {
         "@happy-dom/global-registrator": "^21.0.4",
       },
     },
     "packages/shadcn": {
-      "name": "@sharpening/shadcn",
-      "version": "0.2.0",
+      "name": "@sharpening/core",
+      "version": "0.3.0",
       "devDependencies": {
         "@sharpening/css": "workspace:*",
         "@sharpening/scrollbar-toc": "workspace:*",
@@ -418,13 +418,13 @@
 
     "@rtsao/scc": ["@rtsao/scc@1.1.0", "", {}, "sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g=="],
 
+    "@sharpening/core": ["@sharpening/core@workspace:packages/shadcn"],
+
     "@sharpening/css": ["@sharpening/css@workspace:packages/css"],
 
     "@sharpening/native": ["@sharpening/native@workspace:packages/native"],
 
     "@sharpening/scrollbar-toc": ["@sharpening/scrollbar-toc@workspace:packages/scrollbar-toc"],
-
-    "@sharpening/shadcn": ["@sharpening/shadcn@workspace:packages/shadcn"],
 
     "@sharpening/showcase": ["@sharpening/showcase@workspace:apps/showcase"],
 

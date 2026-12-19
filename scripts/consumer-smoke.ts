@@ -19,7 +19,7 @@ const HTTP_OK = 200
 const BASE_ENV = { ...process.env, NEXT_TELEMETRY_DISABLED: '1' }
 
 /**
- * Tailwind utilities that appear only inside `@sharpening/shadcn` sources (`components/` and `internal/`), never in the consumer template.
+ * Tailwind utilities that appear only inside `@sharpening/core` sources (`components/` and `internal/`), never in the consumer template.
  * Their presence in the consumer's built CSS proves that the theme's `@source` directives scanned the package inside `node_modules`.
  */
 export const PACKAGE_ONLY_CLASSES = [

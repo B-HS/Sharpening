@@ -80,6 +80,7 @@
 - `docs/acknowledge/2026-12-13-scrollbar-toc-rail-hover-and-thumb-alignment.md`: `ScrollbarToc` 라벨을 레일 호버로 펼치고 막대 위치를 전역 `VirtualScroll` 썸에 맞추는 결정(같은 트랙, 접힌 막대와 펼친 라벨의 자리 분리, `div[data-slot='scrollbar-toc']` DOM 계약)
 - `docs/acknowledge/2026-12-17-code-block-virtual-scroll.md`: `CodeBlock`의 가로 스크롤을 `VirtualScroll`로 바꾼 결정(드래그는 글자 선택, 세로 휠은 문서 스크롤, 막대 층 가두기, 방향 고정 위치)
 - `docs/acknowledge/2026-12-17-table-virtual-scroll.md`: `Table`의 가로 스크롤을 `VirtualScroll`로 바꾼 결정(`table-container` 계약, 막대와 마지막 행, 문서 방향과 `VirtualScroll`의 RTL 범위 수정)
+- `docs/acknowledge/2026-12-19-package-rename-core.md`: 컴포넌트 패키지의 게시 이름을 `@sharpening/shadcn`에서 `@sharpening/core`로 바꾼 결정(`0.3.0`부터, 폴더 `packages/shadcn`과 레지스트리 아이템 이름은 그대로, 지난 기록 문서는 옛 이름 유지)
 - `docs/acknowledge/2026-12-19-ci-e2e-selection-and-sharding.md`: CI 의 E2E 를 변경 영향 기준으로 고르고 러너 여러 대로 나눈 결정(측정, 캐시를 더하지 않은 근거, 기준 커밋, 전체 실행을 남기는 곳, `verify` 분리와 `Release` 병렬화)
 - `docs/quality-assurance/phase-8-playwright-visual-geometry.md`: Phase 8 Playwright 스냅샷·기하·인터랙션 E2E 구성, 실행 명령, 기준 이미지 갱신 절차, 테스트 부채
 - `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`: Phase 6 · 8 · 9와 후속 라운드(E2E 범위 확장 · 소비자 검증)의 검증하지 못한 항목의 재현 조건·생략 이유·남은 위험·필요 시점, 해소된 부채
@@ -93,7 +94,7 @@
 - `docs/bug/2026-12-04-collapsed-sidebar-footer-keycap-overflow.md`: 접힌 `Sidebar` 푸터의 `Ctrl+B` 글자가 `Kbd` 테두리 밖으로 나가던 문제 기록
 - `docs/bug/2026-12-04-command-item-row-height.md`: `Command` 팔레트에서 단축키가 있는 행이 `32px`로 다른 메뉴 행(`28px`)과 다르던 문제 기록
 - `docs/bug/2026-12-04-command-palette-escape-skips-query-clear.md`: `Command` 팔레트가 검색어가 있어도 `Escape` 한 번에 닫히던 문제 기록
-- `docs/bug/2026-12-04-consumer-fixture-masks-missing-peers.md`: 소비자 검증 템플릿이 `@sharpening/shadcn`의 peer 누락을 가리던 문제 기록
+- `docs/bug/2026-12-04-consumer-fixture-masks-missing-peers.md`: 소비자 검증 템플릿이 `@sharpening/core`의 peer 누락을 가리던 문제 기록
 - `docs/bug/2026-12-04-controlled-overlay-focus-not-restored.md`: `Trigger` 없이 여는 모달을 닫은 뒤 포커스가 연 요소로 돌아오지 않던 문제 기록
 - `docs/bug/2026-12-04-developer-portal-mobile-horizontal-overflow.md`: `/examples/developer-portal` 모바일(380px) 문서 가로 오버플로 110px 기록
 - `docs/bug/2026-12-04-developer-portal-sub-bar-nav-label-wraps-on-mobile.md`: `/examples/developer-portal` 모바일 보조 바의 내비게이션 라벨이 두 줄로 접히는 문제 기록

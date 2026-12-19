@@ -53,7 +53,7 @@ This package sets only the position of the indicator items, not their look. Each
 | `[data-active='true']`                                         | The item at the current position                                                                       |
 | `[data-heading-count]`                                         | An item that merges several headings because the track ran out of room (the number of merged headings) |
 
-`@sharpening/css` draws expanded items `22px` tall, so pass `buttonHeight: 22` when using it. The `ScrollbarToc` component of `@sharpening/shadcn` uses `inlineEndOffset: 8` and `buttonHeight: 22` by default, and passes `trackInset: 4` and `minThumbLength: 28` to match the window scrollbar of its `VirtualScroll` component.
+`@sharpening/css` draws expanded items `22px` tall, so pass `buttonHeight: 22` when using it. The `ScrollbarToc` component of `@sharpening/core` uses `inlineEndOffset: 8` and `buttonHeight: 22` by default, and passes `trackInset: 4` and `minThumbLength: 28` to match the window scrollbar of its `VirtualScroll` component.
 
 ## Entry points
 
@@ -75,7 +75,7 @@ This package is a modified port of the source of the npm package `scrollbar-toc`
 ## What is tested
 
 - The repository's tests check the pure calculations, DOM behavior on happy-dom, the build output and tarball contents, and importing in Node without a DOM.
-- Browser behavior is tested in a Next.js app through the `ScrollbarToc` React component of `@sharpening/shadcn`. Direct use from other frameworks has not been tested.
+- Browser behavior is tested in a Next.js app through the `ScrollbarToc` React component of `@sharpening/core`. Direct use from other frameworks has not been tested.
 
 ## Documentation
 

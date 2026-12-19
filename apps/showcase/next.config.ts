@@ -6,7 +6,7 @@ const PAGES_BASE_PATH_PATTERN = /^(\/[A-Za-z0-9._-]+)+$/
 
 const SHARED_CONFIG: NextConfig = {
     reactCompiler: true,
-    transpilePackages: ['@sharpening/shadcn'],
+    transpilePackages: ['@sharpening/core'],
 }
 
 const createPagesExportConfig = (basePath: string): NextConfig => {

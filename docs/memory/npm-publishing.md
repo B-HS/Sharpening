@@ -1,6 +1,6 @@
 # npm 게시 절차 (`@sharpening/*`)
 
-`@sharpening/css`, `@sharpening/scrollbar-toc`, `@sharpening/native`, `@sharpening/shadcn` 네 패키지를 npm 공개 레지스트리에 올리는 절차입니다. 게시 방식은 `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`의 후속 사용자 결정 1번과 두 번째 후속 사용자 결정 1번입니다. 버전 태그를 올려 검증이 끝날 때마다 GitHub Actions 가 그 태그 버전으로 게시합니다. 첫 게시만 사용자가 저장소 시크릿으로 제공한 npm 토큰으로 하고, 그 뒤에는 trusted publishing(OIDC)으로 옮기며 옮긴 뒤에는 토큰 시크릿을 지웁니다(12절). 같은 `Release` 실행이 쇼케이스와 skills 묶음을 GitHub Pages 한 사이트로 배포합니다(2절, 절차는 `docs/memory/pages-site.md`, skills 묶음 계약은 `docs/memory/skills-distribution.md`). 명령은 모두 저장소 루트에서 실행합니다.
+`@sharpening/css`, `@sharpening/scrollbar-toc`, `@sharpening/native`, `@sharpening/core` 네 패키지를 npm 공개 레지스트리에 올리는 절차입니다. 게시 방식은 `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`의 후속 사용자 결정 1번과 두 번째 후속 사용자 결정 1번입니다. 버전 태그를 올려 검증이 끝날 때마다 GitHub Actions 가 그 태그 버전으로 게시합니다. 첫 게시만 사용자가 저장소 시크릿으로 제공한 npm 토큰으로 하고, 그 뒤에는 trusted publishing(OIDC)으로 옮기며 옮긴 뒤에는 토큰 시크릿을 지웁니다(12절). 같은 `Release` 실행이 쇼케이스와 skills 묶음을 GitHub Pages 한 사이트로 배포합니다(2절, 절차는 `docs/memory/pages-site.md`, skills 묶음 계약은 `docs/memory/skills-distribution.md`). 명령은 모두 저장소 루트에서 실행합니다.
 
 ## 1. 현재 상태 (2026-12-06)
 
@@ -11,6 +11,11 @@
 - `release.yml`에 Pages 사이트용 잡 둘(`pages-site`, `deploy-pages`)이 있습니다. `actionlint` `1.7.12`로만 확인했고 GitHub Actions 에서 실행한 적은 없습니다. 이 저장소의 Pages 는 2026-12-06 에 Actions 방식으로 켰습니다(`docs/memory/pages-site.md` 5절).
 - 게시 방식의 전환 계획은 12절입니다. 첫 게시가 끝나기 전까지는 토큰 방식이 유일한 방식입니다.
 - 2026-12-19: 저장소 시크릿 `NPM_TOKEN`이 등록됐습니다(토큰 만료일 2027-03-19). 버전은 `0.2.0`으로 올렸고(5절), `pack` · `pages-site`가 CI 와 나란히 돌게 바꾼 뒤의 게시 없는 수동 실행 `50489277512`(`5373f10`)에서 `check` · `ci`(전체 E2E 8분할) · `pack` · `pages-site` · `publish-dry-run`이 통과했습니다(5분 38초). 태그 푸시로 실제 게시한 적은 아직 없습니다.
+- 2026-12-19 첫 게시: 태그 `v0.2.0`(`4c5c549`)의 `Release` 실행 `50491252438`(6분 36초)이 `@sharpening/css` · `@sharpening/scrollbar-toc` · `@sharpening/native`와 그때 이름이 `@sharpening/shadcn`이던 컴포넌트 패키지를 `0.2.0`, `latest`, provenance 포함으로 게시하고 Pages 를 배포했습니다. `publish` 잡의 러너는 Node `v24.24.0`, npm `11.21.3`입니다.
+    - 게시 로그에 `+ <패키지>@0.2.0`이 찍힌 뒤 약 5분 동안 레지스트리 조회(`npm view`, `bun add`)가 `404`였습니다. UTC 13:16:37 ~ 13:19:38 의 조회는 모두 `404`, 13:20:10 에 두 패키지, 13:20:40 에 네 패키지가 `200`이었습니다. 처음 게시하는 패키지는 게시 직후의 `404`를 실패로 보지 않고 몇 분 뒤 다시 확인합니다.
+    - 레지스트리에 보이기 전에 요청한 jsDelivr 주소는 `404`가 `max-age=600`으로 캐시됩니다. 같은 패키지의 다른 파일은 `200`이었습니다.
+    - 확인한 것: 네 패키지 `dist-tags.latest` `0.2.0`, 컴포넌트 패키지의 peer `@sharpening/css` · `@sharpening/scrollbar-toc` `^0.2.0`, provenance 증명(`https://slsa.dev/provenance/v1`), unpkg `dist/r/button.json`의 `200` · `application/json`, 새 폴더에서 `bun add`로 네 패키지 설치와 `@sharpening/scrollbar-toc/core/track-layout` · `@sharpening/native/tokens` import, Pages `manifest.txt`의 `version=0.2.0`.
+- 2026-12-19 이름 변경: 컴포넌트 패키지의 게시 이름을 `@sharpening/core`로 바꿨고 `0.3.0`부터 이 이름으로 게시합니다. npm 의 `@sharpening/shadcn`은 `0.2.0`이 마지막 버전입니다(`docs/acknowledge/2026-12-19-package-rename-core.md`). 이 문서의 2026-12-19 이전 기록에 나오는 `@sharpening/core`는 그때 `@sharpening/shadcn`이라는 이름이었습니다.
 
 ## 2. 게시 흐름
 
@@ -83,7 +88,7 @@ bun run pack:packages
 bun run publish:packages --git-tag=v<버전>
 ```
 
-- `pack:packages`는 `dist/packages/`에 `.tgz` 4개를 만듭니다(각 패키지의 `prepack`이 빌드를 먼저 실행합니다). 2026-12-06 기준 파일 수는 `css` 9개, `scrollbar-toc` 17개, `native` 51개, `shadcn` 367개입니다.
+- `pack:packages`는 `dist/packages/`에 `.tgz` 4개를 만듭니다(각 패키지의 `prepack`이 빌드를 먼저 실행합니다). 2026-12-06 기준 파일 수는 `css` 9개, `scrollbar-toc` 17개, `native` 51개, `core` 367개입니다.
 - `publish:packages`는 기본이 dry-run 입니다. 버전 점검, tarball 점검, 패키지마다 `npm view`와 `npm publish <tarball> --dry-run`을 실행합니다. 로그인하지 않아도 끝까지 돌고, npm 이 `This command requires you to be logged in ... (dry-run)` 경고를 냅니다(2026-12-06 실행, 네 패키지 모두 `dry-run 통과(게시하지 않음)`). npm CLI 가 필요합니다.
 
 ### 4-4. 커밋 · 푸시 · CI
@@ -113,21 +118,21 @@ git push origin v<버전>
 npm view @sharpening/css@<버전> version
 npm view @sharpening/scrollbar-toc@<버전> version
 npm view @sharpening/native@<버전> version
-npm view @sharpening/shadcn@<버전> version
-npm view @sharpening/shadcn@<버전> peerDependencies
+npm view @sharpening/core@<버전> version
+npm view @sharpening/core@<버전> peerDependencies
 npm view @sharpening/css dist-tags
 ```
 
-- 네 패키지가 모두 버전을 출력하고, `@sharpening/shadcn`의 `peerDependencies`에서 `@sharpening/css` · `@sharpening/scrollbar-toc`가 `workspace:`가 아닌 `^<버전>`인지 봅니다. 정식 버전이면 `dist-tags`의 `latest`, 프리릴리스면 `next`가 그 버전이어야 합니다.
+- 네 패키지가 모두 버전을 출력하고, `@sharpening/core`의 `peerDependencies`에서 `@sharpening/css` · `@sharpening/scrollbar-toc`가 `workspace:`가 아닌 `^<버전>`인지 봅니다. 정식 버전이면 `dist-tags`의 `latest`, 프리릴리스면 `next`가 그 버전이어야 합니다.
 - 레지스트리 CDN 주소가 `200`과 `application/json`으로 응답하는지 봅니다.
 
 ```bash
-curl -I https://cdn.jsdelivr.net/npm/@sharpening/shadcn@<버전>/dist/r/registry.json
-curl -I https://unpkg.com/@sharpening/shadcn@<버전>/dist/r/button.json
+curl -I https://cdn.jsdelivr.net/npm/@sharpening/core@<버전>/dist/r/registry.json
+curl -I https://unpkg.com/@sharpening/core@<버전>/dist/r/button.json
 ```
 
 - 새 Next.js 프로젝트에서 CDN 주소로 레지스트리 설치와 `scrollbar-toc` 아이템 설치를 확인합니다. 항목과 재현 조건은 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-6절 3 · 4번에 있습니다(주소 형식은 `docs/adapters/nextjs-shadcn.md` 1-1절 레지스트리 방식).
-- 새 프로젝트에서 npm 설치(`bun add @sharpening/shadcn @sharpening/css @sharpening/scrollbar-toc`)가 되는지 봅니다.
+- 새 프로젝트에서 npm 설치(`bun add @sharpening/core @sharpening/css @sharpening/scrollbar-toc`)가 되는지 봅니다.
 - 쇼케이스와 skills 묶음이 Pages 에 올랐는지는 `docs/memory/pages-site.md` 6절과 `docs/memory/skills-distribution.md` 7절의 확인 항목으로 봅니다(`deploy-pages` 잡 결과, `https://b-hs.github.io/Sharpening/manifest.txt`의 `version=`이 태그 버전인지).
 
 ## 5. 첫 릴리스 버전 정하기
@@ -154,10 +159,10 @@ curl -I https://unpkg.com/@sharpening/shadcn@<버전>/dist/r/button.json
 - **버전 점검**: `--git-tag`가 있으면 태그가 `v` + SemVer 인지, 루트 · `packages/*` · `apps/*`의 `package.json` 6개가 모두 태그 버전인지 봅니다. 없으면 6개가 서로 같은지만 봅니다. `--publish`는 `--git-tag` 없이 거부합니다.
 - **변경 이력 안내**: 게시할 버전 섹션이 `CHANGELOG.md`에 없거나 `[Unreleased]`에 남은 변경이 있으면 `주의:`로 알립니다. 게시를 막지는 않습니다.
 - **tarball 점검**: `dist/packages/<스코프 없는 이름>-<버전>.tgz`가 있는지, 그 안의 `package.json` 이름 · 버전이 맞는지, `private`과 `workspace:` 범위가 없는지, `LICENSE`, `README.md`, `files`의 각 항목, `exports`의 각 대상(와일드카드 제외)이 들어 있는지 봅니다. 하나라도 걸리면 아무것도 실행하지 않고 종료 코드 `1`로 끝납니다.
-- **순서**: 각 `package.json`의 의존을 읽어 의존하는 패키지를 먼저 게시합니다(`scripts/pack-packages.ts`의 `toPackStages`와 같은 기준). 지금 순서는 `css` -> `scrollbar-toc` -> `native` -> `shadcn`입니다.
+- **순서**: 각 `package.json`의 의존을 읽어 의존하는 패키지를 먼저 게시합니다(`scripts/pack-packages.ts`의 `toPackStages`와 같은 기준). 지금 순서는 `css` -> `scrollbar-toc` -> `native` -> `core`입니다.
 - **이미 게시된 버전 건너뛰기**: 패키지마다 `npm view <이름>@<버전> version`을 실행합니다. 종료 코드 `0`과 그 버전 출력이면 건너뜁니다. 종료 코드가 `0`이 아니고 `code E404`이면(버전이 없거나 패키지 자체가 없음) 게시합니다. 그 밖의 결과(네트워크 오류 등)는 실패로 칩니다. npm 자체도 게시 전에 레지스트리의 버전 목록을 보지만, 그 목록에서 프리릴리스와 deprecate 된 버전을 빼고 목록 조회가 실패하면 빈 목록으로 칩니다(npm `11.20.0` 소스). 그래서 프리릴리스가 아니고 deprecate 되지 않은 버전이 이미 있을 때만 dry-run 에서도 `You cannot publish over the previously published versions`로 실패하고, 이미 있는 프리릴리스는 dry-run 에서 걸리지 않습니다. 이미 게시된 버전의 판정은 이 스크립트의 `npm view` 사전 조회에 맡깁니다.
 - **명령**: `npm publish ./dist/packages/<파일> --access public`을 인자 배열로 실행합니다(셸을 거치지 않음). 프리릴리스면 `--tag next`를 붙이고, 정식 버전은 `--tag`를 붙이지 않아 npm 기본값 `latest`로 올립니다. `--tag`를 명시하지 않으면 npm 은 더 높은 버전이 이미 있을 때 `Cannot implicitly apply the "latest" tag ...`로 거부하므로 `latest`가 낮은 버전으로 내려가지 않습니다(npm `11.20.0` 소스). npm 은 프리릴리스에 `--tag`가 없으면 `You must specify a tag using --tag when publishing a prerelease version.`으로 거부합니다(실행 확인). `--publish`가 없으면 `--dry-run`을 붙입니다.
-- **npm 을 쓰는 이유**: 게시 대상은 `bun pm pack`이 만든 tarball 입니다. tarball 의 `package.json`에서는 `workspace:` 범위가 이미 버전으로 바뀌어 있습니다(`@sharpening/shadcn`의 peer 는 `^<버전>`). `npm publish`는 디렉터리를 대상으로 하면 `workspace:`를 바꾸지 않으므로 tarball 을 올립니다. `bun publish`는 `--provenance`를 거부하고 로그인 없이는 `--dry-run`도 `missing authentication`으로 멈춰, 토큰 없는 수동 실행 확인(8절)에 쓸 수 없습니다.
+- **npm 을 쓰는 이유**: 게시 대상은 `bun pm pack`이 만든 tarball 입니다. tarball 의 `package.json`에서는 `workspace:` 범위가 이미 버전으로 바뀌어 있습니다(`@sharpening/core`의 peer 는 `^<버전>`). `npm publish`는 디렉터리를 대상으로 하면 `workspace:`를 바꾸지 않으므로 tarball 을 올립니다. `bun publish`는 `--provenance`를 거부하고 로그인 없이는 `--dry-run`도 `missing authentication`으로 멈춰, 토큰 없는 수동 실행 확인(8절)에 쓸 수 없습니다.
 - **실패 처리**: dry-run 은 실패한 패키지가 있어도 네 패키지를 모두 실행합니다. `--publish`는 첫 실패(조회 실패 포함)에서 멈추고 뒤 패키지는 조회와 게시 없이 `실행하지 않음(앞 패키지 실패)`으로 적습니다. 실패가 하나라도 있으면 종료 코드 `1`입니다. 이 순서 제어(첫 실패에서 멈춤, publish 모드가 아니면 늘 `--dry-run`, 이미 게시된 버전은 `npm publish`를 부르지 않음, 프리릴리스의 `--tag next`)는 `publishTarballs`에 가짜 명령 실행기를 넣는 단위 테스트로 확인합니다. 실제 npm 으로 게시 모드의 실패 경로를 지나간 적은 없습니다.
 - **요약**: 끝에 모드, 태그, 버전, dist-tag, 패키지별 결과 표를 Markdown 으로 출력하고, 환경 변수 `GITHUB_STEP_SUMMARY`가 있으면 그 파일에도 덧붙입니다.
 - **인증**: 스크립트는 토큰과 npm 설정 파일을 읽지 않습니다. `npm`이 자기 설정(`actions/setup-node`가 만든 `.npmrc`와 `NODE_AUTH_TOKEN`)으로 인증합니다. 외부 명령은 표준 입력을 닫고 실행하므로 npm 이 일회용 비밀번호를 물으면 기다리지 않고 실패합니다.
@@ -236,7 +241,7 @@ curl -I https://unpkg.com/@sharpening/shadcn@<버전>/dist/r/button.json
 
 1. 첫 게시를 토큰으로 끝내고 4-7절의 확인을 마칩니다. 네 패키지가 npm 에 있어야 합니다.
 2. 전환을 확인할 다음 버전을 준비합니다(4-1 ~ 4-4절, 커밋과 CI 통과까지). 태그는 아직 푸시하지 않습니다.
-3. 패키지 네 개(`@sharpening/css`, `@sharpening/scrollbar-toc`, `@sharpening/native`, `@sharpening/shadcn`) 각각의 npmjs.com 패키지 설정에서 trusted publisher 를 GitHub Actions 로 등록합니다. 소유자 `B-HS`, 저장소 `Sharpening`, 워크플로 파일 이름 `release.yml`, 환경은 비웁니다. 입력 항목의 정확한 화면 문구는 확인하지 못했고 항목 구성은 npm 문서(trusted-publishers)를 따릅니다.
+3. 패키지 네 개(`@sharpening/css`, `@sharpening/scrollbar-toc`, `@sharpening/native`, `@sharpening/core`) 각각의 npmjs.com 패키지 설정에서 trusted publisher 를 GitHub Actions 로 등록합니다. 소유자 `B-HS`, 저장소 `Sharpening`, 워크플로 파일 이름 `release.yml`, 환경은 비웁니다. 입력 항목의 정확한 화면 문구는 확인하지 못했고 항목 구성은 npm 문서(trusted-publishers)를 따릅니다.
 4. 2일 안에 3번의 다음 버전 태그를 푸시하고 `Release`의 `publish` 잡이 성공하는지 봅니다. 4-7절의 확인도 합니다.
 5. 토큰을 지웁니다. GitHub 저장소 시크릿 `NPM_TOKEN`을 지우고(웹은 3절 4번과 같은 화면에서 삭제, 터미널은 `gh secret delete NPM_TOKEN`) npm 웹사이트의 Access Tokens 화면에서 그 토큰을 폐기합니다.
 6. 12-3절의 `NODE_AUTH_TOKEN` 줄을 지우는 커밋을 올립니다. 이 뒤 문서의 토큰 설명(3절 3 ~ 5번, 9절 표의 "토큰 없음 · 만료")을 OIDC 기준으로 고칩니다.

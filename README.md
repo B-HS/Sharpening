@@ -11,7 +11,7 @@ Sharpening is a design system built from a single set of design tokens: a `0px` 
 | Package                                               | Contents                                                                                   |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | [`@sharpening/css`](packages/css)                     | Plain CSS: tokens, reset, layout, and component classes (`.sp-*`)                          |
-| [`@sharpening/shadcn`](packages/shadcn)               | 81 React components, a Tailwind CSS v4 theme, and shadcn registry JSON                     |
+| [`@sharpening/core`](packages/shadcn)                 | 81 React components, a Tailwind CSS v4 theme, and shadcn registry JSON                     |
 | [`@sharpening/native`](packages/native)               | Tokens and 7 primitive components for React Native                                         |
 | [`@sharpening/scrollbar-toc`](packages/scrollbar-toc) | A table of contents indicator that draws document headings as bars along the viewport edge |
 
@@ -24,21 +24,21 @@ The packages are distributed under the `@sharpening` scope on the public npm reg
 ### Next.js and React with Tailwind CSS v4
 
 ```bash
-bun add @sharpening/shadcn @sharpening/css @sharpening/scrollbar-toc
+bun add @sharpening/core @sharpening/css @sharpening/scrollbar-toc
 ```
 
 In your global CSS, import `tailwindcss` first, then the theme and the base styles.
 
 ```css
 @import 'tailwindcss';
-@import '@sharpening/shadcn/theme';
+@import '@sharpening/core/theme';
 @import '@sharpening/css/reset';
 @import '@sharpening/css/layout';
 @import '@sharpening/css/components';
 ```
 
 ```tsx
-import { Button } from '@sharpening/shadcn/components/button'
+import { Button } from '@sharpening/core/components/button'
 
 export const DeployButton = () => <Button variant='signal'>Deploy</Button>
 ```
@@ -80,12 +80,12 @@ export const DeployScreen = () => (
 
 ### shadcn registry
 
-To copy component sources into your project instead of installing `@sharpening/shadcn` as a dependency, register the Sharpening registry in your `components.json`. The registry JSON ships inside the `@sharpening/shadcn` npm package under `dist/r/` and is served by npm CDNs; it is not hosted anywhere else. Replace `<version>` with an exact package version, for example `0.2.0`.
+To copy component sources into your project instead of installing `@sharpening/core` as a dependency, register the Sharpening registry in your `components.json`. The registry JSON ships inside the `@sharpening/core` npm package under `dist/r/` and is served by npm CDNs; it is not hosted anywhere else. Replace `<version>` with an exact package version, for example `0.3.0`.
 
 ```json
 {
     "registries": {
-        "@sharpening": "https://cdn.jsdelivr.net/npm/@sharpening/shadcn@<version>/dist/r/{name}.json"
+        "@sharpening": "https://cdn.jsdelivr.net/npm/@sharpening/core@<version>/dist/r/{name}.json"
     }
 }
 ```
@@ -94,11 +94,11 @@ To copy component sources into your project instead of installing `@sharpening/s
 bunx shadcn@latest add @sharpening/theme @sharpening/button
 ```
 
-- jsDelivr is the default. To use unpkg instead, register `https://unpkg.com/@sharpening/shadcn@<version>/dist/r/{name}.json`.
+- jsDelivr is the default. To use unpkg instead, register `https://unpkg.com/@sharpening/core@<version>/dist/r/{name}.json`.
 - Pin an exact version. With a range (`@0.1`) or a tag (`@latest`), the source you receive changes whenever a new version is published.
 - These URLs respond only after the package is published to npm.
 
-The [`@sharpening/shadcn` README](packages/shadcn/README.md) describes where the files are placed and how dependencies between items are resolved.
+The [`@sharpening/core` README](packages/shadcn/README.md) describes where the files are placed and how dependencies between items are resolved.
 
 ## AI coding skills
 

@@ -1,9 +1,9 @@
 import { SHARPENING_NATIVE_TOKENS } from '@sharpening/native/tokens'
-import { Badge } from '@sharpening/shadcn/components/badge'
-import { Button } from '@sharpening/shadcn/components/button'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@sharpening/shadcn/components/card'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@sharpening/shadcn/components/dialog'
-import { ScrollbarToc } from '@sharpening/shadcn/components/scrollbar-toc'
+import { Badge } from '@sharpening/core/components/badge'
+import { Button } from '@sharpening/core/components/button'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@sharpening/core/components/card'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@sharpening/core/components/dialog'
+import { ScrollbarToc } from '@sharpening/core/components/scrollbar-toc'
 
 const NATIVE_THEME = SHARPENING_NATIVE_TOKENS.themes.neutralDark
 

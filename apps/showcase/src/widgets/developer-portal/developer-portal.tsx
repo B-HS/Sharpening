@@ -20,7 +20,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@shared/ui/tabs'
 import { Typography } from '@shared/ui/typography'
 
 const NEXT_SHADCN_SNIPPET = `@import 'tailwindcss';
-@import '@sharpening/shadcn/theme';
+@import '@sharpening/core/theme';
 
 export const DeployAction = () => (
     <Button variant='signal' size='default'>배포 실행</Button>
@@ -142,7 +142,7 @@ export const DeveloperPortal: FC = () => (
                             <AccordionTrigger>Nuxt나 Svelte 프로젝트에서는 어떻게 적용하나요?</AccordionTrigger>
                             <AccordionContent>
                                 @sharpening/css(또는 @sharpening/css/sharpening.css)를 전역 임포트해 .sp-* 클래스를 바로 쓰거나, @import
-                                &apos;tailwindcss&apos; 뒤에 @import &apos;@sharpening/shadcn/theme&apos;을 불러와 shadcn-vue / shadcn-svelte에
+                                &apos;tailwindcss&apos; 뒤에 @import &apos;@sharpening/core/theme&apos;을 불러와 shadcn-vue / shadcn-svelte에
                                 연결합니다.
                             </AccordionContent>
                         </AccordionItem>

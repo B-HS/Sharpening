@@ -13,7 +13,7 @@ description: 사용자 프로젝트의 화면 · 컴포넌트 코드를 Sharpeni
 - 규칙의 정본은 이 skill 폴더의 references 폴더에 든 문서 사본입니다. 이 문서는 대조할 곳과 순서만 정합니다. 이 문서의 예가 사본과 다르면 사본을 따릅니다.
 - 사본 안에 적힌 docs 경로는 이 skill 폴더의 references 폴더 아래에 같은 경로로 들어 있습니다. 예를 들어 `docs/ai/RULES.md`는 `references/docs/ai/RULES.md`입니다.
 - 사본에 없는 docs 경로(`docs/bug`, `docs/acknowledge`, `docs/quality-assurance` 같은 근거 기록)와 `packages/`, `apps/`, `scripts/`, `tokens/`로 시작하는 경로는 원본 저장소(https://github.com/B-HS/Sharpening) 기준입니다. 사용자 프로젝트에는 없으므로 필요하면 원본 저장소에서 봅니다.
-- 사본의 `@shared/ui/<이름>`은 원본 쇼케이스의 별칭입니다. 패키지 방식이면 `@sharpening/shadcn/components/<이름>`, 레지스트리 방식이면 `components.json`의 `aliases.ui` 아래 경로로 바꿔 읽습니다(`references/docs/adapters/nextjs-shadcn.md` 1-1절).
+- 사본의 `@shared/ui/<이름>`은 원본 쇼케이스의 별칭입니다. 패키지 방식이면 `@sharpening/core/components/<이름>`, 레지스트리 방식이면 `components.json`의 `aliases.ui` 아래 경로로 바꿔 읽습니다(`references/docs/adapters/nextjs-shadcn.md` 1-1절).
 - 원본 저장소의 기계 검사와 E2E 는 사용자 프로젝트에 없습니다. 이 절차는 그 대신 3절의 금지 패턴 검색과 6절의 화면 확인을 씁니다.
 - 기본은 읽기 전용입니다. 소스와 문서를 고치지 않고 보고만 합니다. 검색, 프로젝트 검사 실행, 화면을 띄워 재는 일, 잰 뒤에 지우는 임시 파일은 읽기 전용을 어기지 않습니다.
 - 고쳐 달라는 요청이 있을 때만 고칩니다(8절).

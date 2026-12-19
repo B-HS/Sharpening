@@ -23,17 +23,17 @@ import { loadWorkspacePackages } from './release'
 const TARBALL_SPEC = './dist/packages/sharpening-css-0.2.0.tgz'
 const SCROLLBAR_TOC_TARBALL_SPEC = './dist/packages/sharpening-scrollbar-toc-0.2.0.tgz'
 const NATIVE_TARBALL_SPEC = './dist/packages/sharpening-native-0.2.0.tgz'
-const SHADCN_TARBALL_SPEC = './dist/packages/sharpening-shadcn-0.2.0.tgz'
+const CORE_TARBALL_SPEC = './dist/packages/sharpening-core-0.2.0.tgz'
 const PUBLISH_TARBALLS = [
     { name: '@sharpening/css', tarballSpec: TARBALL_SPEC },
     { name: '@sharpening/scrollbar-toc', tarballSpec: SCROLLBAR_TOC_TARBALL_SPEC },
     { name: '@sharpening/native', tarballSpec: NATIVE_TARBALL_SPEC },
-    { name: '@sharpening/shadcn', tarballSpec: SHADCN_TARBALL_SPEC },
+    { name: '@sharpening/core', tarballSpec: CORE_TARBALL_SPEC },
 ]
 const COMMAND_TARGET_INDEX = 2
 const PUBLISH_FAILURE_EXIT_CODE = 1
 const INVALID_RELEASE_TAGS = ['0.2.0', 'v0.2', 'v01.0.0', 'v1.0.0+build.1', 'release-0.2.0', 'V0.2.0', 'v']
-const PUBLISHED_PACKAGE_NAMES = ['@sharpening/css', '@sharpening/native', '@sharpening/scrollbar-toc', '@sharpening/shadcn']
+const PUBLISHED_PACKAGE_NAMES = ['@sharpening/core', '@sharpening/css', '@sharpening/native', '@sharpening/scrollbar-toc']
 const NPM_NOT_FOUND_STDERR = ['npm error code E404', 'npm error 404 Not Found - GET https://registry.npmjs.org/@sharpening%2fcss - Not found'].join(
     '\n',
 )
@@ -69,7 +69,7 @@ const RELEASED_CHANGELOG = ['# 변경 이력', '', '## [Unreleased]', '', '## [0
 const LOCKSTEP_MANIFESTS = [
     { name: 'sharpening', version: '0.2.0' },
     { name: '@sharpening/css', version: '0.2.0' },
-    { name: '@sharpening/shadcn', version: '0.2.0' },
+    { name: '@sharpening/core', version: '0.2.0' },
     { name: '@sharpening/showcase', version: '0.2.0' },
 ]
 
@@ -139,7 +139,7 @@ describe('버전 일치 확인', () => {
 
     test('태그 버전과 다른 package.json 을 나열해 거부한다', () => {
         expect(() => resolveReleaseVersion(LOCKSTEP_MANIFESTS, '0.3.0')).toThrow(
-            '태그 버전 0.3.0 과 다른 package.json 이 있습니다: sharpening@0.2.0, @sharpening/css@0.2.0, @sharpening/shadcn@0.2.0, @sharpening/showcase@0.2.0',
+            '태그 버전 0.3.0 과 다른 package.json 이 있습니다: sharpening@0.2.0, @sharpening/css@0.2.0, @sharpening/core@0.2.0, @sharpening/showcase@0.2.0',
         )
         expect(() =>
             resolveReleaseVersion(
@@ -166,11 +166,11 @@ describe('게시 순서', () => {
         const order = toPublishOrder([
             { name: '@sharpening/css', dependencyNames: [] },
             { name: '@sharpening/scrollbar-toc', dependencyNames: ['@happy-dom/global-registrator'] },
-            { name: '@sharpening/shadcn', dependencyNames: ['@sharpening/css', '@sharpening/scrollbar-toc', 'react'] },
+            { name: '@sharpening/core', dependencyNames: ['@sharpening/css', '@sharpening/scrollbar-toc', 'react'] },
             { name: '@sharpening/native', dependencyNames: ['react'] },
         ])
 
-        expect(order.map(({ name }) => name)).toEqual(['@sharpening/css', '@sharpening/scrollbar-toc', '@sharpening/native', '@sharpening/shadcn'])
+        expect(order.map(({ name }) => name)).toEqual(['@sharpening/css', '@sharpening/scrollbar-toc', '@sharpening/native', '@sharpening/core'])
     })
 
     test('서로 의존하는 패키지는 예외를 던진다', () => {
@@ -317,11 +317,11 @@ describe('tarball 점검', () => {
     test('버전 불일치, private, workspace: 범위, 빠진 파일을 각각 막는다', () => {
         expect(
             findTarballBlockers({
-                name: '@sharpening/shadcn',
+                name: '@sharpening/core',
                 version: '0.2.0',
                 entryPaths: ['package.json', 'LICENSE'],
                 manifest: {
-                    name: '@sharpening/shadcn',
+                    name: '@sharpening/core',
                     version: '0.1.0',
                     private: true,
                     files: ['dist'],
@@ -330,10 +330,10 @@ describe('tarball 점검', () => {
                 },
             }),
         ).toEqual([
-            '@sharpening/shadcn: tarball 의 package.json 이 @sharpening/shadcn@0.1.0 입니다(기대: @sharpening/shadcn@0.2.0).',
-            '@sharpening/shadcn: tarball 의 package.json 에 private 이 있습니다.',
-            '@sharpening/shadcn: workspace: 범위가 남아 있습니다: devDependencies.@sharpening/css=workspace:*, peerDependencies.@sharpening/css=workspace:^',
-            '@sharpening/shadcn: tarball 에 필요한 파일이 없습니다: README.md, dist',
+            '@sharpening/core: tarball 의 package.json 이 @sharpening/core@0.1.0 입니다(기대: @sharpening/core@0.2.0).',
+            '@sharpening/core: tarball 의 package.json 에 private 이 있습니다.',
+            '@sharpening/core: workspace: 범위가 남아 있습니다: devDependencies.@sharpening/css=workspace:*, peerDependencies.@sharpening/css=workspace:^',
+            '@sharpening/core: tarball 에 필요한 파일이 없습니다: README.md, dist',
         ])
     })
 
@@ -372,7 +372,7 @@ describe('요약', () => {
                     { name: '@sharpening/css', outcome: 'skipped' },
                     { name: '@sharpening/scrollbar-toc', outcome: 'published' },
                     { name: '@sharpening/native', outcome: 'publish-failed', exitCode: 1 },
-                    { name: '@sharpening/shadcn', outcome: 'not-run' },
+                    { name: '@sharpening/core', outcome: 'not-run' },
                 ],
                 notices: [],
             }),
@@ -388,7 +388,7 @@ describe('요약', () => {
                 '| `@sharpening/css@0.2.0` | 이미 게시된 버전이라 건너뜀 |',
                 '| `@sharpening/scrollbar-toc@0.2.0` | 게시함 |',
                 '| `@sharpening/native@0.2.0` | npm publish 실패 (exit 1) |',
-                '| `@sharpening/shadcn@0.2.0` | 실행하지 않음(앞 패키지 실패) |',
+                '| `@sharpening/core@0.2.0` | 실행하지 않음(앞 패키지 실패) |',
             ].join('\n'),
         )
     })
@@ -450,7 +450,7 @@ describe('게시 진행', () => {
             { name: '@sharpening/css', outcome: 'published' },
             { name: '@sharpening/scrollbar-toc', outcome: 'publish-failed', exitCode: PUBLISH_FAILURE_EXIT_CODE },
             { name: '@sharpening/native', outcome: 'not-run' },
-            { name: '@sharpening/shadcn', outcome: 'not-run' },
+            { name: '@sharpening/core', outcome: 'not-run' },
         ])
         expect(runners.runCaptured.mock.calls.map(([command]) => command[COMMAND_TARGET_INDEX])).toEqual([
             '@sharpening/css@0.2.0',
@@ -492,7 +492,7 @@ describe('게시 진행', () => {
         expect(runners.runInherited.mock.calls.map(([command]) => command[COMMAND_TARGET_INDEX])).toEqual([
             SCROLLBAR_TOC_TARBALL_SPEC,
             NATIVE_TARBALL_SPEC,
-            SHADCN_TARBALL_SPEC,
+            CORE_TARBALL_SPEC,
         ])
         expect(runners.runInherited.mock.calls.some(([command]) => command.includes('--dry-run'))).toBe(false)
     })
@@ -518,8 +518,8 @@ describe('저장소의 게시 대상', () => {
                 .filter((dependencyName) => dependencyName !== name && order.includes(dependencyName))
                 .forEach((dependencyName) => expect(order.indexOf(dependencyName)).toBeLessThan(order.indexOf(name)))
         })
-        expect(order.indexOf('@sharpening/css')).toBeLessThan(order.indexOf('@sharpening/shadcn'))
-        expect(order.indexOf('@sharpening/scrollbar-toc')).toBeLessThan(order.indexOf('@sharpening/shadcn'))
+        expect(order.indexOf('@sharpening/css')).toBeLessThan(order.indexOf('@sharpening/core'))
+        expect(order.indexOf('@sharpening/scrollbar-toc')).toBeLessThan(order.indexOf('@sharpening/core'))
     })
 
     test('루트 · packages/* · apps/* 의 package.json 버전이 lockstep 이다', async () => {
