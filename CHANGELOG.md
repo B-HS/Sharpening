@@ -139,6 +139,7 @@
 
 ### 수정
 
+- E2E `interaction/modal-layout-stability.e2e.ts` 46건이 macOS 가 덮어쓰기 스크롤 막대를 쓰는 동안 전제 단언(네이티브 스크롤바 폭 `0` 초과)에서 모두 실패하던 문제: 이 스펙의 Chromium 실행 인자에 `--disable-features=OverlayScrollbar`를 더해 OS 설정과 무관하게 폭이 `15px`가 되게 했습니다. 단언은 그대로입니다(`docs/bug/2026-12-19-modal-layout-stability-overlay-scrollbar.md`)
 - `VirtualScroll` 컨테이너 모드의 가로 썸이 RTL 뷰포트(음수 `scrollLeft`)에서 왼쪽 끝에 머물고, 썸 끌기 · 트랙 클릭이 `0 ~ max`로 잘려 움직이지 않던 문제. 썸 위치 · 끌기 · 트랙 클릭 · 관성 · 휠 변환이 뷰포트의 계산된 `direction`에 따라 `-max ~ 0` 범위를 씁니다
 - `data-radius='sharp'`가 기본 팔레트(`neutral-dark`)에서 컨트롤 반경을 `0px`로 바꾸지 못하던 문제(`build-tokens.ts`가 반경 기본값을 명시도 `(0,2,0)`의 `neutral-dark` 규칙 안에 출력해 `[data-radius='sharp']`가 짐). `scripts/build-tokens.ts`가 반경 등 정적 변수를 `:root` 단독 규칙으로 분리해 색 규칙 앞에 출력하도록 고치고(생성물은 `packages/css/tokens.css`만 바뀜) `scripts/build-tokens.test.ts`에 회귀 테스트를, E2E에 `sharp` 반경 단언 80건 · 스냅샷 40건을 추가(`docs/bug/2026-12-04-sharp-radius-ignored-in-neutral-dark.md`)
 - 굵은 포인터에서 28px 이하 아이콘 버튼의 터치 영역이 44px 에 못 미치던 문제(`Button` `icon-xs` `38px` · `icon-sm` `42px`, `Carousel` · `Calendar` `38px`, `Dialog` · `Sheet` · `Drawer` 닫기 `40px`, `Attachment` 제거 `36px`, `MessageScroller` · `Toaster` 닫기는 확장 없음)와 나란히 놓인 `24px` 버튼(`CommentThread` 수정 · 삭제, `Carousel` 이전 · 다음)의 히트 영역이 이웃 버튼의 보이는 영역까지 덮던 문제. 확장을 버튼 중앙의 `--sp-dim-touch-min`(`44px`) 정사각형 `::after`로 바꾸고 `24px` 버튼 묶음은 굵은 포인터에서 `gap-5`로 벌림(`packages/css`의 `.sp-btn` 아이콘 크기 포함)

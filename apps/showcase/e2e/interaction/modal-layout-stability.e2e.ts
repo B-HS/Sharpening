@@ -8,8 +8,9 @@ import { readLayoutShifts, readScrollbarGutter, recordSettledLayout } from '../s
 import { applyViewport } from '../support/viewport'
 
 const HIDE_SCROLLBARS_ARGUMENT = '--hide-scrollbars'
+const CLASSIC_SCROLLBARS_ARGUMENT = '--disable-features=OverlayScrollbar'
 
-test.use({ launchOptions: { ignoreDefaultArgs: [HIDE_SCROLLBARS_ARGUMENT] } })
+test.use({ launchOptions: { ignoreDefaultArgs: [HIDE_SCROLLBARS_ARGUMENT], args: [CLASSIC_SCROLLBARS_ARGUMENT] } })
 
 test.describe('모달 오버레이를 열어도 문서 레이아웃이 밀리지 않는다', () => {
     for (const viewport of VIEWPORTS) {
