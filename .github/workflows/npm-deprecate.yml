@@ -1,0 +1,50 @@
+name: npm deprecate
+
+on:
+    # npm 에 게시된 버전에 사용 중단 안내를 붙이거나(메시지를 줌) 지운다(메시지를 비움). 수동 실행만 받는다
+    workflow_dispatch:
+        inputs:
+            package:
+                description: '패키지와 버전 범위 (예: @sharpening/shadcn@*)'
+                type: string
+                required: true
+            message:
+                description: '사용 중단 안내 문구. 비우면 안내를 지웁니다'
+                type: string
+                required: false
+                default: ''
+
+permissions:
+    contents: read
+
+env:
+    NODE_VERSION: 24
+    NPM_REGISTRY_URL: https://registry.npmjs.org
+
+jobs:
+    deprecate:
+        name: deprecate
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  registry-url: ${{ env.NPM_REGISTRY_URL }}
+
+            # 입력은 환경 변수로만 넘겨 셸 명령에 끼워 넣지 않는다. @sharpening 스코프의 패키지만 받는다
+            - name: Deprecate
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+                  TARGET_PACKAGE: ${{ inputs.package }}
+                  DEPRECATION_MESSAGE: ${{ inputs.message }}
+              run: |
+                  case "$TARGET_PACKAGE" in
+                      @sharpening/*) ;;
+                      *)
+                          echo "@sharpening 스코프의 패키지만 받습니다: $TARGET_PACKAGE"
+                          exit 1
+                          ;;
+                  esac
+                  npm deprecate "$TARGET_PACKAGE" "$DEPRECATION_MESSAGE"
+                  npm view "$TARGET_PACKAGE" name version deprecated
