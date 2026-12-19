@@ -44,7 +44,7 @@ Sharpening의 네이티브 기준 구현 환경입니다. Next.js 16 App Router,
 | jsDelivr | `https://cdn.jsdelivr.net/npm/@sharpening/core@<버전>/dist/r/{name}.json` |
 | unpkg    | `https://unpkg.com/@sharpening/core@<버전>/dist/r/{name}.json`            |
 
-- 이 주소는 패키지가 npm에 게시된 뒤에 응답합니다. `bun info @sharpening/core version`이 버전을 출력하면 게시된 상태이고, `404 Not Found`가 출력되고 종료 코드가 `1`이면 게시 전입니다.
+- 이 주소는 npm 에 게시된 버전에만 응답합니다. 패키지 이름은 `0.3.0`부터 `@sharpening/core`이고(`0.2.0`은 `@sharpening/shadcn`), 게시된 버전은 `npm view @sharpening/core versions`로 봅니다.
 - 버전은 정확한 버전으로 고정합니다. 범위(`@0.1`)나 태그(`@latest`)를 쓰면 새 버전이 게시될 때 받는 소스가 달라집니다.
 - 아이템 간 의존은 주소가 아니라 `@sharpening/<name>` 네임스페이스로 기록되므로 소비 프로젝트 `components.json`의 `registries`에 `@sharpening`을 등록합니다. CLI가 의존 아이템을 등록한 주소로 이어서 받으며, 두 CDN 중 어느 주소를 등록해도 같은 JSON을 받습니다. 등록하지 않으면 `Unknown registry "@sharpening"` 오류로 끝납니다.
 
@@ -72,7 +72,8 @@ bunx shadcn@latest view @sharpening/button
 - 다시 받기: `registries` 주소의 버전을 바꾼 뒤 `bunx shadcn@latest add <아이템> --overwrite`로 받습니다. `--overwrite` 없이 받으면 내용이 같은 파일은 건너뛰고, 내용이 다른 파일은 덮어쓸지 묻습니다(`--yes`를 줘도 묻습니다). 덮어쓰면 프로젝트에서 고친 내용이 사라집니다.
 - 검증 상태(2026-12-06, shadcn CLI `4.24.1`, Bun `1.4.5`):
     - 확인한 것: `bun run pack:packages`가 만든 `sharpening-core-0.1.0.tgz`를 풀어 두 CDN과 같은 경로 모양(`/npm/@sharpening/core@0.1.0/dist/r/`, `/@sharpening/core@0.1.0/dist/r/`)으로 로컬 정적 서버에 올리고, 새 Next.js 프로젝트의 `registries`에 그 주소를 등록해 위 명령을 실행했습니다. `theme`, `button`, `markdown`, `dialog`와 네임스페이스 의존 아이템 12개가 받아져 파일 15개가 쓰이고 npm 의존성 6개가 설치됐으며, 그 프로젝트의 `tsc --noEmit`과 `next build --webpack`이 통과했습니다.
-    - 확인하지 못한 것: jsDelivr · unpkg 주소로 받는 실제 설치입니다. 패키지가 게시된 뒤에만 확인할 수 있습니다. 재현 절차와 게시 뒤 확인 항목은 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-6절에 있습니다.
+    - 게시 뒤 확인한 것(2026-12-19, `@sharpening/core@0.3.0`): jsDelivr 의 `dist/r/registry.json` · `button.json` · `scrollbar-toc.json`과 unpkg 의 `dist/r/button.json`이 `200` · `application/json`으로 응답합니다.
+    - 확인하지 못한 것: shadcn CLI 로 jsDelivr · unpkg 주소에서 받는 실제 설치입니다. 재현 절차는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-6절에 있습니다.
 - 게시 전이거나 저장소의 현재 소스를 로컬 파일로 바로 설치할 때는 네임스페이스 대신 절대 경로 의존으로 다시 빌드합니다(shadcn CLI의 네임스페이스 템플릿은 URL만 받습니다).
 
 ```bash
@@ -82,19 +83,19 @@ bunx shadcn@latest add /abs/path/r/theme.json /abs/path/r/button.json
 
 - `--out-dir`로 지정한 디렉터리는 비우지 않습니다. 아이템 JSON과 `registry.json`만 새로 쓰거나 덮어쓰므로 컴포넌트를 삭제하거나 이름을 바꿨다면 남은 이전 JSON은 직접 지웁니다. `--out-dir` 없이 실행하면 `packages/shadcn/dist/`를 비운 뒤 `dist/r/`에 씁니다.
 - 설치 위치: 컴포넌트는 `aliases.ui`(예: `@/components/ui/button.tsx`), 내부 모듈은 `aliases.lib` 아래 `sharpening/cn.ts`, `sharpening/internal/*`에 놓이며 import는 소비자 alias(`@/components/ui/*`, `@/lib/sharpening/*`)로 자동 변환됩니다. npm 의존성(`radix-ui`, `lucide-react` 등)은 `peerDependencies` 범위로 함께 설치됩니다. 워크스페이스 패키지 peer(`workspace:^`)는 그 패키지 버전의 범위로 바뀌어 기록됩니다(`scrollbar-toc` 아이템: `@sharpening/scrollbar-toc@^<현재 버전>`).
-- `scrollbar-toc` 아이템은 npm 패키지 `@sharpening/scrollbar-toc@^<현재 버전>`을 의존성으로 선언합니다. CLI는 파일을 쓰기 전에 의존성을 설치하므로, 이 패키지가 npm에 게시되기 전에는 `bun add`가 `404`로 실패하고 컴포넌트 파일도 쓰이지 않습니다. tarball로 `@sharpening/scrollbar-toc`를 미리 설치해 두어도 결과는 같습니다. 게시된 뒤에는 npm에서 받게 되며, 이 경로는 게시 뒤에 확인합니다. 게시 전에 `ScrollbarToc`가 필요하면 아래 패키지 방식을 씁니다.
+- `scrollbar-toc` 아이템은 npm 패키지 `@sharpening/scrollbar-toc@^<현재 버전>`을 의존성으로 선언합니다. CLI는 파일을 쓰기 전에 의존성을 설치하므로, 이 패키지가 npm에 게시되기 전에는 `bun add`가 `404`로 실패하고 컴포넌트 파일도 쓰이지 않습니다. tarball로 `@sharpening/scrollbar-toc`를 미리 설치해 두어도 결과는 같습니다. `@sharpening/scrollbar-toc`는 2026-12-19 에 게시됐고 `bun add`로 `0.3.0`이 설치되는 것을 확인했습니다. CLI 로 이 아이템을 받는 설치는 아직 실행하지 않았습니다. 아직 게시하지 않은 저장소 소스의 `ScrollbarToc`가 필요하면 아래 패키지 방식의 tarball 설치를 씁니다.
 - `theme` 아이템은 소비자 Tailwind CSS 파일에 `@theme inline` 매핑(덮어쓰기), `--sp-*` 토큰 선택자(`data-palette`/`data-theme`/`data-radius`), `@custom-variant dark`, `@layer base`, 모션 `@keyframes`를 병합합니다. 소스가 프로젝트 안에 있으므로 `@source` 지정은 필요 없습니다.
 
 ### 패키지 방식 (`@sharpening/core`)
 
-패키지 설치는 첫 게시 전과 뒤가 다릅니다. 게시는 버전 태그를 푸시하면 GitHub Actions 가 합니다(`docs/memory/npm-publishing.md`, 결정은 `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 후속 사용자 결정). 먼저 게시 여부를 확인합니다.
+패키지는 npm 에 게시돼 있습니다(2026-12-19 `0.2.0`, 같은 날 컴포넌트 패키지의 이름을 `@sharpening/core`로 바꾼 `0.3.0`). 게시는 버전 태그를 푸시하면 GitHub Actions 가 합니다(`docs/memory/npm-publishing.md`, 결정은 `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 후속 사용자 결정과 `docs/acknowledge/2026-12-19-package-rename-core.md`). 게시된 버전은 아래 명령으로 확인합니다.
 
 ```bash
 bun info @sharpening/core version
 ```
 
-- 버전이 출력되면 게시된 상태이므로 아래 "npm 에서 설치"를 씁니다. `404 Not Found`가 출력되고 종료 코드가 `1`이면 첫 게시 전이므로 "첫 게시 전: tarball 로 설치"를 씁니다.
-- 특정 버전이 게시됐는지는 `npm view @sharpening/core@<버전> version`으로 봅니다. 게시된 버전이면 그 버전을 출력하고, 없으면 종료 코드 `1`과 `npm error code E404`로 끝납니다(npm 11.20.0에서 다른 패키지로 확인한 동작이고, 이 패키지는 게시 전이라 `E404`만 확인했습니다).
+- 버전이 출력되면 아래 "npm 에서 설치"를 씁니다. 아직 게시하지 않은 저장소 소스를 써야 하면 "첫 게시 전: tarball 로 설치"의 방법으로 tarball 을 설치합니다.
+- 특정 버전이 게시됐는지는 `npm view @sharpening/core@<버전> version`으로 봅니다. 게시된 버전이면 그 버전을 출력하고, 없으면 종료 코드 `1`과 `npm error code E404`로 끝납니다(npm 11.20.0, 2026-12-19 에 `0.3.0`으로 확인. 처음 게시한 패키지는 게시 직후 몇 분 동안 `E404`가 나올 수 있습니다).
 
 #### npm 에서 설치 (첫 게시 뒤)
 
@@ -105,7 +106,7 @@ bun add @sharpening/core @sharpening/css @sharpening/scrollbar-toc
 bun add @sharpening/native
 ```
 
-- 이 설치는 npm 레지스트리에서 받는 경로이므로 첫 게시 뒤에만 실행해 확인할 수 있습니다. 같은 구성(tarball 4개)의 설치는 아래 검증 절의 `bun run test:consumer`가 확인합니다.
+- 2026-12-19 에 `0.3.0`으로 확인했습니다(빈 폴더에서 `bun add`로 네 패키지 설치와 Node import, Next.js 소비 프로젝트 4개의 타입체크와 빌드). 같은 구성(tarball 4개)의 설치는 아래 검증 절의 `bun run test:consumer`가 확인합니다.
 - 이후 `globals.css` 연결, import 경로, `'use client'` 처리는 아래 tarball 설치와 같습니다. 두 방식은 같은 패키지 파일을 설치하기 때문입니다.
 
 #### 첫 게시 전: tarball 로 설치

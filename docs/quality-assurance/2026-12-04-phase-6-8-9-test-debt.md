@@ -410,11 +410,13 @@ Phase 8 E2E 스위트 자체의 부채와 실행 방법은 `docs/quality-assuran
     - 생략 이유: 패키지가 아직 npm에 없어 두 주소가 응답하지 않습니다. 2번은 같은 경로 모양을 로컬 서버로 흉내 낸 것입니다. 대신 CLI가 두 CDN의 응답을 읽는지만 이미 게시된 다른 공개 패키지의 `package.json`으로 확인했습니다. 두 CDN 모두 응답을 JSON으로 읽어 레지스트리 아이템 스키마 검증(`type` 불일치)까지 갔고, jsDelivr에 없는 파일은 `The item at <주소> was not found` 오류였습니다. 인덱스 요청에 붙는 `?limit=<n>&offset=<n>` 쿼리도 두 CDN에서 `200`과 `application/json`이었습니다.
     - 남은 위험: 게시 직후 CDN 반영 시점, 스코프 패키지의 실제 아이템을 받을 때의 차이는 확인되지 않았습니다. 정확한 버전 주소만 확인 대상이며 범위 · 태그 주소는 쓰지 않습니다.
     - 필요 시점: 첫 게시 직후.
+    - 결과(2026-12-19, `@sharpening/core@0.3.0`. 컴포넌트 패키지의 이름이 `@sharpening/shadcn`에서 바뀌어 주소의 패키지 이름도 `@sharpening/core`입니다): `curl -I`로 jsDelivr 의 `dist/r/registry.json` · `button.json` · `scrollbar-toc.json`과 unpkg 의 `dist/r/button.json`이 `200` · `application/json`으로 응답했습니다. 레지스트리에 보이기 전에 요청한 jsDelivr 주소는 `404`가 10분 캐시됐습니다(`docs/memory/npm-publishing.md` 1절). shadcn CLI 로 이 주소에서 받는 설치(`add`, `list`)는 아직 실행하지 않아 이 항목은 남아 있습니다.
 4. **게시 전 `scrollbar-toc` 아이템 설치 실패**
     - 재현 조건: 2번의 프로젝트에서 `add @sharpening/scrollbar-toc --yes`.
     - 결과(2026-12-06): `scrollbar-toc.json`은 `200`으로 받지만 의존성 설치 `bun add -- '@sharpening/scrollbar-toc@^0.1.0'`이 `GET https://registry.npmjs.org/@sharpening%2fscrollbar-toc - 404`로 실패해 CLI가 종료 코드 `1`로 끝나고, 컴포넌트 파일과 `package.json`은 바뀌지 않습니다. `bun add <tarball>`로 `@sharpening/scrollbar-toc`를 먼저 설치한 뒤 다시 실행해도 같은 명령에서 같은 오류로 실패합니다.
     - 남은 위험: 게시 전에는 레지스트리 방식으로 `ScrollbarToc`를 설치할 수 없습니다. 게시 뒤 npm에서 `^0.1.0`이 받아지는지는 확인되지 않았습니다(`docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md` 3절 1번과 같은 부채).
     - 필요 시점: 첫 게시 직후 3번과 함께.
+    - 결과(2026-12-19): `@sharpening/scrollbar-toc@0.3.0`이 npm 에 있고 `bun add`로 설치됩니다. CDN 의 `scrollbar-toc.json`은 의존성을 `@sharpening/scrollbar-toc@^0.3.0`으로 선언합니다. CLI 로 이 아이템을 받는 설치는 아직 실행하지 않았습니다.
 5. **네임스페이스 설치의 자동 검증 없음**
     - 재현 조건: 2번의 절차를 스크립트로 반복 실행.
     - 생략 이유: 2번은 손으로 한 번 실행한 결과입니다. `bun run test:consumer`는 패키지 방식만 검증하고, 레지스트리 방식은 실행할 때마다 shadcn CLI를 네트워크로 받아야 합니다. `scripts/build-registry.test.ts`는 아이템의 네임스페이스 의존이 모두 생성된 아이템을 가리키는지, 산출물 디렉터리 `dist/r`이 `files`에 실리는지, 인덱스 `homepage`가 저장소 주소인지만 고정합니다.

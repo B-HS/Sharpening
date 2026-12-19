@@ -16,7 +16,7 @@ const colors = SHARPENING_NATIVE_TOKENS.themes[themeKey]
 
 `@sharpening/native`는 MIT 라이선스의 공개 패키지로 npm 에 게시하기로 했고(`docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md`), 게시는 버전 태그를 푸시하면 GitHub Actions 가 합니다(`docs/memory/npm-publishing.md`). 게시 여부는 `bun info @sharpening/native version`으로 확인합니다. 버전이 출력되면 게시된 상태이고 `404 Not Found`가 출력되고 종료 코드가 `1`이면 첫 게시 전입니다.
 
-첫 게시 뒤에는 앱에서 npm 으로 설치합니다. 이 명령은 게시 뒤에만 실행해 확인할 수 있습니다.
+앱에서 npm 으로 설치합니다. 2026-12-19 에 게시됐고, `0.3.0`을 빈 폴더에 `bun add`로 설치해 Node 에서 `@sharpening/native/tokens`를 import 하는 것까지 확인했습니다. Expo 앱에 설치해 보지는 않았습니다.
 
 ```bash
 bun add @sharpening/native

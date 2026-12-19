@@ -19,7 +19,7 @@ The four packages are released together under the same version. Each package's `
 
 ## Quick start
 
-The packages are distributed under the `@sharpening` scope on the public npm registry, and the install commands below work only after they have been published. If `bun info @sharpening/css version` prints a version, the packages are published; if it prints `404 Not Found` and exits with code 1, they are not published yet. Until then, install the `dist/packages/*.tgz` tarballs that `bun run pack:packages` builds in this repository (`docs/adapters/nextjs-shadcn.md`, section 1-1).
+The packages are published under the `@sharpening` scope on the public npm registry. The component package is named `@sharpening/core` since `0.3.0`; `0.2.0` shipped it as `@sharpening/shadcn`. To use unreleased sources from this repository instead, install the `dist/packages/*.tgz` tarballs that `bun run pack:packages` builds (`docs/adapters/nextjs-shadcn.md`, section 1-1).
 
 ### Next.js and React with Tailwind CSS v4
 

@@ -1,14 +1,16 @@
 # PROCESS
 
-## 작업: 패키지 이름 `@sharpening/shadcn` -> `@sharpening/core` 와 `0.3.0` 게시 (진행 중)
+## 작업: 패키지 이름 `@sharpening/shadcn` -> `@sharpening/core` 와 `0.3.0` 게시 (완료)
 
 사용자 지시(2026-12-19): `@sharpening/shadcn`이 아니라 `@sharpening/core`로 배포한다. `@sharpening/shadcn@0.2.0`은 같은 날 이미 게시돼 그대로 남고, 새 이름은 다음 버전 `0.3.0`으로 게시한다. 폴더 `packages/shadcn`은 그대로 둔다.
 
 - [x] 1. 이름 변경 — 패키지 `name`, 워크스페이스 의존, import 경로, 테마 import, 스크립트 · 테스트 · 소비자 템플릿, 현행 문서와 skills(35개 파일 치환과 조사 · 정렬 기대값 · 도입 항목 정규식 수정). 과거 기록 문서(`docs/bug` · `docs/acknowledge` · `docs/history`)는 그대로. 결정 기록 `docs/acknowledge/2026-12-19-package-rename-core.md`
 - [x] 2. 생성물 · 검증 게이트 · 기준 이미지 · 경로 지도 — `components:build`, `format:check` · `typecheck` · `lint` · `verify` · `bun test` 545건 · `build:packages` · `test:consumer` · `build` 통과. `test:e2e`는 시각 스냅샷 99건만 실패(패키지 이름과 버전 표기) -> 기준 이미지 99장 갱신 뒤 2676건 통과, 경로 지도 다시 생성
 - [x] 3. `0.3.0` 버전 올림과 검증, 게시 예행 — `bun run release minor --apply`, `bun install`, 버전 예시 문서 수정, `pack:packages`(`sharpening-core-0.3.0.tgz`, peer `^0.3.0`), `publish:packages --git-tag=v0.3.0` 네 패키지 dry-run 통과, `pages:build` 통과
-- [ ] 4. 커밋 · 푸시 · CI, 태그 `v0.3.0` 푸시와 `Release` 확인
-- [ ] 5. 게시 뒤 확인과 기록
+- [x] 4. 커밋 · 푸시 · CI, 태그 `v0.3.0` 푸시와 `Release` 확인 — 커밋 `3bece93`, CI `50494286225` 통과(6분 10초), 태그 `v0.3.0`의 `Release` `50494901356` 통과(6분 7초), 네 패키지 `0.3.0` 게시와 Pages 배포
+- [x] 5. 게시 뒤 확인과 기록 — `latest` `0.3.0`, `@sharpening/core` peer `^0.3.0`, 두 CDN `200`, 빈 폴더 `bun add` 설치, Pages `manifest.txt` `0.3.0`. 새 패키지 이름은 게시 뒤 약 3분 동안 패키지 주소가 `404`였음(`docs/memory/npm-publishing.md` 1절). 설치 안내 문서와 인계 문서를 게시 후 상태로 고침
+- [x] 6. `vendor/` tarball 을 쓰던 프로젝트 다섯 개를 npm 설치로 전환 — `wg-banga`(`fde3882`, `@sharpening/css` `0.3.0`), `Calendar`(`7b1a837`), `Storage`(`2ad0749`), `mail`(`1167c00`), `bblog`(`54fd275`). 각 저장소에서 타입체크 · 테스트 · 빌드 통과와 Vercel 빌드 성공 확인
+- 남은 사용자 작업: npm 의 `@sharpening/shadcn` deprecate 표시(선택), trusted publishing 전환(`docs/memory/npm-publishing.md` 12절)
 
 ## 작업: CI 의 E2E 선별과 분할 (완료)
 
