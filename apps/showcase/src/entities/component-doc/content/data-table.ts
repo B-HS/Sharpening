@@ -25,7 +25,8 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             columns:
                 '표의 열 정의 배열입니다. 항목 순서가 열 순서이며 `key`, `header`, `align`, `isSortable`, `render`로 머리글 · 정렬 · 셀 모양을 정합니다.',
             data: '표시할 행 배열입니다. 각 행은 고유한 문자열 `id`를 가져야 하며 `id`가 행의 React 키로 쓰입니다.',
-            emptyMessage: '`data`가 빈 배열일 때 열 전체를 가로지르는 한 셀에 보여 줄 문구입니다.',
+            emptyMessage:
+                '`data`가 빈 배열일 때 열 전체를 가로지르는 한 셀에 보여 줄 문구입니다. 기본 문구는 `표시할 데이터가 없습니다.`이고 `LocaleProvider`의 `dataTable.emptyMessage`로도 바꿀 수 있습니다.',
             className:
                 '루트 래퍼(`border-b border-border bg-card`)에 합쳐질 클래스입니다. 바깥 테두리를 두는 컨테이너와 겹치는 아래 선을 지울 때 씁니다.',
         },

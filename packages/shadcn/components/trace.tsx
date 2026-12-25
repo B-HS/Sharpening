@@ -1,5 +1,8 @@
 import type { FC } from 'react'
 import { cn } from '../lib/cn'
+import { resolveLabels, type SharpeningLabels } from '../lib/labels'
+
+const DEFAULT_LABELS: SharpeningLabels['trace'] = { span: 'Span', timeline: 'Timeline', duration: 'Duration' }
 
 export type TraceSpan = {
     id: string
@@ -14,6 +17,7 @@ export type TraceSpan = {
 export type TraceProps = {
     spans: readonly TraceSpan[]
     totalDurationMs: number
+    labels?: Partial<SharpeningLabels['trace']>
     className?: string
 }
 
@@ -29,17 +33,19 @@ const BAR_CLASS = {
     error: 'bg-destructive',
 } as const
 
-export const Trace: FC<TraceProps> = ({ spans, totalDurationMs, className }) => {
+export const Trace: FC<TraceProps> = ({ spans, totalDurationMs, labels, className }) => {
+    const text = resolveLabels(DEFAULT_LABELS, labels)
     const safeTotal = Math.max(1, totalDurationMs)
 
     return (
         <div data-slot='trace' className={cn('flex flex-col border border-border bg-card', className)}>
             <div className='grid h-7 grid-cols-[minmax(140px,1.2fr)_1fr_64px] items-center gap-2 border-b border-border bg-muted/45 px-3 text-2xs leading-4 font-medium tracking-[0.025em] text-muted-foreground uppercase'>
-                <span>Span</span>
+                <span>{text.span}</span>
                 <span className='tabular-nums'>
-                    Timeline <span className='normal-case'>({safeTotal}ms)</span>
+                    {`${text.timeline} `}
+                    <span className='normal-case'>({safeTotal}ms)</span>
                 </span>
-                <span className='text-end'>Duration</span>
+                <span className='text-end'>{text.duration}</span>
             </div>
             {spans.map((span) => {
                 const leftPercent = Math.min(100, (span.startMs / safeTotal) * 100)

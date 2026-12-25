@@ -2,7 +2,10 @@
 
 import type { FC, MouseEvent } from 'react'
 import { ChevronsLeft, ChevronsRight } from 'lucide-react'
+import { PAGINATION_LABELS } from '../internal/pagination-labels'
 import { cn } from '../lib/cn'
+import type { SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from './pagination'
 
 export type PaginatorProps = {
@@ -13,6 +16,7 @@ export type PaginatorProps = {
     hasEdgeButtons?: boolean
     onPageChange?: (page: number) => void
     getHref?: (page: number) => string
+    labels?: Partial<SharpeningLabels['pagination']>
     className?: string
 }
 
@@ -59,8 +63,10 @@ export const Paginator: FC<PaginatorProps> = ({
     hasEdgeButtons = true,
     onPageChange,
     getHref,
+    labels,
     className,
 }) => {
+    const text = useLabels('pagination', PAGINATION_LABELS, labels)
     const safeTotal = Math.max(1, totalPages)
     const safeCurrent = Math.max(1, Math.min(safeTotal, currentPage))
     const tokens = buildPageTokens(safeCurrent, safeTotal, windowSize)
@@ -79,13 +85,13 @@ export const Paginator: FC<PaginatorProps> = ({
     }
 
     return (
-        <Pagination data-slot='paginator' variant={variant} className={className}>
+        <Pagination aria-label={text.navigation} data-slot='paginator' variant={variant} className={className}>
             <PaginationContent>
                 {hasEdgeButtons && (
                     <PaginationItem>
                         <PaginationLink
                             href={resolveHref(1)}
-                            aria-label='첫 페이지'
+                            aria-label={text.firstPage}
                             aria-disabled={safeCurrent <= 1}
                             onClick={handleSelect(1)}
                             className={cn(safeCurrent <= 1 && 'pointer-events-none opacity-40')}>
@@ -96,6 +102,7 @@ export const Paginator: FC<PaginatorProps> = ({
 
                 <PaginationItem>
                     <PaginationPrevious
+                        labels={text}
                         href={resolveHref(Math.max(1, safeCurrent - 1))}
                         aria-disabled={safeCurrent <= 1}
                         onClick={handleSelect(Math.max(1, safeCurrent - 1))}
@@ -123,6 +130,7 @@ export const Paginator: FC<PaginatorProps> = ({
 
                 <PaginationItem>
                     <PaginationNext
+                        labels={text}
                         href={resolveHref(Math.min(safeTotal, safeCurrent + 1))}
                         aria-disabled={safeCurrent >= safeTotal}
                         onClick={handleSelect(Math.min(safeTotal, safeCurrent + 1))}
@@ -134,7 +142,7 @@ export const Paginator: FC<PaginatorProps> = ({
                     <PaginationItem>
                         <PaginationLink
                             href={resolveHref(safeTotal)}
-                            aria-label='마지막 페이지'
+                            aria-label={text.lastPage}
                             aria-disabled={safeCurrent >= safeTotal}
                             onClick={handleSelect(safeTotal)}
                             className={cn(safeCurrent >= safeTotal && 'pointer-events-none opacity-40')}>

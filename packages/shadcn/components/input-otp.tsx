@@ -2,7 +2,10 @@
 
 import { useRef, type ChangeEvent, type ClipboardEvent, type FC, type KeyboardEvent, type SyntheticEvent } from 'react'
 import { cn } from '../lib/cn'
+import type { SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
 
+const DEFAULT_LABELS: SharpeningLabels['inputOtp'] = { ariaLabel: '인증 코드' }
 const OTP_SLOT_SIZE = {
     sm: 'size-7 text-xs',
     default: 'size-8 text-xs',
@@ -27,16 +30,9 @@ const serializeSlots = (slots: readonly string[]) =>
         .join('')
         .replace(/\s+$/, '')
 
-export const InputOtp: FC<InputOtpProps> = ({
-    length = 6,
-    value,
-    onChange,
-    size = 'default',
-    disabled = false,
-    ariaLabel = '인증 코드',
-    className,
-}) => {
+export const InputOtp: FC<InputOtpProps> = ({ length = 6, value, onChange, size = 'default', disabled = false, ariaLabel, className }) => {
     const inputsRef = useRef<Array<HTMLInputElement | null>>([])
+    const text = useLabels('inputOtp', DEFAULT_LABELS, { ariaLabel })
     const slots = normalizeSlots(value, length)
 
     const focusSlot = (targetIndex: number) => {
@@ -136,7 +132,7 @@ export const InputOtp: FC<InputOtpProps> = ({
     }
 
     return (
-        <div role='group' aria-label={ariaLabel} data-slot='input-otp' className={cn('inline-flex items-center gap-1', className)}>
+        <div role='group' aria-label={text.ariaLabel} data-slot='input-otp' className={cn('inline-flex items-center gap-1', className)}>
             {slots.map((digit, index) => {
                 const slotNumber = index + 1
                 return (
@@ -151,7 +147,7 @@ export const InputOtp: FC<InputOtpProps> = ({
                         maxLength={1}
                         value={digit}
                         disabled={disabled}
-                        aria-label={`${ariaLabel} ${slotNumber}`}
+                        aria-label={`${text.ariaLabel} ${slotNumber}`}
                         onFocus={(event) => event.currentTarget.select()}
                         onSelect={handleSelect}
                         onChange={(event) => handleChange(index, event)}

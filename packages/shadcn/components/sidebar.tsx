@@ -5,8 +5,20 @@ import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { Slot } from 'radix-ui'
 import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
 import { cn } from '../lib/cn'
+import type { SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
 import { Button } from './button'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from './sheet'
+
+const DEFAULT_LABELS: SharpeningLabels['sidebar'] = {
+    expand: '사이드바 펼치기',
+    collapse: '사이드바 접기',
+    navigation: '주 메뉴',
+    mobileTitle: '메뉴',
+    mobileDescription: '모바일 내비게이션 메뉴',
+    mobileClose: '닫기',
+    mobileNavigation: '모바일 주 메뉴',
+}
 
 export type SidebarProps = ComponentProps<'aside'> & {
     isCollapsed?: boolean
@@ -17,6 +29,7 @@ export type SidebarProps = ComponentProps<'aside'> & {
     hasKeyboardShortcut?: boolean
     brand?: ReactNode
     footer?: ReactNode
+    labels?: Partial<SharpeningLabels['sidebar']>
 }
 
 export const Sidebar: FC<SidebarProps> = ({
@@ -29,9 +42,11 @@ export const Sidebar: FC<SidebarProps> = ({
     hasKeyboardShortcut = false,
     brand,
     footer,
+    labels,
     children,
     ...props
 }) => {
+    const text = useLabels('sidebar', DEFAULT_LABELS, labels)
     const resolvedCollapsed = isCollapsed ?? collapsed
 
     useEffect(() => {
@@ -66,14 +81,14 @@ export const Sidebar: FC<SidebarProps> = ({
                         <button
                             type='button'
                             onClick={onToggle}
-                            aria-label={resolvedCollapsed ? '사이드바 펼치기' : '사이드바 접기'}
+                            aria-label={resolvedCollapsed ? text.expand : text.collapse}
                             className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--sp-radius-control)] text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
                             {resolvedCollapsed ? <PanelLeftOpen className='size-4' /> : <PanelLeftClose className='size-4' />}
                         </button>
                     )}
                     {!resolvedCollapsed && <div className='min-w-0 truncate text-sm font-semibold tracking-tight text-foreground'>{brand}</div>}
                 </div>
-                <nav aria-label='주 메뉴' className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
+                <nav aria-label={text.navigation} className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
                     {children}
                 </nav>
                 {footer && <div className='flex h-sub-bar shrink-0 items-center border-t border-sidebar-border'>{footer}</div>}
@@ -84,16 +99,16 @@ export const Sidebar: FC<SidebarProps> = ({
                     <SheetContent side='left' hasCloseButton={false} className='w-72 bg-sidebar p-0 text-sidebar-foreground md:hidden'>
                         <SheetHeader className='h-sub-bar shrink-0 flex-row items-center justify-between gap-2 border-b border-sidebar-border py-0 ps-3 pe-0'>
                             <SheetTitle className='min-w-0 truncate text-sm font-semibold tracking-tight text-foreground'>
-                                {brand ?? '메뉴'}
+                                {brand ?? text.mobileTitle}
                             </SheetTitle>
-                            <SheetDescription className='sr-only'>모바일 내비게이션 메뉴</SheetDescription>
+                            <SheetDescription className='sr-only'>{text.mobileDescription}</SheetDescription>
                             <SheetClose asChild>
-                                <Button variant='ghost' size='bar-icon' aria-label='닫기' className='border-s border-sidebar-border'>
+                                <Button variant='ghost' size='bar-icon' aria-label={text.mobileClose} className='border-s border-sidebar-border'>
                                     <X className='size-4' />
                                 </Button>
                             </SheetClose>
                         </SheetHeader>
-                        <nav aria-label='모바일 주 메뉴' className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
+                        <nav aria-label={text.mobileNavigation} className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
                             {children}
                         </nav>
                         {footer && <div className='flex h-sub-bar shrink-0 items-center border-t border-sidebar-border'>{footer}</div>}

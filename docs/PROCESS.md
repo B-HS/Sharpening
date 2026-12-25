@@ -1,5 +1,20 @@
 # PROCESS
 
+## 작업: 컴포넌트 문구 속성 `labels`와 `LocaleProvider` (게시 전)
+
+사용자 결정(2026-12-25): 컴포넌트에 언어별 문구 속성을 추가한다. 지금 쓰는 곳은 고치지 않아도 같은 한국어가 나와야 한다. 여러 개 고르기, 링크 컴포넌트 바꾸기 같은 다른 기능은 이번에 넣지 않는다. 결정 기록: `docs/acknowledge/2026-12-25-component-text-props.md`.
+
+- [x] 1. 설계와 결정 — 문구 이름은 `packages/shadcn/lib/labels.ts`의 `SharpeningLabels`(묶음 29개) 한 곳, `labels` 속성과 `LocaleProvider`, 자리표시 `{name}`
+- [x] 2. 컴포넌트 적용 — `labels`를 받는 export 26개, 기존 속성과 `LocaleProvider`로 바꾸는 컴포넌트 5개. Server Component 는 Server Component 로 유지
+- [x] 3. 검사 — `verify`의 고정 문구 검사(`scripts/lib/fixed-labels.ts`), 단위 시험 `packages/shadcn/tests/labels*.test.*` · `locale.test.tsx`(기본 문구, 영어 문구를 넘긴 화면에 한글이 남지 않음, 덮는 순서), 소비자 검증에 서버 페이지의 `LocaleProvider` 확인 추가
+- [x] 4. 문서와 데모 — 속성 표 설명, `docs/components/*.md`, `docs/adapters/nextjs-shadcn.md` 5절, RULES 8 · 9절, EXTENDING 8단계, 사용자용 skills 3개, `CHANGELOG.md`, 생성물. 데모는 `Calendar`에 영어 예시 추가(`LocaleProvider`), `Paginator`에 이름 구분(`labels`)
+- [x] 5. 검증 게이트(E2E 제외) — `format:check` · `typecheck` · `lint` · `verify`(위반 0건) · `bun test` 664건 · `build:packages` · `test:consumer` · `build` 통과(5-1 반영 뒤 다시 실행한 결과)
+- [x] 5-1. 검토 지적 반영 — 고정 문구 검사가 구조 분해로 꺼낸 속성, 속성값 객체 안의 문구, 가져온 기본 문구(`*_LABELS`)를 바로 읽는 곳을 놓치던 것과 `(props) =>` 컴포넌트를 잘못 잡던 것, `Calendar`가 유효하지 않은 날짜에서 예외를 내던 것, `exactOptionalPropertyTypes`를 켠 레지스트리 사용처의 타입 오류, 시험 보조 코드 중복, 패키지 README 와 어댑터 5.1절의 빠진 설명
+- [x] 6. E2E 실행 — 4028건 가운데 4007건 통과, 21건 실패(모두 `component-docs` 시각 회귀이고 아래 6-2 의 의도한 차이). 처음 실행에서 함께 실패한 38건(`deploy-date-picker` 4, `incident-sheet` 4, `ai-workbench` `380` 5, `doc-303` 25)은 문구를 한 문자열로 이어 그리며 텍스트 노드 경계가 달라져 생긴 차이라 `formatLabelParts`와 `Trace` 머리글로 고쳤고, 차이 0 이 됐다
+- [x] 6-1. 6 의 수정 뒤 검증 게이트 다시 실행 — `format:check` · `typecheck` · `lint` · `verify` · `bun test` 665건 · `build:packages` · `test:consumer` · `build` 통과
+- [x] 6-2. 기준 이미지 21장 갱신 뒤 전체 E2E 4028건 통과 — `/components/calendar` 무대(영어 달력 추가), `/components/dialog` 첫 화면(`1440` · `2560` · `3840`), 내부 모듈 목록이 한 줄 늘어 무대 높이만 `26px` 커진 `article-filter` · `attachment` · `carousel` · `comment-thread` · `pagination` · `paginator` · `sidebar` · `toast` 무대
+- [x] 7. 커밋 · 푸시. 버전 올림과 게시는 이 작업에 넣지 않는다
+
 ## 작업: 페이지 예시 07 운영 관리 콘솔 (완료)
 
 사용자 지시(2026-12-25): 관리 화면에 맞는 상세 화면 예시가 없어 모두 `Sheet`로 처리하게 되므로 예시를 더 만든다. 붙어 있는 행의 높이는 같아야 하고, 사이드바 푸터와 페이지의 페이징 바 높이도 같아야 한다. 화면을 확인받은 뒤 커밋한다.

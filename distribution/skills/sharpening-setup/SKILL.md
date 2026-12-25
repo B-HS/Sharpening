@@ -89,6 +89,7 @@ bun run pack:packages
 7. 프로젝트가 직접 만든 고정 헤더가 있으면 `data-sticky-chrome='header'`를, `768px` 이상에서 고정되는 보조 헤더에는 `data-sticky-chrome='sub-bar'`를 붙입니다(같은 문서 1절의 reset 계약).
 8. React Native 는 앱 루트를 `SpThemeProvider`로 감싸고 `themeKey`와 `radiusMode`를 정합니다. 배럴 없이 모듈마다 경로를 직접 import 합니다(`references/docs/adapters/react-native-expo.md` 4절 · 5절).
 9. Nuxt · SvelteKit 방식 B 로 받은 shadcn-vue · shadcn-svelte 컴포넌트는 `references/docs/ai/EXTENDING-SHADCN.md` 3 ~ 6단계의 치환과 `references/docs/ai/RULES.md` 1절 ~ 4절에 맞게 고칩니다. CSS 변수 이름은 `references/docs/tokens.json`에 있는 것만 씁니다.
+10. 화면이 한국어 말고 다른 언어도 보여야 하는 React 프로젝트면 `LocaleProvider`를 번역 provider 안쪽, `Toaster`를 포함한 화면 전체의 바깥쪽에 두고 `locale`과 `labels`를 함께 넘깁니다. 컴포넌트가 스스로 그리는 글자와 접근성 이름의 기본값이 한국어이기 때문입니다. 예와 주의할 점은 `references/docs/adapters/nextjs-shadcn.md` 5절입니다. 한국어만 쓰면 할 일이 없습니다.
 
 ## 7. 설치 확인
 

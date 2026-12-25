@@ -2,6 +2,7 @@ import { isValidElement, type FC, type ReactNode } from 'react'
 import { CodeBlockCopy } from '../internal/code-block-copy.client'
 import { renderHighlightedLine } from '../internal/code-highlight'
 import { cn } from '../lib/cn'
+import type { SharpeningLabels } from '../lib/labels'
 import { VirtualScroll } from './virtual-scroll'
 
 const extractPlainText = (node: ReactNode): string => {
@@ -28,6 +29,7 @@ export type CodeBlockProps = {
     hasLineNumbers?: boolean
     showLineNumbers?: boolean
     isHighlighted?: boolean
+    labels?: Partial<SharpeningLabels['codeBlock']>
     className?: string
 }
 
@@ -39,6 +41,7 @@ export const CodeBlock: FC<CodeBlockProps> = ({
     hasLineNumbers,
     showLineNumbers = true,
     isHighlighted = true,
+    labels,
     className,
 }) => {
     const shouldShowLineNumbers = hasLineNumbers ?? showLineNumbers
@@ -53,7 +56,7 @@ export const CodeBlock: FC<CodeBlockProps> = ({
                     <span className='font-mono text-3xs leading-none font-medium tracking-[0.12em] text-muted-foreground uppercase'>{language}</span>
                     {filename && <span className='truncate font-mono text-2xs leading-normal text-foreground'>{filename}</span>}
                 </div>
-                <CodeBlockCopy code={resolvedText} />
+                <CodeBlockCopy code={resolvedText} labels={labels} />
             </div>
             <div dir='ltr'>
                 <VirtualScroll orientation='horizontal' enableDragSwipe={false} enableWheelHorizontal={false}>

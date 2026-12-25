@@ -17,7 +17,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     ],
     accessibility: [
         '가로 스크롤 영역은 브라우저 네이티브 스크롤이라 트랙패드 가로 스크롤, `Shift` + 휠, 터치 스와이프가 그대로 동작합니다.',
-        '복사 버튼은 네이티브 버튼이며 `aria-label`이 `코드 복사`이고 복사에 성공하면 `코드 복사 완료`로 바뀝니다. 성공과 실패는 토스트로도 알립니다.',
+        '복사 버튼은 네이티브 버튼이며 접근성 이름은 기본 `코드 복사`이고 복사에 성공하면 `코드 복사 완료`로 바뀝니다. 성공과 실패는 토스트로도 알립니다.',
         '줄 번호 칸은 `select-none`이라 코드를 선택해 복사해도 번호가 섞이지 않습니다.',
     ],
     props: {
@@ -30,6 +30,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             hasLineNumbers: '줄 번호를 표시할지 정합니다. 값을 주면 `showLineNumbers`보다 우선하며 `false`이면 줄 번호 칸을 그리지 않습니다.',
             showLineNumbers: '`hasLineNumbers`가 없을 때만 쓰이는 줄 번호 표시 여부의 이전 이름입니다.',
             isHighlighted: '`false`이면 구문 강조를 끄고 각 줄을 일반 텍스트로 표시합니다.',
+            labels: "복사 버튼의 글자와 접근성 이름, 토스트 문구(`copy` · `copyCode` · `copySuccessMessage` 등)를 바꿉니다. 이름 목록은 `SharpeningLabels['codeBlock']`에 있습니다. 문구는 클라이언트인 복사 버튼에만 있어 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.",
             className: '루트 요소에 합쳐질 클래스입니다. 카드 안에서 바깥 테두리를 지우거나 폭을 제한할 때 씁니다.',
         },
     },

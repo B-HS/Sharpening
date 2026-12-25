@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, type FC } from 'react'
 import { Send, Trash2 } from 'lucide-react'
 import { cn } from '../lib/cn'
+import { formatLabel, formatLabelParts, type SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
 import {
     AlertDialog,
     AlertDialogAction,
@@ -20,6 +22,23 @@ import { ImageLightbox, type LightboxImageItem } from './image-lightbox'
 import { MediaImage } from './media-image'
 import { Spinner } from './spinner'
 import { Textarea } from './textarea'
+
+const DEFAULT_LABELS: SharpeningLabels['logFeed'] = {
+    bodyPlaceholder: '작업 로그나 짧은 메모를 기록하세요...',
+    characterCount: '{count} chars',
+    submit: '로그 기록',
+    emptyTitle: '기록된 마이크로 로그가 없습니다',
+    emptyDescription: '새 작업 메모를 남기면 시간순 피드가 생성됩니다.',
+    deleteEntry: '로그 삭제',
+    openImage: '{name} 크게 보기',
+    untitledImage: '이미지',
+    loadMore: '더 불러오기',
+    loading: '불러오는 중',
+    deleteTitle: '로그 삭제',
+    deleteDescription: '이 작업 로그를 영구적으로 삭제하시겠습니까?',
+    cancelDelete: '취소',
+    confirmDelete: '삭제',
+}
 
 export type LogFeedEntry = {
     id: string
@@ -39,6 +58,7 @@ export type LogFeedProps = {
     onCreateEntry?: (body: string) => void
     onDeleteEntry?: (id: string) => void
     onLoadMore?: () => void
+    labels?: Partial<SharpeningLabels['logFeed']>
     className?: string
 }
 
@@ -60,6 +80,7 @@ export const LogFeed: FC<LogFeedProps> = ({
     onCreateEntry,
     onDeleteEntry,
     onLoadMore,
+    labels,
     className,
 }) => {
     const sentinelRef = useRef<HTMLDivElement>(null)
@@ -74,6 +95,7 @@ export const LogFeed: FC<LogFeedProps> = ({
         images: [],
         initialIndex: 0,
     })
+    const text = useLabels('logFeed', DEFAULT_LABELS, labels)
 
     const handlePublish = () => {
         const trimmed = draft.trim()
@@ -118,22 +140,24 @@ export const LogFeed: FC<LogFeedProps> = ({
                     <Textarea
                         value={draft}
                         onChange={(event) => setDraft(event.target.value)}
-                        placeholder='작업 로그나 짧은 메모를 기록하세요...'
+                        placeholder={text.bodyPlaceholder}
                         rows={2}
                         className='min-h-16 resize-none bg-card'
                     />
                     <div className='flex items-center justify-between gap-2'>
-                        <span className='font-mono text-3xs text-muted-foreground tabular-nums'>{draft.length} chars</span>
+                        <span className='font-mono text-3xs text-muted-foreground tabular-nums'>
+                            {formatLabelParts(text.characterCount, { count: draft.length })}
+                        </span>
                         <Button type='button' size='sm' variant='signal' disabled={!draft.trim()} onClick={handlePublish}>
                             <Send className='size-3' />
-                            <span>로그 기록</span>
+                            <span>{text.submit}</span>
                         </Button>
                     </div>
                 </div>
             )}
 
             {entries.length === 0 ? (
-                <Empty title='기록된 마이크로 로그가 없습니다' description='새 작업 메모를 남기면 시간순 피드가 생성됩니다.' className='flex-1' />
+                <Empty title={text.emptyTitle} description={text.emptyDescription} className='flex-1' />
             ) : (
                 <div className='flex flex-col'>
                     {entries.map((entry) => (
@@ -155,7 +179,7 @@ export const LogFeed: FC<LogFeedProps> = ({
                                         type='button'
                                         variant='ghost'
                                         size='icon-xs'
-                                        aria-label='로그 삭제'
+                                        aria-label={text.deleteEntry}
                                         onClick={() => setPendingDeleteId(entry.id)}>
                                         <Trash2 className='size-3.5 text-muted-foreground' />
                                     </Button>
@@ -168,7 +192,7 @@ export const LogFeed: FC<LogFeedProps> = ({
                                         <button
                                             key={image.id}
                                             type='button'
-                                            aria-label={`${image.caption ?? image.alt ?? '이미지'} 크게 보기`}
+                                            aria-label={formatLabel(text.openImage, { name: image.caption ?? image.alt ?? text.untitledImage })}
                                             onClick={() =>
                                                 setLightboxState({
                                                     isOpen: true,
@@ -197,10 +221,10 @@ export const LogFeed: FC<LogFeedProps> = ({
             {(hasMore || isLoadingMore) && (
                 <div ref={sentinelRef} className='flex h-10 items-center justify-center border-t border-border bg-muted/15'>
                     {isLoadingMore ? (
-                        <Spinner />
+                        <Spinner label={text.loading} />
                     ) : (
                         <Button type='button' variant='ghost' size='xs' onClick={onLoadMore}>
-                            더 불러오기
+                            {text.loadMore}
                         </Button>
                     )}
                 </div>
@@ -216,12 +240,12 @@ export const LogFeed: FC<LogFeedProps> = ({
             <AlertDialog open={pendingDeleteId !== null} onOpenChange={(isOpen) => !isOpen && setPendingDeleteId(null)}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>로그 삭제</AlertDialogTitle>
-                        <AlertDialogDescription>이 작업 로그를 영구적으로 삭제하시겠습니까?</AlertDialogDescription>
+                        <AlertDialogTitle>{text.deleteTitle}</AlertDialogTitle>
+                        <AlertDialogDescription>{text.deleteDescription}</AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogCancel>취소</AlertDialogCancel>
-                        <AlertDialogAction onClick={handleConfirmDelete}>삭제</AlertDialogAction>
+                        <AlertDialogCancel>{text.cancelDelete}</AlertDialogCancel>
+                        <AlertDialogAction onClick={handleConfirmDelete}>{text.confirmDelete}</AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>

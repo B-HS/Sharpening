@@ -3,9 +3,18 @@
 import { useEffect, useState, type FC } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { cn } from '../lib/cn'
+import type { SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
 import { Button } from './button'
 import { Dialog, DialogContent, DialogTitle } from './dialog'
 import { MediaImage } from './media-image'
+
+const DEFAULT_LABELS: SharpeningLabels['imageLightbox'] = {
+    title: '이미지 상세 보기',
+    close: '라이트박스 닫기',
+    previousImage: '이전 이미지',
+    nextImage: '다음 이미지',
+}
 
 export type LightboxImageItem = {
     id: string
@@ -19,13 +28,15 @@ export type ImageLightboxProps = {
     initialIndex?: number
     isOpen: boolean
     onOpenChange: (isOpen: boolean) => void
+    labels?: Partial<SharpeningLabels['imageLightbox']>
     className?: string
 }
 
-export const ImageLightbox: FC<ImageLightboxProps> = ({ images, initialIndex = 0, isOpen, onOpenChange, className }) => {
+export const ImageLightbox: FC<ImageLightboxProps> = ({ images, initialIndex = 0, isOpen, onOpenChange, labels, className }) => {
     const [currentIndex, setCurrentIndex] = useState(initialIndex)
     const [prevOpen, setPrevOpen] = useState(isOpen)
     const [prevInitialIndex, setPrevInitialIndex] = useState(initialIndex)
+    const text = useLabels('imageLightbox', DEFAULT_LABELS, labels)
 
     if (isOpen !== prevOpen || initialIndex !== prevInitialIndex) {
         setPrevOpen(isOpen)
@@ -80,7 +91,7 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({ images, initialIndex = 0
             <DialogContent
                 hasCloseButton={false}
                 className={cn('flex h-[90dvh] max-h-[90dvh] w-[calc(100%-2rem)] max-w-5xl flex-col bg-sidebar p-0', className)}>
-                <DialogTitle className='sr-only'>이미지 상세 보기</DialogTitle>
+                <DialogTitle className='sr-only'>{text.title}</DialogTitle>
 
                 <div className='flex h-sub-bar shrink-0 items-stretch justify-between border-b border-border bg-card ps-4 pe-0'>
                     <div className='flex min-w-0 items-center gap-2'>
@@ -93,7 +104,7 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({ images, initialIndex = 0
                         type='button'
                         variant='ghost'
                         size='bar-icon'
-                        aria-label='라이트박스 닫기'
+                        aria-label={text.close}
                         onClick={() => onOpenChange(false)}
                         className='border-s border-border'>
                         <X className='size-4' />
@@ -120,7 +131,7 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({ images, initialIndex = 0
                                 type='button'
                                 variant='outline'
                                 size='icon'
-                                aria-label='이전 이미지'
+                                aria-label={text.previousImage}
                                 onClick={handlePrev}
                                 className='absolute inset-y-0 left-3 my-auto bg-popover'>
                                 <ChevronLeft className='size-4' />
@@ -129,7 +140,7 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({ images, initialIndex = 0
                                 type='button'
                                 variant='outline'
                                 size='icon'
-                                aria-label='다음 이미지'
+                                aria-label={text.nextImage}
                                 onClick={handleNext}
                                 className='absolute inset-y-0 right-3 my-auto bg-popover'>
                                 <ChevronRight className='size-4' />

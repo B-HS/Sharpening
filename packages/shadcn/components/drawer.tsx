@@ -6,8 +6,11 @@ import { Dialog as RadixDialog } from 'radix-ui'
 import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
 import { useOpenerFocus } from '../internal/use-opener-focus'
 import { cn } from '../lib/cn'
+import type { SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
 
 const DRAG_CLOSE_THRESHOLD_PX = 64
+const DEFAULT_LABELS: SharpeningLabels['drawer'] = { close: '닫기' }
 
 export const Drawer: FC<ComponentProps<typeof RadixDialog.Root>> = (props) => <RadixDialog.Root data-slot='drawer' {...props} />
 
@@ -15,10 +18,11 @@ export const DrawerTrigger: FC<ComponentProps<typeof RadixDialog.Trigger>> = (pr
 
 export const DrawerClose: FC<ComponentProps<typeof RadixDialog.Close>> = (props) => <RadixDialog.Close data-slot='drawer-close' {...props} />
 
-export const DrawerContent: FC<ComponentProps<typeof RadixDialog.Content>> = ({
+export const DrawerContent: FC<ComponentProps<typeof RadixDialog.Content> & { labels?: Partial<SharpeningLabels['drawer']> }> = ({
     className,
     children,
     style,
+    labels,
     onOpenAutoFocus,
     onCloseAutoFocus,
     ...props
@@ -27,6 +31,7 @@ export const DrawerContent: FC<ComponentProps<typeof RadixDialog.Content>> = ({
     const closeButtonRef = useRef<HTMLButtonElement>(null)
     const [dragOffsetY, setDragOffsetY] = useState(0)
     const openerFocus = useOpenerFocus({ onOpenAutoFocus, onCloseAutoFocus })
+    const text = useLabels('drawer', DEFAULT_LABELS, labels)
 
     const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
         startYRef.current = event.clientY
@@ -90,7 +95,7 @@ export const DrawerContent: FC<ComponentProps<typeof RadixDialog.Content>> = ({
                 <RadixDialog.Close
                     ref={closeButtonRef}
                     data-slot='drawer-close'
-                    aria-label='닫기'
+                    aria-label={text.close}
                     className={`absolute inset-e-3 top-3 inline-flex size-6 items-center justify-center rounded-[var(--sp-radius-control)] text-muted-foreground hover:bg-muted hover:text-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
                     <X className='size-3.5' />
                 </RadixDialog.Close>

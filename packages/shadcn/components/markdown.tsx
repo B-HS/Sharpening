@@ -1,5 +1,6 @@
 import { Fragment, type FC, type ReactNode } from 'react'
 import { Check, Hash } from 'lucide-react'
+import { MARKDOWN_LABELS } from '../internal/markdown-labels'
 import {
     extractMarkdownToc,
     parseMarkdownBlocks,
@@ -8,6 +9,7 @@ import {
     type MarkdownInlineNode,
 } from '../internal/markdown-parser'
 import { cn } from '../lib/cn'
+import { formatLabel, resolveLabels, type SharpeningLabels } from '../lib/labels'
 import { CodeBlock } from './code-block'
 import { Kbd } from './kbd'
 import { MediaImage } from './media-image'
@@ -30,11 +32,6 @@ const CALLOUT_STYLE: Record<MarkdownCalloutTone, { label: string; borderClass: s
     warning: { label: 'WARNING', borderClass: 'border-s-warning' },
     caution: { label: 'CAUTION', borderClass: 'border-s-destructive' },
 }
-
-const CHECKLIST_STATE_LABEL = {
-    checked: '완료: ',
-    unchecked: '미완료: ',
-} as const
 
 const ALIGN_CLASS = {
     left: 'text-left',
@@ -125,10 +122,12 @@ export { extractMarkdownToc }
 export type MarkdownProps = {
     content: string
     hasHardBreaks?: boolean
+    labels?: Partial<SharpeningLabels['markdown']>
     className?: string
 }
 
-export const Markdown: FC<MarkdownProps> = ({ content, hasHardBreaks = true, className }) => {
+export const Markdown: FC<MarkdownProps> = ({ content, hasHardBreaks = true, labels, className }) => {
+    const text = resolveLabels(MARKDOWN_LABELS, labels)
     const blocks = parseMarkdownBlocks(content)
 
     return (
@@ -143,7 +142,7 @@ export const Markdown: FC<MarkdownProps> = ({ content, hasHardBreaks = true, cla
                             <span>{renderInlineNodes(parseMarkdownInline(block.text), blockKey)}</span>
                             <a
                                 href={`#${block.id}`}
-                                aria-label={`${block.text} 섹션 링크`}
+                                aria-label={formatLabel(text.headingLink, { heading: block.text })}
                                 className='inline-flex items-center text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100'>
                                 <Hash className='size-3.5' />
                             </a>
@@ -230,9 +229,7 @@ export const Markdown: FC<MarkdownProps> = ({ content, hasHardBreaks = true, cla
                                                 {item.isChecked && <Check className='size-3' />}
                                             </span>
                                             <span className={item.isChecked ? 'text-muted-foreground line-through' : undefined}>
-                                                <span className='sr-only'>
-                                                    {item.isChecked ? CHECKLIST_STATE_LABEL.checked : CHECKLIST_STATE_LABEL.unchecked}
-                                                </span>
+                                                <span className='sr-only'>{`${item.isChecked ? text.checked : text.unchecked}: `}</span>
                                                 {renderInlineNodes(parseMarkdownInline(item.text), `${blockKey}-li-${itemIndex}`)}
                                             </span>
                                         </li>

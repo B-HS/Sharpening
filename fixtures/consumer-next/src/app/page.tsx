@@ -4,8 +4,11 @@ import { Button } from '@sharpening/core/components/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@sharpening/core/components/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@sharpening/core/components/dialog'
 import { ScrollbarToc } from '@sharpening/core/components/scrollbar-toc'
+import { LocaleProvider } from '@sharpening/core/lib/locale'
 
 const NATIVE_THEME = SHARPENING_NATIVE_TOKENS.themes.neutralDark
+
+const ENGLISH_LABELS = { dialog: { close: 'Close dialog' } }
 
 const ARTICLE_SECTIONS = [
     { id: 'install', title: '설치', body: 'tarball 네 개를 한 명령으로 함께 설치합니다.' },
@@ -25,17 +28,19 @@ const HomePage = () => (
             <CardContent className='flex items-center gap-2'>
                 <Badge>RSC</Badge>
                 <Button>기본 버튼</Button>
-                <Dialog>
-                    <DialogTrigger className='sp-btn' data-variant='outline'>
-                        대화상자 열기
-                    </DialogTrigger>
-                    <DialogContent>
-                        <DialogHeader>
-                            <DialogTitle>대화상자</DialogTitle>
-                            <DialogDescription>use client 컴포넌트가 하이드레이션된 뒤 열립니다.</DialogDescription>
-                        </DialogHeader>
-                    </DialogContent>
-                </Dialog>
+                <LocaleProvider locale='en' labels={ENGLISH_LABELS}>
+                    <Dialog>
+                        <DialogTrigger className='sp-btn' data-variant='outline'>
+                            대화상자 열기
+                        </DialogTrigger>
+                        <DialogContent>
+                            <DialogHeader>
+                                <DialogTitle>대화상자</DialogTitle>
+                                <DialogDescription>use client 컴포넌트가 하이드레이션된 뒤 열립니다.</DialogDescription>
+                            </DialogHeader>
+                        </DialogContent>
+                    </Dialog>
+                </LocaleProvider>
             </CardContent>
             <CardFooter>
                 <dl className='flex gap-2 text-xs text-muted-foreground'>

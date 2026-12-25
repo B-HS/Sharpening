@@ -15,12 +15,13 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '스크롤 영역의 아래 여백 `pb-13`은 버튼이 마지막 내용을 가리지 않게 하는 값이며 컴포넌트가 고정합니다. 버튼 위치나 크기를 바꾸는 변경은 이 여백과 함께 바꿉니다.',
     ],
     accessibility: [
-        '이동 버튼은 `<button type="button">`이고 접근성 이름은 `최신 메시지로 이동`입니다. 포커스되면 `border-ring`으로 표시합니다.',
+        '이동 버튼은 `<button type="button">`이고 접근성 이름은 기본 `최신 메시지로 이동`입니다. 포커스되면 `border-ring`으로 표시합니다.',
         '굵은 포인터에서 버튼의 터치 영역은 중앙 `44px` 정사각형으로 넓어지며, 아래 여백이 그 영역도 내용에 닿지 않게 합니다.',
     ],
     props: {
         MessageScroller: {
             children: '스크롤 영역 안에 세로로 나열할 대화 항목이며, 보통 `Message`들입니다.',
+            labels: '이동 버튼의 접근성 이름(`scrollToLatest`, 기본 `최신 메시지로 이동`)을 바꿉니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
             className: '루트 요소에 병합할 클래스이며, 부모 안에서 차지할 높이나 폭을 조정할 때 씁니다.',
         },
     },

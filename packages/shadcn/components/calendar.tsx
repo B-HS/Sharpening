@@ -4,9 +4,16 @@ import { useEffect, useRef, useState, useSyncExternalStore, type FC, type Keyboa
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
 import { cn } from '../lib/cn'
+import { formatLabel, formatLabelParts, type SharpeningLabels } from '../lib/labels'
+import { useLabels, useSharpeningLocale } from '../lib/locale'
 
-const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'] as const
-const DAYS_PER_WEEK = WEEKDAYS.length
+const DEFAULT_LABELS: SharpeningLabels['calendar'] = {
+    previousMonth: '이전 달',
+    nextMonth: '다음 달',
+    heading: '{year}.{month}',
+    grid: '{yearMonth} 달력',
+}
+const DAYS_PER_WEEK = 7
 const MONTHS_PER_YEAR = 12
 const SERVER_RENDER_MONTH = { year: 2026, month: 11 } as const
 const DAY_OFFSET_BY_KEY: Partial<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -DAYS_PER_WEEK, ArrowDown: DAYS_PER_WEEK }
@@ -16,6 +23,7 @@ export type CalendarProps = {
     selected?: Date
     defaultMonth?: Date
     onSelect?: (date: Date) => void
+    labels?: Partial<SharpeningLabels['calendar']>
     className?: string
 }
 
@@ -58,15 +66,17 @@ const resolveKeyboardTarget = (key: string, year: number, month: number, day: nu
     return null
 }
 
-export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, className }) => {
+export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, labels, className }) => {
     const gridRef = useRef<HTMLDivElement>(null)
     const shouldFocusTargetRef = useRef(false)
 
     const [monthNav, setMonthNav] = useState({ anchorKey: '', delta: 0 })
     const [focusTarget, setFocusTarget] = useState<Date | null>(null)
 
+    const locale = useSharpeningLocale()
+    const text = useLabels('calendar', DEFAULT_LABELS, labels)
     const currentMonthKey = useSyncExternalStore(subscribeToCurrentMonth, readCurrentMonthKey, readServerMonthKey)
-    const anchorDate = selected ?? defaultMonth
+    const anchorDate = [selected, defaultMonth].find((date) => date && !Number.isNaN(date.getTime()))
     const [currentYear, currentMonth] = currentMonthKey.split('-').map(Number)
     const baseYear = anchorDate?.getFullYear() ?? currentYear ?? SERVER_RENDER_MONTH.year
     const baseMonth = anchorDate?.getMonth() ?? currentMonth ?? SERVER_RENDER_MONTH.month
@@ -86,6 +96,17 @@ export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, 
         return day >= 1 && day <= daysInMonth ? day : null
     })
     const weeks = Array.from({ length: weekCount }, (_, weekIndex) => cells.slice(weekIndex * DAYS_PER_WEEK, (weekIndex + 1) * DAYS_PER_WEEK))
+
+    const weekdayFormat = new Intl.DateTimeFormat(locale, { weekday: 'short' })
+    const dayFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'long' })
+    const weekdays = Array.from({ length: DAYS_PER_WEEK }, (_, weekday) =>
+        weekdayFormat.format(new Date(viewYear, viewMonth, weekday - firstDay + 1)),
+    )
+    const monthValues = {
+        year: viewYear,
+        month: String(viewMonth + 1).padStart(2, '0'),
+        yearMonth: new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long' }).format(viewDate),
+    }
 
     const resolveTabStopDay = () => {
         if (focusTarget && isInMonth(focusTarget, viewYear, viewMonth)) {
@@ -138,25 +159,23 @@ export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, 
                 <button
                     type='button'
                     onClick={() => handleMoveMonth(-1)}
-                    aria-label='이전 달'
+                    aria-label={text.previousMonth}
                     className={`relative inline-flex size-6 items-center justify-center rounded-[var(--sp-radius-control)] border border-border outline-none hover:bg-muted focus-visible:border-ring ${COARSE_POINTER_TOUCH_TARGET}`}>
                     <ChevronLeft className='size-3.5' />
                 </button>
-                <span className='text-xs font-semibold tabular-nums'>
-                    {viewYear}.{String(viewMonth + 1).padStart(2, '0')}
-                </span>
+                <span className='text-xs font-semibold tabular-nums'>{formatLabelParts(text.heading, monthValues)}</span>
                 <button
                     type='button'
                     onClick={() => handleMoveMonth(1)}
-                    aria-label='다음 달'
+                    aria-label={text.nextMonth}
                     className={`relative inline-flex size-6 items-center justify-center rounded-[var(--sp-radius-control)] border border-border outline-none hover:bg-muted focus-visible:border-ring ${COARSE_POINTER_TOUCH_TARGET}`}>
                     <ChevronRight className='size-3.5' />
                 </button>
             </div>
-            <div ref={gridRef} role='grid' aria-label={`${viewYear}년 ${viewMonth + 1}월 달력`} className='flex flex-col gap-px text-center'>
+            <div ref={gridRef} role='grid' aria-label={formatLabel(text.grid, monthValues)} className='flex flex-col gap-px text-center'>
                 <div role='row' className='grid grid-cols-7 gap-px'>
-                    {WEEKDAYS.map((weekday) => (
-                        <span key={weekday} role='columnheader' className='py-1 text-3xs font-medium text-muted-foreground'>
+                    {weekdays.map((weekday, weekdayIndex) => (
+                        <span key={`weekday-${weekdayIndex}`} role='columnheader' className='py-1 text-3xs font-medium text-muted-foreground'>
                             {weekday}
                         </span>
                     ))}
@@ -177,7 +196,7 @@ export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, 
                                     role='gridcell'
                                     tabIndex={day === tabStopDay ? 0 : -1}
                                     aria-selected={isSelected}
-                                    aria-label={`${viewYear}년 ${viewMonth + 1}월 ${day}일`}
+                                    aria-label={dayFormat.format(new Date(viewYear, viewMonth, day))}
                                     onClick={() => onSelect?.(new Date(viewYear, viewMonth, day))}
                                     onKeyDown={(event) => handleDayKeyDown(event, day)}
                                     className={cn(

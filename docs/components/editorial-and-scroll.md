@@ -2,6 +2,8 @@
 
 `bblog`과 `scrollbar-toc`의 핵심 컴포넌트를 Sharpening 불변식(`0px/2px`, `1px` 헤어라인, `600` 굵기 상한, 무그림자 표면, SSR 우선)으로 재구축·고도화한 15종 명세입니다.
 
+컴포넌트가 스스로 그리는 글자와 접근성 이름은 `labels`(`SharpeningLabels`의 묶음)와 `LocaleProvider`로 바꿉니다. 아래 접근성 이름은 넘기지 않았을 때의 기본 문구입니다. 우선순위와 예는 `docs/adapters/nextjs-shadcn.md` 5절입니다.
+
 ## 1. 스크롤 · 내비게이션 · 목차
 
 ### VirtualScroll (`@shared/ui/virtual-scroll`, `'use client'`)
@@ -67,45 +69,52 @@
 
 - **주요 Props**: `threshold?: number` (기본 `200`), `targetRef`, `isSmooth?: boolean`, `className?: string`, `ariaLabel?: string`.
 - **고도화**: 전역 `window.onscroll` 덮어쓰기 대신 `{ passive: true }` `addEventListener` + `requestAnimationFrame` 스로틀링을 사용하며, `150ms` 페이드·리프트 애니메이션과 `44px` 터치 영역을 제공합니다.
+- **문구**: 버튼 이름은 `ariaLabel`(기본 `맨 위로 이동`)이나 `LocaleProvider`의 `goToTop` 묶음으로 바꿉니다. `labels`는 받지 않습니다.
 - **`GoToTopRail`**(같은 파일의 공개 export, `threshold?: number` 기본 `200`과 `div` props): 창 스크롤 문서의 끝에 두는 `60px`(`h-15`) 띠(`border-t border-border bg-sidebar`, `aria-hidden`, `data-slot='go-to-top-rail'`)로, 문서 끝에서 전역 버튼(`fixed right-4 bottom-4`)이 마지막 내용을 가리지 않게 합니다. 스크롤 가능 거리가 `threshold` 이하이면 버튼이 나타나지 않으므로 렌더링하지 않습니다. 문서가 스크롤되는 페이지는 스크롤 내용의 끝에 두고, 고정 `Sidebar`가 있는 화면은 본문 열 안 끝에, 데스크톱 높이가 고정된 워크벤치는 `lg:hidden`으로 둡니다(`docs/bug/2026-12-05-go-to-top-covers-end-of-document.md`).
 
 ### Paginator (`@shared/ui/paginator`, `'use client'`)
 
-- **주요 Props**: `currentPage`, `totalPages`, `windowSize?: number`, `variant?: 'default' | 'flush'`, `hasEdgeButtons?: boolean`, `onPageChange`, `getHref`.
+- **주요 Props**: `currentPage`, `totalPages`, `windowSize?: number`, `variant?: 'default' | 'flush'`, `hasEdgeButtons?: boolean`, `onPageChange`, `getHref`, `labels`.
 - **특징**: `windowSize`(기본 `5`)개 쪽을 현재 쪽 중심으로 보이는 `1 … p-2 … p+2 … N` 스마트 윈도우(전체가 `windowSize + 2` 이하이면 모두 표시) + `PaginationEllipsis` + `tabular-nums`, 클라이언트 제어와 URL 링크 방식을 모두 지원합니다. `variant='flush'`는 바 높이를 채우는 셀이라 링크의 터치 영역 확장 `::after`를 끕니다(`docs/ai/RULES.md` 7절).
+- **문구**: `labels`(`pagination` 묶음의 `navigation` · `firstPage` · `previousPage` · `previous` · `nextPage` · `next` · `lastPage`). 한 화면에 여러 개를 두면 `navigation`으로 이름을 서로 다르게 줍니다.
 
 ## 2. 마크다운 · 에디터 · 코드
 
 ### Markdown (`@shared/ui/markdown`, Server Component)
 
-- **주요 Props**: `content: string`, `hasHardBreaks?: boolean`, `className?: string`. 보조 유틸 `extractMarkdownToc(content)` 제공.
+- **주요 Props**: `content: string`, `hasHardBreaks?: boolean`, `labels`, `className?: string`. 보조 유틸 `extractMarkdownToc(content)` 제공.
 - **고도화**: 클라이언트 `useEffect` 비동기 파싱 대신 순수 TypeScript 동기 GFM 파서(`internal/markdown-parser.ts`)로 서버(RSC)에서 즉시 렌더링합니다. 한글·영문 결정적 헤딩 슬러그, `CodeBlock` 구문 강조 연동, GFM 표, 체크리스트, GitHub 콜아웃(`[!NOTE]`~`[!CAUTION]`), 안전 URL 검증(`javascript:` 차단) 및 `<u>`/`<kbd>` 화이트리스트를 지원합니다.
+- **문구**: `labels`(`markdown` 묶음의 `headingLink`(기본 `{heading} 섹션 링크`) · `checked` · `unchecked`). Server Component 라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다. 본문 안 `CodeBlock`의 복사 버튼과 `MediaImage`는 `LocaleProvider`를 따르고, 콜아웃 표시(`NOTE` 등)는 고정입니다.
 - **방향**: 인용과 콜아웃의 `4px` 강조선은 시작 쪽(`border-s-4`, LTR 왼쪽 · RTL 오른쪽)에, 목록 들여쓰기는 시작 쪽 패딩(`ps-5`)에 둡니다. 체크리스트 항목은 같은 폭을 `-ms-5`로 되돌려 체크 상자가 목록 시작선에 붙습니다. GFM 표의 열 정렬(`:---` · `---:`)은 작성자가 고른 물리 방향(`text-left` · `text-right`) 그대로입니다.
 - **해시 이동 위치**: 헤딩과 `.sp-prose` 헤딩 규칙에는 `scroll-margin`이 없고, `reset.css`의 `html` `scroll-padding-block-start` 하나가 이동 위치를 정합니다. 값은 고정 크롬 높이입니다: 기본 `40px`(모바일 주 헤더), `768px` 이상 `44px`(주 헤더), `768px` 이상에서 `[data-sticky-chrome='sub-bar']`가 있으면 `84px`, `.sp-sub-header`가 있으면 `68px`(`docs/bug/2026-12-05-scroll-offset-mismatch-with-sticky-chrome.md`). 헤딩에 `scroll-margin`을 함께 두면 오프셋이 두 번 더해져 헤딩이 고정 크롬보다 그만큼 아래에 놓입니다(`docs/bug/2026-12-04-markdown-anchor-double-offset.md`).
 
 ### Editor (`@shared/ui/editor`, `'use client'`)
 
-- **주요 Props**: `value`, `defaultValue`, `onChange`, `onUploadImage?: (file: File) => Promise<string>`, `placeholder`, `defaultViewMode?: 'write' | 'split' | 'preview'`, `minHeightClassName`.
+- **주요 Props**: `value`, `defaultValue`, `onChange`, `onUploadImage?: (file: File) => Promise<string>`, `placeholder`, `defaultViewMode?: 'write' | 'split' | 'preview'`, `minHeightClassName`, `labels`.
 - **Undo/Redo 선택 영역 복원**: 실행 취소는 되돌리기 직전 내용과 되돌아갈 스냅샷의 공통 접두사·접미사를 제외한 **변경 구간**을 선택 영역으로 복원합니다(입력을 되돌리면 입력했던 위치의 커서, 굵게 같은 감싸기를 되돌리면 원래 선택 범위). 다시 실행은 스냅샷에 기록된 편집 직후 커서 하나로 복원하며 선택 범위는 기록하지 않습니다. 두 동작 모두 미리보기 전용 모드가 아니면 편집기에 포커스를 돌려줍니다.
 - **고도화**: 최대 500단계 Undo/Redo 히스토리(`100ms` 디바운스 + Undo 직전 플러시), 한국어 IME 조합 안전성, 단축키(`Ctrl/Cmd+B/I/U/D`, `Ctrl/Cmd+Z` 실행 취소, `Ctrl/Cmd+Shift+Z` · `Ctrl/Cmd+Y` 다시 실행, `Tab`(공백 2칸), `Enter`), 커서 위치 활성 스타일 감지, 비차단 인라인 링크 입력 바, 이미지 업로드 콜백 및 실시간 분할 `<Markdown>` 미리보기를 제공합니다.
 - **자리 표시 문구**: 빈 편집 영역의 `placeholder`는 시작 쪽 위(`inset-s-3 top-3`)에 놓여 `dir='rtl'`에서 입력이 시작하는 오른쪽에 섭니다.
+- **문구**: `labels`(`editor` 묶음 25개: 툴바 버튼, 보기 전환, 링크 입력 바, 토스트, 상태 바). `lineCount` · `characterCount`는 `{count}` 자리를 쓸 수 있고, `placeholder` 속성을 함께 넘기면 그 속성을 씁니다. 미리보기 본문의 문구는 `LocaleProvider`의 `markdown` 묶음을 따릅니다. 단축키와 `MARKDOWN · GFM`은 고정입니다.
 
 ## 3. 에디토리얼 · 프로필 · 커뮤니티
 
 ### PostCard (`@shared/ui/post-card`, Server Component)
 
 - `p-0` `0px`-반경 아티클 카드, 공지 `Marker tone='signal'`, `600` 굵기 제목, `tabular-nums` 날짜·읽기 시간, 풀블리드 하단 태그 스트립.
+- **문구**: `labels`(`postCard` 묶음의 `notice`(기본 `NOTICE`) · `hiddenTitle`(기본 `[숨김] {title}`)). Server Component 라 `LocaleProvider`를 읽지 않습니다.
 
 ### ArticleFilter (`@shared/ui/article-filter`, `'use client'`)
 
 - 가로 `VirtualScroll` 카테고리 셀 + 생성형 다중 태그 `Popover` 콤보박스 + `h-8` 높이 일치 검색 `Input`·`Button` 통합 바.
 - **방향**: 검색 아이콘은 입력의 시작 쪽(`inset-s-2.5`, 입력 `ps-8`)에, `ACTIVE TAGS` 라벨 뒤 여백(`me-1`)과 태그 배지의 제거 버튼 쪽 패딩(`pe-1`)은 끝 쪽에 둬 `dir='rtl'`에서 거울 배치됩니다.
 - **접근성 이름**: 태그 필터 트리거는 `role='combobox'`이며 `tagFilterLabel?: string`(기본 `'태그 필터'`)이 트리거의 `aria-label`과 선택 전 표시 문구에 함께 쓰입니다. 태그를 선택해 표시 문구가 `태그 (N)`으로 바뀌어도 접근성 이름은 `tagFilterLabel` 그대로입니다. 직접 `role='combobox'`를 지정하는 트리거에는 보이는 문구가 있어도 `aria-label` 또는 `aria-labelledby`를 함께 줍니다. 검색 입력(`게시글 검색`), 태그 검색(`태그 검색`), 카테고리 `nav`(`카테고리 필터`)도 각각 접근성 이름을 가집니다.
+- **문구**: `labels`(`articleFilter` 묶음 13개). `selectedTags`는 `{count}`, `createTag` · `removeTag`는 `{tag}` 자리를 쓸 수 있습니다. `tagFilterLabel` 속성을 함께 넘기면 그 속성을 씁니다.
 
 ### UserCard (`@shared/ui/user-card`, Server Component)
 
 - `p-0` 아키텍처 프로필 카드 (`Avatar`, `Badge`, `handle`, `bio`, 통계 개수만큼 균등 분할한 한 줄 `tabular-nums` 통계 띠(`grid-flow-col auto-cols-fr`, 셀 사이 `border-s`, 첫 셀 `first:border-s-0`), 하단 풀블리드 `LinkGroup`).
 - 이름 줄은 `flex-wrap`이라 폭이 모자라면 `roleLabel` 배지가 다음 줄로 내려가고, 그래도 넘치는 이름만 말줄임됩니다. 링크 바 `LinkGroup`의 접근성 이름은 `<name> 링크`입니다.
+- **문구**: `labels`(`userCard` 묶음의 `links`, 기본 `{name} 링크`). Server Component 라 `LocaleProvider`를 읽지 않습니다.
 
 ### LinkGroup (`@shared/ui/link-group`, Server Component)
 
@@ -120,23 +129,27 @@
 
 - `IntersectionObserver` 지연 활성화(`isLazy`), 비밀글 마스킹, 인라인 수정, `AlertDialog` 삭제 확인, 다줄 `Textarea` 하단 액션 바 분리.
 - 작성자의 `댓글 수정` · `댓글 삭제` `icon-xs` 버튼 묶음은 굵은 포인터에서 `COARSE_POINTER_ICON_XS_ROW_GAP`(`gap-5`, `20px`)으로 벌어져 두 버튼의 `44px` 히트 영역이 맞닿기만 하고 겹치지 않습니다.
+- **문구**: `labels`(`commentThread` 묶음 19개: 제목, 작성 폼, 로그인 안내, 빈 상태, 수정 · 삭제 버튼, 삭제 확인). `secret`은 작성 폼 · 수정 폼 · 배지에 함께 쓰입니다.
 
 ### LogFeed (`@shared/ui/log-feed`, `'use client'`)
 
 - 마이크로 로그 작성, 첨부 이미지 썸네일 그리드(`ImageLightbox` 연동), `IntersectionObserver` 무한 스크롤(`onLoadMore` + `Spinner`), `AlertDialog` 삭제 확인.
+- **문구**: `labels`(`logFeed` 묶음 14개: 작성 폼, 빈 상태, 이미지 · 삭제 버튼, 더 불러오기, 삭제 확인). `characterCount`는 `{count}`, `openImage`는 `{name}` 자리를 쓸 수 있습니다. 안의 `ImageLightbox`는 `LocaleProvider`를 스스로 읽습니다.
 
 ### ImageLightbox (`@shared/ui/image-lightbox`, `'use client'`)
 
-- **Props**: `images: readonly { id, url, alt?, caption? }[]`, `initialIndex?: number`, `isOpen`, `onOpenChange`, `className?`.
+- **Props**: `images: readonly { id, url, alt?, caption? }[]`, `initialIndex?: number`, `isOpen`, `onOpenChange`, `labels?`, `className?`.
 - `Dialog` 기반 풀뷰포트 라이트박스, 좌우 방향키 탐색(이미지 2장 이상일 때, 처음과 끝은 순환), `h-sub-bar` 헤더의 `tabular-nums` 페이지 카운터(`n / total`)와 `bar-icon` 닫기 버튼(`aria-label='라이트박스 닫기'`). 카운터는 `shrink-0 whitespace-nowrap`이라 좁은 폭에서도 한 줄이고, 모자란 폭은 캡션의 말줄임이 흡수합니다. `Trigger` 없이 `isOpen`으로 열지만 닫으면 포커스가 연 요소로 돌아옵니다(`DialogContent`의 `useOpenerFocus`).
 - 이전/다음 버튼(`aria-label='이전 이미지'` / `'다음 이미지'`)은 `variant='outline' size='icon'`이며 세로 중앙 정렬을 `absolute inset-y-0 my-auto`로 합니다. `-translate-y-1/2`는 `Button`의 `active:translate-y-px`와 같은 변수를 공유해 누르는 동안 버튼이 튀므로 쓰지 않습니다(`Button`을 절대 위치로 가운데 놓을 때 공통 규칙).
 - **이미지 영역의 좌우 여백**: 이전/다음 버튼은 이미지 영역 가장자리에서 `12px` 안쪽(`left-3`, `right-3`)에 뜨므로, 버튼이 있을 때(이미지 2장 이상) 이미지 영역의 좌우 패딩은 `px-14`(`56px` = `12` + 버튼 `32` + 간격 `12`)입니다. 이미지는 어떤 크기여도 버튼에서 `12px` 이상 떨어지고 버튼에 가려지지 않습니다. 이미지가 1장이면 버튼이 없어 `px-4 sm:px-8`을 씁니다. 위아래 패딩은 `py-4 sm:py-8`입니다.
 - 본문 이미지는 `MediaImage`를 사용합니다.
+- **문구**: `labels`(`imageLightbox` 묶음의 `title` · `close` · `previousImage` · `nextImage`).
 
 ### MediaImage (`@shared/ui/media-image`, `'use client'`)
 
 - **Props**: `src`, `alt`, `subSrc?`, `containerClassName?`, `fallbackLabel?`(기본 `'이미지를 불러올 수 없습니다'`), 그 외 `img` 속성.
 - 로딩 `Skeleton`, 보조 URL(`subSrc`) 2차 폴백, 최종 오류 시 Sharpening 직각 플레이스홀더(`role='img'`, `data-slot='media-image'`)를 표시하는 이미지 프리미티브입니다. `src`가 바뀌면 로딩 상태로 되돌아갑니다.
+- **문구**: 실패 문구는 `fallbackLabel`이나 `LocaleProvider`의 `mediaImage` 묶음으로 바꿉니다. `labels`는 받지 않습니다.
 - **하이드레이션 전 로드·오류 동기화**: 서버 렌더링된 `img`는 React가 리스너를 붙이기 전에 `load` 또는 `error`가 끝날 수 있어, 마운트와 `activeSrc` 변경 직후 한 번 DOM 상태를 확인합니다.
     - 이미 로드가 끝났으면(`complete`, `naturalWidth > 0`) 스켈레톤만 걷어내며 `onLoad`는 호출하지 않습니다.
     - `complete`인데 `naturalWidth`가 `0`이고 이 주소의 `load`·`error`를 받은 적이 없으면 같은 주소를 `image.src`에 다시 넣어 브라우저가 이벤트를 다시 발생시키게 합니다. 깨진 이미지는 기존 오류 경로(`subSrc` 전환, 실패 표시, `onError`)를 타고, 고유 크기가 없는 정상 이미지(SVG 등)는 `onLoad` 경로를 탑니다. 처리한 주소는 기록해 같은 이벤트를 두 번 처리하지 않으며, 이 경우 하이드레이션 전에 실패한 이미지는 한 번 더 요청됩니다.

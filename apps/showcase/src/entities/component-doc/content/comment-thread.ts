@@ -17,7 +17,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '비밀글 마스킹은 화면 표시만 바꿉니다. 작성자가 아닌 사용자에게 비밀글 본문을 보내지 않는 일은 서버가 맡아야 합니다.',
     ],
     accessibility: [
-        '아이콘 전용 수정 · 삭제 버튼은 `aria-label`로 `댓글 수정` · `댓글 삭제`라는 이름을 가집니다.',
+        '아이콘 전용 수정 · 삭제 버튼의 접근성 이름은 기본 `댓글 수정` · `댓글 삭제`입니다.',
         '`비밀글` 체크박스는 문구와 함께 `label`로 감싸져 있어 문구를 눌러도 선택이 바뀝니다.',
         '삭제 확인은 `AlertDialog`로 열립니다. 닫히면 열기 직전에 포커스가 있던 요소가 아직 화면에 있는 경우 그 요소로 포커스가 돌아옵니다.',
     ],
@@ -34,6 +34,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             onUpdateComment: '인라인 수정에서 `수정`을 누르면 댓글 `id`와 고친 `body` · `isSecret`을 받아 호출됩니다.',
             onDeleteComment: '삭제 확인 대화상자에서 `삭제`를 누르면 댓글 `id`를 받아 호출됩니다.',
             onRequestSignIn: '비로그인 상태의 기본 `로그인` 버튼을 누르면 호출됩니다. `signInSlot`을 주면 쓰이지 않습니다.',
+            labels: "제목, 작성 폼, 빈 상태, 수정 · 삭제 버튼과 삭제 확인의 문구(`title` · `submit` · `deleteTitle` 등)를 바꿉니다. 이름 목록은 `SharpeningLabels['commentThread']`에 있습니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.",
             className: '외곽 `section`에 클래스를 더합니다. 패널 안에 넣을 때 테두리를 조정하는 데 씁니다.',
         },
     },

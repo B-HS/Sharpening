@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { findFixedLabels } from './lib/fixed-labels'
 import { isRecord } from './lib/is-record'
 import { hasUseClientDirective } from './lib/use-client-directive'
 
@@ -121,23 +122,31 @@ export const verifySharpeningSystem = async () => {
         .filter((item): item is { name: string } => isRecord(item) && typeof item.name === 'string')
         .map((item) => item.name)
 
-    const [componentFiles, internalFiles, showcaseFiles, nativeFileGroups, scrollbarTocFileGroups, e2eFiles, catalogContent, themeCssContent] =
-        await Promise.all([
-            collectFiles(path.join(ROOT_DIR, 'packages', 'shadcn', 'components'), ['.tsx']),
-            collectFiles(path.join(ROOT_DIR, 'packages', 'shadcn', 'internal'), ['.ts', '.tsx']),
-            collectFiles(path.join(ROOT_DIR, 'apps', 'showcase', 'src'), ['.ts', '.tsx']),
-            Promise.all(
-                NATIVE_SOURCE_DIRECTORIES.map((directory) => collectFiles(path.join(ROOT_DIR, 'packages', 'native', directory), ['.ts', '.tsx'])),
-            ),
-            Promise.all(
-                SCROLLBAR_TOC_SOURCE_DIRECTORIES.map((directory) =>
-                    collectFiles(path.join(ROOT_DIR, 'packages', 'scrollbar-toc', directory), ['.ts']),
-                ),
-            ),
-            collectFiles(path.join(ROOT_DIR, 'apps', 'showcase', 'e2e'), ['.ts']),
-            readFile(path.join(ROOT_DIR, 'docs', 'components', 'CATALOG.md'), 'utf8'),
-            readFile(path.join(ROOT_DIR, 'packages', 'shadcn', 'theme.css'), 'utf8'),
-        ])
+    const [
+        componentFiles,
+        internalFiles,
+        libFiles,
+        showcaseFiles,
+        nativeFileGroups,
+        scrollbarTocFileGroups,
+        e2eFiles,
+        catalogContent,
+        themeCssContent,
+    ] = await Promise.all([
+        collectFiles(path.join(ROOT_DIR, 'packages', 'shadcn', 'components'), ['.tsx']),
+        collectFiles(path.join(ROOT_DIR, 'packages', 'shadcn', 'internal'), ['.ts', '.tsx']),
+        collectFiles(path.join(ROOT_DIR, 'packages', 'shadcn', 'lib'), ['.ts', '.tsx']),
+        collectFiles(path.join(ROOT_DIR, 'apps', 'showcase', 'src'), ['.ts', '.tsx']),
+        Promise.all(
+            NATIVE_SOURCE_DIRECTORIES.map((directory) => collectFiles(path.join(ROOT_DIR, 'packages', 'native', directory), ['.ts', '.tsx'])),
+        ),
+        Promise.all(
+            SCROLLBAR_TOC_SOURCE_DIRECTORIES.map((directory) => collectFiles(path.join(ROOT_DIR, 'packages', 'scrollbar-toc', directory), ['.ts'])),
+        ),
+        collectFiles(path.join(ROOT_DIR, 'apps', 'showcase', 'e2e'), ['.ts']),
+        readFile(path.join(ROOT_DIR, 'docs', 'components', 'CATALOG.md'), 'utf8'),
+        readFile(path.join(ROOT_DIR, 'packages', 'shadcn', 'theme.css'), 'utf8'),
+    ])
     const nativeFiles = nativeFileGroups.flat()
     const scrollbarTocFiles = scrollbarTocFileGroups.flat()
 
@@ -164,6 +173,7 @@ export const verifySharpeningSystem = async () => {
     const tsTargets = [
         ...componentFiles,
         ...internalFiles,
+        ...libFiles,
         ...showcaseFiles,
         ...nativeFiles,
         ...scrollbarTocFiles,
@@ -185,6 +195,13 @@ export const verifySharpeningSystem = async () => {
                 )
 
                 const commentError = hasDisallowedCodeComment(content) ? [`금지 코드/JSX 주석 발견: ${rel}`] : []
+
+                const fixedLabelErrors = rel.startsWith('packages/shadcn/')
+                    ? findFixedLabels(content, filePath).map(
+                          ({ text, line }) =>
+                              `고정 문구 발견 (lib/labels.ts 의 SharpeningLabels 에 이름을 더해 labels 로 받기): ${rel}:${line} ${text}`,
+                      )
+                    : []
 
                 const radixError =
                     rel.startsWith('packages/shadcn/components/') && RAW_RADIX_REEXPORT_PATTERN.test(content)
@@ -284,6 +301,7 @@ export const verifySharpeningSystem = async () => {
                     ...forbiddenClassError,
                     ...forbiddenCodeError,
                     ...commentError,
+                    ...fixedLabelErrors,
                     ...radixError,
                     ...serverBoundaryError,
                     ...clientNamingError,

@@ -22,6 +22,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         Trace: {
             spans: '표에 그릴 스팬 배열이며 각 항목은 `id`, `name`, `service`, `startMs`, `durationMs`, `status`와 선택 `depth`를 가집니다.',
             totalDurationMs: '타임라인 전체 길이(`ms`)로, 헤더에 표시하고 각 막대의 위치와 폭을 백분율로 환산하는 기준입니다.',
+            labels: '머리 행의 열 이름(`span` · `timeline` · `duration`, 기본 `Span` · `Timeline` · `Duration`)을 바꿉니다. 서버 컴포넌트라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다.',
             className: '루트 요소에 병합할 클래스이며, 최소 폭을 주거나 다른 표면 안에서 바깥 테두리를 없애는 데 씁니다.',
         },
     },

@@ -6,6 +6,10 @@ import type { ComponentProps, FC } from 'react'
 import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
 import { useOpenerFocus } from '../internal/use-opener-focus'
 import { cn } from '../lib/cn'
+import type { SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
+
+const DEFAULT_LABELS: SharpeningLabels['sheet'] = { close: '닫기' }
 
 export const Sheet: FC<ComponentProps<typeof RadixDialog.Root>> = (props) => <RadixDialog.Root data-slot='sheet' {...props} />
 
@@ -23,18 +27,21 @@ const SHEET_SIDE_CLASS = {
 export type SheetContentProps = ComponentProps<typeof RadixDialog.Content> & {
     side?: keyof typeof SHEET_SIDE_CLASS
     hasCloseButton?: boolean
+    labels?: Partial<SharpeningLabels['sheet']>
 }
 
 export const SheetContent: FC<SheetContentProps> = ({
     className,
     side = 'right',
     hasCloseButton = true,
+    labels,
     children,
     onOpenAutoFocus,
     onCloseAutoFocus,
     ...props
 }) => {
     const openerFocus = useOpenerFocus({ onOpenAutoFocus, onCloseAutoFocus })
+    const text = useLabels('sheet', DEFAULT_LABELS, labels)
 
     return (
         <RadixDialog.Portal data-slot='sheet-portal'>
@@ -57,7 +64,7 @@ export const SheetContent: FC<SheetContentProps> = ({
                 {hasCloseButton && (
                     <RadixDialog.Close
                         data-slot='sheet-close'
-                        aria-label='닫기'
+                        aria-label={text.close}
                         className={`absolute inset-e-3 top-3 inline-flex size-6 items-center justify-center rounded-[var(--sp-radius-control)] text-muted-foreground hover:bg-muted hover:text-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
                         <X className='size-3.5' />
                     </RadixDialog.Close>

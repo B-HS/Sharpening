@@ -18,7 +18,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     accessibility: [
         '아바타 이미지의 대체 텍스트는 `name`입니다.',
         '통계는 `dl` · `dt` · `dd`로 그려 라벨과 값이 짝으로 읽힙니다.',
-        '링크 바는 `LinkGroup`의 `nav`이고 접근성 이름은 `"<name> 링크"`(예: `김도윤 링크`)입니다. 각 링크의 접근성 이름은 항목의 `label`입니다.',
+        '링크 바는 `LinkGroup`의 `nav`이고 접근성 이름은 기본 `<name> 링크`(예: `김도윤 링크`)입니다. 각 링크의 접근성 이름은 항목의 `label`입니다.',
     ],
     props: {
         UserCard: {
@@ -30,6 +30,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             avatarFallback: '이미지 대신 보일 아바타 문구입니다. 없으면 `name`에서 만든 최대 두 글자 이니셜을 씁니다.',
             stats: '`label`과 `value` 쌍의 목록으로, 머리 영역 아래에 항목 수만큼 균등 분할한 한 줄 통계를 그립니다. 비어 있으면 그리지 않습니다.',
             links: '카드 맨 아래 `LinkGroup` 바에 놓일 링크 목록입니다. 비어 있으면 바를 그리지 않습니다.',
+            labels: '링크 바의 접근성 이름(`links`, 기본 `{name} 링크`)을 바꿉니다. `{name}` 자리에는 카드의 이름이 들어갑니다. 서버 컴포넌트라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다.',
             className: '카드 외곽 `section`에 클래스를 더합니다. 패널 안에 넣을 때 테두리를 조정하는 데 씁니다.',
         },
     },

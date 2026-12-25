@@ -16,8 +16,8 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '이미 테두리가 있는 패널 안에 넣을 때는 `className`으로 외곽 테두리를 지웁니다. `/examples/tech-blog`는 `border-0`을 줍니다.',
     ],
     accessibility: [
-        '첨부 썸네일은 `button`이고 `aria-label`은 이미지의 `caption`(없으면 `alt`, 둘 다 없으면 `이미지`)에 `크게 보기`를 붙인 문구입니다. 아이콘 전용 삭제 버튼의 이름은 `로그 삭제`입니다.',
-        '불러오는 중에는 `Spinner`가 `role="status"`와 `aria-label="불러오는 중"`을 가집니다.',
+        '첨부 썸네일은 `button`이고 접근성 이름은 이미지의 `caption`(없으면 `alt`, 둘 다 없으면 기본 `이미지`)에 기본 `크게 보기`를 붙인 문구입니다. 아이콘 전용 삭제 버튼의 이름은 기본 `로그 삭제`입니다.',
+        '불러오는 중에는 `Spinner`가 `role="status"`와 접근성 이름(기본 `불러오는 중`)을 가집니다.',
         '라이트박스와 삭제 확인은 연 요소 없이 상태로 열리지만, 닫히면 열기 직전에 포커스가 있던 요소가 아직 화면에 있는 경우 그 요소로 포커스가 돌아옵니다.',
     ],
     props: {
@@ -30,6 +30,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             onCreateEntry: '`로그 기록`을 누르면 앞뒤 공백을 지운 본문을 받아 호출됩니다.',
             onDeleteEntry: '삭제 확인 대화상자에서 `삭제`를 누르면 항목 `id`를 받아 호출됩니다. 없으면 삭제 버튼을 그리지 않습니다.',
             onLoadMore: '더 불러오기 행이 화면에 들어오거나 `더 불러오기` 버튼을 누르면 호출됩니다.',
+            labels: "작성 폼, 빈 상태, 이미지와 삭제 버튼, 더 불러오기, 삭제 확인의 문구(`submit` · `openImage` · `loadMore` 등)를 바꿉니다. 이름 목록은 `SharpeningLabels['logFeed']`에 있습니다. `characterCount`는 `{count}`, `openImage`는 `{name}` 자리를 쓸 수 있습니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.",
             className: '외곽 `section`에 클래스를 더합니다. 패널 안에 넣을 때 테두리를 조정하는 데 씁니다.',
         },
     },

@@ -17,7 +17,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     accessibility: [
         '`Dialog`를 따르므로 열리면 포커스가 표면 안으로 옮겨지고 `Tab` 이동이 표면 안에서만 돕니다. `Escape`나 배경 클릭으로 닫힙니다.',
         '이미지가 2장 이상이면 열려 있는 동안 `ArrowLeft` · `ArrowRight`로 이전 · 다음 이미지로 넘깁니다.',
-        '닫기 · 이전 · 다음 버튼은 `aria-label`로 `라이트박스 닫기` · `이전 이미지` · `다음 이미지`라는 이름을 가지며, 대화상자 제목은 화면에 보이지 않는 `이미지 상세 보기`(`sr-only`)입니다.',
+        '닫기 · 이전 · 다음 버튼의 접근성 이름은 기본 `라이트박스 닫기` · `이전 이미지` · `다음 이미지`이고, 화면에 보이지 않는 대화상자 제목(`sr-only`)은 기본 `이미지 상세 보기`입니다.',
         '트리거 없이 열지만 닫히면 열기 직전에 포커스가 있던 요소로 포커스가 돌아옵니다.',
     ],
     props: {
@@ -26,6 +26,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             initialIndex: '열릴 때 처음 보여 줄 이미지 위치입니다. 목록 범위를 벗어나면 처음 또는 마지막 이미지로 맞춥니다.',
             isOpen: '라이트박스가 열려 있는지 정하는 제어 값입니다.',
             onOpenChange: '닫기 버튼, `Escape`, 배경 클릭으로 열림 상태가 바뀔 때 새 값을 받아 호출됩니다.',
+            labels: '대화상자 제목(`title`)과 닫기 · 이전 · 다음 버튼의 접근성 이름(`close` · `previousImage` · `nextImage`)을 바꿉니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
             className: '라이트박스 표면(`DialogContent`)에 클래스를 더합니다.',
         },
     },

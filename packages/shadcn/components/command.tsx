@@ -3,7 +3,15 @@
 import { useId, useState, type FC, type KeyboardEvent } from 'react'
 import { Search } from 'lucide-react'
 import { cn } from '../lib/cn'
+import type { SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
 import { Kbd } from './kbd'
+
+const DEFAULT_LABELS: SharpeningLabels['command'] = {
+    placeholder: '명령어 또는 화면 검색...',
+    list: '명령 목록',
+    emptyMessage: '검색 결과가 없습니다.',
+}
 
 export type CommandItemEntry = {
     id: string
@@ -17,13 +25,15 @@ export type CommandProps = {
     items: readonly CommandItemEntry[]
     placeholder?: string
     onEscape?: () => void
+    labels?: Partial<SharpeningLabels['command']>
     className?: string
 }
 
-export const Command: FC<CommandProps> = ({ items, placeholder = '명령어 또는 화면 검색...', onEscape, className }) => {
+export const Command: FC<CommandProps> = ({ items, placeholder, onEscape, labels, className }) => {
     const listboxId = useId()
     const [query, setQuery] = useState('')
     const [activeIndex, setActiveIndex] = useState(0)
+    const text = useLabels('command', DEFAULT_LABELS, labels, { placeholder })
 
     const filtered = items.filter(
         (item) => item.label.toLowerCase().includes(query.toLowerCase()) || item.group.toLowerCase().includes(query.toLowerCase()),
@@ -73,21 +83,21 @@ export const Command: FC<CommandProps> = ({ items, placeholder = '명령어 또�
                     aria-expanded='true'
                     aria-controls={listboxId}
                     aria-activedescendant={activeItem ? `${listboxId}-${activeItem.id}` : undefined}
-                    aria-label={placeholder}
+                    aria-label={text.placeholder}
                     value={query}
                     onChange={(event) => {
                         setQuery(event.target.value)
                         setActiveIndex(0)
                     }}
                     onKeyDown={handleKeyDown}
-                    placeholder={placeholder}
+                    placeholder={text.placeholder}
                     className='w-full bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground'
                 />
                 <Kbd>ESC</Kbd>
             </div>
-            <div id={listboxId} role='listbox' aria-label='명령 목록' className='max-h-64 overflow-y-auto p-1'>
+            <div id={listboxId} role='listbox' aria-label={text.list} className='max-h-64 overflow-y-auto p-1'>
                 {groups.length === 0 ? (
-                    <p className='py-6 text-center text-2xs text-muted-foreground'>검색 결과가 없습니다.</p>
+                    <p className='py-6 text-center text-2xs text-muted-foreground'>{text.emptyMessage}</p>
                 ) : (
                     groups.map((group) => (
                         <div key={group} role='group' aria-label={group} className='mb-1 last:mb-0'>

@@ -10,9 +10,10 @@ const ARTICLE_HEADING_SELECTOR = 'article h2'
 const TOC_ITEM_SELECTOR = '[data-bscroll-toc="true"]'
 const TOC_TARGET_INDEX = 2
 const ACTIVE_ARIA_CURRENT = 'location'
+const PROVIDED_CLOSE_LABEL = 'Close dialog'
 
 test.describe('패키지 방식으로 설치한 Sharpening 소비자 페이지', () => {
-    test('컨트롤 크기와 반경, 토큰 색, sharp 반경 전환, 하이드레이션이 문서대로 동작한다', async ({ page }) => {
+    test('컨트롤 크기와 반경, 토큰 색, sharp 반경 전환, 하이드레이션, LocaleProvider 문구가 문서대로 동작한다', async ({ page }) => {
         const consoleErrors: string[] = []
         page.on('console', (message) => {
             if (message.type() === 'error') {
@@ -51,6 +52,7 @@ test.describe('패키지 방식으로 설치한 Sharpening 소비자 페이지',
             .toBe(true)
         await dialogTrigger.click()
         await expect(dialogContent).toBeVisible()
+        await expect(dialogContent.getByRole('button', { name: PROVIDED_CLOSE_LABEL, exact: true })).toBeVisible()
         await page.keyboard.press('Escape')
         await expect(dialogContent).toHaveCount(0)
 

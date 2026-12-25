@@ -58,6 +58,7 @@ Claude Code, Codex, Gemini, Cursor, OpenCode, Pi 등 어떤 AI 코딩 하네스�
 | 목록을 마진 있는 카드 스택(`space-y-4`)으로 나열                               | 풀폭 `Item`/`Table` 행(`border-b border-border`) 또는 `grid gap-px bg-border`                                                    | `docs/ai/DECISION-MATRIX.md` §3          |
 | 컴포넌트 내부에 `#e4572e` 등 hex 직접 기입                                     | `bg-signal`, `text-signal`, `border-border`, `var(--sp-signal)` 사용                                                             | `docs/ai/RULES.md` §3                    |
 | 로딩을 중앙 스피너 1개로 대체                                                  | 실제 레이아웃과 같은 높이·열의 `Skeleton` 사용 (`State Triad`)                                                                   | `docs/patterns/layouts-and-states.md` §3 |
+| 패키지 컴포넌트에 `aria-label='닫기'`나 화면 글자를 직접 기입                  | `SharpeningLabels`에 이름을 더하고 `useLabels` / `resolveLabels`로 읽음(`labels` · `LocaleProvider`로 바꿀 수 있게)              | `docs/ai/RULES.md` §8                    |
 | `function Foo()`, `useMemo`, `useCallback`, 코드 내 주석 사용                  | Arrow `FC<FooProps>`, React Compiler 위임, 주석 0건(배경은 `docs/`)                                                              | `docs/ai/RULES.md` §8                    |
 
 ## 3. 도구별 연결과 skills

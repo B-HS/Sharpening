@@ -140,7 +140,10 @@ describe('컴포넌트 API 추출', () => {
             'DialogFooter',
         ])
         expect(findExport('dialog', 'DialogContent').dataSlots).toEqual(['dialog-portal', 'dialog-overlay', 'dialog-content', 'dialog-close'])
-        expect(findExport('dialog', 'DialogContent').props).toMatchObject([{ name: 'hasCloseButton', defaultValue: 'true', origin: 'own' }])
+        expect(findExport('dialog', 'DialogContent').props).toMatchObject([
+            { name: 'hasCloseButton', defaultValue: 'true', origin: 'own' },
+            { name: 'labels', defaultValue: null, origin: 'own' },
+        ])
         expect(findExport('dialog', 'DialogFooter').bases).toEqual([{ kind: 'element', name: 'div', module: null, omittedProps: [] }])
     })
 
@@ -425,10 +428,11 @@ describe('내용 · 데모 계약 검사', () => {
     })
 
     test('표시용 데모 소스는 쇼케이스 별칭을 패키지 경로로 바꾸고 나머지 바이트는 그대로 둔다', () => {
-        const source = "import { Button } from '@shared/ui/button'\nimport { cn } from '@shared/lib/cn'\nimport { X } from 'lucide-react'\n"
+        const source =
+            "import { Button } from '@shared/ui/button'\nimport { cn } from '@shared/lib/cn'\nimport { LocaleProvider } from '@shared/lib/locale'\nimport { X } from 'lucide-react'\n"
 
         expect(toDemoDisplaySource(source, 'x-demo.tsx')).toBe(
-            "import { Button } from '@sharpening/core/components/button'\nimport { cn } from '@sharpening/core/lib/cn'\nimport { X } from 'lucide-react'\n",
+            "import { Button } from '@sharpening/core/components/button'\nimport { cn } from '@sharpening/core/lib/cn'\nimport { LocaleProvider } from '@sharpening/core/lib/locale'\nimport { X } from 'lucide-react'\n",
         )
     })
 

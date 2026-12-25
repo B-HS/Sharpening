@@ -24,7 +24,8 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             src: '먼저 불러올 이미지 주소입니다. 바뀌면 로딩 상태로 되돌아갑니다.',
             subSrc: '`src`를 불러오지 못했을 때 한 번 대신 시도할 보조 주소입니다.',
             containerClassName: '이미지와 실패 플레이스홀더를 감싸는 컨테이너에 클래스를 더합니다. 크기와 테두리를 여기에 줍니다.',
-            fallbackLabel: '불러오기에 실패했고 `alt`가 비어 있을 때 플레이스홀더에 보일 문구입니다.',
+            fallbackLabel:
+                '불러오기에 실패했고 `alt`가 비어 있을 때 플레이스홀더에 보일 문구입니다. 기본 문구는 `이미지를 불러올 수 없습니다`이고 `LocaleProvider`의 `mediaImage.fallbackLabel`로도 바꿀 수 있습니다.',
         },
     },
 }

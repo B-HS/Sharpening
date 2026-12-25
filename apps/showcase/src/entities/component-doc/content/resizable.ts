@@ -15,7 +15,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '`className`에 `min-h-0 flex-1`을 주어 부모 높이를 채우게 하는 구성이 `/examples/ai-workbench` 화면의 사용 방식입니다.',
     ],
     accessibility: [
-        '구분선은 `role="separator"`, `aria-orientation="vertical"`, `aria-label="패널 크기 조절"`을 가지며 `tabIndex={0}`이라 `Tab`으로 포커스할 수 있습니다.',
+        '구분선은 `role="separator"`, `aria-orientation="vertical"`, 접근성 이름(기본 `패널 크기 조절`)을 가지며 `tabIndex={0}`이라 `Tab`으로 포커스할 수 있습니다.',
         '`aria-valuenow`(반올림한 현재 비율), `aria-valuemin`(`20`), `aria-valuemax`(`80`)로 현재 비율을 스크린리더에 알립니다.',
         '구분선에 포커스가 있을 때 `ArrowLeft`와 `ArrowRight`가 비율을 `5`씩 줄이고 늘리며, `Home`은 최소(`20`), `End`는 최대(`80`)로 보냅니다. 이 키들은 기본 동작이 막혀 페이지 스크롤로 이어지지 않습니다.',
         '`lg` 미만에서는 구분선이 숨겨지므로(`hidden`) 포커스와 키보드 조작도 할 수 없고 패널은 위아래로 쌓입니다.',
@@ -25,6 +25,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             left: '구분선 왼쪽(`lg` 미만에서는 위쪽)에 렌더링할 패널 내용입니다.',
             right: '구분선 오른쪽(`lg` 미만에서는 아래쪽)에 렌더링할 패널 내용입니다.',
             defaultRatio: '처음 렌더링할 때 왼쪽 패널이 차지하는 비율(%)입니다. 이후 드래그와 키 조작으로 바뀌고 `20`에서 `80` 사이로 제한됩니다.',
+            labels: '구분선의 접근성 이름(`handle`, 기본 `패널 크기 조절`)을 바꿉니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
             className: '분할 컨테이너에 더할 클래스입니다. 높이, 외곽선, 배경처럼 컨테이너 수준의 스타일을 여기서 지정합니다.',
         },
     },

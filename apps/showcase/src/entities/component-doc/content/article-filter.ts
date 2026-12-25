@@ -17,10 +17,10 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '태그 트리거의 표시 문구는 선택 개수에 따라 `태그 (N)`으로 바뀌지만, 접근성 이름은 항상 `tagFilterLabel`입니다. 필터의 의미가 다르면 `tagFilterLabel`로 이름을 바꿉니다.',
     ],
     accessibility: [
-        '카테고리 셀은 `aria-label="카테고리 필터"`를 가진 `nav` 안의 네이티브 버튼이고, 바 셀 규칙대로 안쪽 `1px` 링으로 포커스를 표시합니다.',
-        '태그 필터 트리거는 `role="combobox"`, `aria-expanded`, `aria-label`(`tagFilterLabel`)을 가집니다. 팝오버 안 검색 입력의 이름은 `태그 검색`이고, 태그 항목은 네이티브 버튼입니다.',
-        '검색 폼은 `role="search"`이고 입력의 접근성 이름은 `게시글 검색`입니다. 입력에서 `Enter`를 누르면 제출됩니다.',
-        '선택된 태그의 제거 버튼에는 `<태그> 태그 제거` 접근성 이름이 있습니다.',
+        '카테고리 셀은 접근성 이름이 기본 `카테고리 필터`인 `nav` 안의 네이티브 버튼이고, 바 셀 규칙대로 안쪽 `1px` 링으로 포커스를 표시합니다.',
+        '태그 필터 트리거는 `role="combobox"`, `aria-expanded`, `aria-label`(`tagFilterLabel`)을 가집니다. 팝오버 안 검색 입력의 이름은 기본 `태그 검색`이고, 태그 항목은 네이티브 버튼입니다.',
+        '검색 폼은 `role="search"`이고 입력의 접근성 이름은 기본 `게시글 검색`입니다. 입력에서 `Enter`를 누르면 제출됩니다.',
+        '선택된 태그의 제거 버튼의 접근성 이름은 기본 `<태그> 태그 제거`입니다.',
     ],
     props: {
         ArticleFilter: {
@@ -35,7 +35,8 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             keyword: '검색 입력에 표시할 현재 검색어입니다.',
             onKeywordChange: '검색 입력 값이 바뀔 때마다 새 검색어로 호출됩니다.',
             onSearch: '검색 폼을 제출하면 앞뒤 공백을 지운 검색어로 호출됩니다.',
-            tagFilterLabel: '태그 필터 트리거의 접근성 이름이자 태그를 고르기 전 표시 문구입니다.',
+            tagFilterLabel: '태그 필터 트리거의 접근성 이름이자 태그를 고르기 전 표시 문구입니다. 기본 문구는 `태그 필터`입니다.',
+            labels: "필터 안의 문구와 접근성 이름(`allCategories` · `keyword` · `search` 등)을 바꿉니다. 이름 목록은 `SharpeningLabels['articleFilter']`에 있습니다. `selectedTags`는 `{count}`, `createTag` · `removeTag`는 `{tag}` 자리를 쓸 수 있습니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.",
             className: '루트에 더할 클래스로, 바깥 배치나 테두리를 조정할 때 씁니다.',
         },
     },

@@ -9,9 +9,15 @@
 
 - 페이지 예시 07 운영 관리 콘솔(`/examples/admin-console`): 개요, 회원 목록과 빠른 보기, 회원 상세, 메시지 나누어 보기, 문서 목록, 문서 편집 상세. 나란한 목록의 행 높이와 개수, 사이드바 푸터와 하단 바의 높이가 맞는 화면 틀과, 상세를 보여 주는 세 가지 방법(`Sheet` 빠른 보기, 상세 페이지, 나누어 보기)을 보입니다
 - 규칙: 나란한 목록의 행 높이(한 줄 `36px`, 두 줄 `56px`, 속성 `32px`)와 개수 일치, 사이드바 푸터와 페이지 하단 바의 높이 일치와 고정 높이 셸, 상세를 보여 주는 방법의 선택, 편집 상세의 저장 바(`docs/ai/RULES.md` 5절 · 7절, `docs/patterns/layouts-and-states.md` 5절). E2E `admin-console-rows` 91건과 `admin-console-shell` 59건이 검사합니다
+- 컴포넌트 문구 속성 `labels`와 `LocaleProvider`(`@sharpening/core/lib/locale`): 컴포넌트가 스스로 그리는 글자와 접근성 이름, 토스트 문구를 언어별로 바꿀 수 있습니다. 아무것도 넘기지 않으면 지금과 같은 문구가 나오므로 쓰는 쪽은 고칠 것이 없습니다. `LocaleProvider`를 화면 위쪽에 한 번 두면 그 아래 Client Component 의 문구와 달력의 언어(`locale`, 기본 `ko`)가 바뀌고, 한 곳만 바꿀 때는 `labels`를 넘깁니다. 문구 이름은 `@sharpening/core/lib/labels`의 `SharpeningLabels` 타입에 묶음 29개로 있고, 이름이나 개수가 들어가는 문구는 `{name}` 같은 자리표시로 적습니다(`docs/adapters/nextjs-shadcn.md` 5절)
+- 문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다
+- 문구 속성 `labels`를 받는 Server Component: `BreadcrumbEllipsis`, `Markdown`, `PaginationPrevious`, `PaginationNext`, `PostCard`, `Trace`, `UserCard`. `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다
+- 이미 있던 속성에 더해 `LocaleProvider`로도 문구를 바꿀 수 있는 컴포넌트: `DataTable`(`emptyMessage`), `DatePicker`(`placeholder`), `GoToTop` · `InputOtp`(`ariaLabel`), `MediaImage`(`fallbackLabel`)
+- 규칙: 패키지 컴포넌트에 문구를 직접 적지 않고 `SharpeningLabels`에 이름을 더합니다(`docs/ai/RULES.md` 8절, `docs/ai/EXTENDING-SHADCN.md` 8단계). `bun run verify`가 직접 적은 문구와, 가져온 기본 문구를 `labels` 없이 바로 읽는 곳을 위반으로 잡습니다
 
 ### 변경
 
+- `Calendar`의 `selected`나 `defaultMonth`에 유효하지 않은 날짜를 넘기면 `NaN`이 적힌 빈 달력 대신 넘기지 않은 것과 같은 달을 보여 줍니다
 - 루트 `README.md`를 간결한 구성으로 다시 정리했습니다(소개와 링크, 패키지, 설치 네 가지, 프리셋, skills, 문서, 개발). 게시 전 안내와 긴 설치 옵션 설명을 덜어 냈고, 레지스트리 주소의 버전 예를 없앴습니다
 
 ## [0.3.1] - 2026-12-19

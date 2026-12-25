@@ -38,6 +38,7 @@ description: 사용자 프로젝트에서 Sharpening 디자인 시스템 규칙�
 | 데이터 화면(표 · 목록 · 지표)                  | `references/docs/ai/DECISION-MATRIX.md` 3절, `references/docs/patterns/layouts-and-states.md` 3절 · 5절, `references/docs/components/data-display-and-typography.md`, `references/docs/ai/RULES.md` 2절 · 5절(나란한 목록) · 7절                       |
 | 에디토리얼 · 스크롤 · 목차                     | `references/docs/components/editorial-and-scroll.md`, `references/docs/ai/RULES.md` 5절(해시 · 포커스 · 목차 이동 위치) · 6절(뷰포트 고정 오버레이 레일, 가로 스크롤 레일), `references/docs/patterns/layouts-and-states.md` 2절                       |
 | AI · 대화 · 관측                               | `references/docs/components/ai-and-observability.md`, `references/docs/patterns/SHOWCASE-BLUEPRINTS.md`의 시안 02                                                                                                                                      |
+| 여러 언어를 쓰는 화면                          | `references/docs/adapters/nextjs-shadcn.md` 5절, 쓸 컴포넌트 명세의 문구 항목                                                                                                                                                                          |
 | 타깃(하나만 읽음)                              | Next.js 는 `references/docs/adapters/nextjs-shadcn.md`, Nuxt 와 그 밖의 순수 CSS 웹은 `references/docs/adapters/nuxt.md`, SvelteKit 은 `references/docs/adapters/svelte.md`, React Native · Expo 는 `references/docs/adapters/react-native-expo.md`    |
 | 순수 CSS(`.sp-*` 클래스)                       | `references/docs/components/CATALOG.md`의 Non-shadcn CSS 대응 열, 타깃 어댑터의 방식 A                                                                                                                                                                 |
 | 토큰 조회                                      | `references/docs/tokens.json`(이름과 값), `references/docs/foundations/design-tokens.md`(명세)                                                                                                                                                         |
@@ -66,6 +67,7 @@ description: 사용자 프로젝트에서 Sharpening 디자인 시스템 규칙�
 9. 탭 · 버튼 묶음의 마지막 요소는 줄 끝 쪽 선을 유지합니까, 지웁니까. 근거: `references/docs/ai/RULES.md` 5절, `references/docs/patterns/layouts-and-states.md` 4절의 판별표.
 10. 데이터를 불러오는 블록이 있습니까. 있으면 로딩 · 오류 · 빈 상태 · 결과를 어디서 나눕니까. 근거: `references/docs/patterns/layouts-and-states.md` 3절, `references/docs/ai/RULES.md` 7절.
 11. 화면이 오른쪽에서 왼쪽으로 쓰는 언어(`dir='rtl'`)를 지원해야 합니까. 근거: `references/docs/ai/RULES.md` 4절의 쓰기 방향 항목.
+12. 화면이 한국어 말고 다른 언어도 보여야 합니까. 그렇다면 컴포넌트의 기본 문구(한국어)를 `LocaleProvider`와 `labels`로 바꿉니다. 근거: `references/docs/adapters/nextjs-shadcn.md` 5절.
 
 ## 4. 만들기
 
@@ -97,8 +99,8 @@ React Native 타깃은 아래 단계 대신 `references/docs/adapters/react-nati
 9. 글자와 숫자를 맞춥니다. 크기, 굵기, 고정폭 글꼴의 쓰임새, 숫자 표시를 봅니다.
     - 규칙: `references/docs/ai/RULES.md` 2절
     - 함정: '타이포그래피 · 한글 줄바꿈 · 말줄임'
-10. 접근성 이름, 포커스 표시, 터치 영역을 맞춥니다.
-    - 규칙: `references/docs/ai/RULES.md` 4절(포커스 표시) · 7절
+10. 접근성 이름, 포커스 표시, 터치 영역을 맞춥니다. 여러 언어를 쓰는 화면이면 Server Component(`Markdown`, `PaginationPrevious` 등)에 `labels`를 직접 넘겼는지도 봅니다.
+    - 규칙: `references/docs/ai/RULES.md` 4절(포커스 표시) · 7절, 여러 언어는 `references/docs/adapters/nextjs-shadcn.md` 5절
     - 함정: '접근성 이름 · 역할 · 포커스', '터치 영역'
 11. 떠 있는 표면을 쓰면 그림자, 뷰포트 안 배치, 포커스 복귀를 맞춥니다.
     - 규칙: `references/docs/ai/RULES.md` 4절 · 6절 · 7절, `references/docs/components/overlays-and-feedback.md`

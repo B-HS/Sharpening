@@ -4,11 +4,29 @@ import { useState, type FC, type FormEvent } from 'react'
 import { Check, ChevronsUpDown, Plus, Search, X } from 'lucide-react'
 import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
 import { cn } from '../lib/cn'
+import { formatLabel, formatLabelParts, type SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
 import { Badge } from './badge'
 import { Button } from './button'
 import { Input } from './input'
 import { Popover, PopoverContent, PopoverTrigger } from './popover'
 import { VirtualScroll } from './virtual-scroll'
+
+const DEFAULT_LABELS: SharpeningLabels['articleFilter'] = {
+    tagFilterLabel: '태그 필터',
+    categoryFilter: '카테고리 필터',
+    allCategories: '전체',
+    selectedTags: '태그 ({count})',
+    tagSearchPlaceholder: '태그 검색 또는 추가...',
+    tagSearch: '태그 검색',
+    createTag: '"{tag}" 태그 추가',
+    emptyTagMessage: '일치하는 태그가 없습니다.',
+    keywordPlaceholder: '제목·태그 검색...',
+    keyword: '게시글 검색',
+    search: '검색',
+    activeTags: 'ACTIVE TAGS',
+    removeTag: '{tag} 태그 제거',
+}
 
 export type ArticleCategoryOption = {
     id: string
@@ -33,6 +51,7 @@ export type ArticleFilterProps = {
     onKeywordChange?: (keyword: string) => void
     onSearch?: (keyword: string) => void
     tagFilterLabel?: string
+    labels?: Partial<SharpeningLabels['articleFilter']>
     className?: string
 }
 
@@ -47,11 +66,13 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
     keyword = '',
     onKeywordChange,
     onSearch,
-    tagFilterLabel = '태그 필터',
+    tagFilterLabel,
+    labels,
     className,
 }) => {
     const [isTagOpen, setIsTagOpen] = useState(false)
     const [tagQuery, setTagQuery] = useState('')
+    const text = useLabels('articleFilter', DEFAULT_LABELS, labels, { tagFilterLabel })
 
     const normalizedTagQuery = tagQuery.trim().toLowerCase()
     const filteredTags = tags.filter((tag) => tag.label.toLowerCase().includes(normalizedTagQuery))
@@ -104,7 +125,7 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                     alwaysVisible={false}
                     className='min-w-0 flex-1'
                     viewportClassName='flex h-9 items-stretch lg:h-full'>
-                    <nav aria-label='카테고리 필터' className='flex h-full items-stretch gap-0'>
+                    <nav aria-label={text.categoryFilter} className='flex h-full items-stretch gap-0'>
                         <button
                             type='button'
                             onClick={() => onCategoryChange?.(null)}
@@ -114,7 +135,7 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                                     ? 'bg-foreground text-background'
                                     : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground',
                             )}>
-                            <span>전체</span>
+                            <span>{text.allCategories}</span>
                         </button>
                         {categories.map((category) => {
                             const isActive = selectedCategoryId === category.id
@@ -153,9 +174,13 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                                     size='default'
                                     role='combobox'
                                     aria-expanded={isTagOpen}
-                                    aria-label={tagFilterLabel}
+                                    aria-label={text.tagFilterLabel}
                                     className='min-w-32 justify-between'>
-                                    <span className='truncate'>{selectedTags.length > 0 ? `태그 (${selectedTags.length})` : tagFilterLabel}</span>
+                                    <span className='truncate'>
+                                        {selectedTags.length > 0
+                                            ? formatLabel(text.selectedTags, { count: selectedTags.length })
+                                            : text.tagFilterLabel}
+                                    </span>
                                     <ChevronsUpDown className='size-3.5 text-muted-foreground' />
                                 </Button>
                             </PopoverTrigger>
@@ -164,8 +189,8 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                                     <Input
                                         value={tagQuery}
                                         onChange={(event) => setTagQuery(event.target.value)}
-                                        placeholder='태그 검색 또는 추가...'
-                                        aria-label='태그 검색'
+                                        placeholder={text.tagSearchPlaceholder}
+                                        aria-label={text.tagSearch}
                                     />
                                 </div>
                                 <div className='max-h-52 overflow-y-auto p-1'>
@@ -175,11 +200,11 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                                             onClick={handleCreateTag}
                                             className='flex h-7 w-full items-center gap-2 rounded-[var(--sp-radius-control)] px-2 text-start text-xs leading-none text-signal transition-colors hover:bg-muted [&_svg]:block [&_svg]:size-3.5 [&_svg]:shrink-0'>
                                             <Plus />
-                                            <span>&quot;{tagQuery.trim()}&quot; 태그 추가</span>
+                                            <span>{formatLabelParts(text.createTag, { tag: tagQuery.trim() })}</span>
                                         </button>
                                     )}
                                     {filteredTags.length === 0 ? (
-                                        <p className='px-2 py-4 text-center text-2xs text-muted-foreground'>일치하는 태그가 없습니다.</p>
+                                        <p className='px-2 py-4 text-center text-2xs text-muted-foreground'>{text.emptyTagMessage}</p>
                                     ) : (
                                         filteredTags.map((tag) => {
                                             const isChecked = selectedTagIds.includes(tag.id)
@@ -209,13 +234,13 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
                             <Input
                                 value={keyword}
                                 onChange={(event) => onKeywordChange?.(event.target.value)}
-                                placeholder='제목·태그 검색...'
-                                aria-label='게시글 검색'
+                                placeholder={text.keywordPlaceholder}
+                                aria-label={text.keyword}
                                 className='ps-8'
                             />
                         </div>
                         <Button type='submit' variant='outline' size='default'>
-                            검색
+                            {text.search}
                         </Button>
                     </form>
                 </div>
@@ -223,13 +248,13 @@ export const ArticleFilter: FC<ArticleFilterProps> = ({
 
             {selectedTags.length > 0 && (
                 <div className='flex flex-wrap items-center gap-1.5 bg-muted/20 px-3 py-2 pointer-coarse:gap-y-6'>
-                    <span className='sp-eyebrow me-1'>ACTIVE TAGS</span>
+                    <span className='sp-eyebrow me-1'>{text.activeTags}</span>
                     {selectedTags.map((tag) => (
                         <Badge key={tag.id} variant='secondary' className='gap-1 pe-1'>
                             <span>#{tag.label}</span>
                             <button
                                 type='button'
-                                aria-label={`${tag.label} 태그 제거`}
+                                aria-label={formatLabel(text.removeTag, { tag: tag.label })}
                                 onClick={() => handleToggleTag(tag.id)}
                                 className={`relative inline-flex size-3.5 items-center justify-center text-muted-foreground hover:text-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
                                 <X className='size-2.5' />

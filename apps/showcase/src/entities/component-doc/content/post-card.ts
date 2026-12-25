@@ -16,7 +16,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     accessibility: [
         '머리 · 제목 · 요약이 하나의 링크(`<a href>`) 안에 있어 `Tab` 한 번으로 닿고 `Enter`로 이동합니다. 링크에 별도 `aria-label`이 없어 접근성 이름은 카테고리 · 읽기 시간 · 날짜 · 제목 · 요약을 이어 읽은 문장이 됩니다. 하단 태그 스트립은 링크 밖의 일반 텍스트입니다.',
         '포커스는 링크 영역 안쪽 `1px` 링(`focus-visible:ring-1 focus-visible:ring-inset`)으로 표시되고, 숨김 카드에서도 포커스를 받은 링크는 불투명하게 돌아와 링이 흐려지지 않습니다.',
-        '숨김 상태는 제목 앞 `[숨김]` 문구로 스크린리더에도 전달됩니다.',
+        '숨김 상태는 제목 앞 문구(기본 `[숨김]`)로 스크린리더에도 전달됩니다.',
     ],
     props: {
         PostCard: {
@@ -29,6 +29,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             tags: '하단 태그 스트립에 `#` 접두사와 함께 표시할 태그 목록으로, 비어 있으면 스트립을 그리지 않습니다.',
             isNotice: '`true`이면 공지 카드로 표시해 카테고리 배지를 `signal`로 바꾸고 `NOTICE` 표식과 짙은 배경을 더합니다.',
             isHidden: '`true`이면 비공개 · 숨김 글로 표시해 카드 안쪽 내용을 반투명하게 하고 제목 앞에 `[숨김]`을 붙입니다.',
+            labels: '공지 표식(`notice`, 기본 `NOTICE`)과 숨김 글의 제목(`hiddenTitle`, 기본 `[숨김] {title}`)을 바꿉니다. `{title}` 자리에는 카드 제목이 들어갑니다. 서버 컴포넌트라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다.',
             className: '루트 `article`에 더할 클래스로, 격자 안에서 테두리를 지울 때(`border-0`) 등에 씁니다.',
         },
     },

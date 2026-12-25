@@ -15,14 +15,16 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '한 화면에 `Carousel`을 여러 개 둘 때는 `ariaLabel`을 서로 다르게 줍니다.',
     ],
     accessibility: [
-        '루트는 `role="region"`에 `aria-roledescription="carousel"`이고 `ariaLabel`(기본 `프레임 캐러셀`)이 이름이 됩니다. 현재 슬라이드는 `role="group"`, `aria-roledescription="slide"`, `aria-label`을 슬라이드 `label`로 가집니다.',
+        '루트는 `role="region"`에 `aria-roledescription`(기본 `carousel`)을 가지고 `ariaLabel`(기본 `프레임 캐러셀`)이 이름이 됩니다. 현재 슬라이드는 `role="group"`, `aria-roledescription`(기본 `slide`), `aria-label`을 슬라이드 `label`로 가집니다.',
         '루트가 `tabIndex={0}`이라 `Tab`으로 포커스할 수 있고, 포커스된 상태에서 `ArrowLeft`는 이전, `ArrowRight`는 다음 슬라이드로 넘깁니다. 포커스는 `1px` 테두리 색 전환(`focus-visible:border-ring`)으로 표시됩니다.',
-        '이전 · 다음 버튼은 `aria-label`이 각각 `이전 슬라이드` · `다음 슬라이드`인 네이티브 버튼입니다.',
+        '이전 · 다음 버튼은 접근성 이름이 기본 `이전 슬라이드` · `다음 슬라이드`인 네이티브 버튼입니다.',
     ],
     props: {
         Carousel: {
             slides: '순서대로 넘겨 볼 슬라이드 배열입니다. 각 항목은 고유한 `id`, 위치 표시와 접근성 이름에 쓰는 `label`, 화면에 그릴 `content`를 가지며 비어 있으면 컴포넌트가 아무것도 그리지 않습니다.',
-            ariaLabel: '캐러셀 영역(`role="region"`)의 접근성 이름입니다. 같은 화면에 여러 개를 둘 때 서로 구분되도록 바꿉니다.',
+            ariaLabel:
+                '캐러셀 영역(`role="region"`)의 접근성 이름입니다. 같은 화면에 여러 개를 둘 때 서로 구분되도록 바꿉니다. 기본 이름은 `프레임 캐러셀`입니다.',
+            labels: '영역 이름(`ariaLabel`), 역할 설명(`roleDescription` · `slideRoleDescription`), 이동 버튼 이름(`previousSlide` · `nextSlide`)을 바꿉니다. `ariaLabel` 속성을 함께 넘기면 그 속성을 씁니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
             className: '루트 컨테이너에 합쳐질 클래스입니다. 기본은 세로 `flex`에 `1px` 테두리와 `bg-card`입니다.',
         },
     },

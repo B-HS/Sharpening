@@ -30,7 +30,12 @@ export const PaginatorDemo: FC = () => {
             <section className='flex min-w-0 flex-col gap-2'>
                 <p className='text-2xs font-medium text-muted-foreground'>default · 스마트 윈도우 · 처음 · 끝 이동</p>
                 <div className='-m-2 min-w-0 overflow-x-auto overflow-y-hidden p-2'>
-                    <Paginator currentPage={deploymentPage} totalPages={DEPLOYMENT_PAGE_COUNT} onPageChange={setDeploymentPage} />
+                    <Paginator
+                        currentPage={deploymentPage}
+                        totalPages={DEPLOYMENT_PAGE_COUNT}
+                        onPageChange={setDeploymentPage}
+                        labels={{ navigation: '배포 기록 페이지 이동' }}
+                    />
                 </div>
                 <p className='text-2xs text-muted-foreground tabular-nums'>
                     배포 기록 <span className='text-foreground'>{deploymentPage}</span> / {DEPLOYMENT_PAGE_COUNT} 페이지
@@ -45,11 +50,12 @@ export const PaginatorDemo: FC = () => {
                     hasEdgeButtons={false}
                     getHref={(page) => `?page=${page}`}
                     onPageChange={setArticlePage}
+                    labels={{ navigation: '글 목록 페이지 이동' }}
                 />
             </section>
             <section className='flex min-w-0 flex-col gap-2'>
                 <p className='text-2xs font-medium text-muted-foreground'>단일 페이지 · 이동 비활성</p>
-                <Paginator currentPage={1} totalPages={1} />
+                <Paginator currentPage={1} totalPages={1} labels={{ navigation: '검색 결과 페이지 이동' }} />
             </section>
             <section className='flex min-w-0 flex-col gap-2'>
                 <p className='text-2xs font-medium text-muted-foreground'>flush · 카드 푸터 바</p>
@@ -63,6 +69,7 @@ export const PaginatorDemo: FC = () => {
                         variant='flush'
                         hasEdgeButtons={false}
                         onPageChange={setMemberPage}
+                        labels={{ navigation: '멤버 목록 페이지 이동' }}
                         className='shrink-0'
                     />
                 </div>

@@ -6,6 +6,10 @@ import type { ComponentProps, FC } from 'react'
 import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
 import { useOpenerFocus } from '../internal/use-opener-focus'
 import { cn } from '../lib/cn'
+import type { SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
+
+const DEFAULT_LABELS: SharpeningLabels['dialog'] = { close: '닫기' }
 
 export const Dialog: FC<ComponentProps<typeof RadixDialog.Root>> = (props) => <RadixDialog.Root data-slot='dialog' {...props} />
 
@@ -13,15 +17,11 @@ export const DialogTrigger: FC<ComponentProps<typeof RadixDialog.Trigger>> = (pr
 
 export const DialogClose: FC<ComponentProps<typeof RadixDialog.Close>> = (props) => <RadixDialog.Close data-slot='dialog-close' {...props} />
 
-export const DialogContent: FC<ComponentProps<typeof RadixDialog.Content> & { hasCloseButton?: boolean }> = ({
-    className,
-    children,
-    hasCloseButton = true,
-    onOpenAutoFocus,
-    onCloseAutoFocus,
-    ...props
-}) => {
+export const DialogContent: FC<
+    ComponentProps<typeof RadixDialog.Content> & { hasCloseButton?: boolean; labels?: Partial<SharpeningLabels['dialog']> }
+> = ({ className, children, hasCloseButton = true, labels, onOpenAutoFocus, onCloseAutoFocus, ...props }) => {
     const openerFocus = useOpenerFocus({ onOpenAutoFocus, onCloseAutoFocus })
+    const text = useLabels('dialog', DEFAULT_LABELS, labels)
 
     return (
         <RadixDialog.Portal data-slot='dialog-portal'>
@@ -42,7 +42,7 @@ export const DialogContent: FC<ComponentProps<typeof RadixDialog.Content> & { ha
                 {hasCloseButton && (
                     <RadixDialog.Close
                         data-slot='dialog-close'
-                        aria-label='닫기'
+                        aria-label={text.close}
                         className={`absolute inset-e-3 top-3 inline-flex size-6 items-center justify-center rounded-[var(--sp-radius-control)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground ${COARSE_POINTER_TOUCH_TARGET}`}>
                         <X className='size-3.5' />
                     </RadixDialog.Close>

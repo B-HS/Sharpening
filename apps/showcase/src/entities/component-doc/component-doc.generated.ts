@@ -454,7 +454,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/input-otp',
         registryItemName: '@sharpening/input-otp',
-        dependencies: { npm: [], registry: [], internal: ['lib/cn'] },
+        dependencies: { npm: [], registry: [], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             { name: 'InputOtpProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -510,9 +510,10 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         name: 'ariaLabel',
                         type: 'string',
                         isRequired: false,
-                        defaultValue: "'인증 코드'",
+                        defaultValue: null,
                         origin: 'own',
-                        description: '묶음의 접근성 이름이며, 각 슬롯 이름은 이 값 뒤에 자리 번호를 붙여 만듭니다.',
+                        description:
+                            '묶음의 접근성 이름이며, 각 슬롯 이름은 이 값 뒤에 자리 번호를 붙여 만듭니다. 기본 이름은 `인증 코드`이고 `LocaleProvider`의 `inputOtp.ariaLabel`로도 바꿀 수 있습니다.',
                     },
                     {
                         name: 'className',
@@ -557,6 +558,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '이미 있던 속성에 더해 `LocaleProvider`로도 문구를 바꿀 수 있는 컴포넌트: `DataTable`(`emptyMessage`), `DatePicker`(`placeholder`), `GoToTop` · `InputOtp`(`ariaLabel`), `MediaImage`(`fallbackLabel`)',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -1525,7 +1533,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/combobox',
         registryItemName: '@sharpening/combobox',
-        dependencies: { npm: ['lucide-react'], registry: ['button', 'input', 'popover'], internal: ['lib/cn'] },
+        dependencies: { npm: ['lucide-react'], registry: ['button', 'input', 'popover'], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             { name: 'ComboboxOption', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             { name: 'ComboboxProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -1574,18 +1582,18 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         name: 'placeholder',
                         type: 'string',
                         isRequired: false,
-                        defaultValue: "'항목 선택'",
+                        defaultValue: null,
                         origin: 'own',
                         description:
-                            '선택 전 트리거에 보이는 문구입니다. 옵션 목록의 접근성 이름으로 쓰이고, `ariaLabel`이 없으면 트리거의 접근성 이름도 됩니다.',
+                            '선택 전 트리거에 보이는 문구입니다. 옵션 목록의 접근성 이름으로 쓰이고, `ariaLabel`이 없으면 트리거의 접근성 이름도 됩니다. 기본 문구는 `항목 선택`입니다.',
                     },
                     {
                         name: 'searchPlaceholder',
                         type: 'string',
                         isRequired: false,
-                        defaultValue: "'검색...'",
+                        defaultValue: null,
                         origin: 'own',
-                        description: '검색 입력의 안내 문구이자 검색 입력의 접근성 이름입니다.',
+                        description: '검색 입력의 안내 문구이자 검색 입력의 접근성 이름입니다. 기본 문구는 `검색...`입니다.',
                     },
                     {
                         name: 'ariaLabel',
@@ -1602,6 +1610,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: 'false',
                         origin: 'own',
                         description: '트리거를 비활성으로 만들어 목록을 열 수 없게 합니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['combobox']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '선택 전 문구(`placeholder`), 검색 안내 문구(`searchPlaceholder`), 결과가 없을 때의 문구(`emptyMessage`)를 바꿉니다. 같은 이름의 속성을 함께 넘기면 그 속성을 씁니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
                     },
                     {
                         name: 'className',
@@ -1631,7 +1648,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             description: [
                 '트리거는 `Button`의 `outline` 변형에 `role="combobox"`와 `data-slot="combobox"`를 준 버튼입니다. 선택된 옵션의 `label`(없으면 `text-muted-foreground`로 흐린 `placeholder`)과 `ChevronsUpDown` 아이콘을 양 끝에 두고, 기본 폭은 `w-48`입니다.',
                 '누르면 `224px`(`w-56`) `PopoverContent`가 트리거 왼쪽 끝에 맞춰 열립니다. 표면은 바깥 패딩 없이(`p-0`) 맨 위에 아래 선만 가진 검색 `Input`을, 그 아래에 최대 `192px`(`max-h-48`)까지 세로로 스크롤되는 옵션 목록을 둡니다.',
-                '옵션은 `28px`(`h-7`) 행이고, 검색어가 `label`에 대소문자 구분 없이 포함된 옵션만 남습니다. 강조된 행은 `bg-muted`, 선택된 행은 오른쪽에 시그널 색 `Check`가 붙습니다. 화살표 키로 강조를 옮기면 목록이 강조된 행까지 스크롤됩니다. 일치하는 옵션이 없으면 `일치하는 항목이 없습니다.`를 보여 줍니다.',
+                '옵션은 `28px`(`h-7`) 행이고, 검색어가 `label`에 대소문자 구분 없이 포함된 옵션만 남습니다. 강조된 행은 `bg-muted`, 선택된 행은 오른쪽에 시그널 색 `Check`가 붙습니다. 화살표 키로 강조를 옮기면 목록이 강조된 행까지 스크롤됩니다. 일치하는 옵션이 없으면 안내 문구(기본 `일치하는 항목이 없습니다.`)를 보여 줍니다.',
                 '항상 제어 컴포넌트입니다. `value`와 `onChange`를 함께 주고, 옵션을 고르면 `onChange`가 호출된 뒤 목록이 닫히고 검색어와 강조 위치가 초기화됩니다. `disabled`이면 트리거가 `opacity-40`이 되고 목록이 열리지 않습니다. 선택 해제 기능은 없습니다.',
             ],
             usageNotes: [
@@ -1653,6 +1670,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -1728,7 +1752,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/calendar',
         registryItemName: '@sharpening/calendar',
-        dependencies: { npm: ['lucide-react'], registry: [], internal: ['internal/touch-target', 'lib/cn'] },
+        dependencies: { npm: ['lucide-react'], registry: [], internal: ['internal/touch-target', 'lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             { name: 'CalendarProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -1745,7 +1769,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: null,
                         origin: 'own',
-                        description: '선택된 날짜입니다. 이 날짜가 채워진 셀로 표시되고, 값이 다른 달로 바뀌면 표시 월도 그 달로 맞춰집니다.',
+                        description:
+                            '선택된 날짜입니다. 이 날짜가 채워진 셀로 표시되고, 값이 다른 달로 바뀌면 표시 월도 그 달로 맞춰집니다. 유효하지 않은 날짜(예: `new Date("")`)는 넘기지 않은 것으로 다룹니다.',
                     },
                     {
                         name: 'defaultMonth',
@@ -1753,7 +1778,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: null,
                         origin: 'own',
-                        description: '`selected`가 없을 때 처음 보여 줄 달입니다. 날짜 부분은 쓰지 않고 연도와 월만 씁니다.',
+                        description:
+                            '`selected`가 없을 때 처음 보여 줄 달입니다. 날짜 부분은 쓰지 않고 연도와 월만 씁니다. 유효하지 않은 날짜는 넘기지 않은 것으로 다룹니다.',
                     },
                     {
                         name: 'onSelect',
@@ -1763,6 +1789,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         origin: 'own',
                         description:
                             '날짜 버튼을 누르면 그 날 `00:00`(로컬 시간)의 `Date`로 호출됩니다. 선택 표시를 바꾸려면 받은 값을 `selected`로 다시 넘깁니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['calendar']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '이전 달 · 다음 달 버튼의 접근성 이름(`previousMonth` · `nextMonth`), 연월 표시(`heading`, 기본 `{year}.{month}`), 격자 이름(`grid`, 기본 `{yearMonth} 달력`)을 바꿉니다. `heading`과 `grid`는 `{year}` · `{month}`(두 자리) · `{yearMonth}` 자리를 쓸 수 있습니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
                     },
                     {
                         name: 'className',
@@ -1782,7 +1817,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         content: {
             summary: '한 달을 일요일부터 시작하는 7열 격자로 보여 주고 날짜 하나를 고르는 달력입니다.',
             description: [
-                '`Calendar`는 `256px`(`w-64`) 카드 표면(`border border-border bg-card p-3`, 구조 반경 `0`)입니다. 위쪽 줄에 `24px` 이전 달 · 다음 달 버튼과 `2026.12` 형식의 `tabular-nums` 연월 표시를, 아래에 요일 머리글(`일`~`토`)과 날짜 버튼 격자를 둡니다.',
+                '`Calendar`는 `256px`(`w-64`) 카드 표면(`border border-border bg-card p-3`, 구조 반경 `0`)입니다. 위쪽 줄에 `24px` 이전 달 · 다음 달 버튼과 `2026.12` 형식의 `tabular-nums` 연월 표시를, 아래에 요일 머리글(기본 `일`~`토`)과 날짜 버튼 격자를 둡니다.',
                 '날짜 버튼은 `28px`(`h-7`) 높이의 `tabular-nums` 셀입니다. 선택된 날짜는 `bg-primary text-primary-foreground`로 채워지고, 나머지는 호버 때 배경만 `bg-muted`로 바뀝니다. 그 달의 첫 요일 앞은 빈 칸으로 채웁니다.',
                 '표시 월은 `selected`가 있으면 그 달, 없으면 `defaultMonth`의 달, 둘 다 없으면 브라우저 시계의 이번 달입니다. 서버 렌더링 결과에는 이번 달을 알 수 없어 고정된 기준 달(`2026년 12월`)을 그리고, 하이드레이션 직후 이번 달로 바꿉니다. 이동 버튼으로 옮긴 달은 표시 월로부터의 차이로 기억하며, `selected`가 다른 달로 바뀌면 그 달로 다시 맞춥니다.',
                 '선택 상태는 달력 안에 저장하지 않습니다. 날짜를 누르면 그 날 `00:00`(로컬 시간)의 `Date`로 `onSelect`가 호출되고, 사용처가 그 값을 `selected`로 다시 넘겨야 선택 표시가 바뀝니다. 날짜 하나만 고를 수 있고 범위 선택이나 날짜 비활성 기능은 없습니다. `DatePicker`가 이 달력을 팝오버 안에 씁니다.',
@@ -1792,19 +1827,34 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '패널 폭을 채워야 하면 `className="w-full"`을 줍니다. 날짜 셀은 7열 격자라 폭에 맞춰 함께 늘어납니다.',
                 '이전 달 · 다음 달 버튼은 `24px`이지만 굵은 포인터에서 `COARSE_POINTER_TOUCH_TARGET`으로 중앙 `44px` 터치 영역을 가집니다. 버튼 주변을 더 좁히지 않습니다.',
                 '선택 값이 없는 달력은 이번 달을 표시합니다. 다른 달부터 보여 줘야 하거나 서버 렌더링 결과와 첫 화면을 같게 하려면 `defaultMonth`를 넘깁니다.',
+                '다른 언어로 보이려면 `LocaleProvider`로 감싸 `locale`과 `labels`를 함께 넘깁니다. `locale`(기본 `ko`)은 요일 머리글, 날짜 버튼 이름, `{yearMonth}`의 언어를 정하고 `labels`는 버튼 이름과 연월 표시를 정합니다. `Calendar` 자체에는 언어 속성이 없습니다.',
             ],
             accessibility: [
-                '이전 달 · 다음 달 버튼은 `aria-label="이전 달"` · `"다음 달"`을 가진 네이티브 `<button>`이고, 포커스는 테두리 색만 `ring`으로 바뀌는 한 줄로 표시됩니다.',
+                '이전 달 · 다음 달 버튼은 접근성 이름이 기본 `이전 달` · `다음 달`인 네이티브 `<button>`이고, 포커스는 테두리 색만 `ring`으로 바뀌는 한 줄로 표시됩니다.',
                 '날짜 격자는 `role="grid"`와 `aria-label`(예: `2026년 12월 달력`)을 갖고, 요일 머리글 줄과 주마다 `role="row"` 줄을 둡니다. 머리글 칸은 `role="columnheader"`, 날짜 버튼과 빈 칸은 `role="gridcell"`이며, 날짜 버튼은 `aria-selected`와 전체 날짜를 읽는 `aria-label`(예: `2026년 12월 18일`)을 가집니다.',
                 '날짜 버튼 중 하나만 `Tab` 순서에 들어갑니다(선택된 날짜, 없으면 그 달 1일). 격자 안에서는 `ArrowLeft` · `ArrowRight`가 하루, `ArrowUp` · `ArrowDown`이 일주일, `Home` · `End`가 그 주의 처음 · 끝, `PageUp` · `PageDown`이 한 달씩 포커스를 옮기고, 달 경계를 넘으면 표시 월도 따라 바뀝니다. `Enter` · `Space`로 포커스된 날짜를 선택합니다.',
             ],
         },
         demo: {
             fileName: 'calendar-demo.client.tsx',
-            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { Calendar } from '@sharpening/core/components/calendar'\n\nconst INITIAL_RELEASE_DATE = new Date(2026, 11, 18)\n\nconst NEXT_QUARTER_MONTH = new Date(2027, 0, 1)\n\nconst formatDate = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`\n\nexport const CalendarDemo: FC = () => {\n    const [releaseDate, setReleaseDate] = useState(INITIAL_RELEASE_DATE)\n    const [reviewDate, setReviewDate] = useState<Date | undefined>(undefined)\n\n    return (\n        <div className='flex flex-wrap items-start gap-x-6 gap-y-5'>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>선택 날짜 제어</p>\n                <Calendar selected={releaseDate} onSelect={setReleaseDate} />\n                <p className='text-xs text-muted-foreground'>\n                    정기 릴리스 <span className='text-foreground tabular-nums'>{formatDate(releaseDate)}</span>\n                </p>\n            </section>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>표시 월 지정 · 선택 전</p>\n                <Calendar defaultMonth={NEXT_QUARTER_MONTH} selected={reviewDate} onSelect={setReviewDate} />\n                <p className='text-xs text-muted-foreground'>\n                    보안 점검{' '}\n                    {reviewDate ? <span className='text-foreground tabular-nums'>{formatDate(reviewDate)}</span> : '날짜를 고르지 않았습니다.'}\n                </p>\n            </section>\n        </div>\n    )\n}\n",
+            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { LocaleProvider } from '@sharpening/core/lib/locale'\nimport { Calendar } from '@sharpening/core/components/calendar'\n\nconst INITIAL_RELEASE_DATE = new Date(2026, 11, 18)\n\nconst NEXT_QUARTER_MONTH = new Date(2027, 0, 1)\n\nconst ENGLISH_LABELS = {\n    calendar: { previousMonth: 'Previous month', nextMonth: 'Next month', heading: '{yearMonth}', grid: '{yearMonth} calendar' },\n}\n\nconst formatDate = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`\n\nexport const CalendarDemo: FC = () => {\n    const [releaseDate, setReleaseDate] = useState(INITIAL_RELEASE_DATE)\n    const [reviewDate, setReviewDate] = useState<Date | undefined>(undefined)\n    const [launchDate, setLaunchDate] = useState(INITIAL_RELEASE_DATE)\n\n    return (\n        <div className='flex flex-wrap items-start gap-x-6 gap-y-5'>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>선택 날짜 제어</p>\n                <Calendar selected={releaseDate} onSelect={setReleaseDate} />\n                <p className='text-xs text-muted-foreground'>\n                    정기 릴리스 <span className='text-foreground tabular-nums'>{formatDate(releaseDate)}</span>\n                </p>\n            </section>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>표시 월 지정 · 선택 전</p>\n                <Calendar defaultMonth={NEXT_QUARTER_MONTH} selected={reviewDate} onSelect={setReviewDate} />\n                <p className='text-xs text-muted-foreground'>\n                    보안 점검{' '}\n                    {reviewDate ? <span className='text-foreground tabular-nums'>{formatDate(reviewDate)}</span> : '날짜를 고르지 않았습니다.'}\n                </p>\n            </section>\n            <section className='flex flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>영어 · LocaleProvider</p>\n                <div lang='en'>\n                    <LocaleProvider locale='en' labels={ENGLISH_LABELS}>\n                        <Calendar selected={launchDate} onSelect={setLaunchDate} />\n                    </LocaleProvider>\n                </div>\n                <p className='text-xs text-muted-foreground'>\n                    해외 출시 <span className='text-foreground tabular-nums'>{formatDate(launchDate)}</span>\n                </p>\n            </section>\n        </div>\n    )\n}\n",
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`Calendar`의 `selected`나 `defaultMonth`에 유효하지 않은 날짜를 넘기면 `NaN`이 적힌 빈 달력 대신 넘기지 않은 것과 같은 달을 보여 줍니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -1859,7 +1909,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/date-picker',
         registryItemName: '@sharpening/date-picker',
-        dependencies: { npm: ['lucide-react'], registry: ['button', 'calendar', 'popover'], internal: ['lib/cn'] },
+        dependencies: { npm: ['lucide-react'], registry: ['button', 'calendar', 'popover'], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             { name: 'DatePickerProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -1900,9 +1950,10 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         name: 'placeholder',
                         type: 'string',
                         isRequired: false,
-                        defaultValue: "'날짜 선택'",
+                        defaultValue: null,
                         origin: 'own',
-                        description: '`value`가 없을 때 트리거에 흐리게 보이는 문구입니다. `ariaLabel`이 없으면 트리거의 접근성 이름도 됩니다.',
+                        description:
+                            '`value`가 없을 때 트리거에 흐리게 보이는 문구입니다. `ariaLabel`이 없으면 트리거의 접근성 이름도 됩니다. 기본 문구는 `날짜 선택`이고 `LocaleProvider`의 `datePicker.placeholder`로도 바꿀 수 있습니다.',
                     },
                     {
                         name: 'id',
@@ -1966,10 +2017,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '트리거 폭은 날짜 문구에 맞춰 정해집니다. 같은 열의 다른 컨트롤과 폭을 맞춰야 하면 `className`으로 폭을 줍니다.',
                 '날짜 형식은 `YYYY-MM-DD`로 고정돼 있고 바꾸는 prop이 없습니다.',
                 '보이는 문구가 날짜뿐이라 어떤 날짜 필드인지 알 수 없으므로 `ariaLabel`로 필드 이름(예: `배포 예정일`)을 줍니다.',
+                '팝오버 안 `Calendar`의 요일과 버튼 이름은 `LocaleProvider`의 `locale`과 `calendar` 문구를 따릅니다. 달력 문구를 대신 받는 prop은 없습니다.',
             ],
             accessibility: [
                 '트리거는 `Popover` 트리거라 `aria-haspopup="dialog"`와 `aria-expanded`를 가집니다. `ariaLabel`을 주면 접근성 이름이 `배포 예정일, 2026-12-18`처럼 필드 이름과 현재 문구를 함께 읽고, 없으면 보이는 문구(선택한 날짜 또는 `placeholder`)입니다. `id`는 트리거 버튼에 붙습니다.',
-                '팝오버가 열리면 포커스가 안의 첫 버튼(`이전 달`)으로 옮겨지고, `Escape`나 바깥 클릭으로 닫힙니다. 달력 안의 조작과 이름은 `Calendar`와 같습니다.',
+                '팝오버가 열리면 포커스가 안의 첫 버튼(기본 이름 `이전 달`)으로 옮겨지고, `Escape`나 바깥 클릭으로 닫힙니다. 달력 안의 조작과 이름은 `Calendar`와 같습니다.',
             ],
         },
         demo: {
@@ -1978,6 +2030,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '이미 있던 속성에 더해 `LocaleProvider`로도 문구를 바꿀 수 있는 컴포넌트: `DataTable`(`emptyMessage`), `DatePicker`(`placeholder`), `GoToTop` · `InputOtp`(`ariaLabel`), `MediaImage`(`fallbackLabel`)',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -2025,7 +2084,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/sidebar',
         registryItemName: '@sharpening/sidebar',
-        dependencies: { npm: ['lucide-react', 'radix-ui'], registry: ['button', 'sheet'], internal: ['internal/touch-target', 'lib/cn'] },
+        dependencies: {
+            npm: ['lucide-react', 'radix-ui'],
+            registry: ['button', 'sheet'],
+            internal: ['internal/touch-target', 'lib/cn', 'lib/labels', 'lib/locale'],
+        },
         exports: [
             { name: 'SidebarProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -2099,6 +2162,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: null,
                         origin: 'own',
                         description: '목록 아래 `40px` 푸터에 표시할 내용이며, 넘기지 않으면 푸터를 그리지 않습니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['sidebar']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '접기 · 펼치기 버튼(`collapse` · `expand`), 데스크톱 목록(`navigation`), 모바일 시트(`mobileTitle` · `mobileDescription` · `mobileClose` · `mobileNavigation`)의 문구를 바꿉니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
                     },
                 ],
             },
@@ -2190,10 +2262,10 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '페이지 전체 높이를 차지하는 사이드바는 `className`에 `md:sticky md:top-header md:h-[calc(100dvh-var(--sp-dim-header-height))] md:self-start`를 주어 주 헤더 아래에 고정합니다.',
             ],
             accessibility: [
-                '데스크톱 목록은 `aria-label="주 메뉴"`, 모바일 시트 목록은 `aria-label="모바일 주 메뉴"`인 `nav` 랜드마크입니다. 활성 항목에는 `aria-current="page"`가 붙습니다.',
-                '헤더 버튼의 접근성 이름은 상태에 따라 `사이드바 접기` · `사이드바 펼치기`로 바뀝니다. `hasKeyboardShortcut`과 `onToggle`이 함께 있으면 창 전체에서 `Ctrl+B`(macOS `Cmd+B`)로 접고 펼칩니다.',
+                '데스크톱 목록과 모바일 시트 목록은 접근성 이름이 기본 `주 메뉴`와 `모바일 주 메뉴`인 `nav` 랜드마크입니다. 활성 항목에는 `aria-current="page"`가 붙습니다.',
+                '헤더 버튼의 접근성 이름은 상태에 따라 기본 `사이드바 접기` · `사이드바 펼치기`로 바뀝니다. `hasKeyboardShortcut`과 `onToggle`이 함께 있으면 창 전체에서 `Ctrl+B`(macOS `Cmd+B`)로 접고 펼칩니다.',
                 '접힌 상태의 `SidebarNavItem`은 문자열 라벨을 `aria-label`과 `title`로 옮겨, 라벨이 보이지 않아도 이름이 읽히고 포인터를 올리면 보입니다. `asChild`일 때는 자식 요소의 문자열 자식을 라벨로 읽습니다.',
-                '모바일 시트는 `Sheet` 기반 모달이라 `Escape`로 닫히고, 닫히면 시트를 연 버튼으로 포커스가 돌아옵니다. 시트 제목은 `brand`(없으면 `메뉴`), 숨긴 설명은 `모바일 내비게이션 메뉴`이고 닫기 셀의 이름은 `닫기`입니다.',
+                '모바일 시트는 `Sheet` 기반 모달이라 `Escape`로 닫히고, 닫히면 시트를 연 버튼으로 포커스가 돌아옵니다. 시트 제목은 `brand`(없으면 기본 `메뉴`), 숨긴 설명은 기본 `모바일 내비게이션 메뉴`이고 닫기 셀의 이름은 기본 `닫기`입니다.',
                 '`SidebarNavItem`의 키보드 포커스는 전역 `1px` 아웃라인을 안쪽(`focus-visible:-outline-offset-1`)에 그려, 세로로 스크롤되는 목록 `nav`에 좌우가 잘리지 않습니다. 사용처가 따로 클래스를 더할 필요가 없습니다.',
                 '헤더 버튼은 `32px`이지만 굵은 포인터에서는 가운데에 `44px` 터치 영역을 둡니다.',
             ],
@@ -2204,6 +2276,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -2279,7 +2358,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: false,
         importPath: '@sharpening/core/components/breadcrumb',
         registryItemName: '@sharpening/breadcrumb',
-        dependencies: { npm: ['lucide-react', 'radix-ui'], registry: [], internal: ['lib/cn'] },
+        dependencies: { npm: ['lucide-react', 'radix-ui'], registry: [], internal: ['lib/cn', 'lib/labels'] },
         exports: [
             {
                 name: 'Breadcrumb',
@@ -2352,7 +2431,17 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 dataSlots: ['breadcrumb-ellipsis'],
                 bases: [{ kind: 'element', name: 'span', module: null, omittedProps: [] }],
                 inheritedPropsNote: '그 밖에 `<span>` 요소의 props를 모두 받습니다.',
-                props: [],
+                props: [
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['breadcrumb']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '스크린리더가 읽는 생략 문구(`ellipsis`, 기본 `생략됨`)를 바꿉니다. 서버 컴포넌트라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다.',
+                    },
+                ],
             },
         ],
         variants: [],
@@ -2372,7 +2461,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             description: [
                 '`Breadcrumb`(`nav`) 안에 `BreadcrumbList`(`ol`)를 두고, 단계마다 `BreadcrumbItem`(`li`)을, 단계 사이에 `BreadcrumbSeparator`를 놓는 합성입니다. 앞 단계는 `BreadcrumbLink`, 마지막 단계는 `BreadcrumbPage`로 씁니다.',
                 '목록은 `text-2xs`(`11px`) `leading-none` 보조 색이고 단계 사이 간격은 `6px`(`gap-1.5`)입니다. 링크는 호버 시 글자색만 `foreground`로 바뀌고, 현재 페이지는 `500` 굵기 `foreground`로 구분됩니다.',
-                '`BreadcrumbSeparator`는 자식이 없으면 `ChevronRight`를 그리고, 자식을 넘기면 그 내용으로 바꿉니다. 안의 SVG는 `12px` `block`으로 맞춰집니다. `BreadcrumbEllipsis`는 중간 단계를 줄일 때 쓰는 `20px` 상자로, `MoreHorizontal` 아이콘과 스크린리더 전용 문구 `생략됨`을 그립니다.',
+                '`BreadcrumbSeparator`는 자식이 없으면 `ChevronRight`를 그리고, 자식을 넘기면 그 내용으로 바꿉니다. 안의 SVG는 `12px` `block`으로 맞춰집니다. `BreadcrumbEllipsis`는 중간 단계를 줄일 때 쓰는 `20px` 상자로, `MoreHorizontal` 아이콘과 스크린리더 전용 문구(기본 `생략됨`)를 그립니다.',
                 '`use client` 없이 작성된 컴포넌트라 Server Component에서 바로 렌더링할 수 있습니다. `BreadcrumbLink asChild`에 `next/link`의 `Link`를 넣으면 링크 모양을 유지한 채 소프트 내비게이션으로 이동합니다.',
             ],
             usageNotes: [
@@ -2385,7 +2474,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '`Breadcrumb`은 `aria-label="breadcrumb"`인 `nav` 랜드마크입니다.',
                 '`BreadcrumbPage`는 `role="link"`, `aria-disabled="true"`, `aria-current="page"`로 현재 페이지이며 이동할 수 없는 단계임을 알립니다.',
                 '`BreadcrumbSeparator`는 `role="presentation"` · `aria-hidden="true"`라 스크린리더가 읽지 않습니다.',
-                '`BreadcrumbEllipsis`는 아이콘만 숨기고 화면에 보이지 않는 `생략됨` 문구를 남겨, 스크린리더가 중간 단계가 줄었음을 목록 항목으로 읽습니다.',
+                '`BreadcrumbEllipsis`는 아이콘만 숨기고 화면에 보이지 않는 문구(기본 `생략됨`)를 남겨, 스크린리더가 중간 단계가 줄었음을 목록 항목으로 읽습니다.',
                 '`BreadcrumbLink`는 기본이 `<a>`라 `Tab`으로 닿고 `Enter`로 이동합니다. 별도의 포커스 스타일 없이 전역 아웃라인으로 표시됩니다.',
             ],
         },
@@ -2395,6 +2484,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Server Component: `BreadcrumbEllipsis`, `Markdown`, `PaginationPrevious`, `PaginationNext`, `PostCard`, `Trace`, `UserCard`. `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -3089,7 +3185,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/resizable',
         registryItemName: '@sharpening/resizable',
-        dependencies: { npm: [], registry: [], internal: ['lib/cn'] },
+        dependencies: { npm: [], registry: [], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             { name: 'ResizableSplitProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -3124,6 +3220,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         origin: 'own',
                         description:
                             '처음 렌더링할 때 왼쪽 패널이 차지하는 비율(%)입니다. 이후 드래그와 키 조작으로 바뀌고 `20`에서 `80` 사이로 제한됩니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['resizable']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '구분선의 접근성 이름(`handle`, 기본 `패널 크기 조절`)을 바꿉니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
                     },
                     {
                         name: 'className',
@@ -3161,7 +3266,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '`className`에 `min-h-0 flex-1`을 주어 부모 높이를 채우게 하는 구성이 `/examples/ai-workbench` 화면의 사용 방식입니다.',
             ],
             accessibility: [
-                '구분선은 `role="separator"`, `aria-orientation="vertical"`, `aria-label="패널 크기 조절"`을 가지며 `tabIndex={0}`이라 `Tab`으로 포커스할 수 있습니다.',
+                '구분선은 `role="separator"`, `aria-orientation="vertical"`, 접근성 이름(기본 `패널 크기 조절`)을 가지며 `tabIndex={0}`이라 `Tab`으로 포커스할 수 있습니다.',
                 '`aria-valuenow`(반올림한 현재 비율), `aria-valuemin`(`20`), `aria-valuemax`(`80`)로 현재 비율을 스크린리더에 알립니다.',
                 '구분선에 포커스가 있을 때 `ArrowLeft`와 `ArrowRight`가 비율을 `5`씩 줄이고 늘리며, `Home`은 최소(`20`), `End`는 최대(`80`)로 보냅니다. 이 키들은 기본 동작이 막혀 페이지 스크롤로 이어지지 않습니다.',
                 '`lg` 미만에서는 구분선이 숨겨지므로(`hidden`) 포커스와 키보드 조작도 할 수 없고 패널은 위아래로 쌓입니다.',
@@ -3173,6 +3278,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -4122,7 +4234,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/data-table',
         registryItemName: '@sharpening/data-table',
-        dependencies: { npm: ['lucide-react'], registry: ['table'], internal: ['lib/cn'] },
+        dependencies: { npm: ['lucide-react'], registry: ['table'], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             { name: 'DataTableColumn', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             { name: 'DataTableProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -4155,9 +4267,10 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         name: 'emptyMessage',
                         type: 'string',
                         isRequired: false,
-                        defaultValue: "'표시할 데이터가 없습니다.'",
+                        defaultValue: null,
                         origin: 'own',
-                        description: '`data`가 빈 배열일 때 열 전체를 가로지르는 한 셀에 보여 줄 문구입니다.',
+                        description:
+                            '`data`가 빈 배열일 때 열 전체를 가로지르는 한 셀에 보여 줄 문구입니다. 기본 문구는 `표시할 데이터가 없습니다.`이고 `LocaleProvider`의 `dataTable.emptyMessage`로도 바꿀 수 있습니다.',
                     },
                     {
                         name: 'className',
@@ -4201,6 +4314,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '이미 있던 속성에 더해 `LocaleProvider`로도 문구를 바꿀 수 있는 컴포넌트: `DataTable`(`emptyMessage`), `DatePicker`(`placeholder`), `GoToTop` · `InputOtp`(`ariaLabel`), `MediaImage`(`fallbackLabel`)',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -4343,7 +4463,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/carousel',
         registryItemName: '@sharpening/carousel',
-        dependencies: { npm: ['lucide-react'], registry: [], internal: ['internal/touch-target', 'lib/cn'] },
+        dependencies: { npm: ['lucide-react'], registry: [], internal: ['internal/touch-target', 'lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             { name: 'CarouselProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -4367,9 +4487,19 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         name: 'ariaLabel',
                         type: 'string',
                         isRequired: false,
-                        defaultValue: "'프레임 캐러셀'",
+                        defaultValue: null,
                         origin: 'own',
-                        description: '캐러셀 영역(`role="region"`)의 접근성 이름입니다. 같은 화면에 여러 개를 둘 때 서로 구분되도록 바꿉니다.',
+                        description:
+                            '캐러셀 영역(`role="region"`)의 접근성 이름입니다. 같은 화면에 여러 개를 둘 때 서로 구분되도록 바꿉니다. 기본 이름은 `프레임 캐러셀`입니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['carousel']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '영역 이름(`ariaLabel`), 역할 설명(`roleDescription` · `slideRoleDescription`), 이동 버튼 이름(`previousSlide` · `nextSlide`)을 바꿉니다. `ariaLabel` 속성을 함께 넘기면 그 속성을 씁니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
                     },
                     {
                         name: 'className',
@@ -4400,9 +4530,9 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '한 화면에 `Carousel`을 여러 개 둘 때는 `ariaLabel`을 서로 다르게 줍니다.',
             ],
             accessibility: [
-                '루트는 `role="region"`에 `aria-roledescription="carousel"`이고 `ariaLabel`(기본 `프레임 캐러셀`)이 이름이 됩니다. 현재 슬라이드는 `role="group"`, `aria-roledescription="slide"`, `aria-label`을 슬라이드 `label`로 가집니다.',
+                '루트는 `role="region"`에 `aria-roledescription`(기본 `carousel`)을 가지고 `ariaLabel`(기본 `프레임 캐러셀`)이 이름이 됩니다. 현재 슬라이드는 `role="group"`, `aria-roledescription`(기본 `slide`), `aria-label`을 슬라이드 `label`로 가집니다.',
                 '루트가 `tabIndex={0}`이라 `Tab`으로 포커스할 수 있고, 포커스된 상태에서 `ArrowLeft`는 이전, `ArrowRight`는 다음 슬라이드로 넘깁니다. 포커스는 `1px` 테두리 색 전환(`focus-visible:border-ring`)으로 표시됩니다.',
-                '이전 · 다음 버튼은 `aria-label`이 각각 `이전 슬라이드` · `다음 슬라이드`인 네이티브 버튼입니다.',
+                '이전 · 다음 버튼은 접근성 이름이 기본 `이전 슬라이드` · `다음 슬라이드`인 네이티브 버튼입니다.',
             ],
         },
         demo: {
@@ -4411,6 +4541,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -4444,7 +4581,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: false,
         importPath: '@sharpening/core/components/code-block',
         registryItemName: '@sharpening/code-block',
-        dependencies: { npm: [], registry: ['virtual-scroll'], internal: ['internal/code-block-copy.client', 'internal/code-highlight', 'lib/cn'] },
+        dependencies: {
+            npm: [],
+            registry: ['virtual-scroll'],
+            internal: ['internal/code-block-copy.client', 'internal/code-highlight', 'lib/cn', 'lib/labels'],
+        },
         exports: [
             { name: 'CodeBlockProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -4514,6 +4655,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         description: '`false`이면 구문 강조를 끄고 각 줄을 일반 텍스트로 표시합니다.',
                     },
                     {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['codeBlock']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            "복사 버튼의 글자와 접근성 이름, 토스트 문구(`copy` · `copyCode` · `copySuccessMessage` 등)를 바꿉니다. 이름 목록은 `SharpeningLabels['codeBlock']`에 있습니다. 문구는 클라이언트인 복사 버튼에만 있어 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.",
+                    },
+                    {
                         name: 'className',
                         type: 'string',
                         isRequired: false,
@@ -4553,7 +4703,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             ],
             accessibility: [
                 '가로 스크롤 영역은 브라우저 네이티브 스크롤이라 트랙패드 가로 스크롤, `Shift` + 휠, 터치 스와이프가 그대로 동작합니다.',
-                '복사 버튼은 네이티브 버튼이며 `aria-label`이 `코드 복사`이고 복사에 성공하면 `코드 복사 완료`로 바뀝니다. 성공과 실패는 토스트로도 알립니다.',
+                '복사 버튼은 네이티브 버튼이며 접근성 이름은 기본 `코드 복사`이고 복사에 성공하면 `코드 복사 완료`로 바뀝니다. 성공과 실패는 토스트로도 알립니다.',
                 '줄 번호 칸은 `select-none`이라 코드를 선택해 복사해도 번호가 섞이지 않습니다.',
             ],
         },
@@ -4563,6 +4713,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -5003,7 +5160,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/dialog',
         registryItemName: '@sharpening/dialog',
-        dependencies: { npm: ['lucide-react', 'radix-ui'], registry: [], internal: ['internal/touch-target', 'internal/use-opener-focus', 'lib/cn'] },
+        dependencies: {
+            npm: ['lucide-react', 'radix-ui'],
+            registry: [],
+            internal: ['internal/touch-target', 'internal/use-opener-focus', 'lib/cn', 'lib/labels', 'lib/locale'],
+        },
         exports: [
             {
                 name: 'Dialog',
@@ -5047,6 +5208,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: 'true',
                         origin: 'own',
                         description: '`false`이면 표면 끝 쪽 위의 기본 닫기 버튼을 그리지 않습니다. 헤더에 직접 닫기 셀을 둘 때 끕니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['dialog']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '닫기 버튼의 접근성 이름(`close`, 기본 `닫기`)을 바꿉니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
                     },
                 ],
             },
@@ -5104,7 +5274,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 'Radix `Dialog`를 감싼 합성 컴포넌트입니다. `Dialog`가 열림 상태를 갖고, `DialogTrigger`가 열며, `DialogContent`가 포털 · 배경(overlay) · 표면을 그립니다.',
                 '표면에는 바깥 패딩이 없습니다. `DialogHeader`(`p-4`, 아래 선, 기본 닫기 버튼이 있으면 줄 끝 쪽 `pe-11`로 `44px`를 비워 긴 제목이 버튼 아래로 들어가지 않음)와 `DialogFooter`(`p-3`, 위 선, 옅은 배경)가 각자 패딩을 가지므로 구분선이 표면 좌우 끝까지 닿습니다. 본문 영역에는 직접 `p-4`를 줍니다.',
                 '표면 폭은 `max-w-md`이고 자동 여백(`fixed inset-0 m-auto h-fit`)으로 화면 가운데에 놓여 `1px` 테두리와 글자가 반 픽셀 위치에서 번지지 않습니다. 높이는 `100dvh - 2rem`을 넘지 않고, 좌우에 `16px` 이상 여백이 남습니다.',
-                '`DialogContent`는 표면 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 위에 `24px` 기본 닫기 버튼(`aria-label="닫기"`)을 그립니다. 굵은 포인터에서는 이 버튼의 터치 영역이 `44px`로 넓어집니다.',
+                '`DialogContent`는 표면 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 위에 `24px` 기본 닫기 버튼(접근성 이름은 기본 `닫기`)을 그립니다. 굵은 포인터에서는 이 버튼의 터치 영역이 `44px`로 넓어집니다.',
             ],
             usageNotes: [
                 '폼을 담을 때는 `DialogContent` 바로 안에 `<form>`을 두고 그 안에 `DialogHeader`, 본문, `DialogFooter`를 차례로 놓습니다. 실행 버튼은 `type="submit"`으로 둡니다.',
@@ -5124,6 +5294,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -5206,7 +5383,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/drawer',
         registryItemName: '@sharpening/drawer',
-        dependencies: { npm: ['lucide-react', 'radix-ui'], registry: [], internal: ['internal/touch-target', 'internal/use-opener-focus', 'lib/cn'] },
+        dependencies: {
+            npm: ['lucide-react', 'radix-ui'],
+            registry: [],
+            internal: ['internal/touch-target', 'internal/use-opener-focus', 'lib/cn', 'lib/labels', 'lib/locale'],
+        },
         exports: [
             {
                 name: 'Drawer',
@@ -5242,7 +5423,17 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 dataSlots: ['drawer-portal', 'drawer-overlay', 'drawer-content', 'drawer-close'],
                 bases: [{ kind: 'primitive', name: 'Dialog.Content', module: 'radix-ui', omittedProps: [] }],
                 inheritedPropsNote: '그 밖에 `radix-ui` `Dialog.Content`의 props를 모두 받습니다.',
-                props: [],
+                props: [
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['drawer']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '닫기 버튼의 접근성 이름(`close`, 기본 `닫기`)을 바꿉니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
+                    },
+                ],
             },
             {
                 name: 'DrawerHeader',
@@ -5288,7 +5479,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             summary: '화면 아래에서 올라오고 위쪽 손잡이를 끌어내려 닫을 수 있는 모달 하단 패널입니다.',
             description: [
                 'Radix `Dialog`를 기반으로 한 하단 시트입니다. `Drawer`가 열림 상태를 갖고, `DrawerTrigger`가 열며, `DrawerContent`가 포털 · 배경(overlay) · 표면을 그립니다. `DrawerClose`로 감싼 요소는 누르면 닫습니다.',
-                '`DrawerContent`는 화면 아래 전폭에 붙고(`fixed inset-x-0 bottom-0`) 높이는 `85dvh`를 넘지 않습니다. 위 선(`border-t`) 하나만 가지며, 맨 위에 `40px` × `4px` 손잡이 막대를, 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 위에 `24px` 기본 닫기 버튼(`aria-label="닫기"`)을 그립니다.',
+                '`DrawerContent`는 화면 아래 전폭에 붙고(`fixed inset-x-0 bottom-0`) 높이는 `85dvh`를 넘지 않습니다. 위 선(`border-t`) 하나만 가지며, 맨 위에 `40px` × `4px` 손잡이 막대를, 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 위에 `24px` 기본 닫기 버튼(접근성 이름은 기본 `닫기`)을 그립니다.',
                 '손잡이 영역을 아래로 끌면 표면이 포인터를 따라 내려가고(`setPointerCapture`), 놓았을 때 `64px` 이상 내려갔으면 닫히며 그보다 짧으면 제자리로 돌아갑니다.',
                 '`DrawerHeader`(`ps-4 pe-11 pb-3`, 아래 선)는 손잡이 영역 바로 아래에 이어지고 `DrawerTitle` · `DrawerDescription`을 담습니다. 끝 쪽 `44px`은 기본 닫기 버튼 자리라 긴 제목도 버튼 밑으로 들어가지 않고 줄바꿈됩니다. `DrawerFooter`(`p-3`, 위 선, 옅은 배경)는 버튼을 오른쪽에 모읍니다. 그 사이 본문 영역에는 직접 패딩을 줍니다.',
             ],
@@ -5311,6 +5502,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -5379,7 +5577,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/sheet',
         registryItemName: '@sharpening/sheet',
-        dependencies: { npm: ['lucide-react', 'radix-ui'], registry: [], internal: ['internal/touch-target', 'internal/use-opener-focus', 'lib/cn'] },
+        dependencies: {
+            npm: ['lucide-react', 'radix-ui'],
+            registry: [],
+            internal: ['internal/touch-target', 'internal/use-opener-focus', 'lib/cn', 'lib/labels', 'lib/locale'],
+        },
         exports: [
             {
                 name: 'Sheet',
@@ -5433,6 +5635,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: 'true',
                         origin: 'own',
                         description: '`false`이면 표면 끝 쪽 위의 기본 닫기 버튼을 그리지 않습니다. 헤더에 바 높이 닫기 셀을 직접 둘 때 끕니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['sheet']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '닫기 버튼의 접근성 이름(`close`, 기본 `닫기`)을 바꿉니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
                     },
                 ],
             },
@@ -5498,7 +5709,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 'Radix `Dialog`를 기반으로 한 슬라이드 패널입니다. `Sheet`가 열림 상태를 갖고, `SheetTrigger`가 열며, `SheetContent`가 포털 · 배경(overlay) · 표면을 그립니다. `SheetClose`로 감싼 요소는 누르면 닫습니다.',
                 '`side`가 나오는 방향을 정합니다. `right` · `left`는 화면 전체 높이에 폭 `320px`(`w-80`, 최대 `90vw`), `top` · `bottom`은 화면 전폭에 높이 최대 `85dvh`이며, 화면 안쪽을 향한 한 변에만 선을 그립니다. 방향은 `data-side` 속성으로도 붙습니다.',
                 '`SheetHeader`(`p-4`, 아래 선)에 `SheetTitle` · `SheetDescription`을 두고, `SheetFooter`(`p-3`, 위 선, 옅은 배경)에 버튼을 오른쪽 정렬로 둡니다. 푸터는 `mt-auto`라 좌우 시트에서 표면 맨 아래에 붙습니다.',
-                '기본으로 표면 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 위에 `24px` 닫기 버튼(`aria-label="닫기"`)을 그리고, 굵은 포인터에서는 이 버튼의 터치 영역이 `44px`로 넓어집니다. 이때 `SheetHeader`는 끝 쪽 패딩을 `44px`(`pe-11`)로 늘려 긴 제목이 버튼 밑으로 들어가지 않게 합니다. `hasCloseButton={false}`이면 버튼을 그리지 않고 헤더 끝 쪽 패딩도 `16px`로 돌아갑니다(표면의 `data-has-close-button`).',
+                '기본으로 표면 끝 쪽(LTR 오른쪽 · RTL 왼쪽) 위에 `24px` 닫기 버튼(접근성 이름은 기본 `닫기`)을 그리고, 굵은 포인터에서는 이 버튼의 터치 영역이 `44px`로 넓어집니다. 이때 `SheetHeader`는 끝 쪽 패딩을 `44px`(`pe-11`)로 늘려 긴 제목이 버튼 밑으로 들어가지 않게 합니다. `hasCloseButton={false}`이면 버튼을 그리지 않고 헤더 끝 쪽 패딩도 `16px`로 돌아갑니다(표면의 `data-has-close-button`).',
             ],
             usageNotes: [
                 '목록에서 고른 항목의 상세 · 설정 같은 보조 패널과 모바일 사이드바 드로어에 씁니다. 화면 가운데에 띄우는 입력 폼은 `Dialog`, 끌어내려 닫는 하단 패널은 `Drawer`를 씁니다.',
@@ -5524,6 +5735,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 date: null,
                 category: '추가',
                 text: '페이지 예시 07 운영 관리 콘솔(`/examples/admin-console`): 개요, 회원 목록과 빠른 보기, 회원 상세, 메시지 나누어 보기, 문서 목록, 문서 편집 상세. 나란한 목록의 행 높이와 개수, 사이드바 푸터와 하단 바의 높이가 맞는 화면 틀과, 상세를 보여 주는 세 가지 방법(`Sheet` 빠른 보기, 상세 페이지, 나누어 보기)을 보입니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
             },
             {
@@ -6379,7 +6597,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/toast',
         registryItemName: '@sharpening/toast',
-        dependencies: { npm: ['sonner'], registry: [], internal: ['internal/touch-target', 'lib/cn'] },
+        dependencies: { npm: ['sonner'], registry: [], internal: ['internal/touch-target', 'lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             {
                 name: 'Toaster',
@@ -6405,6 +6623,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: 'true',
                         origin: 'override',
                         description: '`false`이면 각 토스트 끝 쪽의 닫기 버튼을 그리지 않습니다. 이 래퍼는 `sonner`와 달리 기본값을 `true`로 둡니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['toaster']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '토스트 영역의 접근성 이름(`containerAriaLabel`, 기본 `Notifications`)과 닫기 버튼의 접근성 이름(`close`, 기본 `Close toast`)을 바꿉니다. `containerAriaLabel` 속성을 함께 넘기면 그 속성을 씁니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. 토스트 본문은 `toast`를 부르는 쪽이 정합니다.',
                     },
                 ],
             },
@@ -6432,6 +6659,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: 'true',
                         origin: 'override',
                         description: '`false`이면 각 토스트 끝 쪽의 닫기 버튼을 그리지 않습니다. 이 래퍼는 `sonner`와 달리 기본값을 `true`로 둡니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['toaster']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '토스트 영역의 접근성 이름(`containerAriaLabel`, 기본 `Notifications`)과 닫기 버튼의 접근성 이름(`close`, 기본 `Close toast`)을 바꿉니다. `containerAriaLabel` 속성을 함께 넘기면 그 속성을 씁니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. 토스트 본문은 `toast`를 부르는 쪽이 정합니다.',
                     },
                 ],
             },
@@ -6464,9 +6700,9 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '데이터 화면의 오류는 토스트가 아니라 `Alert`와 재시도 버튼으로 화면에 남깁니다. 토스트는 시간이 지나면 사라지는 결과 알림에 씁니다.',
             ],
             accessibility: [
-                '`sonner`가 토스트 영역을 `aria-live="polite"` 영역으로 렌더링해 새 토스트가 스크린리더에 알려집니다. 영역의 접근성 이름은 `Notifications`에 단축키 표시(`alt+T`)를 붙인 값입니다.',
+                '`sonner`가 토스트 영역을 `aria-live="polite"` 영역으로 렌더링해 새 토스트가 스크린리더에 알려집니다. 영역의 접근성 이름은 기본 `Notifications`에 단축키 표시(`alt+T`)를 붙인 값입니다.',
                 '`Alt` + `T`를 누르면 토스트 영역으로 포커스가 이동합니다(`sonner`의 `hotkey` 기본값).',
-                '닫기 버튼은 기본으로 그려지며 굵은 포인터에서는 터치 영역이 `44px`로 넓어집니다.',
+                '닫기 버튼은 기본으로 그려지고 접근성 이름은 기본 `Close toast`이며, 굵은 포인터에서는 터치 영역이 `44px`로 넓어집니다.',
             ],
         },
         demo: {
@@ -6475,6 +6711,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -6883,7 +7126,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: false,
         importPath: '@sharpening/core/components/pagination',
         registryItemName: '@sharpening/pagination',
-        dependencies: { npm: ['lucide-react', 'radix-ui'], registry: ['button'], internal: ['internal/touch-target', 'lib/cn'] },
+        dependencies: {
+            npm: ['lucide-react', 'radix-ui'],
+            registry: ['button'],
+            internal: ['internal/pagination-labels', 'internal/touch-target', 'lib/cn', 'lib/labels'],
+        },
         exports: [
             { name: 'PaginationProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -6994,6 +7241,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         description:
                             '이전 링크의 `Button` 크기 값입니다. 기본값은 이 컴포넌트가 정한 `sm`이고 `PaginationLink`의 기본 `icon-sm`과 다릅니다.',
                     },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['pagination']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '접근성 이름(`previousPage`, 기본 `이전 페이지`)과 보이는 글자(`previous`, 기본 `이전`)를 바꿉니다. 서버 컴포넌트라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다.',
+                    },
                 ],
             },
             {
@@ -7028,6 +7284,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         origin: 'own',
                         description:
                             '다음 링크의 `Button` 크기 값입니다. 기본값은 이 컴포넌트가 정한 `sm`이고 `PaginationLink`의 기본 `icon-sm`과 다릅니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['pagination']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '접근성 이름(`nextPage`, 기본 `다음 페이지`)과 보이는 글자(`next`, 기본 `다음`)를 바꿉니다. 서버 컴포넌트라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다.',
                     },
                 ],
             },
@@ -7094,9 +7359,9 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '기본 변형은 굵은 포인터(터치)에서 링크마다 중앙 `44px` 터치 영역(`::after`)을 두고, 이웃 링크 중심이 `44px` 떨어지도록 간격을 `4px`에서 `16px`(`gap-4`)로 넓힙니다(`PaginationPrevious` · `PaginationNext` 포함). 그만큼 한 줄에 드는 링크 수가 줄어드므로 `380px` 화면에서는 현재 페이지의 이웃 번호를 생략해 이전 · 다음을 포함한 7칸 안으로 맞춥니다.',
             ],
             accessibility: [
-                '`Pagination`은 `role="navigation"`과 `aria-label="페이지 이동"`을 기본으로 가집니다.',
+                '`Pagination`은 `role="navigation"`과 `aria-label="페이지 이동"`을 기본으로 가집니다. 다른 이름이나 다른 언어는 `aria-label`로 넘깁니다.',
                 '`isActive`인 링크는 `aria-current="page"`를 가지며 포인터 이벤트를 받지 않습니다.',
-                '`PaginationPrevious`와 `PaginationNext`는 라벨이 숨겨진 폭에서도 읽히도록 각각 `aria-label="이전 페이지"` · `aria-label="다음 페이지"`를 가집니다.',
+                '`PaginationPrevious`와 `PaginationNext`는 라벨이 숨겨진 폭에서도 읽히도록 접근성 이름(기본 `이전 페이지` · `다음 페이지`)을 가집니다.',
                 '`PaginationEllipsis`는 `aria-hidden="true"`라 스크린리더에서 건너뜁니다.',
             ],
         },
@@ -7106,6 +7371,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Server Component: `BreadcrumbEllipsis`, `Markdown`, `PaginationPrevious`, `PaginationNext`, `PostCard`, `Trace`, `UserCard`. `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -7390,7 +7662,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/attachment',
         registryItemName: '@sharpening/attachment',
-        dependencies: { npm: ['lucide-react'], registry: [], internal: ['internal/touch-target', 'lib/cn'] },
+        dependencies: { npm: ['lucide-react'], registry: [], internal: ['internal/touch-target', 'lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             { name: 'AttachmentProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -7407,7 +7679,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: true,
                         defaultValue: null,
                         origin: 'own',
-                        description: '칩에 표시할 파일 이름이며 제거 버튼의 접근성 이름(`<name> 제거`)에도 쓰입니다.',
+                        description: '칩에 표시할 파일 이름이며 제거 버튼의 접근성 이름(기본 `<name> 제거`)에도 쓰입니다.',
                     },
                     {
                         name: 'sizeLabel',
@@ -7432,6 +7704,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: null,
                         origin: 'own',
                         description: '넘기면 칩 끝에 제거 버튼이 나타나고, 누를 때 이 콜백을 호출합니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['attachment']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '제거 버튼의 접근성 이름(`remove`, 기본 `{name} 제거`)을 바꿉니다. `{name}` 자리에는 파일 이름이 들어갑니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
                     },
                     {
                         name: 'className',
@@ -7461,7 +7742,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '목록이 비면 칩 영역 대신 빈 상태 문구를 보여 줍니다. 칩 자체에는 빈 상태가 없습니다.',
             ],
             accessibility: [
-                '제거 버튼은 `<button type="button">`이고 접근성 이름은 `<파일 이름> 제거`입니다. 아이콘은 보조 기술에 이름을 주지 않으므로 이 `aria-label`이 유일한 이름입니다.',
+                '제거 버튼은 `<button type="button">`이고 접근성 이름은 기본 `<파일 이름> 제거`입니다. 아이콘은 보조 기술에 이름을 주지 않으므로 이 `aria-label`이 유일한 이름입니다.',
                 '굵은 포인터에서 제거 버튼의 터치 영역은 중앙 `44px` 정사각형으로 넓어집니다.',
             ],
         },
@@ -7471,6 +7752,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -7599,7 +7887,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/command',
         registryItemName: '@sharpening/command',
-        dependencies: { npm: ['lucide-react'], registry: ['kbd'], internal: ['lib/cn'] },
+        dependencies: { npm: ['lucide-react'], registry: ['kbd'], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             { name: 'CommandItemEntry', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             { name: 'CommandProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -7624,9 +7912,9 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         name: 'placeholder',
                         type: 'string',
                         isRequired: false,
-                        defaultValue: "'명령어 또는 화면 검색...'",
+                        defaultValue: null,
                         origin: 'own',
-                        description: '검색 입력창의 안내 문구이자 접근성 이름입니다.',
+                        description: '검색 입력창의 안내 문구이자 접근성 이름입니다. 기본 문구는 `명령어 또는 화면 검색...`입니다.',
                     },
                     {
                         name: 'onEscape',
@@ -7635,6 +7923,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: null,
                         origin: 'own',
                         description: '검색어가 비어 있는 상태에서 `Escape`를 누를 때 호출되며, 호스트가 팔레트를 닫는 데 씁니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['command']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '검색 안내 문구(`placeholder`), 목록의 접근성 이름(`list`), 결과가 없을 때의 문구(`emptyMessage`)를 바꿉니다. `placeholder` 속성을 함께 넘기면 그 속성을 씁니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
                     },
                     {
                         name: 'className',
@@ -7654,7 +7951,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             summary: '검색어로 명령과 화면을 걸러 키보드만으로 실행하는 명령 팔레트입니다.',
             description: [
                 '`Command`는 위쪽 입력 줄(`h-9`)과 아래쪽 목록으로 이루어진 하나의 컴포넌트입니다. 입력 줄에는 검색 아이콘, 검색 입력창, `ESC` `Kbd`가 있고, 목록은 `max-h-64`(`256px`)를 넘으면 안쪽에서 세로 스크롤됩니다.',
-                '`items`의 각 항목은 `id`, `group`, `label`, `onSelect`와 선택 항목 `shortcut`을 가집니다. 검색어는 `label`과 `group`에 대소문자 구분 없이 부분 일치로 적용되며, 결과는 `group`별로 묶여 처음 나타난 순서대로 그려집니다. 일치하는 항목이 없으면 `검색 결과가 없습니다.`를 보여 줍니다.',
+                '`items`의 각 항목은 `id`, `group`, `label`, `onSelect`와 선택 항목 `shortcut`을 가집니다. 검색어는 `label`과 `group`에 대소문자 구분 없이 부분 일치로 적용되며, 결과는 `group`별로 묶여 처음 나타난 순서대로 그려집니다. 일치하는 항목이 없으면 안내 문구(기본 `검색 결과가 없습니다.`)를 보여 줍니다.',
                 '항목 행은 `h-7`(`28px`) 고정 높이이고 `shortcut`이 있으면 오른쪽에 `Kbd`로 표시됩니다. 활성 항목은 `bg-muted`로 강조되며, 마우스를 올리면 그 항목이 활성 항목이 됩니다.',
                 "표면은 `bg-popover`에 `1px` 테두리와 직각(`rounded-none`)이고, 입력창에는 자체 테두리가 없어 포커스는 입력 줄의 아래 선이 `border-ring`으로 바뀌어 표시합니다. 검색어와 활성 항목 위치는 컴포넌트 안에서 관리하며 `'use client'` 모듈입니다.",
             ],
@@ -7665,7 +7962,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '`items`의 `id`는 목록 안에서 유일해야 합니다. 활성 항목 판별과 `aria-activedescendant` 연결에 쓰입니다.',
             ],
             accessibility: [
-                '검색 입력창은 `role="combobox"`이고 `aria-controls`로 `role="listbox"` 목록을, `aria-activedescendant`로 현재 활성 항목(`role="option"`)을 가리킵니다. 목록의 접근성 이름은 `명령 목록`, 각 묶음은 `role="group"`에 그룹 이름이 `aria-label`로 붙습니다.',
+                '검색 입력창은 `role="combobox"`이고 `aria-controls`로 `role="listbox"` 목록을, `aria-activedescendant`로 현재 활성 항목(`role="option"`)을 가리킵니다. 목록의 접근성 이름은 기본 `명령 목록`, 각 묶음은 `role="group"`에 그룹 이름이 `aria-label`로 붙습니다.',
                 '입력창의 접근성 이름은 `placeholder` 값과 같습니다. 포커스는 항상 입력창에 머물고 활성 항목은 `aria-selected`로 표시됩니다.',
                 '`ArrowDown` · `ArrowUp`은 활성 항목을 옮기며 처음과 끝에서 반대편으로 순환합니다. `Enter`는 활성 항목의 `onSelect`를 실행하고 `Escape`는 검색어를 지우거나 `onEscape`를 호출합니다.',
             ],
@@ -7676,6 +7973,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -7952,7 +8256,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/message-scroller',
         registryItemName: '@sharpening/message-scroller',
-        dependencies: { npm: ['lucide-react'], registry: [], internal: ['internal/touch-target', 'lib/cn'] },
+        dependencies: { npm: ['lucide-react'], registry: [], internal: ['internal/touch-target', 'lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             { name: 'MessageScrollerProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -7970,6 +8274,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: null,
                         origin: 'own',
                         description: '스크롤 영역 안에 세로로 나열할 대화 항목이며, 보통 `Message`들입니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['messageScroller']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '이동 버튼의 접근성 이름(`scrollToLatest`, 기본 `최신 메시지로 이동`)을 바꿉니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
                     },
                     {
                         name: 'className',
@@ -8000,7 +8313,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '스크롤 영역의 아래 여백 `pb-13`은 버튼이 마지막 내용을 가리지 않게 하는 값이며 컴포넌트가 고정합니다. 버튼 위치나 크기를 바꾸는 변경은 이 여백과 함께 바꿉니다.',
             ],
             accessibility: [
-                '이동 버튼은 `<button type="button">`이고 접근성 이름은 `최신 메시지로 이동`입니다. 포커스되면 `border-ring`으로 표시합니다.',
+                '이동 버튼은 `<button type="button">`이고 접근성 이름은 기본 `최신 메시지로 이동`입니다. 포커스되면 `border-ring`으로 표시합니다.',
                 '굵은 포인터에서 버튼의 터치 영역은 중앙 `44px` 정사각형으로 넓어지며, 아래 여백이 그 영역도 내용에 닿지 않게 합니다.',
             ],
         },
@@ -8010,6 +8323,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -8196,7 +8516,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: false,
         importPath: '@sharpening/core/components/trace',
         registryItemName: '@sharpening/trace',
-        dependencies: { npm: [], registry: [], internal: ['lib/cn'] },
+        dependencies: { npm: [], registry: [], internal: ['lib/cn', 'lib/labels'] },
         exports: [
             { name: 'TraceSpan', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             { name: 'TraceProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -8224,6 +8544,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: null,
                         origin: 'own',
                         description: '타임라인 전체 길이(`ms`)로, 헤더에 표시하고 각 막대의 위치와 폭을 백분율로 환산하는 기준입니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['trace']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '머리 행의 열 이름(`span` · `timeline` · `duration`, 기본 `Span` · `Timeline` · `Duration`)을 바꿉니다. 서버 컴포넌트라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다.',
                     },
                     {
                         name: 'className',
@@ -8264,6 +8593,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Server Component: `BreadcrumbEllipsis`, `Markdown`, `PaginationPrevious`, `PaginationNext`, `PostCard`, `Trace`, `UserCard`. `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -8900,7 +9236,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/go-to-top',
         registryItemName: '@sharpening/go-to-top',
-        dependencies: { npm: ['lucide-react'], registry: ['button'], internal: ['lib/cn'] },
+        dependencies: { npm: ['lucide-react'], registry: ['button'], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             { name: 'GoToTopProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -8947,9 +9283,10 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         name: 'ariaLabel',
                         type: 'string',
                         isRequired: false,
-                        defaultValue: "'맨 위로 이동'",
+                        defaultValue: null,
                         origin: 'own',
-                        description: '아이콘 전용 버튼의 접근성 이름입니다.',
+                        description:
+                            '아이콘 전용 버튼의 접근성 이름입니다. 기본 이름은 `맨 위로 이동`이고 `LocaleProvider`의 `goToTop.ariaLabel`로도 바꿀 수 있습니다.',
                     },
                 ],
             },
@@ -9003,6 +9340,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '이미 있던 속성에 더해 `LocaleProvider`로도 문구를 바꿀 수 있는 컴포넌트: `DataTable`(`emptyMessage`), `DatePicker`(`placeholder`), `GoToTop` · `InputOtp`(`ariaLabel`), `MediaImage`(`fallbackLabel`)',
+                match: 'mention',
+            },
+            {
                 version: '0.2.0',
                 date: '2026-12-19',
                 category: '추가',
@@ -9049,7 +9393,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/paginator',
         registryItemName: '@sharpening/paginator',
-        dependencies: { npm: ['lucide-react'], registry: ['pagination'], internal: ['lib/cn'] },
+        dependencies: {
+            npm: ['lucide-react'],
+            registry: ['pagination'],
+            internal: ['internal/pagination-labels', 'lib/cn', 'lib/labels', 'lib/locale'],
+        },
         exports: [
             { name: 'PaginatorProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -9119,6 +9467,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         description: '페이지 번호로 각 링크의 `href`를 만드는 함수로, 없으면 `#page-<번호>`를 씁니다.',
                     },
                     {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['pagination']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '루트의 접근성 이름(`navigation`), 이동 링크의 접근성 이름(`firstPage` · `previousPage` · `nextPage` · `lastPage`), 보이는 글자(`previous` · `next`)를 바꿉니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
+                    },
+                    {
                         name: 'className',
                         type: 'string',
                         isRequired: false,
@@ -9144,7 +9501,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         content: {
             summary: '현재 페이지 주변만 보여 주는 스마트 윈도우 페이지 이동 컴포넌트로, 클라이언트 전환과 URL 링크 방식을 모두 지원합니다.',
             description: [
-                '`Pagination` 합성(`Pagination` · `PaginationContent` · `PaginationItem` · `PaginationLink` · `PaginationPrevious` · `PaginationNext` · `PaginationEllipsis`)을 페이지 수에 맞게 조립한 컴포넌트입니다. 루트는 `nav`(`aria-label="페이지 이동"`)이고 `data-slot="paginator"`를 가집니다.',
+                '`Pagination` 합성(`Pagination` · `PaginationContent` · `PaginationItem` · `PaginationLink` · `PaginationPrevious` · `PaginationNext` · `PaginationEllipsis`)을 페이지 수에 맞게 조립한 컴포넌트입니다. 루트는 `nav`(접근성 이름은 기본 `페이지 이동`)이고 `data-slot="paginator"`를 가집니다.',
                 '페이지 수가 `windowSize + 2` 이하이면 모든 페이지를 보여 주고, 그보다 많으면 `1 … p-2 p-1 p p+1 p+2 … N`처럼 첫 · 끝 페이지와 현재 페이지 주변 `windowSize`개만 남기고 나머지를 `PaginationEllipsis`로 줄입니다. 현재 페이지가 앞쪽이나 뒤쪽 끝에 가까우면 창을 끝에 붙여 개수를 유지합니다.',
                 '`hasEdgeButtons`이면 양끝에 첫 페이지 · 마지막 페이지 이동 아이콘 링크를 더합니다. 이전 · 다음 링크의 `이전` · `다음` 문구는 `sm` 이상에서만 보이고, 그 아래에서는 아이콘만 남습니다. 페이지 번호는 `tabular-nums`로 표시하고 현재 페이지는 채움(`default`) 스타일입니다.',
                 '`variant="flush"`는 바 높이를 채우는 셀 모드입니다. 링크가 `h-full` · `min-w-9`가 되고 테두리 대신 시작 쪽 `1px` 선(`border-s`, LTR에서 왼쪽)만 가지며, 반경과 터치 영역 확장(`::after`)을 끕니다. 생략 표시도 같은 셀 모양(`h-full` · `min-w-9` · `border-s`)이라 바 높이를 채웁니다.',
@@ -9154,19 +9511,27 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '`getHref`와 `onPageChange`를 함께 주면 화면 전환은 콜백으로 하면서 링크에는 실제 주소가 남아, 새 탭 열기와 주소 복사가 그대로 동작합니다.',
                 '카드 푸터 · 툴바처럼 높이가 고정된 바 안에서는 `variant="flush"`를 쓰고 바에 바 높이를 줍니다. 첫 링크가 `border-s`를 가지므로 시작 쪽 이웃 셀에는 줄 끝 쪽 선을 더하지 않습니다.',
                 '기본 변형은 `windowSize` `5`와 양끝 버튼을 모두 켜면 `380px` 화면 폭보다 넓어질 수 있습니다. 좁은 영역에서는 `windowSize`를 줄이거나 `hasEdgeButtons={false}`를 주거나, 가로 스크롤 래퍼(`overflow-x-auto`) 안에 둡니다.',
+                '한 화면에 여러 개를 두면 `labels`의 `navigation`으로 어떤 목록의 페이지 이동인지 이름을 서로 다르게 줍니다.',
             ],
             accessibility: [
-                '루트는 `role="navigation"`과 `aria-label="페이지 이동"`을 가진 `nav`이고, 현재 페이지 링크에는 `aria-current="page"`가 붙습니다.',
-                '아이콘 링크에는 접근성 이름(`첫 페이지` · `이전 페이지` · `다음 페이지` · `마지막 페이지`)이 있습니다. 생략 표시(`PaginationEllipsis`)는 `aria-hidden`입니다.',
+                '루트는 `role="navigation"`과 접근성 이름(기본 `페이지 이동`)을 가진 `nav`이고, 현재 페이지 링크에는 `aria-current="page"`가 붙습니다.',
+                '아이콘 링크에는 접근성 이름(기본 `첫 페이지` · `이전 페이지` · `다음 페이지` · `마지막 페이지`)이 있습니다. 생략 표시(`PaginationEllipsis`)는 `aria-hidden`입니다.',
                 '첫 페이지나 마지막 페이지에서 이동할 수 없는 링크는 `aria-disabled`와 `pointer-events-none`을 받지만 `href`가 남아 있어 키보드 포커스는 받습니다. `onPageChange`가 있으면 이 링크를 실행해도 같은 페이지라 콜백이 호출되지 않습니다.',
             ],
         },
         demo: {
             fileName: 'paginator-demo.client.tsx',
-            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { Paginator } from '@sharpening/core/components/paginator'\n\nconst DEPLOYMENT_PAGE_COUNT = 24\n\nconst INITIAL_DEPLOYMENT_PAGE = 7\n\nconst ARTICLE_PAGE_COUNT = 12\n\nconst ARTICLE_WINDOW_SIZE = 3\n\nconst MEMBER_TOTAL = 87\n\nconst MEMBERS_PER_PAGE = 20\n\nconst MEMBER_PAGE_COUNT = Math.ceil(MEMBER_TOTAL / MEMBERS_PER_PAGE)\n\nexport const PaginatorDemo: FC = () => {\n    const [deploymentPage, setDeploymentPage] = useState(INITIAL_DEPLOYMENT_PAGE)\n    const [articlePage, setArticlePage] = useState(1)\n    const [memberPage, setMemberPage] = useState(1)\n\n    const memberRangeStart = (memberPage - 1) * MEMBERS_PER_PAGE + 1\n    const memberRangeEnd = Math.min(memberPage * MEMBERS_PER_PAGE, MEMBER_TOTAL)\n\n    return (\n        <div className='flex max-w-3xl min-w-0 flex-col gap-5'>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>default · 스마트 윈도우 · 처음 · 끝 이동</p>\n                <div className='-m-2 min-w-0 overflow-x-auto overflow-y-hidden p-2'>\n                    <Paginator currentPage={deploymentPage} totalPages={DEPLOYMENT_PAGE_COUNT} onPageChange={setDeploymentPage} />\n                </div>\n                <p className='text-2xs text-muted-foreground tabular-nums'>\n                    배포 기록 <span className='text-foreground'>{deploymentPage}</span> / {DEPLOYMENT_PAGE_COUNT} 페이지\n                </p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>windowSize 3 · 처음 · 끝 버튼 없음 · getHref 주소와 클라이언트 전환</p>\n                <Paginator\n                    currentPage={articlePage}\n                    totalPages={ARTICLE_PAGE_COUNT}\n                    windowSize={ARTICLE_WINDOW_SIZE}\n                    hasEdgeButtons={false}\n                    getHref={(page) => `?page=${page}`}\n                    onPageChange={setArticlePage}\n                />\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>단일 페이지 · 이동 비활성</p>\n                <Paginator currentPage={1} totalPages={1} />\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>flush · 카드 푸터 바</p>\n                <div className='flex h-10 items-stretch border border-border bg-card'>\n                    <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs text-muted-foreground tabular-nums'>\n                        {memberRangeStart}-{memberRangeEnd} / {MEMBER_TOTAL}명\n                    </span>\n                    <Paginator\n                        currentPage={memberPage}\n                        totalPages={MEMBER_PAGE_COUNT}\n                        variant='flush'\n                        hasEdgeButtons={false}\n                        onPageChange={setMemberPage}\n                        className='shrink-0'\n                    />\n                </div>\n            </section>\n        </div>\n    )\n}\n",
+            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { Paginator } from '@sharpening/core/components/paginator'\n\nconst DEPLOYMENT_PAGE_COUNT = 24\n\nconst INITIAL_DEPLOYMENT_PAGE = 7\n\nconst ARTICLE_PAGE_COUNT = 12\n\nconst ARTICLE_WINDOW_SIZE = 3\n\nconst MEMBER_TOTAL = 87\n\nconst MEMBERS_PER_PAGE = 20\n\nconst MEMBER_PAGE_COUNT = Math.ceil(MEMBER_TOTAL / MEMBERS_PER_PAGE)\n\nexport const PaginatorDemo: FC = () => {\n    const [deploymentPage, setDeploymentPage] = useState(INITIAL_DEPLOYMENT_PAGE)\n    const [articlePage, setArticlePage] = useState(1)\n    const [memberPage, setMemberPage] = useState(1)\n\n    const memberRangeStart = (memberPage - 1) * MEMBERS_PER_PAGE + 1\n    const memberRangeEnd = Math.min(memberPage * MEMBERS_PER_PAGE, MEMBER_TOTAL)\n\n    return (\n        <div className='flex max-w-3xl min-w-0 flex-col gap-5'>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>default · 스마트 윈도우 · 처음 · 끝 이동</p>\n                <div className='-m-2 min-w-0 overflow-x-auto overflow-y-hidden p-2'>\n                    <Paginator\n                        currentPage={deploymentPage}\n                        totalPages={DEPLOYMENT_PAGE_COUNT}\n                        onPageChange={setDeploymentPage}\n                        labels={{ navigation: '배포 기록 페이지 이동' }}\n                    />\n                </div>\n                <p className='text-2xs text-muted-foreground tabular-nums'>\n                    배포 기록 <span className='text-foreground'>{deploymentPage}</span> / {DEPLOYMENT_PAGE_COUNT} 페이지\n                </p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>windowSize 3 · 처음 · 끝 버튼 없음 · getHref 주소와 클라이언트 전환</p>\n                <Paginator\n                    currentPage={articlePage}\n                    totalPages={ARTICLE_PAGE_COUNT}\n                    windowSize={ARTICLE_WINDOW_SIZE}\n                    hasEdgeButtons={false}\n                    getHref={(page) => `?page=${page}`}\n                    onPageChange={setArticlePage}\n                    labels={{ navigation: '글 목록 페이지 이동' }}\n                />\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>단일 페이지 · 이동 비활성</p>\n                <Paginator currentPage={1} totalPages={1} labels={{ navigation: '검색 결과 페이지 이동' }} />\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>flush · 카드 푸터 바</p>\n                <div className='flex h-10 items-stretch border border-border bg-card'>\n                    <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs text-muted-foreground tabular-nums'>\n                        {memberRangeStart}-{memberRangeEnd} / {MEMBER_TOTAL}명\n                    </span>\n                    <Paginator\n                        currentPage={memberPage}\n                        totalPages={MEMBER_PAGE_COUNT}\n                        variant='flush'\n                        hasEdgeButtons={false}\n                        onPageChange={setMemberPage}\n                        labels={{ navigation: '멤버 목록 페이지 이동' }}\n                        className='shrink-0'\n                    />\n                </div>\n            </section>\n        </div>\n    )\n}\n",
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -9189,7 +9554,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         dependencies: {
             npm: ['lucide-react'],
             registry: ['code-block', 'kbd', 'media-image', 'separator', 'table'],
-            internal: ['internal/markdown-parser', 'lib/cn'],
+            internal: ['internal/markdown-labels', 'internal/markdown-parser', 'lib/cn', 'lib/labels'],
         },
         exports: [
             { name: 'extractMarkdownToc', kind: 'function', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -9217,6 +9582,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: 'true',
                         origin: 'own',
                         description: '`true`이면 문단 안의 줄바꿈을 `<br>`로 그대로 살리고, `false`이면 줄을 공백으로 이어 한 문단으로 흘립니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['markdown']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '제목 링크의 접근성 이름과 체크 항목의 문구(`headingLink` · `checked` · `unchecked`)를 바꿉니다. `headingLink`는 `{heading}` 자리를 쓸 수 있습니다. 서버 컴포넌트라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다. 본문 안 `CodeBlock`의 복사 버튼과 `MediaImage`의 문구는 `LocaleProvider`를 따릅니다.',
                     },
                     {
                         name: 'className',
@@ -9257,8 +9631,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             ],
             accessibility: [
                 '헤딩 · 목록 · 표 · 인용은 시맨틱 요소(`h1`~`h6`, `ul` · `ol`, `table`, `blockquote`)로 렌더링됩니다.',
-                '헤딩 옆 섹션 링크에는 `<헤딩 텍스트> 섹션 링크` 접근성 이름이 있고, 포커스를 받으면 보입니다(`focus-visible:opacity-100`).',
-                '체크리스트의 체크 표시는 `aria-hidden` 장식이고, 항목 텍스트 앞의 화면 밖 문구(`sr-only`)가 `완료:` · `미완료:`로 상태를 스크린리더에 전달합니다.',
+                '헤딩 옆 섹션 링크의 접근성 이름은 기본 `<헤딩 텍스트> 섹션 링크`이고, 포커스를 받으면 보입니다(`focus-visible:opacity-100`).',
+                '체크리스트의 체크 표시는 `aria-hidden` 장식이고, 항목 텍스트 앞의 화면 밖 문구(`sr-only`, 기본 `완료:` · `미완료:`)가 상태를 스크린리더에 전달합니다.',
             ],
         },
         demo: {
@@ -9267,6 +9641,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Server Component: `BreadcrumbEllipsis`, `Markdown`, `PaginationPrevious`, `PaginationNext`, `PostCard`, `Trace`, `UserCard`. `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -9324,7 +9705,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         dependencies: {
             npm: ['lucide-react', 'sonner'],
             registry: ['button', 'input', 'markdown', 'tooltip'],
-            internal: ['internal/editor-history', 'internal/editor-selection', 'lib/cn'],
+            internal: ['internal/editor-history', 'internal/editor-selection', 'internal/markdown-labels', 'lib/cn', 'lib/labels', 'lib/locale'],
         },
         exports: [
             { name: 'EditorViewMode', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -9374,10 +9755,10 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         name: 'placeholder',
                         type: 'string',
                         isRequired: false,
-                        defaultValue: "'Markdown 본문을 입력하세요...'",
+                        defaultValue: null,
                         origin: 'own',
                         description:
-                            '원문이 비어 있을 때 편집 영역 시작 쪽 위(LTR 왼쪽 · RTL 오른쪽, `inset-s-3 top-3`)에 흐리게 보이는 안내 문구입니다.',
+                            '원문이 비어 있을 때 편집 영역 시작 쪽 위(LTR 왼쪽 · RTL 오른쪽, `inset-s-3 top-3`)에 흐리게 보이는 안내 문구입니다. 기본 문구는 `Markdown 본문을 입력하세요...`입니다.',
                     },
                     {
                         name: 'defaultViewMode',
@@ -9387,6 +9768,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         origin: 'own',
                         description:
                             '처음 열릴 때의 보기 모드로, `write`는 편집만, `split`은 편집과 미리보기 분할, `preview`는 미리보기만 보여 줍니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['editor']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            "툴바 버튼, 보기 전환, 링크 입력 바, 토스트, 상태 바의 문구(`bold` · `preview` · `lineCount` 등)를 바꿉니다. 이름 목록은 `SharpeningLabels['editor']`에 있습니다. `lineCount` · `characterCount`는 `{count}` 자리를 쓸 수 있습니다. `placeholder` 속성을 함께 넘기면 그 속성을 씁니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. 미리보기 본문의 문구는 `LocaleProvider`의 `markdown` 묶음을 따릅니다.",
                     },
                     {
                         name: 'className',
@@ -9443,12 +9833,12 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '실제 서비스에서는 `onUploadImage`로 파일을 스토리지에 올리고 영구 주소를 돌려줍니다. 임시 `blob:` 주소는 새로고침하면 사라집니다.',
             ],
             accessibility: [
-                '편집 영역은 `role="textbox"`, `aria-multiline="true"`, `aria-label="마크다운 편집기"`를 가집니다. `Tab`은 포커스를 옮기지 않고 공백 두 칸을 넣으므로, 키보드 사용자는 `Shift+Tab`이나 포인터로 편집 영역을 벗어나야 합니다.',
+                '편집 영역은 `role="textbox"`, `aria-multiline="true"`를 가지고 접근성 이름은 기본 `마크다운 편집기`입니다. `Tab`은 포커스를 옮기지 않고 공백 두 칸을 넣으므로, 키보드 사용자는 `Shift+Tab`이나 포인터로 편집 영역을 벗어나야 합니다.',
                 '단축키는 `Ctrl` 또는 `Cmd`와 함께 `B`(굵게) · `I`(기울임) · `U`(밑줄) · `D`(취소선) · `Z`(실행 취소) · `Shift+Z` · `Y`(다시 실행)입니다.',
                 '툴바 버튼은 모두 `aria-label`이 있는 아이콘 버튼이고, 서식 버튼은 커서 위치의 서식 적용 여부를 `aria-pressed`로 알립니다. 단축키가 있는 버튼은 툴팁에 단축키를 함께 표시합니다.',
                 '편집 영역은 테두리가 없는 요소라 키보드 포커스를 받으면 전역 포커스 아웃라인 `1px` 한 줄을 영역 안쪽(`focus-visible:-outline-offset-1`)에 그립니다.',
-                '보기 전환 셀은 `aria-label`(`작성` · `분할` · `미리보기`)과 `aria-pressed`로 이름과 현재 보기를 알리므로, 문구가 숨는 `sm` 미만에서도 이름이 유지됩니다.',
-                '링크 입력 바의 URL 입력에는 `삽입할 링크 URL`, 숨은 파일 입력에는 `에디터 이미지 업로드` 접근성 이름이 있습니다.',
+                '보기 전환 셀은 `aria-label`(기본 `작성` · `분할` · `미리보기`)과 `aria-pressed`로 이름과 현재 보기를 알리므로, 문구가 숨는 `sm` 미만에서도 이름이 유지됩니다.',
+                '접근성 이름은 링크 입력 바의 URL 입력이 기본 `삽입할 링크 URL`, 숨은 파일 입력이 기본 `에디터 이미지 업로드`입니다.',
             ],
         },
         demo: {
@@ -9457,6 +9847,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -9518,7 +9915,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: false,
         importPath: '@sharpening/core/components/post-card',
         registryItemName: '@sharpening/post-card',
-        dependencies: { npm: [], registry: ['badge', 'marker'], internal: ['lib/cn'] },
+        dependencies: { npm: [], registry: ['badge', 'marker'], internal: ['lib/cn', 'lib/labels'] },
         exports: [
             { name: 'PostCardProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -9602,6 +9999,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         description: '`true`이면 비공개 · 숨김 글로 표시해 카드 안쪽 내용을 반투명하게 하고 제목 앞에 `[숨김]`을 붙입니다.',
                     },
                     {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['postCard']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '공지 표식(`notice`, 기본 `NOTICE`)과 숨김 글의 제목(`hiddenTitle`, 기본 `[숨김] {title}`)을 바꿉니다. `{title}` 자리에는 카드 제목이 들어갑니다. 서버 컴포넌트라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다.',
+                    },
+                    {
                         name: 'className',
                         type: 'string',
                         isRequired: false,
@@ -9631,7 +10037,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             accessibility: [
                 '머리 · 제목 · 요약이 하나의 링크(`<a href>`) 안에 있어 `Tab` 한 번으로 닿고 `Enter`로 이동합니다. 링크에 별도 `aria-label`이 없어 접근성 이름은 카테고리 · 읽기 시간 · 날짜 · 제목 · 요약을 이어 읽은 문장이 됩니다. 하단 태그 스트립은 링크 밖의 일반 텍스트입니다.',
                 '포커스는 링크 영역 안쪽 `1px` 링(`focus-visible:ring-1 focus-visible:ring-inset`)으로 표시되고, 숨김 카드에서도 포커스를 받은 링크는 불투명하게 돌아와 링이 흐려지지 않습니다.',
-                '숨김 상태는 제목 앞 `[숨김]` 문구로 스크린리더에도 전달됩니다.',
+                '숨김 상태는 제목 앞 문구(기본 `[숨김]`)로 스크린리더에도 전달됩니다.',
             ],
         },
         demo: {
@@ -9640,6 +10046,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Server Component: `BreadcrumbEllipsis`, `Markdown`, `PaginationPrevious`, `PaginationNext`, `PostCard`, `Trace`, `UserCard`. `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -9669,7 +10082,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         dependencies: {
             npm: ['lucide-react'],
             registry: ['badge', 'button', 'input', 'popover', 'virtual-scroll'],
-            internal: ['internal/touch-target', 'lib/cn'],
+            internal: ['internal/touch-target', 'lib/cn', 'lib/labels', 'lib/locale'],
         },
         exports: [
             { name: 'ArticleCategoryOption', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -9768,9 +10181,18 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         name: 'tagFilterLabel',
                         type: 'string',
                         isRequired: false,
-                        defaultValue: "'태그 필터'",
+                        defaultValue: null,
                         origin: 'own',
-                        description: '태그 필터 트리거의 접근성 이름이자 태그를 고르기 전 표시 문구입니다.',
+                        description: '태그 필터 트리거의 접근성 이름이자 태그를 고르기 전 표시 문구입니다. 기본 문구는 `태그 필터`입니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['articleFilter']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            "필터 안의 문구와 접근성 이름(`allCategories` · `keyword` · `search` 등)을 바꿉니다. 이름 목록은 `SharpeningLabels['articleFilter']`에 있습니다. `selectedTags`는 `{count}`, `createTag` · `removeTag`는 `{tag}` 자리를 쓸 수 있습니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.",
                     },
                     {
                         name: 'className',
@@ -9803,10 +10225,10 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '태그 트리거의 표시 문구는 선택 개수에 따라 `태그 (N)`으로 바뀌지만, 접근성 이름은 항상 `tagFilterLabel`입니다. 필터의 의미가 다르면 `tagFilterLabel`로 이름을 바꿉니다.',
             ],
             accessibility: [
-                '카테고리 셀은 `aria-label="카테고리 필터"`를 가진 `nav` 안의 네이티브 버튼이고, 바 셀 규칙대로 안쪽 `1px` 링으로 포커스를 표시합니다.',
-                '태그 필터 트리거는 `role="combobox"`, `aria-expanded`, `aria-label`(`tagFilterLabel`)을 가집니다. 팝오버 안 검색 입력의 이름은 `태그 검색`이고, 태그 항목은 네이티브 버튼입니다.',
-                '검색 폼은 `role="search"`이고 입력의 접근성 이름은 `게시글 검색`입니다. 입력에서 `Enter`를 누르면 제출됩니다.',
-                '선택된 태그의 제거 버튼에는 `<태그> 태그 제거` 접근성 이름이 있습니다.',
+                '카테고리 셀은 접근성 이름이 기본 `카테고리 필터`인 `nav` 안의 네이티브 버튼이고, 바 셀 규칙대로 안쪽 `1px` 링으로 포커스를 표시합니다.',
+                '태그 필터 트리거는 `role="combobox"`, `aria-expanded`, `aria-label`(`tagFilterLabel`)을 가집니다. 팝오버 안 검색 입력의 이름은 기본 `태그 검색`이고, 태그 항목은 네이티브 버튼입니다.',
+                '검색 폼은 `role="search"`이고 입력의 접근성 이름은 기본 `게시글 검색`입니다. 입력에서 `Enter`를 누르면 제출됩니다.',
+                '선택된 태그의 제거 버튼의 접근성 이름은 기본 `<태그> 태그 제거`입니다.',
             ],
         },
         demo: {
@@ -9815,6 +10237,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -9890,7 +10319,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: false,
         importPath: '@sharpening/core/components/user-card',
         registryItemName: '@sharpening/user-card',
-        dependencies: { npm: [], registry: ['avatar', 'badge', 'link-group'], internal: ['lib/cn'] },
+        dependencies: { npm: [], registry: ['avatar', 'badge', 'link-group'], internal: ['lib/cn', 'lib/labels'] },
         exports: [
             { name: 'UserCardStat', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             { name: 'UserCardProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -9968,6 +10397,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         description: '카드 맨 아래 `LinkGroup` 바에 놓일 링크 목록입니다. 비어 있으면 바를 그리지 않습니다.',
                     },
                     {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['userCard']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '링크 바의 접근성 이름(`links`, 기본 `{name} 링크`)을 바꿉니다. `{name}` 자리에는 카드의 이름이 들어갑니다. 서버 컴포넌트라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다.',
+                    },
+                    {
                         name: 'className',
                         type: 'string',
                         isRequired: false,
@@ -9999,7 +10437,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             accessibility: [
                 '아바타 이미지의 대체 텍스트는 `name`입니다.',
                 '통계는 `dl` · `dt` · `dd`로 그려 라벨과 값이 짝으로 읽힙니다.',
-                '링크 바는 `LinkGroup`의 `nav`이고 접근성 이름은 `"<name> 링크"`(예: `김도윤 링크`)입니다. 각 링크의 접근성 이름은 항목의 `label`입니다.',
+                '링크 바는 `LinkGroup`의 `nav`이고 접근성 이름은 기본 `<name> 링크`(예: `김도윤 링크`)입니다. 각 링크의 접근성 이름은 항목의 `label`입니다.',
             ],
         },
         demo: {
@@ -10008,6 +10446,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Server Component: `BreadcrumbEllipsis`, `Markdown`, `PaginationPrevious`, `PaginationNext`, `PostCard`, `Trace`, `UserCard`. `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -10273,7 +10718,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         dependencies: {
             npm: ['lucide-react'],
             registry: ['alert-dialog', 'avatar', 'badge', 'button', 'checkbox', 'empty', 'textarea'],
-            internal: ['internal/touch-target', 'lib/cn'],
+            internal: ['internal/touch-target', 'lib/cn', 'lib/labels', 'lib/locale'],
         },
         exports: [
             { name: 'CommentEntry', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -10368,6 +10813,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         description: '비로그인 상태의 기본 `로그인` 버튼을 누르면 호출됩니다. `signInSlot`을 주면 쓰이지 않습니다.',
                     },
                     {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['commentThread']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            "제목, 작성 폼, 빈 상태, 수정 · 삭제 버튼과 삭제 확인의 문구(`title` · `submit` · `deleteTitle` 등)를 바꿉니다. 이름 목록은 `SharpeningLabels['commentThread']`에 있습니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.",
+                    },
+                    {
                         name: 'className',
                         type: 'string',
                         isRequired: false,
@@ -10398,7 +10852,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '비밀글 마스킹은 화면 표시만 바꿉니다. 작성자가 아닌 사용자에게 비밀글 본문을 보내지 않는 일은 서버가 맡아야 합니다.',
             ],
             accessibility: [
-                '아이콘 전용 수정 · 삭제 버튼은 `aria-label`로 `댓글 수정` · `댓글 삭제`라는 이름을 가집니다.',
+                '아이콘 전용 수정 · 삭제 버튼의 접근성 이름은 기본 `댓글 수정` · `댓글 삭제`입니다.',
                 '`비밀글` 체크박스는 문구와 함께 `label`로 감싸져 있어 문구를 눌러도 선택이 바뀝니다.',
                 '삭제 확인은 `AlertDialog`로 열립니다. 닫히면 열기 직전에 포커스가 있던 요소가 아직 화면에 있는 경우 그 요소로 포커스가 돌아옵니다.',
             ],
@@ -10409,6 +10863,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -10459,7 +10920,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         dependencies: {
             npm: ['lucide-react'],
             registry: ['alert-dialog', 'avatar', 'button', 'empty', 'image-lightbox', 'media-image', 'spinner', 'textarea'],
-            internal: ['lib/cn'],
+            internal: ['lib/cn', 'lib/labels', 'lib/locale'],
         },
         exports: [
             { name: 'LogFeedEntry', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -10537,6 +10998,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         description: '더 불러오기 행이 화면에 들어오거나 `더 불러오기` 버튼을 누르면 호출됩니다.',
                     },
                     {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['logFeed']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            "작성 폼, 빈 상태, 이미지와 삭제 버튼, 더 불러오기, 삭제 확인의 문구(`submit` · `openImage` · `loadMore` 등)를 바꿉니다. 이름 목록은 `SharpeningLabels['logFeed']`에 있습니다. `characterCount`는 `{count}`, `openImage`는 `{name}` 자리를 쓸 수 있습니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.",
+                    },
+                    {
                         name: 'className',
                         type: 'string',
                         isRequired: false,
@@ -10566,8 +11036,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '이미 테두리가 있는 패널 안에 넣을 때는 `className`으로 외곽 테두리를 지웁니다. `/examples/tech-blog`는 `border-0`을 줍니다.',
             ],
             accessibility: [
-                '첨부 썸네일은 `button`이고 `aria-label`은 이미지의 `caption`(없으면 `alt`, 둘 다 없으면 `이미지`)에 `크게 보기`를 붙인 문구입니다. 아이콘 전용 삭제 버튼의 이름은 `로그 삭제`입니다.',
-                '불러오는 중에는 `Spinner`가 `role="status"`와 `aria-label="불러오는 중"`을 가집니다.',
+                '첨부 썸네일은 `button`이고 접근성 이름은 이미지의 `caption`(없으면 `alt`, 둘 다 없으면 기본 `이미지`)에 기본 `크게 보기`를 붙인 문구입니다. 아이콘 전용 삭제 버튼의 이름은 기본 `로그 삭제`입니다.',
+                '불러오는 중에는 `Spinner`가 `role="status"`와 접근성 이름(기본 `불러오는 중`)을 가집니다.',
                 '라이트박스와 삭제 확인은 연 요소 없이 상태로 열리지만, 닫히면 열기 직전에 포커스가 있던 요소가 아직 화면에 있는 경우 그 요소로 포커스가 돌아옵니다.',
             ],
         },
@@ -10577,6 +11047,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -10624,7 +11101,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/image-lightbox',
         registryItemName: '@sharpening/image-lightbox',
-        dependencies: { npm: ['lucide-react'], registry: ['button', 'dialog', 'media-image'], internal: ['lib/cn'] },
+        dependencies: { npm: ['lucide-react'], registry: ['button', 'dialog', 'media-image'], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             { name: 'LightboxImageItem', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             { name: 'ImageLightboxProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -10669,6 +11146,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         description: '닫기 버튼, `Escape`, 배경 클릭으로 열림 상태가 바뀔 때 새 값을 받아 호출됩니다.',
                     },
                     {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['imageLightbox']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '대화상자 제목(`title`)과 닫기 · 이전 · 다음 버튼의 접근성 이름(`close` · `previousImage` · `nextImage`)을 바꿉니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
+                    },
+                    {
                         name: 'className',
                         type: 'string',
                         isRequired: false,
@@ -10699,7 +11185,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             accessibility: [
                 '`Dialog`를 따르므로 열리면 포커스가 표면 안으로 옮겨지고 `Tab` 이동이 표면 안에서만 돕니다. `Escape`나 배경 클릭으로 닫힙니다.',
                 '이미지가 2장 이상이면 열려 있는 동안 `ArrowLeft` · `ArrowRight`로 이전 · 다음 이미지로 넘깁니다.',
-                '닫기 · 이전 · 다음 버튼은 `aria-label`로 `라이트박스 닫기` · `이전 이미지` · `다음 이미지`라는 이름을 가지며, 대화상자 제목은 화면에 보이지 않는 `이미지 상세 보기`(`sr-only`)입니다.',
+                '닫기 · 이전 · 다음 버튼의 접근성 이름은 기본 `라이트박스 닫기` · `이전 이미지` · `다음 이미지`이고, 화면에 보이지 않는 대화상자 제목(`sr-only`)은 기본 `이미지 상세 보기`입니다.',
                 '트리거 없이 열지만 닫히면 열기 직전에 포커스가 있던 요소로 포커스가 돌아옵니다.',
             ],
         },
@@ -10709,6 +11195,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -10784,7 +11277,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/media-image',
         registryItemName: '@sharpening/media-image',
-        dependencies: { npm: ['lucide-react'], registry: ['skeleton'], internal: ['lib/cn'] },
+        dependencies: { npm: ['lucide-react'], registry: ['skeleton'], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
         exports: [
             { name: 'MediaImageProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -10831,9 +11324,10 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         name: 'fallbackLabel',
                         type: 'string',
                         isRequired: false,
-                        defaultValue: "'이미지를 불러올 수 없습니다'",
+                        defaultValue: null,
                         origin: 'own',
-                        description: '불러오기에 실패했고 `alt`가 비어 있을 때 플레이스홀더에 보일 문구입니다.',
+                        description:
+                            '불러오기에 실패했고 `alt`가 비어 있을 때 플레이스홀더에 보일 문구입니다. 기본 문구는 `이미지를 불러올 수 없습니다`이고 `LocaleProvider`의 `mediaImage.fallbackLabel`로도 바꿀 수 있습니다.',
                     },
                 ],
             },
@@ -10866,6 +11360,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '이미 있던 속성에 더해 `LocaleProvider`로도 문구를 바꿀 수 있는 컴포넌트: `DataTable`(`emptyMessage`), `DatePicker`(`placeholder`), `GoToTop` · `InputOtp`(`ariaLabel`), `MediaImage`(`fallbackLabel`)',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',

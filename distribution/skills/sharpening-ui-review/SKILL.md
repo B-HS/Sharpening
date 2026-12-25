@@ -89,9 +89,10 @@ grep -rnE --exclude-dir=node_modules --include='*.tsx' --include='*.ts' --includ
     - 5절: 메뉴 행 높이, 해시 · 포커스 이동 위치
     - 6절: 격자 종류별 높이 처리, 고정 높이 바, 떠 있는 표면의 배치
     - 7절: 터치 영역, 접근성 이름, 모달 포커스 복귀
-5. `references/docs/ai/HARNESS-CONTRACT.md` 2절 표의 왼쪽 열과 같은 모양이 대상에 있는지 봅니다.
-6. 컴포넌트를 명세대로 썼는지 카테고리 명세에 대조합니다. 상황에 맞는 컴포넌트를 골랐는지는 `references/docs/ai/DECISION-MATRIX.md` 3절 · 4절에 대조합니다.
-7. React Native 대상은 `references/docs/adapters/react-native-expo.md` 2절의 변환표와 7절의 웹과 다른 결정에 대조합니다.
+5. 여러 언어를 쓰는 프로젝트면 컴포넌트의 기본 문구(한국어)가 다른 언어 화면에 남지 않는지 `references/docs/adapters/nextjs-shadcn.md` 5절에 대조합니다. `LocaleProvider`가 `Toaster`까지 감싸는지, `locale`과 `labels`를 함께 넘기는지, `LocaleProvider`를 읽지 못하는 Server Component(같은 절의 표)에 `labels`를 넘기는지 봅니다.
+6. `references/docs/ai/HARNESS-CONTRACT.md` 2절 표의 왼쪽 열과 같은 모양이 대상에 있는지 봅니다.
+7. 컴포넌트를 명세대로 썼는지 카테고리 명세에 대조합니다. 상황에 맞는 컴포넌트를 골랐는지는 `references/docs/ai/DECISION-MATRIX.md` 3절 · 4절에 대조합니다.
+8. React Native 대상은 `references/docs/adapters/react-native-expo.md` 2절의 변환표와 7절의 웹과 다른 결정에 대조합니다.
 
 ## 5. 함정 대조
 

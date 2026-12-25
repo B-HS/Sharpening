@@ -7,6 +7,7 @@
 - 구조 컨테이너 반경은 전부 `0px`(`rounded-none`).
 - 치수: 사이드바 펼침 `256px`(`w-64`), 접힘 `48px`(`w-12`), 모바일 시트 `288px`(`w-72`), 주 헤더 `44px`(모바일 `40px`), 보조 바·사이드바 헤더 `40px`(`h-sub-bar`), 메뉴 항목·탭·메뉴바 `36px`(`h-9`).
 - 모든 Radix 기반 컴포넌트는 원시 점 표기 재export 없이 명시적 `FC` + `data-slot`으로 래핑되어 있습니다.
+- **문구**: 컴포넌트가 스스로 그리는 글자와 접근성 이름은 `labels`(`SharpeningLabels`의 묶음)와 `LocaleProvider`로 바꿉니다. 넘기지 않으면 기본 문구가 나옵니다. 우선순위와 예는 `docs/adapters/nextjs-shadcn.md` 5절입니다.
 
 ## 1. Sidebar (`sidebar`)
 
@@ -16,12 +17,14 @@
 - **`data-slot`**: 데스크톱 `aside`는 `data-slot='sidebar'`(접힘 상태는 `data-collapsed`), 상단 헤더는 `data-slot='sidebar-header'`(`h-sub-bar` `40px` + `border-b`), 항목은 `data-slot='sidebar-nav-item'`(활성 `data-active`)입니다. `sidebar-header`는 우측 페이지 2단 헤더(`h-sub-bar`)와 하단 경계 좌표 일치를 E2E가 검증하는 앵커이므로 지우거나 높이 토큰을 바꾸지 않습니다.
 - 헤더의 접기·펼치기 버튼은 `size-8`(`32px`)에 `COARSE_POINTER_TOUCH_TARGET`(`internal/touch-target.ts`)으로 굵은 포인터에서 중앙 `44px` 터치 영역을 확보합니다.
 - **접힌 상태**: 레일 폭 `48px`(우측 `1px` 선 포함), 헤더 높이는 그대로 `h-sub-bar`라 우측 보조 헤더와 하단 경계가 일치하고, 보조 헤더는 레일의 `1px` 선이 끝나는 `x = 48px`에서 시작합니다. 항목은 아이콘만 `47px` 내용 폭의 가운데에 남습니다. `footer`와 `brand`로 넘기는 내용은 접힌 폭에 들어가는 형태를 호출부가 따로 줍니다(`/examples/paas-console`은 키캡 문구를 `Ctrl+B`에서 `^B`로 줄이고 패딩을 없앱니다). ThemeBar 브랜드 셀의 수직선(`x = 256px`)은 접힘과 무관하게 그대로입니다.
-- **모바일 시트**: `SheetContent side='left'`(`w-72`)에 `hasCloseButton={false}`를 주고, `h-sub-bar` 헤더 오른쪽 끝에 바 높이 닫기 셀(`SheetClose asChild` + `Button size='bar-icon'`, `aria-label='닫기'`, `border-s`)을 둡니다. 헤더 패딩은 시작 쪽만(`ps-3 pe-0`)입니다. 헤더 하단선은 모바일 ThemeBar(`40px`) 하단선과 같은 높이에서 이어집니다. 닫으면 포커스가 시트를 연 버튼으로 돌아옵니다.
+- **모바일 시트**: `SheetContent side='left'`(`w-72`)에 `hasCloseButton={false}`를 주고, `h-sub-bar` 헤더 오른쪽 끝에 바 높이 닫기 셀(`SheetClose asChild` + `Button size='bar-icon'`, 기본 `aria-label='닫기'`, `border-s`)을 둡니다. 헤더 패딩은 시작 쪽만(`ps-3 pe-0`)입니다. 헤더 하단선은 모바일 ThemeBar(`40px`) 하단선과 같은 높이에서 이어집니다. 닫으면 포커스가 시트를 연 버튼으로 돌아옵니다.
+- **문구**: `labels`(`sidebar` 묶음)로 접기 · 펼치기 버튼(`collapse` · `expand`), 데스크톱 목록(`navigation`), 모바일 시트(`mobileTitle` · `mobileDescription` · `mobileClose` · `mobileNavigation`)의 이름을 바꿉니다. 시트 제목은 `brand`가 있으면 `brand`입니다.
 
 ## 2. Breadcrumb · Tabs · Navigation Menu · Menubar (`breadcrumb`, `tabs`, `navigation-menu`, `menubar`)
 
 - `Breadcrumb`: Server Component이며 `BreadcrumbLink asChild`에 `<Link>`를 결합해 소프트 내비게이션을 수행합니다. `leading-none`과 `block` SVG 정렬로 텍스트와 구분 아이콘 수직 중앙을 유지합니다.
-- `BreadcrumbEllipsis`: 아이콘만 `aria-hidden`이고 `sr-only` 문구 `생략됨`은 스크린리더에 읽힙니다(루트에 `aria-hidden`을 두지 않습니다, `docs/bug/2026-12-04-breadcrumb-ellipsis-dead-sr-only.md`).
+- `BreadcrumbEllipsis`: 아이콘만 `aria-hidden`이고 `sr-only` 문구(기본 `생략됨`)는 스크린리더에 읽힙니다(루트에 `aria-hidden`을 두지 않습니다, `docs/bug/2026-12-04-breadcrumb-ellipsis-dead-sr-only.md`).
+- `BreadcrumbEllipsis` 문구: `labels`(`breadcrumb` 묶음의 `ellipsis`)로 바꿉니다. Server Component 라 `LocaleProvider`를 읽지 않습니다.
 - `Tabs`: `TabsList`는 `variant='bar' | 'fitted'`를 지원하며 항상 `px-0 gap-0 h-9 items-stretch`입니다. `bar`(기본, 오픈형 섹션 바)는 마지막 탭도 `border-r`을 유지하고, `fitted`(카드·인스펙터 내부 전폭)는 탭을 `flex-1`로 균등 분할하고 마지막 탭의 `border-r`을 제거합니다. 활성 탭은 `bg-card` + 하단 `1px` 인셋 막대(`shadow-[inset_0_-1px_0_0_var(--sp-foreground)]`)입니다.
 - **Tabs rtl**: `dir='rtl'`에서는 `rtl:border-r-0 rtl:border-l`로 구분선이 왼쪽(줄 끝 방향)에 놓이고, `fitted`의 마지막 탭은 `rtl:last:border-l-0`으로 왼쪽 선을 지웁니다(`docs/bug/2026-12-04-tabs-rtl-trigger-border.md`).
 - **Tabs 라벨 한 줄 유지**: `TabsTrigger`는 `whitespace-nowrap`이라 라벨이 `36px` 바 안에서 줄바꿈되지 않고, 탭은 라벨 폭 아래로 줄어들지 않습니다(`bar`는 `shrink-0`, `fitted`는 `flex-1`이어도 최소 폭이 라벨 폭). `TabsList`는 `overflow-x-auto overflow-y-hidden`(스크롤바 숨김)이라 탭 폭 합이 바보다 크면(좁은 화면의 `fitted`) 바 안에서 가로로 스크롤되며, 탭 폭 합이 바보다 작을 때만 `fitted`가 `flex-1`로 전폭을 채웁니다. 넘친 탭은 스크롤바 없이 잘린 라벨로만 더 있음을 알립니다.
@@ -37,4 +40,5 @@
 ## 4. Resizable · Scroll Area · Separator · Aspect Ratio · Direction (`resizable`, `scroll-area`, `separator`, `aspect-ratio`, `direction`)
 
 - `ResizableSplit`: 전 시스템 선 두께 일관성을 위해 분할 핸들은 항상 **`1px`(`w-px`)** 단일 두께로 고정합니다(`2px`·`4px` 사용 금지). 투명 가상 요소(`after:-inset-x-1.5`)로 포인터 드래그 판정 폭을 유지하고, `setPointerCapture`·모바일 세로 스택 호환(`lg:basis-(--sp-split-ratio)`)·`role='separator'` WAI-ARIA 키보드 조작을 제공합니다.
+- `ResizableSplit` 문구: `labels`(`resizable` 묶음의 `handle`, 기본 `패널 크기 조절`)로 핸들의 접근성 이름을 바꿉니다.
 - `ScrollArea` / `ScrollBar`: 수직(`vertical`) 및 수평(`horizontal`) 직각 스크롤바를 모두 지원합니다.

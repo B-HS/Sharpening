@@ -9,6 +9,6 @@
         "declarationMap": false,
         "incremental": false
     },
-    "include": ["components/**/*.tsx", "internal/**/*.ts", "internal/**/*.tsx", "lib/**/*.ts"],
+    "include": ["components/**/*.tsx", "internal/**/*.ts", "internal/**/*.tsx", "lib/**/*.ts", "lib/**/*.tsx"],
     "exclude": ["node_modules", "dist"]
 }

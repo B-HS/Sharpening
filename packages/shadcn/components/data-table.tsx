@@ -3,7 +3,11 @@
 import { useState, type ReactNode } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import { cn } from '../lib/cn'
+import type { SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table'
+
+const DEFAULT_LABELS: SharpeningLabels['dataTable'] = { emptyMessage: '표시할 데이터가 없습니다.' }
 
 export type DataTableColumn<T> = {
     key: keyof T & string
@@ -32,9 +36,10 @@ const compareCellValues = (left: unknown, right: unknown) => {
     return String(left ?? '').localeCompare(String(right ?? ''), 'ko', { numeric: true })
 }
 
-export const DataTable = <T extends { id: string }>({ columns, data, emptyMessage = '표시할 데이터가 없습니다.', className }: DataTableProps<T>) => {
+export const DataTable = <T extends { id: string }>({ columns, data, emptyMessage, className }: DataTableProps<T>) => {
     const [sortKey, setSortKey] = useState<(keyof T & string) | null>(null)
     const [isSortAscending, setIsSortAscending] = useState(true)
+    const text = useLabels('dataTable', DEFAULT_LABELS, { emptyMessage })
 
     const sortedRows = sortKey
         ? [...data].toSorted((a, b) => {
@@ -99,7 +104,7 @@ export const DataTable = <T extends { id: string }>({ columns, data, emptyMessag
                     {sortedRows.length === 0 ? (
                         <TableRow>
                             <TableCell colSpan={columns.length} className='py-8 text-center text-muted-foreground'>
-                                {emptyMessage}
+                                {text.emptyMessage}
                             </TableCell>
                         </TableRow>
                     ) : (

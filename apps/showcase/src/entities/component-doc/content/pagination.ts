@@ -16,9 +16,9 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '기본 변형은 굵은 포인터(터치)에서 링크마다 중앙 `44px` 터치 영역(`::after`)을 두고, 이웃 링크 중심이 `44px` 떨어지도록 간격을 `4px`에서 `16px`(`gap-4`)로 넓힙니다(`PaginationPrevious` · `PaginationNext` 포함). 그만큼 한 줄에 드는 링크 수가 줄어드므로 `380px` 화면에서는 현재 페이지의 이웃 번호를 생략해 이전 · 다음을 포함한 7칸 안으로 맞춥니다.',
     ],
     accessibility: [
-        '`Pagination`은 `role="navigation"`과 `aria-label="페이지 이동"`을 기본으로 가집니다.',
+        '`Pagination`은 `role="navigation"`과 `aria-label="페이지 이동"`을 기본으로 가집니다. 다른 이름이나 다른 언어는 `aria-label`로 넘깁니다.',
         '`isActive`인 링크는 `aria-current="page"`를 가지며 포인터 이벤트를 받지 않습니다.',
-        '`PaginationPrevious`와 `PaginationNext`는 라벨이 숨겨진 폭에서도 읽히도록 각각 `aria-label="이전 페이지"` · `aria-label="다음 페이지"`를 가집니다.',
+        '`PaginationPrevious`와 `PaginationNext`는 라벨이 숨겨진 폭에서도 읽히도록 접근성 이름(기본 `이전 페이지` · `다음 페이지`)을 가집니다.',
         '`PaginationEllipsis`는 `aria-hidden="true"`라 스크린리더에서 건너뜁니다.',
     ],
     props: {
@@ -35,11 +35,13 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             isActive: '`true`이면 `default` 변형 색을 입히고 `aria-current="page"`를 붙입니다. 이전 링크에는 보통 쓰지 않습니다.',
             asChild: '`true`이면 `a` 대신 하나뿐인 자식 요소에 같은 클래스와 속성을 입힙니다.',
             size: '이전 링크의 `Button` 크기 값입니다. 기본값은 이 컴포넌트가 정한 `sm`이고 `PaginationLink`의 기본 `icon-sm`과 다릅니다.',
+            labels: '접근성 이름(`previousPage`, 기본 `이전 페이지`)과 보이는 글자(`previous`, 기본 `이전`)를 바꿉니다. 서버 컴포넌트라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다.',
         },
         PaginationNext: {
             isActive: '`true`이면 `default` 변형 색을 입히고 `aria-current="page"`를 붙입니다. 다음 링크에는 보통 쓰지 않습니다.',
             asChild: '`true`이면 `a` 대신 하나뿐인 자식 요소에 같은 클래스와 속성을 입힙니다.',
             size: '다음 링크의 `Button` 크기 값입니다. 기본값은 이 컴포넌트가 정한 `sm`이고 `PaginationLink`의 기본 `icon-sm`과 다릅니다.',
+            labels: '접근성 이름(`nextPage`, 기본 `다음 페이지`)과 보이는 글자(`next`, 기본 `다음`)를 바꿉니다. 서버 컴포넌트라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다.',
         },
     },
 }

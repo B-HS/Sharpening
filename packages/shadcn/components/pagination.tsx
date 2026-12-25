@@ -1,8 +1,10 @@
 import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react'
 import { Slot } from 'radix-ui'
 import type { ComponentProps, FC } from 'react'
+import { PAGINATION_LABELS } from '../internal/pagination-labels'
 import { COARSE_POINTER_TOUCH_TARGET } from '../internal/touch-target'
 import { cn } from '../lib/cn'
+import { resolveLabels, type SharpeningLabels } from '../lib/labels'
 import { buttonVariants } from './button'
 
 const EDGE_LINK_TOUCH_TARGET = `relative ${COARSE_POINTER_TOUCH_TARGET}`
@@ -14,7 +16,7 @@ export type PaginationProps = ComponentProps<'nav'> & {
 export const Pagination: FC<PaginationProps> = ({ className, variant = 'default', ...props }) => (
     <nav
         role='navigation'
-        aria-label='페이지 이동'
+        aria-label={PAGINATION_LABELS.navigation}
         data-slot='pagination'
         data-variant={variant}
         className={cn('group/pagination flex items-center', variant === 'flush' && 'h-full items-stretch', className)}
@@ -69,19 +71,31 @@ export const PaginationLink: FC<PaginationLinkProps> = ({ className, isActive = 
     )
 }
 
-export const PaginationPrevious: FC<PaginationLinkProps> = ({ className, children, ...props }) => (
-    <PaginationLink aria-label='이전 페이지' size='sm' className={cn('gap-1 px-2.5', EDGE_LINK_TOUCH_TARGET, className)} {...props}>
-        <ChevronLeft className='size-3.5' />
-        {children ?? <span className='hidden leading-none sm:inline'>이전</span>}
-    </PaginationLink>
-)
+type PaginationStepLinkProps = PaginationLinkProps & {
+    labels?: Partial<SharpeningLabels['pagination']>
+}
 
-export const PaginationNext: FC<PaginationLinkProps> = ({ className, children, ...props }) => (
-    <PaginationLink aria-label='다음 페이지' size='sm' className={cn('gap-1 px-2.5', EDGE_LINK_TOUCH_TARGET, className)} {...props}>
-        {children ?? <span className='hidden leading-none sm:inline'>다음</span>}
-        <ChevronRight className='size-3.5' />
-    </PaginationLink>
-)
+export const PaginationPrevious: FC<PaginationStepLinkProps> = ({ className, children, labels, ...props }) => {
+    const text = resolveLabels(PAGINATION_LABELS, labels)
+
+    return (
+        <PaginationLink aria-label={text.previousPage} size='sm' className={cn('gap-1 px-2.5', EDGE_LINK_TOUCH_TARGET, className)} {...props}>
+            <ChevronLeft className='size-3.5' />
+            {children ?? <span className='hidden leading-none sm:inline'>{text.previous}</span>}
+        </PaginationLink>
+    )
+}
+
+export const PaginationNext: FC<PaginationStepLinkProps> = ({ className, children, labels, ...props }) => {
+    const text = resolveLabels(PAGINATION_LABELS, labels)
+
+    return (
+        <PaginationLink aria-label={text.nextPage} size='sm' className={cn('gap-1 px-2.5', EDGE_LINK_TOUCH_TARGET, className)} {...props}>
+            {children ?? <span className='hidden leading-none sm:inline'>{text.next}</span>}
+            <ChevronRight className='size-3.5' />
+        </PaginationLink>
+    )
+}
 
 export const PaginationEllipsis: FC<ComponentProps<'span'>> = ({ className, ...props }) => (
     <span

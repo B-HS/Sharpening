@@ -16,15 +16,16 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '데이터 화면의 오류는 토스트가 아니라 `Alert`와 재시도 버튼으로 화면에 남깁니다. 토스트는 시간이 지나면 사라지는 결과 알림에 씁니다.',
     ],
     accessibility: [
-        '`sonner`가 토스트 영역을 `aria-live="polite"` 영역으로 렌더링해 새 토스트가 스크린리더에 알려집니다. 영역의 접근성 이름은 `Notifications`에 단축키 표시(`alt+T`)를 붙인 값입니다.',
+        '`sonner`가 토스트 영역을 `aria-live="polite"` 영역으로 렌더링해 새 토스트가 스크린리더에 알려집니다. 영역의 접근성 이름은 기본 `Notifications`에 단축키 표시(`alt+T`)를 붙인 값입니다.',
         '`Alt` + `T`를 누르면 토스트 영역으로 포커스가 이동합니다(`sonner`의 `hotkey` 기본값).',
-        '닫기 버튼은 기본으로 그려지며 굵은 포인터에서는 터치 영역이 `44px`로 넓어집니다.',
+        '닫기 버튼은 기본으로 그려지고 접근성 이름은 기본 `Close toast`이며, 굵은 포인터에서는 터치 영역이 `44px`로 넓어집니다.',
     ],
     props: {
         Toaster: {
             position:
                 '토스트가 쌓이는 화면 모서리 또는 가장자리를 정합니다. 값은 `sonner`의 위치 값(`top-left` · `top-center` · `top-right` · `bottom-left` · `bottom-center` · `bottom-right`)이고 기본은 오른쪽 아래입니다.',
             closeButton: '`false`이면 각 토스트 끝 쪽의 닫기 버튼을 그리지 않습니다. 이 래퍼는 `sonner`와 달리 기본값을 `true`로 둡니다.',
+            labels: '토스트 영역의 접근성 이름(`containerAriaLabel`, 기본 `Notifications`)과 닫기 버튼의 접근성 이름(`close`, 기본 `Close toast`)을 바꿉니다. `containerAriaLabel` 속성을 함께 넘기면 그 속성을 씁니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. 토스트 본문은 `toast`를 부르는 쪽이 정합니다.',
         },
     },
 }

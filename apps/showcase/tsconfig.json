@@ -26,6 +26,7 @@
             "@shared/*": ["./src/shared/*"],
             "@shared/ui/*": ["../../packages/shadcn/components/*"],
             "@shared/lib/cn": ["../../packages/shadcn/lib/cn.ts"],
+            "@shared/lib/locale": ["../../packages/shadcn/lib/locale.tsx"],
             "@shared/repo/package.json": ["../../package.json"],
             "@shared/repo/distribution/skills/skills.json": ["../../distribution/skills/skills.json"]
         }
@@ -38,6 +39,7 @@
         "../../packages/shadcn/internal/**/*.ts",
         "../../packages/shadcn/internal/**/*.tsx",
         "../../packages/shadcn/lib/**/*.ts",
+        "../../packages/shadcn/lib/**/*.tsx",
         ".next/types/**/*.ts",
         ".next/dev/types/**/*.ts"
     ],

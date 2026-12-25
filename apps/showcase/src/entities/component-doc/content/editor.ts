@@ -17,12 +17,12 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '실제 서비스에서는 `onUploadImage`로 파일을 스토리지에 올리고 영구 주소를 돌려줍니다. 임시 `blob:` 주소는 새로고침하면 사라집니다.',
     ],
     accessibility: [
-        '편집 영역은 `role="textbox"`, `aria-multiline="true"`, `aria-label="마크다운 편집기"`를 가집니다. `Tab`은 포커스를 옮기지 않고 공백 두 칸을 넣으므로, 키보드 사용자는 `Shift+Tab`이나 포인터로 편집 영역을 벗어나야 합니다.',
+        '편집 영역은 `role="textbox"`, `aria-multiline="true"`를 가지고 접근성 이름은 기본 `마크다운 편집기`입니다. `Tab`은 포커스를 옮기지 않고 공백 두 칸을 넣으므로, 키보드 사용자는 `Shift+Tab`이나 포인터로 편집 영역을 벗어나야 합니다.',
         '단축키는 `Ctrl` 또는 `Cmd`와 함께 `B`(굵게) · `I`(기울임) · `U`(밑줄) · `D`(취소선) · `Z`(실행 취소) · `Shift+Z` · `Y`(다시 실행)입니다.',
         '툴바 버튼은 모두 `aria-label`이 있는 아이콘 버튼이고, 서식 버튼은 커서 위치의 서식 적용 여부를 `aria-pressed`로 알립니다. 단축키가 있는 버튼은 툴팁에 단축키를 함께 표시합니다.',
         '편집 영역은 테두리가 없는 요소라 키보드 포커스를 받으면 전역 포커스 아웃라인 `1px` 한 줄을 영역 안쪽(`focus-visible:-outline-offset-1`)에 그립니다.',
-        '보기 전환 셀은 `aria-label`(`작성` · `분할` · `미리보기`)과 `aria-pressed`로 이름과 현재 보기를 알리므로, 문구가 숨는 `sm` 미만에서도 이름이 유지됩니다.',
-        '링크 입력 바의 URL 입력에는 `삽입할 링크 URL`, 숨은 파일 입력에는 `에디터 이미지 업로드` 접근성 이름이 있습니다.',
+        '보기 전환 셀은 `aria-label`(기본 `작성` · `분할` · `미리보기`)과 `aria-pressed`로 이름과 현재 보기를 알리므로, 문구가 숨는 `sm` 미만에서도 이름이 유지됩니다.',
+        '접근성 이름은 링크 입력 바의 URL 입력이 기본 `삽입할 링크 URL`, 숨은 파일 입력이 기본 `에디터 이미지 업로드`입니다.',
     ],
     props: {
         Editor: {
@@ -31,8 +31,10 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             onChange: '입력 · 서식 적용 · 실행 취소 등으로 원문이 바뀔 때마다 새 원문으로 호출됩니다.',
             onUploadImage:
                 '고른 이미지 파일을 올리고 본문에 넣을 주소를 돌려주는 비동기 함수로, 없으면 임시 `blob:` 주소를 쓰고 실패하면 오류 토스트를 띄웁니다.',
-            placeholder: '원문이 비어 있을 때 편집 영역 시작 쪽 위(LTR 왼쪽 · RTL 오른쪽, `inset-s-3 top-3`)에 흐리게 보이는 안내 문구입니다.',
+            placeholder:
+                '원문이 비어 있을 때 편집 영역 시작 쪽 위(LTR 왼쪽 · RTL 오른쪽, `inset-s-3 top-3`)에 흐리게 보이는 안내 문구입니다. 기본 문구는 `Markdown 본문을 입력하세요...`입니다.',
             defaultViewMode: '처음 열릴 때의 보기 모드로, `write`는 편집만, `split`은 편집과 미리보기 분할, `preview`는 미리보기만 보여 줍니다.',
+            labels: "툴바 버튼, 보기 전환, 링크 입력 바, 토스트, 상태 바의 문구(`bold` · `preview` · `lineCount` 등)를 바꿉니다. 이름 목록은 `SharpeningLabels['editor']`에 있습니다. `lineCount` · `characterCount`는 `{count}` 자리를 쓸 수 있습니다. `placeholder` 속성을 함께 넘기면 그 속성을 씁니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. 미리보기 본문의 문구는 `LocaleProvider`의 `markdown` 묶음을 따릅니다.",
             className: '루트(`data-slot="editor"`)에 더할 클래스로, 테두리 제거(`border-0`)나 바깥 배치를 정할 때 씁니다.',
             minHeightClassName: '편집 영역과 미리보기 영역에 함께 적용할 최소 높이 클래스입니다.',
         },

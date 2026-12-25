@@ -13,6 +13,6 @@
         "isolatedModules": true,
         "verbatimModuleSyntax": true
     },
-    "include": ["components/**/*.tsx", "internal/**/*.ts", "internal/**/*.tsx", "lib/**/*.ts", "tests/**/*.ts"],
+    "include": ["components/**/*.tsx", "internal/**/*.ts", "internal/**/*.tsx", "lib/**/*.ts", "lib/**/*.tsx", "tests/**/*.ts", "tests/**/*.tsx"],
     "exclude": ["node_modules"]
 }

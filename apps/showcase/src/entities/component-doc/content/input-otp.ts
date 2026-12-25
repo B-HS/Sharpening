@@ -27,7 +27,8 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             onChange: '슬롯 내용이 바뀔 때 새 값을 받습니다. 빈 자리는 공백으로 채우고 끝의 공백은 잘라 낸 문자열입니다.',
             size: '슬롯 크기를 정합니다. `sm`은 `28px`, `default`는 `32px`, `lg`는 `36px` 정사각이며 `lg`는 글자도 `text-sm`으로 커집니다.',
             disabled: '`true`이면 모든 슬롯을 비활성화해 포커스와 입력을 막고 흐리게 표시합니다.',
-            ariaLabel: '묶음의 접근성 이름이며, 각 슬롯 이름은 이 값 뒤에 자리 번호를 붙여 만듭니다.',
+            ariaLabel:
+                '묶음의 접근성 이름이며, 각 슬롯 이름은 이 값 뒤에 자리 번호를 붙여 만듭니다. 기본 이름은 `인증 코드`이고 `LocaleProvider`의 `inputOtp.ariaLabel`로도 바꿀 수 있습니다.',
             className: '슬롯을 감싸는 묶음 요소에 더할 클래스입니다. 슬롯 자체의 스타일은 바꾸지 않습니다.',
         },
     },

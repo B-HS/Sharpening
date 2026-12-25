@@ -18,13 +18,14 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     ],
     accessibility: [
         '헤딩 · 목록 · 표 · 인용은 시맨틱 요소(`h1`~`h6`, `ul` · `ol`, `table`, `blockquote`)로 렌더링됩니다.',
-        '헤딩 옆 섹션 링크에는 `<헤딩 텍스트> 섹션 링크` 접근성 이름이 있고, 포커스를 받으면 보입니다(`focus-visible:opacity-100`).',
-        '체크리스트의 체크 표시는 `aria-hidden` 장식이고, 항목 텍스트 앞의 화면 밖 문구(`sr-only`)가 `완료:` · `미완료:`로 상태를 스크린리더에 전달합니다.',
+        '헤딩 옆 섹션 링크의 접근성 이름은 기본 `<헤딩 텍스트> 섹션 링크`이고, 포커스를 받으면 보입니다(`focus-visible:opacity-100`).',
+        '체크리스트의 체크 표시는 `aria-hidden` 장식이고, 항목 텍스트 앞의 화면 밖 문구(`sr-only`, 기본 `완료:` · `미완료:`)가 상태를 스크린리더에 전달합니다.',
     ],
     props: {
         Markdown: {
             content: '렌더링할 GFM Markdown 원문 문자열입니다.',
             hasHardBreaks: '`true`이면 문단 안의 줄바꿈을 `<br>`로 그대로 살리고, `false`이면 줄을 공백으로 이어 한 문단으로 흘립니다.',
+            labels: '제목 링크의 접근성 이름과 체크 항목의 문구(`headingLink` · `checked` · `unchecked`)를 바꿉니다. `headingLink`는 `{heading}` 자리를 쓸 수 있습니다. 서버 컴포넌트라 `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다. 본문 안 `CodeBlock`의 복사 버튼과 `MediaImage`의 문구는 `LocaleProvider`를 따릅니다.',
             className: '루트(`data-slot="markdown"`)에 더할 클래스로, 바깥 여백이나 글자 크기를 조정할 때 씁니다.',
         },
     },

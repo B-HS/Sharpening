@@ -3,9 +3,13 @@
 import { useState, type FC } from 'react'
 import { Calendar as CalendarIcon } from 'lucide-react'
 import { cn } from '../lib/cn'
+import type { SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
 import { Button } from './button'
 import { Calendar } from './calendar'
 import { Popover, PopoverContent, PopoverTrigger } from './popover'
+
+const DEFAULT_LABELS: SharpeningLabels['datePicker'] = { placeholder: '날짜 선택' }
 
 export type DatePickerProps = {
     value?: Date
@@ -18,21 +22,13 @@ export type DatePickerProps = {
     className?: string
 }
 
-export const DatePicker: FC<DatePickerProps> = ({
-    value,
-    onChange,
-    size = 'default',
-    placeholder = '날짜 선택',
-    id,
-    ariaLabel,
-    disabled = false,
-    className,
-}) => {
+export const DatePicker: FC<DatePickerProps> = ({ value, onChange, size = 'default', placeholder, id, ariaLabel, disabled = false, className }) => {
     const [isOpen, setIsOpen] = useState(false)
+    const text = useLabels('datePicker', DEFAULT_LABELS, { placeholder })
 
     const formatted = value
         ? `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`
-        : placeholder
+        : text.placeholder
 
     const handleSelectDate = (date: Date) => {
         onChange?.(date)

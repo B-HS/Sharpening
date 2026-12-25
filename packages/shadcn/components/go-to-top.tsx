@@ -3,9 +3,12 @@
 import { useEffect, useRef, useState, type ComponentProps, type FC, type RefObject } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { cn } from '../lib/cn'
+import type { SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
 import { Button } from './button'
 
 const GO_TO_TOP_THRESHOLD_PX = 200
+const DEFAULT_LABELS: SharpeningLabels['goToTop'] = { ariaLabel: '맨 위로 이동' }
 
 export type GoToTopProps = {
     threshold?: number
@@ -15,15 +18,10 @@ export type GoToTopProps = {
     ariaLabel?: string
 }
 
-export const GoToTop: FC<GoToTopProps> = ({
-    threshold = GO_TO_TOP_THRESHOLD_PX,
-    targetRef,
-    isSmooth = true,
-    className,
-    ariaLabel = '맨 위로 이동',
-}) => {
+export const GoToTop: FC<GoToTopProps> = ({ threshold = GO_TO_TOP_THRESHOLD_PX, targetRef, isSmooth = true, className, ariaLabel }) => {
     const rafRef = useRef<number | null>(null)
     const [isVisible, setIsVisible] = useState(false)
+    const text = useLabels('goToTop', DEFAULT_LABELS, { ariaLabel })
 
     const handleScrollToTop = () => {
         const prefersReduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -89,7 +87,7 @@ export const GoToTop: FC<GoToTopProps> = ({
                 type='button'
                 variant='outline'
                 size='icon'
-                aria-label={ariaLabel}
+                aria-label={text.ariaLabel}
                 onClick={handleScrollToTop}
                 className='bg-popover text-foreground shadow-md hover:bg-muted'>
                 <ArrowUp className='size-4' />

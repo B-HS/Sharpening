@@ -20,11 +20,42 @@ import {
     toggleWrapMarkdownRange,
     type EditorActiveStyles,
 } from '../internal/editor-selection'
+import { MARKDOWN_LABELS } from '../internal/markdown-labels'
 import { cn } from '../lib/cn'
+import { formatLabelParts, type SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
 import { Button } from './button'
 import { Input } from './input'
 import { Markdown } from './markdown'
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip'
+
+const DEFAULT_LABELS: SharpeningLabels['editor'] = {
+    placeholder: 'Markdown 본문을 입력하세요...',
+    textbox: '마크다운 편집기',
+    undo: '실행 취소',
+    redo: '다시 실행',
+    bold: '굵게 (600)',
+    italic: '기울임',
+    underline: '밑줄',
+    strikethrough: '취소선',
+    inlineCode: '인라인 코드',
+    codeBlock: '코드 블록',
+    link: '링크 삽입',
+    image: '이미지 업로드',
+    imageInput: '에디터 이미지 업로드',
+    imageSuccessMessage: '이미지를 마크다운 본문에 삽입했습니다.',
+    imageErrorMessage: '이미지 업로드에 실패했습니다.',
+    write: '작성',
+    split: '분할',
+    preview: '미리보기',
+    emptyPreviewMessage: '미리볼 마크다운 내용이 없습니다.',
+    linkText: '링크 텍스트',
+    linkUrl: '삽입할 링크 URL',
+    applyLink: '적용',
+    cancelLink: '취소',
+    lineCount: '{count} lines',
+    characterCount: '{count} chars',
+}
 
 export type EditorViewMode = 'write' | 'split' | 'preview'
 
@@ -35,6 +66,7 @@ export type EditorProps = {
     onUploadImage?: (file: File) => Promise<string>
     placeholder?: string
     defaultViewMode?: EditorViewMode
+    labels?: Partial<SharpeningLabels['editor']>
     className?: string
     minHeightClassName?: string
 }
@@ -81,8 +113,9 @@ export const Editor: FC<EditorProps> = ({
     defaultValue = '',
     onChange,
     onUploadImage,
-    placeholder = 'Markdown 본문을 입력하세요...',
+    placeholder,
     defaultViewMode = 'split',
+    labels,
     className,
     minHeightClassName = 'min-h-80',
 }) => {
@@ -103,6 +136,8 @@ export const Editor: FC<EditorProps> = ({
     const [linkUrl, setLinkUrl] = useState('https://')
     const [isUploadingImage, setIsUploadingImage] = useState(false)
     const [isToolbarOverflowing, setIsToolbarOverflowing] = useState(false)
+    const text = useLabels('editor', DEFAULT_LABELS, labels, { placeholder })
+    const markdownText = useLabels('markdown', MARKDOWN_LABELS)
 
     const currentValue = value !== undefined ? value : internalValue
     const lineCount = currentValue ? currentValue.split('\n').length : 1
@@ -209,12 +244,12 @@ export const Editor: FC<EditorProps> = ({
 
     const handleWrap = (prefix: string, suffix = prefix) => {
         const root = editableRef.current
-        const text = root?.textContent ?? currentValue
+        const content = root?.textContent ?? currentValue
         const offsets = (root ? getEditableSelectionOffsets(root) : null) ?? savedSelectionRef.current
-        const clampedStart = Math.max(0, Math.min(text.length, offsets.start))
-        const clampedEnd = Math.max(clampedStart, Math.min(text.length, offsets.end))
+        const clampedStart = Math.max(0, Math.min(content.length, offsets.start))
+        const clampedEnd = Math.max(clampedStart, Math.min(content.length, offsets.end))
 
-        const result = toggleWrapMarkdownRange(text, clampedStart, clampedEnd, prefix, suffix)
+        const result = toggleWrapMarkdownRange(content, clampedStart, clampedEnd, prefix, suffix)
         applyContentToDom(result.nextContent, result.nextStart, result.nextEnd, true)
     }
 
@@ -228,13 +263,13 @@ export const Editor: FC<EditorProps> = ({
         }
 
         const root = editableRef.current
-        const text = root?.textContent ?? currentValue
+        const content = root?.textContent ?? currentValue
         const offsets = savedSelectionRef.current
-        const clampedStart = Math.max(0, Math.min(text.length, offsets.start))
-        const clampedEnd = Math.max(clampedStart, Math.min(text.length, offsets.end))
-        const selectedLabel = text.slice(clampedStart, clampedEnd) || '링크 텍스트'
+        const clampedStart = Math.max(0, Math.min(content.length, offsets.start))
+        const clampedEnd = Math.max(clampedStart, Math.min(content.length, offsets.end))
+        const selectedLabel = content.slice(clampedStart, clampedEnd) || text.linkText
         const snippet = `[${selectedLabel}](${trimmedUrl})`
-        const nextContent = `${text.slice(0, clampedStart)}${snippet}${text.slice(clampedEnd)}`
+        const nextContent = `${content.slice(0, clampedStart)}${snippet}${content.slice(clampedEnd)}`
 
         setIsLinkBarOpen(false)
         setLinkUrl('https://')
@@ -253,18 +288,18 @@ export const Editor: FC<EditorProps> = ({
         try {
             const uploadedUrl = onUploadImage ? await onUploadImage(selectedFile) : URL.createObjectURL(selectedFile)
             const root = editableRef.current
-            const text = root?.textContent ?? currentValue
+            const content = root?.textContent ?? currentValue
             const offsets = savedSelectionRef.current
-            const insertPos = Math.max(0, Math.min(text.length, offsets.end))
+            const insertPos = Math.max(0, Math.min(content.length, offsets.end))
             const altText = selectedFile.name.replace(/\.[^.]+$/, '')
             const snippet = `\n![${altText}](${uploadedUrl})\n`
-            const nextContent = `${text.slice(0, insertPos)}${snippet}${text.slice(insertPos)}`
+            const nextContent = `${content.slice(0, insertPos)}${snippet}${content.slice(insertPos)}`
             const nextCursor = insertPos + snippet.length
 
             applyContentToDom(nextContent, nextCursor, nextCursor, true)
-            toast.success('이미지를 마크다운 본문에 삽입했습니다.', { description: selectedFile.name })
+            toast.success(text.imageSuccessMessage, { description: selectedFile.name })
         } catch {
-            toast.error('이미지 업로드에 실패했습니다.')
+            toast.error(text.imageErrorMessage)
         } finally {
             setIsUploadingImage(false)
         }
@@ -342,9 +377,9 @@ export const Editor: FC<EditorProps> = ({
         if (event.key === 'Tab') {
             event.preventDefault()
             const root = editableRef.current
-            const text = root?.textContent ?? currentValue
+            const content = root?.textContent ?? currentValue
             const offsets = (root ? getEditableSelectionOffsets(root) : null) ?? savedSelectionRef.current
-            const nextContent = `${text.slice(0, offsets.start)}  ${text.slice(offsets.end)}`
+            const nextContent = `${content.slice(0, offsets.start)}  ${content.slice(offsets.end)}`
             const nextCursor = offsets.start + 2
             applyContentToDom(nextContent, nextCursor, nextCursor, true)
             return
@@ -353,11 +388,11 @@ export const Editor: FC<EditorProps> = ({
         if (event.key === 'Enter') {
             event.preventDefault()
             const root = editableRef.current
-            const text = root?.textContent ?? currentValue
+            const content = root?.textContent ?? currentValue
             const offsets = (root ? getEditableSelectionOffsets(root) : null) ?? savedSelectionRef.current
-            const isTrailingEmptyLine = offsets.end === text.length
+            const isTrailingEmptyLine = offsets.end === content.length
             const insertText = isTrailingEmptyLine ? '\n\u200B' : '\n'
-            const nextContent = `${text.slice(0, offsets.start)}${insertText}${text.slice(offsets.end)}`
+            const nextContent = `${content.slice(0, offsets.start)}${insertText}${content.slice(offsets.end)}`
             const nextCursor = offsets.start + 1
             applyContentToDom(nextContent, nextCursor, nextCursor, true)
         }
@@ -405,7 +440,7 @@ export const Editor: FC<EditorProps> = ({
                 type='file'
                 accept='image/*'
                 tabIndex={-1}
-                aria-label='에디터 이미지 업로드'
+                aria-label={text.imageInput}
                 onChange={(event) => void handleImageFileChange(event)}
                 className='sr-only'
             />
@@ -417,32 +452,43 @@ export const Editor: FC<EditorProps> = ({
                         'flex h-full min-w-0 items-stretch overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
                         isToolbarOverflowing && '[&>*:last-child]:border-e-0',
                     )}>
-                    <EditorToolbarButton label='실행 취소' shortcut='Ctrl+Z' isDisabled={!historyFlags.canUndo} onClick={handleUndo}>
+                    <EditorToolbarButton label={text.undo} shortcut='Ctrl+Z' isDisabled={!historyFlags.canUndo} onClick={handleUndo}>
                         <Undo2 className='size-3.5' />
                     </EditorToolbarButton>
-                    <EditorToolbarButton label='다시 실행' shortcut='Ctrl+Y' isDisabled={!historyFlags.canRedo} onClick={handleRedo}>
+                    <EditorToolbarButton label={text.redo} shortcut='Ctrl+Y' isDisabled={!historyFlags.canRedo} onClick={handleRedo}>
                         <Redo2 className='size-3.5' />
                     </EditorToolbarButton>
-                    <EditorToolbarButton label='굵게 (600)' shortcut='Ctrl+B' isActive={activeStyles.isBold} onClick={() => handleWrap('**')}>
+                    <EditorToolbarButton label={text.bold} shortcut='Ctrl+B' isActive={activeStyles.isBold} onClick={() => handleWrap('**')}>
                         <Bold className='size-3.5' />
                     </EditorToolbarButton>
-                    <EditorToolbarButton label='기울임' shortcut='Ctrl+I' isActive={activeStyles.isItalic} onClick={() => handleWrap('*')}>
+                    <EditorToolbarButton label={text.italic} shortcut='Ctrl+I' isActive={activeStyles.isItalic} onClick={() => handleWrap('*')}>
                         <Italic className='size-3.5' />
                     </EditorToolbarButton>
-                    <EditorToolbarButton label='밑줄' shortcut='Ctrl+U' isActive={activeStyles.isUnderline} onClick={() => handleWrap('<u>', '</u>')}>
+                    <EditorToolbarButton
+                        label={text.underline}
+                        shortcut='Ctrl+U'
+                        isActive={activeStyles.isUnderline}
+                        onClick={() => handleWrap('<u>', '</u>')}>
                         <Underline className='size-3.5' />
                     </EditorToolbarButton>
-                    <EditorToolbarButton label='취소선' shortcut='Ctrl+D' isActive={activeStyles.isStrikethrough} onClick={() => handleWrap('~~')}>
+                    <EditorToolbarButton
+                        label={text.strikethrough}
+                        shortcut='Ctrl+D'
+                        isActive={activeStyles.isStrikethrough}
+                        onClick={() => handleWrap('~~')}>
                         <Strikethrough className='size-3.5' />
                     </EditorToolbarButton>
-                    <EditorToolbarButton label='인라인 코드' isActive={activeStyles.isInlineCode} onClick={() => handleWrap('`')}>
+                    <EditorToolbarButton label={text.inlineCode} isActive={activeStyles.isInlineCode} onClick={() => handleWrap('`')}>
                         <Code className='size-3.5' />
                     </EditorToolbarButton>
-                    <EditorToolbarButton label='코드 블록' isActive={activeStyles.isCodeBlock} onClick={() => handleWrap('\n```ts\n', '\n```\n')}>
+                    <EditorToolbarButton
+                        label={text.codeBlock}
+                        isActive={activeStyles.isCodeBlock}
+                        onClick={() => handleWrap('\n```ts\n', '\n```\n')}>
                         <FileCode2 className='size-3.5' />
                     </EditorToolbarButton>
                     <EditorToolbarButton
-                        label='링크 삽입'
+                        label={text.link}
                         isActive={isLinkBarOpen}
                         onClick={() => {
                             refreshSelectionState()
@@ -451,7 +497,7 @@ export const Editor: FC<EditorProps> = ({
                         <Link2 className='size-3.5' />
                     </EditorToolbarButton>
                     <EditorToolbarButton
-                        label='이미지 업로드'
+                        label={text.image}
                         isDisabled={isUploadingImage}
                         onClick={() => {
                             refreshSelectionState()
@@ -466,33 +512,33 @@ export const Editor: FC<EditorProps> = ({
                         type='button'
                         variant={viewMode === 'write' ? 'default' : 'ghost'}
                         size='bar-sm'
-                        aria-label='작성'
+                        aria-label={text.write}
                         aria-pressed={viewMode === 'write'}
                         onClick={() => setViewMode('write')}
                         className='border-e border-border'>
                         <PenLine className='size-3' />
-                        <span className='hidden sm:inline'>작성</span>
+                        <span className='hidden sm:inline'>{text.write}</span>
                     </Button>
                     <Button
                         type='button'
                         variant={viewMode === 'split' ? 'default' : 'ghost'}
                         size='bar-sm'
-                        aria-label='분할'
+                        aria-label={text.split}
                         aria-pressed={viewMode === 'split'}
                         onClick={() => setViewMode('split')}
                         className='border-e border-border'>
                         <Columns2 className='size-3' />
-                        <span className='hidden sm:inline'>분할</span>
+                        <span className='hidden sm:inline'>{text.split}</span>
                     </Button>
                     <Button
                         type='button'
                         variant={viewMode === 'preview' ? 'default' : 'ghost'}
                         size='bar-sm'
-                        aria-label='미리보기'
+                        aria-label={text.preview}
                         aria-pressed={viewMode === 'preview'}
                         onClick={() => setViewMode('preview')}>
                         <Eye className='size-3' />
-                        <span className='hidden sm:inline'>미리보기</span>
+                        <span className='hidden sm:inline'>{text.preview}</span>
                     </Button>
                 </div>
             </div>
@@ -503,14 +549,14 @@ export const Editor: FC<EditorProps> = ({
                         value={linkUrl}
                         onChange={(event) => setLinkUrl(event.target.value)}
                         placeholder='https://example.com'
-                        aria-label='삽입할 링크 URL'
+                        aria-label={text.linkUrl}
                         className='flex-1 font-mono text-xs'
                     />
                     <Button type='submit' size='default' variant='signal'>
-                        적용
+                        {text.applyLink}
                     </Button>
                     <Button type='button' size='default' variant='outline' onClick={() => setIsLinkBarOpen(false)}>
-                        취소
+                        {text.cancelLink}
                     </Button>
                 </form>
             )}
@@ -524,14 +570,14 @@ export const Editor: FC<EditorProps> = ({
                         )}>
                         {!currentValue && (
                             <span aria-hidden='true' className='pointer-events-none absolute inset-s-3 top-3 font-mono text-xs text-muted-foreground'>
-                                {placeholder}
+                                {text.placeholder}
                             </span>
                         )}
                         <div
                             ref={editableRef}
                             role='textbox'
                             aria-multiline='true'
-                            aria-label='마크다운 편집기'
+                            aria-label={text.textbox}
                             contentEditable
                             suppressContentEditableWarning
                             onInput={handleInput}
@@ -556,9 +602,9 @@ export const Editor: FC<EditorProps> = ({
                 {viewMode !== 'write' && (
                     <div className={cn('overflow-y-auto bg-card p-4', minHeightClassName)}>
                         {currentValue.trim() ? (
-                            <Markdown content={currentValue} />
+                            <Markdown content={currentValue} labels={markdownText} />
                         ) : (
-                            <p className='text-xs text-muted-foreground'>미리볼 마크다운 내용이 없습니다.</p>
+                            <p className='text-xs text-muted-foreground'>{text.emptyPreviewMessage}</p>
                         )}
                     </div>
                 )}
@@ -567,8 +613,8 @@ export const Editor: FC<EditorProps> = ({
             <div className='flex h-8 shrink-0 items-center justify-between border-t border-border bg-muted/20 px-3 text-2xs text-muted-foreground'>
                 <span className='font-mono'>MARKDOWN · GFM</span>
                 <div className='flex items-center gap-3 font-mono tabular-nums'>
-                    <span>{lineCount} lines</span>
-                    <span>{charCount} chars</span>
+                    <span>{formatLabelParts(text.lineCount, { count: lineCount })}</span>
+                    <span>{formatLabelParts(text.characterCount, { count: charCount })}</span>
                 </div>
             </div>
         </div>

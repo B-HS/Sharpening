@@ -61,12 +61,38 @@ export const DeployCard = ({ className }: { className?: string }) => (
 - Client component files start with `'use client'`. A Server Component page can import server-rendered components such as `Card` and `Button` and client components such as `Dialog` directly.
 - Next.js needs no `transpilePackages` or `tsconfig` `paths` settings. Both `bundler` and `nodenext` are supported for `moduleResolution`.
 
+### Languages
+
+Text that components render themselves, such as the name of a close button or the weekday headings of `Calendar`, is Korean by default. Put one `LocaleProvider` around your app to change it for the client components below it. Labels you leave out keep the default text.
+
+```tsx
+import { LocaleProvider } from '@sharpening/core/lib/locale'
+
+const LABELS = {
+    dialog: { close: 'Close' },
+    calendar: { previousMonth: 'Previous month', nextMonth: 'Next month', heading: '{yearMonth}', grid: '{yearMonth} calendar' },
+}
+
+export const AppLocale = ({ children }: { children: React.ReactNode }) => (
+    <LocaleProvider locale='en' labels={LABELS}>
+        {children}
+    </LocaleProvider>
+)
+```
+
+- `locale` is a BCP 47 tag used for dates. The `SharpeningLabels` type in `@sharpening/core/lib/labels` lists every label.
+- To change one place, pass `labels` to the component: `<DialogContent labels={{ close: 'Close preview' }}>`.
+- Server components cannot read the provider. Pass `labels` to `Markdown`, `PaginationPrevious`, `PaginationNext`, `BreadcrumbEllipsis`, `PostCard`, `Trace`, and `UserCard` directly.
+- `Spinner` (`label`), `Pagination`, `LinkGroup`, `Breadcrumb`, and `NavigationMenu` (`aria-label`), and a range `Slider` (`thumbLabels`) take their names from these existing props and do not follow the provider. `Spinner`, `Pagination`, and `LinkGroup` are Korean by default.
+
 ### Entry points
 
 | Path                                                   | Contents                                                                                  |
 | ------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
 | `@sharpening/core/components/<name>`                   | Components (ESM `.js` and `.d.ts`)                                                        |
 | `@sharpening/core/lib/cn`                              | `cn`, the class name merge utility                                                        |
+| `@sharpening/core/lib/locale`                          | `LocaleProvider`, `useLabels`, and `useSharpeningLocale`                                  |
+| `@sharpening/core/lib/labels`                          | The `SharpeningLabels` types, `formatLabel`, `formatLabelParts`, and `resolveLabels`      |
 | `@sharpening/core/theme`, `@sharpening/core/theme.css` | Tailwind CSS v4 theme (`@theme inline` mapping, `@custom-variant dark`, motion keyframes) |
 | `@sharpening/core/registry`                            | `registry.json`, the source index of the registry                                         |
 
@@ -101,7 +127,7 @@ bunx shadcn@latest add @sharpening/theme @sharpening/button
 
 - To use unpkg, the URL is `https://unpkg.com/@sharpening/core@<version>/dist/r/{name}.json`.
 - Dependencies between items are recorded as `@sharpening/<name>`, so they are fetched through the same `registries` entry.
-- Components are placed in `aliases.ui`. Support modules are placed under `aliases.lib`, in `sharpening/cn.ts` and `sharpening/internal/*`.
+- Components are placed in `aliases.ui`. Support modules are placed under `aliases.lib`, in `sharpening/cn.ts`, `sharpening/labels.ts`, `sharpening/locale.tsx`, and `sharpening/internal/*`.
 - The `theme` item merges the `@theme inline` mapping and the `--sp-*` tokens into your project's Tailwind CSS file.
 - The npm dependencies of the items (`radix-ui`, `lucide-react`, and others) are recorded with the ranges in this package's `peerDependencies`. The `scrollbar-toc` item declares `@sharpening/scrollbar-toc` as an npm dependency.
 
@@ -109,7 +135,7 @@ The CDN URLs above respond only after the package is published to npm. Namespace
 
 ## What is tested
 
-- The repository's consumer check (`bun run test:consumer`) covers the package method. It installs the tarballs into an empty Next.js app and checks typecheck, `next build --webpack`, the server-rendered markup, `Dialog` hydration, and `ScrollbarToc` behavior.
+- The repository's consumer check (`bun run test:consumer`) covers the package method. It installs the tarballs into an empty Next.js app and checks typecheck, `next build --webpack`, the server-rendered markup, `Dialog` hydration, labels passed through `LocaleProvider`, and `ScrollbarToc` behavior.
 - Other frameworks and bundlers have not been tested.
 
 ## Documentation

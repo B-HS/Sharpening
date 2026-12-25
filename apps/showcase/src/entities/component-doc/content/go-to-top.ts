@@ -24,7 +24,8 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             targetRef: '창 대신 감시하고 맨 위로 되돌릴 스크롤 요소를 가리키며, 비어 있으면 창 스크롤을 씁니다.',
             isSmooth: '`true`이면 부드럽게 이동하고, `false`이면 즉시 이동합니다.',
             className: '고정 위치 래퍼에 더할 클래스로, 위치(`right-*` · `bottom-*`)나 쌓임 순서를 바꿀 때 씁니다.',
-            ariaLabel: '아이콘 전용 버튼의 접근성 이름입니다.',
+            ariaLabel:
+                '아이콘 전용 버튼의 접근성 이름입니다. 기본 이름은 `맨 위로 이동`이고 `LocaleProvider`의 `goToTop.ariaLabel`로도 바꿀 수 있습니다.',
         },
         GoToTopRail: {
             threshold: '같은 화면의 `GoToTop`에 준 `threshold`와 맞추는 값(px)으로, 문서가 이 거리보다 더 스크롤될 때만 띠를 렌더링합니다.',

@@ -36,7 +36,7 @@ Sharpening의 네이티브 기준 구현 환경입니다. Next.js 16 App Router,
 
 ### 레지스트리 방식 (shadcn CLI)
 
-- 빌드 산출물: `packages/shadcn/dist/r/`에 81종 컴포넌트(`registry:ui`), 내부 모듈(`lib-cn`, `internal-*`, `registry:lib`), 테마(`theme`, `registry:theme`) 아이템 JSON과 인덱스 `registry.json`이 생성됩니다. `package.json`의 `files`에 `dist`가 있어 `@sharpening/core` 패키지 tarball에 `dist/r/`가 그대로 실립니다.
+- 빌드 산출물: `packages/shadcn/dist/r/`에 81종 컴포넌트(`registry:ui`), 내부 모듈(`lib-*`, `internal-*`, `registry:lib`), 테마(`theme`, `registry:theme`) 아이템 JSON과 인덱스 `registry.json`이 생성됩니다. `package.json`의 `files`에 `dist`가 있어 `@sharpening/core` 패키지 tarball에 `dist/r/`가 그대로 실립니다.
 - 호스팅: 레지스트리를 따로 호스팅하지 않고, npm 패키지의 파일을 경로 그대로 서빙하는 npm CDN 주소를 씁니다(`docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 사용자 결정 5번). `<버전>`은 쓸 패키지 버전(예: `0.3.1`)으로 바꿉니다.
 
 | CDN      | `registries`에 넣는 주소                                                  |
@@ -82,7 +82,7 @@ bunx shadcn@latest add /abs/path/r/theme.json /abs/path/r/button.json
 ```
 
 - `--out-dir`로 지정한 디렉터리는 비우지 않습니다. 아이템 JSON과 `registry.json`만 새로 쓰거나 덮어쓰므로 컴포넌트를 삭제하거나 이름을 바꿨다면 남은 이전 JSON은 직접 지웁니다. `--out-dir` 없이 실행하면 `packages/shadcn/dist/`를 비운 뒤 `dist/r/`에 씁니다.
-- 설치 위치: 컴포넌트는 `aliases.ui`(예: `@/components/ui/button.tsx`), 내부 모듈은 `aliases.lib` 아래 `sharpening/cn.ts`, `sharpening/internal/*`에 놓이며 import는 소비자 alias(`@/components/ui/*`, `@/lib/sharpening/*`)로 자동 변환됩니다. npm 의존성(`radix-ui`, `lucide-react` 등)은 `peerDependencies` 범위로 함께 설치됩니다. 워크스페이스 패키지 peer(`workspace:^`)는 그 패키지 버전의 범위로 바뀌어 기록됩니다(`scrollbar-toc` 아이템: `@sharpening/scrollbar-toc@^<현재 버전>`).
+- 설치 위치: 컴포넌트는 `aliases.ui`(예: `@/components/ui/button.tsx`), 내부 모듈은 `aliases.lib` 아래 `sharpening/cn.ts`, `sharpening/labels.ts`, `sharpening/locale.tsx`, `sharpening/internal/*`에 놓이며 import는 소비자 alias(`@/components/ui/*`, `@/lib/sharpening/*`)로 자동 변환됩니다. npm 의존성(`radix-ui`, `lucide-react` 등)은 `peerDependencies` 범위로 함께 설치됩니다. 워크스페이스 패키지 peer(`workspace:^`)는 그 패키지 버전의 범위로 바뀌어 기록됩니다(`scrollbar-toc` 아이템: `@sharpening/scrollbar-toc@^<현재 버전>`).
 - `scrollbar-toc` 아이템은 npm 패키지 `@sharpening/scrollbar-toc@^<현재 버전>`을 의존성으로 선언합니다. CLI는 파일을 쓰기 전에 의존성을 설치하므로, 이 패키지가 npm에 게시되기 전에는 `bun add`가 `404`로 실패하고 컴포넌트 파일도 쓰이지 않습니다. tarball로 `@sharpening/scrollbar-toc`를 미리 설치해 두어도 결과는 같습니다. `@sharpening/scrollbar-toc`는 2026-12-19 에 게시됐고 `bun add`로 `0.3.0`이 설치되는 것을 확인했습니다. CLI 로 이 아이템을 받는 설치는 아직 실행하지 않았습니다. 아직 게시하지 않은 저장소 소스의 `ScrollbarToc`가 필요하면 아래 패키지 방식의 tarball 설치를 씁니다.
 - `theme` 아이템은 소비자 Tailwind CSS 파일에 `@theme inline` 매핑(덮어쓰기), `--sp-*` 토큰 선택자(`data-palette`/`data-theme`/`data-radius`), `@custom-variant dark`, `@layer base`, 모션 `@keyframes`를 병합합니다. 소스가 프로젝트 안에 있으므로 `@source` 지정은 필요 없습니다.
 
@@ -128,7 +128,7 @@ bun add /abs/path/tarballs/sharpening-css-0.3.1.tgz /abs/path/tarballs/sharpenin
 
 - pnpm(`pnpm add <tarball>`)과 npm(`npm install <tarball>`)은 tarball 3개 시점(2026-12-04)에 pnpm 12.6.0 · npm 11.20.0으로 한 번 손으로 확인했습니다. 그때 pnpm은 파일 tarball로 설치한 `@sharpening/css`를 semver 범위와 비교하지 못해 `unmet peer` 경고를 출력했지만 설치와 모듈 해석은 정상이었습니다. `@sharpening/scrollbar-toc`가 필수 peer로 더해진 뒤의 4개 설치는 검증하지 않았습니다(`docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md` 3절 2번).
 - `globals.css`는 위 1절과 같이 `@sharpening/core/theme`을 불러옵니다. 테마는 토큰을 패키지 지정자 `@import '@sharpening/css/tokens.css'`로 불러오므로 peer로 설치된 `@sharpening/css`에서 해석되고, `@source './components'`, `@source './internal'`은 tarball에 포함된 소스를 스캔합니다.
-- 컴포넌트는 `@sharpening/core/components/<name>`, 유틸은 `@sharpening/core/lib/cn`으로 import합니다. `dist/`의 파일 단위 ESM(`.js`, 상대 import `.js` 확장자 포함)과 `.d.ts`로 해석되며 `'use client'` 디렉티브가 파일 첫 줄에 보존됩니다. `moduleResolution`은 `bundler`, `nodenext` 모두 지원합니다.
+- 컴포넌트는 `@sharpening/core/components/<name>`, 유틸은 `@sharpening/core/lib/cn`, 언어와 문구는 `@sharpening/core/lib/locale` · `@sharpening/core/lib/labels`(5절)로 import합니다. `dist/`의 파일 단위 ESM(`.js`, 상대 import `.js` 확장자 포함)과 `.d.ts`로 해석되며 `'use client'` 디렉티브가 파일 첫 줄에 보존됩니다. `moduleResolution`은 `bundler`, `nodenext` 모두 지원합니다.
 - 소비 프로젝트에는 `transpilePackages`, `tsconfig` paths, 별도 `@source` 지정이 필요 없습니다. 서버 컴포넌트 페이지에서 `Card`, `Badge`, `Button` 같은 서버 렌더링 컴포넌트와 `Dialog` · `ScrollbarToc` 같은 `'use client'` 컴포넌트를 그대로 import해 렌더링할 수 있습니다. `ScrollbarToc`는 `@sharpening/scrollbar-toc/dom`을 import하며, 이 모듈은 import 시점 부작용이 없어 서버 렌더링 중에도 안전합니다.
 
 #### 패키지 방식 검증 (`bun run test:consumer`)
@@ -146,7 +146,7 @@ bun run test:consumer
     2. `next build --webpack`
     3. 빌드 산출물 검사: 패키지 컴포넌트 안에서만 쓰는 유틸리티(`rounded-[var(--sp-radius-control)]`, `max-h-[calc(100dvh-2rem)]`, `internal/`의 `pointer-coarse:after:size-(--sp-dim-touch-min)`)가 CSS에 생성됐는지(`node_modules` 안 `@source` 스캔), `--sp-*` 토큰 정의와 `data-radius='sharp'` 규칙, 서버 렌더링 HTML의 `data-slot` 마크업과 `@sharpening/native/tokens` 값
     4. `next start` 후 HTTP 200, 마크업, 링크된 CSS 응답 확인
-    5. 템플릿의 Playwright 스펙(`fixtures/consumer-next/e2e/consumer.e2e.ts`): `Button`과 `.sp-btn` 높이 `32px` · 반경 `2px`, `--sp-primary` 색 적용, `data-radius='sharp'` 전환 시 반경 `0px`, `Dialog` 하이드레이션과 열림, `ScrollbarToc` 인디케이터가 본문 헤딩마다 같은 라벨로 그려지고 항목을 누르면 그 헤딩이 `html`의 `scroll-padding-top` 바로 아래로 이동해 `aria-current='location'`을 받는지, 콘솔 오류 0건
+    5. 템플릿의 Playwright 스펙(`fixtures/consumer-next/e2e/consumer.e2e.ts`): `Button`과 `.sp-btn` 높이 `32px` · 반경 `2px`, `--sp-primary` 색 적용, `data-radius='sharp'` 전환 시 반경 `0px`, `Dialog` 하이드레이션과 열림, 서버 페이지에서 `LocaleProvider`에 넘긴 문구가 닫기 버튼 이름이 되는지, `ScrollbarToc` 인디케이터가 본문 헤딩마다 같은 라벨로 그려지고 항목을 누르면 그 헤딩이 `html`의 `scroll-padding-top` 바로 아래로 이동해 `aria-current='location'`을 받는지, 콘솔 오류 0건
 - 브라우저 단계는 새 의존성을 받지 않고 저장소에 설치된 `@playwright/test`(`apps/showcase`)를 임시 프로젝트의 `node_modules/@playwright/test`에 심볼릭 링크로 연결해 씁니다. 처음 실행하는 환경에서는 `apps/showcase`에서 `bunx playwright install chromium`을 먼저 실행합니다. CI `verify` 잡은 `build:packages` 다음에 Chromium 설치와 이 검증을 실행합니다.
 - 템플릿 `package.json`은 `next`, `react`, `react-dom`과 Tailwind·TypeScript 도구만 선언합니다. 네 패키지의 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `sonner`, `tailwind-merge`, `react-native`)은 실제 소비자와 같이 `bun add <tarball>`의 peer 자동 설치로 받으므로, 패키지의 `peerDependencies`에서 빠진 의존성은 `next build`의 `Module not found`로 드러납니다. `scripts/consumer-smoke.test.ts`가 템플릿이 이 peer들을 직접 선언하지 않는지 확인합니다.
 - 다른 템플릿으로 검증하려면 `bun run scripts/consumer-smoke.ts --template=<디렉터리>`를 씁니다.
@@ -214,3 +214,106 @@ Next.js App Router에서 흔히 발생하는 오해를 막기 위해 아래 5가
 
 - 2개 이상의 입력을 다루는 설정·생성 폼(`WorkspaceGeneralForm`, `WorkspaceInviteDialog`)은 `entities/<domain>/<domain>.schema.ts`에 Zod 스키마와 `z.infer` 타입을 정의하고 `useForm` + `zodResolver`로 검증합니다.
 - 필드 오류는 `FieldError`(`role='alert'`)로 입력 아래에 인라인 표시하며, 인라인 검증 오류가 있을 때는 중복 에러 토스트를 띄우지 않습니다.
+
+## 5. 여러 언어 (문구 속성 `labels`와 `LocaleProvider`)
+
+컴포넌트가 스스로 그리는 글자와 접근성 이름(닫기 버튼 이름, 달력 요일, 빈 상태 문구 등)의 기본값은 한국어입니다(`Toaster`와 `Trace`, 역할 설명처럼 원래 영어인 문구는 영어). 한국어만 쓰는 앱은 할 일이 없습니다. 여러 언어를 쓰는 앱은 아래 방법으로 문구를 넘깁니다. 결정 근거는 `docs/acknowledge/2026-12-25-component-text-props.md`입니다.
+
+문구는 약한 것부터 기본 문구, 바깥 `LocaleProvider`, 안쪽 `LocaleProvider`, `labels`, 이미 있던 속성(`placeholder`, `ariaLabel` 등) 순으로 덮습니다. 넘기지 않은 이름과 `undefined`는 앞의 문구를 그대로 둡니다.
+
+### 5.1 화면 전체의 언어 정하기
+
+`LocaleProvider`를 화면 위쪽에 한 번 두면 그 아래 모든 Client Component의 언어와 문구가 바뀝니다. 번역 provider 안쪽, `Toaster`를 포함한 화면 전체의 바깥쪽에 둡니다. 아래는 `next-intl`을 쓰는 예입니다.
+
+```tsx
+'use client'
+
+import type { FC, PropsWithChildren } from 'react'
+import { useLocale, useMessages } from 'next-intl'
+import { LocaleProvider } from '@sharpening/core/lib/locale'
+
+export const SharpeningLocale: FC<PropsWithChildren> = ({ children }) => {
+    const locale = useLocale()
+    const { ui } = useMessages()
+
+    return (
+        <LocaleProvider locale={locale} labels={ui.sharpening}>
+            {children}
+        </LocaleProvider>
+    )
+}
+```
+
+문구 파일에는 쓰는 컴포넌트의 묶음만 적습니다. 위 예에서는 언어별 파일의 `ui` 아래에 둡니다. 아래는 일본어 파일입니다.
+
+```json
+{
+    "sharpening": {
+        "dialog": { "close": "閉じる" },
+        "calendar": { "previousMonth": "前の月", "nextMonth": "次の月", "heading": "{yearMonth}", "grid": "{yearMonth}のカレンダー" },
+        "toaster": { "containerAriaLabel": "通知", "close": "通知を閉じる" }
+    }
+}
+```
+
+한국어 파일에도 같은 묶음과 이름을 적습니다. 문구 타입을 한국어 파일에서 구하는 앱(next-intl `AppConfig`의 `Messages: typeof ko`)은 한국어 파일에 묶음이 없으면 5.2절의 `ui.sharpening.markdown` 같은 접근이 타입 오류가 되고, 언어별 파일의 키가 같은지 시험하는 앱은 그 시험이 실패합니다. 아래처럼 기본 문구를 그대로 옮기면 한국어 화면은 바뀌지 않습니다. `toaster`처럼 기본 문구가 영어인 묶음은 한국어로 바꿔 적어도 됩니다.
+
+```json
+{
+    "sharpening": {
+        "dialog": { "close": "닫기" },
+        "calendar": { "previousMonth": "이전 달", "nextMonth": "다음 달", "heading": "{year}.{month}", "grid": "{yearMonth} 달력" },
+        "toaster": { "containerAriaLabel": "Notifications", "close": "Close toast" }
+    }
+}
+```
+
+- 묶음과 이름의 전체 목록은 `@sharpening/core/lib/labels`의 `SharpeningLabels` 타입입니다. 묶음 이름은 컴포넌트 파일 이름의 camelCase 입니다(`paginator`는 `pagination` 묶음을 함께 쓰고 `toast`는 `toaster`). 넘기는 값의 타입은 `SharpeningLabelOverrides`입니다.
+- `locale`은 `ja` · `en-US` 같은 BCP 47 값입니다. `Calendar`의 요일, 날짜 버튼 이름, 연월을 이 값으로 만듭니다. `jp`처럼 없는 언어는 실행 환경의 기본 언어로 바뀌어 서버와 브라우저의 글자가 달라질 수 있고, `ko_KR`처럼 형식이 틀리면 예외가 납니다. 앱의 언어 코드가 다르면 여기에서 바꿔 넘깁니다.
+- `locale`과 `labels`는 함께 넘깁니다. `locale`만 넘기면 요일은 그 언어, 버튼 이름은 한국어로 섞입니다.
+- 묶음은 `t()`가 아니라 `useMessages` · `getMessages`로 꺼냅니다. `{yearMonth}` 같은 자리는 컴포넌트가 채우는데, 개발 환경의 `t()`는 값이 없는 자리를 오류(`FORMATTING_ERROR`)로 보고 문구 대신 키 이름을 돌려줍니다.
+- 넘기는 값이 모두 문자열이라 Server Component 레이아웃에서 `getMessages`로 꺼내 `LocaleProvider`에 바로 넘겨도 됩니다. 브라우저에 메시지 일부만 보내는 구성에서는 이 방법을 쓰거나 `sharpening` 묶음을 그 일부에 넣습니다.
+- `LocaleProvider`를 겹쳐 두면 안쪽에서 넘긴 문구와 언어만 바뀝니다. 한 구역만 다른 언어로 보일 때 씁니다. 그 구역에는 `lang`도 붙입니다(1절의 `lang` 계약).
+
+### 5.2 Server Component에 넘기기
+
+아래 컴포넌트는 Server Component라 `LocaleProvider`를 읽지 못합니다. 같은 문구 묶음을 `labels`로 직접 넘깁니다. 빠뜨리면 오류 없이 한국어가 나옵니다.
+
+| 컴포넌트                                | 묶음         |
+| --------------------------------------- | ------------ |
+| `Markdown`                              | `markdown`   |
+| `PaginationPrevious` · `PaginationNext` | `pagination` |
+| `BreadcrumbEllipsis`                    | `breadcrumb` |
+| `PostCard`                              | `postCard`   |
+| `Trace`                                 | `trace`      |
+| `UserCard`                              | `userCard`   |
+
+```tsx
+const { ui } = await getMessages()
+
+return (
+    <>
+        <Markdown content={body} labels={ui.sharpening.markdown} />
+        <PaginationPrevious href={previousHref} labels={ui.sharpening.pagination} />
+    </>
+)
+```
+
+- `Breadcrumb` · `Pagination` · `LinkGroup` · `NavigationMenu`의 이름은 `aria-label`, `Spinner`는 `label`, `Slider`는 `thumbLabels`, `Progress`는 `getValueLabel`로 넘깁니다. 이 문구들은 `LocaleProvider`를 따르지 않습니다.
+- `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 `LocaleProvider`를 따릅니다.
+- 다른 컴포넌트 안에 든 Client Component(`Markdown` 안의 복사 버튼과 이미지, `DatePicker` 안의 `Calendar`, `LogFeed` 안의 `ImageLightbox`)는 스스로 `LocaleProvider`를 읽습니다.
+
+### 5.3 한 곳만 바꾸기와 자리표시
+
+```tsx
+<>
+    <DialogContent labels={{ close: t('closePreview') }}>{preview}</DialogContent>
+    <Paginator currentPage={page} totalPages={totalPages} labels={{ navigation: t('commentPages') }} />
+</>
+```
+
+- 이름이나 개수가 들어가는 문구는 `{name}` 같은 자리를 가진 문자열이고 컴포넌트가 채웁니다. 쓸 수 있는 자리는 컴포넌트 문서의 `labels` 설명에 있습니다. 모르는 자리는 타입 오류 없이 적힌 그대로 보입니다. 함수는 받지 않습니다.
+- 개수 문구는 단수와 복수를 가르지 않습니다. 영어는 `Lines: {count}`, `Characters: {count}`처럼 수에 따라 바뀌지 않는 문장으로 씁니다.
+- `DataTable` · `DatePicker` · `GoToTop` · `InputOtp` · `MediaImage`는 문구가 이미 있는 속성 하나뿐이라 `labels`가 없습니다. 그 속성이나 `LocaleProvider`로 바꿉니다.
+- 언어와 무관하게 고정된 것: `Markdown` 콜아웃의 `NOTE` 등, `Editor`의 `MARKDOWN · GFM`, `ESC`와 단축키 표시, `DatePicker`의 `YYYY-MM-DD`, `DataTable`의 정렬 기준 언어(`ko`).
+- 패키지로 설치한 컴포넌트와 레지스트리로 복사한 컴포넌트를 섞어 쓰면 `LocaleProvider`가 다른 쪽에 듣지 않습니다. 레지스트리 방식은 컴포넌트와 함께 받아지는 `lib-locale` 아이템(`aliases.lib` 아래 `sharpening/locale.tsx`)의 `LocaleProvider`를 씁니다.

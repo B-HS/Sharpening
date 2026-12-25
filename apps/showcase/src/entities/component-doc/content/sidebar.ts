@@ -17,10 +17,10 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
         '페이지 전체 높이를 차지하는 사이드바는 `className`에 `md:sticky md:top-header md:h-[calc(100dvh-var(--sp-dim-header-height))] md:self-start`를 주어 주 헤더 아래에 고정합니다.',
     ],
     accessibility: [
-        '데스크톱 목록은 `aria-label="주 메뉴"`, 모바일 시트 목록은 `aria-label="모바일 주 메뉴"`인 `nav` 랜드마크입니다. 활성 항목에는 `aria-current="page"`가 붙습니다.',
-        '헤더 버튼의 접근성 이름은 상태에 따라 `사이드바 접기` · `사이드바 펼치기`로 바뀝니다. `hasKeyboardShortcut`과 `onToggle`이 함께 있으면 창 전체에서 `Ctrl+B`(macOS `Cmd+B`)로 접고 펼칩니다.',
+        '데스크톱 목록과 모바일 시트 목록은 접근성 이름이 기본 `주 메뉴`와 `모바일 주 메뉴`인 `nav` 랜드마크입니다. 활성 항목에는 `aria-current="page"`가 붙습니다.',
+        '헤더 버튼의 접근성 이름은 상태에 따라 기본 `사이드바 접기` · `사이드바 펼치기`로 바뀝니다. `hasKeyboardShortcut`과 `onToggle`이 함께 있으면 창 전체에서 `Ctrl+B`(macOS `Cmd+B`)로 접고 펼칩니다.',
         '접힌 상태의 `SidebarNavItem`은 문자열 라벨을 `aria-label`과 `title`로 옮겨, 라벨이 보이지 않아도 이름이 읽히고 포인터를 올리면 보입니다. `asChild`일 때는 자식 요소의 문자열 자식을 라벨로 읽습니다.',
-        '모바일 시트는 `Sheet` 기반 모달이라 `Escape`로 닫히고, 닫히면 시트를 연 버튼으로 포커스가 돌아옵니다. 시트 제목은 `brand`(없으면 `메뉴`), 숨긴 설명은 `모바일 내비게이션 메뉴`이고 닫기 셀의 이름은 `닫기`입니다.',
+        '모바일 시트는 `Sheet` 기반 모달이라 `Escape`로 닫히고, 닫히면 시트를 연 버튼으로 포커스가 돌아옵니다. 시트 제목은 `brand`(없으면 기본 `메뉴`), 숨긴 설명은 기본 `모바일 내비게이션 메뉴`이고 닫기 셀의 이름은 기본 `닫기`입니다.',
         '`SidebarNavItem`의 키보드 포커스는 전역 `1px` 아웃라인을 안쪽(`focus-visible:-outline-offset-1`)에 그려, 세로로 스크롤되는 목록 `nav`에 좌우가 잘리지 않습니다. 사용처가 따로 클래스를 더할 필요가 없습니다.',
         '헤더 버튼은 `32px`이지만 굵은 포인터에서는 가운데에 `44px` 터치 영역을 둡니다.',
     ],
@@ -34,6 +34,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
             hasKeyboardShortcut: '`true`이고 `onToggle`이 있으면 창에서 `Ctrl+B` · `Cmd+B`를 받아 `onToggle`을 호출합니다.',
             brand: '펼친 헤더와 모바일 시트 제목에 표시할 내용입니다.',
             footer: '목록 아래 `40px` 푸터에 표시할 내용이며, 넘기지 않으면 푸터를 그리지 않습니다.',
+            labels: '접기 · 펼치기 버튼(`collapse` · `expand`), 데스크톱 목록(`navigation`), 모바일 시트(`mobileTitle` · `mobileDescription` · `mobileClose` · `mobileNavigation`)의 문구를 바꿉니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
         },
         SidebarNavItem: {
             isActive: '`true`이면 활성 배경과 `600` 굵기, `aria-current="page"`를 적용합니다. 주어지면 `active`보다 우선합니다.',

@@ -14,6 +14,7 @@
 - 설계 근거·출처 확인: `docs/foundations/PROVENANCE.md` -> `docs/tokens.json`
 - 새 페이지 설계 시: `docs/ai/DECISION-MATRIX.md` -> `docs/patterns/SHOWCASE-BLUEPRINTS.md`
 - Next.js App Router + shadcn/ui 프로젝트 (SSR/CSR 경계 필독): `docs/adapters/nextjs-shadcn.md` -> `docs/components/CATALOG.md`
+- 여러 언어를 쓰는 화면 · 컴포넌트 문구 바꾸기(`labels`, `LocaleProvider`): `docs/adapters/nextjs-shadcn.md` 5절 -> `packages/shadcn/lib/labels.ts`(문구 이름) -> `docs/acknowledge/2026-12-25-component-text-props.md`. 컴포넌트에 문구를 더할 때는 `docs/ai/EXTENDING-SHADCN.md` 8단계
 - 에디토리얼·마크다운·2D 물리 스크롤·TOC 컴포넌트: `docs/components/editorial-and-scroll.md`
 - Non-shadcn 웹(HTML/Nuxt/Svelte): `docs/adapters/nuxt.md` 또는 `docs/adapters/svelte.md` -> `packages/css/sharpening.css`
 - React Native / Expo 프로젝트: `docs/adapters/react-native-expo.md` -> `packages/native/tokens.ts`(소비는 `@sharpening/native/tokens`, 빌드 산출물 `dist/tokens.js`)
@@ -82,6 +83,7 @@
 - `docs/acknowledge/2026-12-17-table-virtual-scroll.md`: `Table`의 가로 스크롤을 `VirtualScroll`로 바꾼 결정(`table-container` 계약, 막대와 마지막 행, 문서 방향과 `VirtualScroll`의 RTL 범위 수정)
 - `docs/acknowledge/2026-12-19-package-rename-core.md`: 컴포넌트 패키지의 게시 이름을 `@sharpening/shadcn`에서 `@sharpening/core`로 바꾼 결정(`0.3.0`부터, 폴더 `packages/shadcn`과 레지스트리 아이템 이름은 그대로, 지난 기록 문서는 옛 이름 유지)
 - `docs/acknowledge/2026-12-19-ci-e2e-selection-and-sharding.md`: CI 의 E2E 를 변경 영향 기준으로 고르고 러너 여러 대로 나눈 결정(측정, 캐시를 더하지 않은 근거, 기준 커밋, 전체 실행을 남기는 곳, `verify` 분리와 `Release` 병렬화)
+- `docs/acknowledge/2026-12-25-component-text-props.md`: 컴포넌트의 고정 문구를 `labels` 속성과 `LocaleProvider`로 바꾸게 한 결정(덮는 순서, 자리표시, Server Component 처리, 바꾸지 않은 문구, 기각한 방법, 감수한 점)
 - `docs/quality-assurance/phase-8-playwright-visual-geometry.md`: Phase 8 Playwright 스냅샷·기하·인터랙션 E2E 구성, 실행 명령, 기준 이미지 갱신 절차, 테스트 부채
 - `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`: Phase 6 · 8 · 9와 후속 라운드(E2E 범위 확장 · 소비자 검증)의 검증하지 못한 항목의 재현 조건·생략 이유·남은 위험·필요 시점, 해소된 부채
 - `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`: `packages/scrollbar-toc` 이전 · 고도화의 기준선과 검증하지 못한 항목의 재현 조건 · 생략 이유 · 남은 위험 · 필요 시점

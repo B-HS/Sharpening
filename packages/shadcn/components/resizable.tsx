@@ -2,7 +2,10 @@
 
 import { useRef, useState, type CSSProperties, type FC, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { cn } from '../lib/cn'
+import type { SharpeningLabels } from '../lib/labels'
+import { useLabels } from '../lib/locale'
 
+const DEFAULT_LABELS: SharpeningLabels['resizable'] = { handle: '패널 크기 조절' }
 const MIN_SPLIT_PERCENT = 20
 const MAX_SPLIT_PERCENT = 80
 const KEYBOARD_STEP_PERCENT = 5
@@ -11,13 +14,15 @@ export type ResizableSplitProps = {
     left: ReactNode
     right: ReactNode
     defaultRatio?: number
+    labels?: Partial<SharpeningLabels['resizable']>
     className?: string
 }
 
-export const ResizableSplit: FC<ResizableSplitProps> = ({ left, right, defaultRatio = 50, className }) => {
+export const ResizableSplit: FC<ResizableSplitProps> = ({ left, right, defaultRatio = 50, labels, className }) => {
     const containerRef = useRef<HTMLDivElement>(null)
     const isDraggingRef = useRef(false)
     const [ratio, setRatio] = useState(defaultRatio)
+    const text = useLabels('resizable', DEFAULT_LABELS, labels)
 
     const updateRatioFromClientX = (clientX: number) => {
         if (!containerRef.current) {
@@ -92,7 +97,7 @@ export const ResizableSplit: FC<ResizableSplitProps> = ({ left, right, defaultRa
             <div
                 role='separator'
                 aria-orientation='vertical'
-                aria-label='패널 크기 조절'
+                aria-label={text.handle}
                 aria-valuenow={Math.round(ratio)}
                 aria-valuemin={MIN_SPLIT_PERCENT}
                 aria-valuemax={MAX_SPLIT_PERCENT}

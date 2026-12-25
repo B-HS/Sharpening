@@ -122,9 +122,11 @@ const DEMO_SERVER_SUFFIX = '-demo.tsx'
 const FC_TYPE_NAME = 'FC'
 const PACKAGE_IMPORT_PREFIX = '@sharpening/core'
 const SHOWCASE_UI_ALIAS = '@shared/ui/'
-const SHOWCASE_CN_ALIAS = '@shared/lib/cn'
 const PACKAGE_UI_PATH = `${PACKAGE_IMPORT_PREFIX}/components/`
-const PACKAGE_CN_PATH = `${PACKAGE_IMPORT_PREFIX}/lib/cn`
+const PACKAGE_LIB_PATH_BY_SHOWCASE_ALIAS = new Map([
+    ['@shared/lib/cn', `${PACKAGE_IMPORT_PREFIX}/lib/cn`],
+    ['@shared/lib/locale', `${PACKAGE_IMPORT_PREFIX}/lib/locale`],
+])
 const FRAMEWORK_PACKAGES = ['react', 'react-dom', 'next'] as const
 const EXCLUDED_PEER_PACKAGES = new Set(['@sharpening/css', '@sharpening/scrollbar-toc'])
 const NON_REGISTRY_NPM_PACKAGES = new Set(['react', 'react-dom'])
@@ -474,7 +476,7 @@ export const resolveDemoAllowedPackages = (peerDependencies: Readonly<Record<str
 
 const isAllowedDemoImport = (specifier: string, allowedPackages: ReadonlySet<string>) =>
     (specifier.startsWith(SHOWCASE_UI_ALIAS) && specifier.length > SHOWCASE_UI_ALIAS.length) ||
-    specifier === SHOWCASE_CN_ALIAS ||
+    PACKAGE_LIB_PATH_BY_SHOWCASE_ALIAS.has(specifier) ||
     (!specifier.startsWith('.') && !specifier.startsWith('@shared/') && allowedPackages.has(toPackageName(specifier)))
 
 const findExportedVariable = (source: string, fileName: string, name: string) =>
@@ -551,7 +553,7 @@ export const checkDemoSource = (
             slug,
             code: 'forbidden-import' as const,
             file,
-            message: `금지된 import: ${specifier} (@shared/ui/*, @shared/lib/cn, ${[...allowedPackages].join(', ')} 만 허용)`,
+            message: `금지된 import: ${specifier} (${[`${SHOWCASE_UI_ALIAS}*`, ...PACKAGE_LIB_PATH_BY_SHOWCASE_ALIAS.keys(), ...allowedPackages].join(', ')} 만 허용)`,
         })),
     ]
 }
@@ -561,8 +563,10 @@ export const checkDemoSource = (
  */
 export const toDemoDisplaySource = (source: string, fileName: string) =>
     rewriteModuleSpecifiers(source, fileName, (specifier) => {
-        if (specifier === SHOWCASE_CN_ALIAS) {
-            return PACKAGE_CN_PATH
+        const packageLibPath = PACKAGE_LIB_PATH_BY_SHOWCASE_ALIAS.get(specifier)
+
+        if (packageLibPath) {
+            return packageLibPath
         }
 
         return specifier.startsWith(SHOWCASE_UI_ALIAS) ? `${PACKAGE_UI_PATH}${specifier.slice(SHOWCASE_UI_ALIAS.length)}` : specifier
