@@ -1,6 +1,6 @@
 # Sharpening Design System — llms.txt
 
-> 초저반경(구조 0px / 컨트롤 2px), 무그림자 표면, OKLCH 3단 깊이, 고밀도 `1px` 헤어라인 격자 디자인 시스템 (81종 컴포넌트 · 6종 실전 시안 · 패키지 `.tgz` 4종 · Playwright E2E 스위트).
+> 초저반경(구조 0px / 컨트롤 2px), 무그림자 표면, OKLCH 3단 깊이, 고밀도 `1px` 헤어라인 격자 디자인 시스템 (81종 컴포넌트 · 7종 실전 시안 · 패키지 `.tgz` 4종 · Playwright E2E 스위트).
 > 기본 프리셋: `data-palette='neutral'`, `data-theme='dark'`, `data-radius='micro'` (1급 프리셋: `warm`, `light`, `sharp`).
 
 ## 상황별 필독 라우팅
@@ -55,8 +55,8 @@
 - `docs/adapters/react-native-expo.md`: React Native + Expo 네이티브 토큰·스타일 변환 가이드
 - `docs/foundations/PROVENANCE.md`: `R-BMS` · `image-crop-scanner` · `bblog` · `scrollbar-toc` · `llm-rules` 원본 근거 대장
 - `docs/foundations/design-tokens.md`: 컬러·깊이·타이포·치수·반경·그림자·마이크로 모션 파운데이션 명세
-- `docs/patterns/layouts-and-states.md`: 6종 레이아웃, 2D 물리 스크롤, Sticky/2단 헤더 및 State Triad 패턴
-- `docs/patterns/SHOWCASE-BLUEPRINTS.md`: 6종 실전 시안 아키타입 및 Server/Client 경계 블루프린트
+- `docs/patterns/layouts-and-states.md`: 7종 레이아웃, 2D 물리 스크롤, Sticky/2단 헤더, State Triad 패턴, 목록 행 높이와 상세 화면 계약
+- `docs/patterns/SHOWCASE-BLUEPRINTS.md`: 7종 실전 시안 아키타입 및 Server/Client 경계 블루프린트
 - `docs/components/CATALOG.md`: 81종 전체 컴포넌트 인덱스 (shadcn JSX + Non-shadcn `.sp-*` 병기)
 - `docs/components/forms-and-actions.md`: 폼·입력·액션 17종 상세 명세
 - `docs/components/layout-and-navigation.md`: 레이아웃·내비게이션 12종 상세 명세

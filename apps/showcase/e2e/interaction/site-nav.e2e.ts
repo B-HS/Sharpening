@@ -19,6 +19,7 @@ const EXAMPLE_NAV_LABEL_BY_PATH: Record<(typeof EXAMPLE_ROUTE_PATHS)[number], { 
     [ROUTE_PATH.MEDIA_STUDIO]: { index: '04', label: '미디어 스튜디오' },
     [ROUTE_PATH.DEVELOPER_PORTAL]: { index: '05', label: '개발자 포털' },
     [ROUTE_PATH.TECH_BLOG]: { index: '06', label: '기술 블로그' },
+    [ROUTE_PATH.ADMIN_CONSOLE]: { index: '07', label: '운영 관리' },
 }
 
 const CURRENT_ITEM_CASES = [
@@ -52,7 +53,9 @@ for (const viewport of NAVIGATION_VIEWPORTS) {
         applyViewport(viewport)
 
         for (const { path, currentHref } of CURRENT_ITEM_CASES) {
-            test(`${path} 메뉴가 예시 6종과 전체 보기를 순서대로 담고 현재 페이지 항목만 aria-current 와 체크 표시를 가진다`, async ({ page }) => {
+            test(`${path} 메뉴가 예시 ${EXAMPLE_ROUTE_PATHS.length}종과 전체 보기를 순서대로 담고 현재 페이지 항목만 aria-current 와 체크 표시를 가진다`, async ({
+                page,
+            }) => {
                 await gotoStable(page, path)
                 await openExamplesMenu(page)
 

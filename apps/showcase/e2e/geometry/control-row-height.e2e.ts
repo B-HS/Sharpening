@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { CONTROL_HEIGHT_BAR_PX, CONTROL_HEIGHT_ROW_PX, ROUTE_PATH, VIEWPORTS } from '../support/constants'
+import { CONTROL_HEIGHT_BAR_PX, CONTROL_HEIGHT_ROW_PX, HAIRLINE_WIDTH_PX, ROUTE_PATH, VIEWPORTS } from '../support/constants'
 import { readRect } from '../support/geometry'
 import { gotoStable } from '../support/navigation'
 import { applyViewport } from '../support/viewport'
@@ -44,6 +44,28 @@ const CONTROL_ROWS = [
             tagFilterButton: page.locator('[data-slot="article-filter"]').getByRole('combobox'),
             keywordInput: page.getByRole('search').getByLabel('게시글 검색'),
             searchButton: page.getByRole('search').getByRole('button', { name: '검색', exact: true }),
+        }),
+    },
+    {
+        path: ROUTE_PATH.ADMIN_MEMBERS,
+        title: '회원 필터 바',
+        heightPx: CONTROL_HEIGHT_BAR_PX - HAIRLINE_WIDTH_PX,
+        locateControls: (page: Page) => ({
+            searchInput: page.getByRole('searchbox', { name: '이름 또는 이메일 검색' }),
+            roleSelect: page.getByRole('combobox', { name: '역할' }),
+            statusToggleGroup: page.getByRole('radiogroup', { name: '상태' }),
+            stateMenuButton: page.getByRole('button', { name: '상태 점검' }),
+        }),
+    },
+    {
+        path: ROUTE_PATH.ADMIN_DOCUMENTS,
+        title: '문서 필터 바',
+        heightPx: CONTROL_HEIGHT_BAR_PX - HAIRLINE_WIDTH_PX,
+        locateControls: (page: Page) => ({
+            searchInput: page.getByRole('searchbox', { name: '제목 또는 주소 검색' }),
+            kindSelect: page.getByRole('combobox', { name: '종류' }),
+            visibilityToggleGroup: page.getByRole('radiogroup', { name: '공개 상태' }),
+            stateMenuButton: page.getByRole('button', { name: '상태 점검' }),
         }),
     },
 ] as const

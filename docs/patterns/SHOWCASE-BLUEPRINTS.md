@@ -1,6 +1,6 @@
-# 6종 실전 시안 블루프린트 (SHOWCASE-BLUEPRINTS)
+# 7종 실전 시안 블루프린트 (SHOWCASE-BLUEPRINTS)
 
-`R-BMS`의 8종 웹 아키타입, `image-crop-scanner`의 2대 핵심 화면, 그리고 `bblog` + `scrollbar-toc`의 기술 블로그·마크다운·마이크로 로그 아키타입을 `apps/showcase`의 6개 표준 시안으로 통합한 기준 설계도입니다.
+`R-BMS`의 8종 웹 아키타입, `image-crop-scanner`의 2대 핵심 화면, `bblog` + `scrollbar-toc`의 기술 블로그·마크다운·마이크로 로그 아키타입, 그리고 운영 관리 화면의 상세 화면 유형을 `apps/showcase`의 7개 표준 시안으로 통합한 기준 설계도입니다.
 
 ## 시안 01 — PaaS 배포·관측 콘솔 (`/examples/paas-console`)
 
@@ -59,3 +59,18 @@
         - `blog-archive-explorer.client.tsx`: `ArticleFilter`(카테고리·생성형 다중 태그·검색) + `PostCard` 반응형 격자 + `Paginator` 스마트 윈도우 페이지네이션.
         - `markdown-studio-panel.client.tsx`: 아티클 리더(`Markdown` + `ScrollbarToc`)와 분할 실시간 `Editor` 전환 탭.
         - `interactive-community-panel.client.tsx`: `CommentThread`(비밀글·인라인 수정·`AlertDialog` 삭제), `LogFeed`(작성·이미지 첨부), `ImageLightbox` 갤러리.
+
+## 시안 07 — 운영 관리 콘솔과 상세 화면 3종 (`/examples/admin-console`)
+
+- **계승 아키타입**: 시안 01의 `AppShell` + 레코드 상세 · 나누어 보기 · 편집 상세 + 높이와 개수가 같은 나란한 목록 + 사이드바 푸터와 이어지는 하단 바. 행 높이와 상세를 고르는 기준은 `docs/patterns/layouts-and-states.md` 5절입니다.
+- **경로**: 운영 개요(`/examples/admin-console`), 회원 목록 · 상세(`/members`, `/members/[memberId]`), 메시지 목록 · 본문(`/messages`, `/messages/[messageId]`), 문서 목록 · 편집(`/documents`, `/documents/[documentId]`). 동적 경로는 `generateStaticParams`와 `dynamicParams = false`로 모두 정적 생성합니다.
+- **Server / Client 경계**:
+    - **Server (`app/examples/admin-console/**`, `widgets/admin-console/*.tsx`)**: `layout.tsx`가 셸을 한 번만 그려 화면을 옮겨도 사이드바 접힘이 유지됩니다. `admin-pane.tsx`가 모든 화면의 칸(머리 -> 도구 줄 -> 안쪽 스크롤 본문 -> 하단 바)을, `admin-bottom-bar.tsx`가 하단 바를 맡고, 화면별 `*-screen.tsx`가 구역 골격과 정적 행을 서버에서 렌더링합니다.
+    - **Client 리프 (`features/admin-console/*.client.tsx`, 각 1파일 1컴포넌트)**:
+        - `admin-shell.client.tsx`: 사이드바 접힘 · 모바일 `Sheet` 상태와 고정 높이 셸. `{children}` 인터리빙으로 서버 화면을 감쌉니다.
+        - `overview-*.client.tsx`: 집계 기간 `ToggleGroup`에 따라 바뀌는 지표와 서비스별 요청, 나란한 목록 구역, 요청 전체 보기 `Sheet`.
+        - `members-*.client.tsx` · `documents-*.client.tsx`: 검색 · `Select` · `ToggleGroup` 필터 바와 정렬 `Table`. 회원 목록은 `Paginator`와 빠른 보기 `Sheet`(`member-quick-view.client.tsx`)를 더합니다.
+        - `member-detail-*.client.tsx`: 권한 폼(`react-hook-form` + `zodResolver`), 세션 종료, 이용 정지 `Dialog`, 삭제 `AlertDialog`, 저장 바.
+        - `message-*.client.tsx`: 목록 칸과 본문 칸이 함께 쓰는 읽음 · 보관 상태, 하단 바에서 여는 답장 폼.
+        - `document-*.client.tsx`: 같은 값을 폼 · JSON · 미리 보기로 바꿔 보는 편집기와 저장 바.
+        - `admin-leave-guard.client.tsx`: 저장하지 않은 변경이 있을 때 링크 이동은 `AlertDialog`로, 새로고침과 탭 닫기는 `beforeunload`로 확인합니다.

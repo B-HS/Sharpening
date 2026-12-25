@@ -1,4 +1,4 @@
-export type ShowcaseId = 'paas-console' | 'ai-workbench' | 'workspace-settings' | 'media-studio' | 'developer-portal' | 'tech-blog'
+export type ShowcaseId = 'paas-console' | 'ai-workbench' | 'workspace-settings' | 'media-studio' | 'developer-portal' | 'tech-blog' | 'admin-console'
 
 export type ShowcaseRoute = `/examples/${ShowcaseId}`
 

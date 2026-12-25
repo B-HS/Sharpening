@@ -19,7 +19,8 @@ export type ComponentDocCategory = {
     title: string
 }
 
-export type ComponentDocExampleId = 'paas-console' | 'ai-workbench' | 'workspace-settings' | 'media-studio' | 'developer-portal' | 'tech-blog'
+export type ComponentDocExampleId =
+    'paas-console' | 'ai-workbench' | 'workspace-settings' | 'media-studio' | 'developer-portal' | 'tech-blog' | 'admin-console'
 
 export type ComponentDocExample = {
     id: ComponentDocExampleId

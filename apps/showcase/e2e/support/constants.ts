@@ -20,6 +20,7 @@ export const BREAKPOINT_SM_PX = 640
 export const BREAKPOINT_XL_PX = 1280
 export const BREAKPOINT_2XL_PX = 1536
 export const BREAKPOINT_3XL_PX = 1920
+export const BREAKPOINT_4XL_PX = 2560
 
 const BREAKPOINT_SWEEP_HEIGHT_PX = 900
 const BREAKPOINT_SWEEP_WIDTHS_PX = [640, 1024, 1280, 1536, 1920] as const
@@ -43,12 +44,19 @@ export const ROUTE_PATH = {
     MEDIA_STUDIO: '/examples/media-studio',
     DEVELOPER_PORTAL: '/examples/developer-portal',
     TECH_BLOG: '/examples/tech-blog',
+    ADMIN_CONSOLE: '/examples/admin-console',
+    ADMIN_MEMBERS: '/examples/admin-console/members',
+    ADMIN_MEMBER_DETAIL: '/examples/admin-console/members/m-1003',
+    ADMIN_MESSAGES: '/examples/admin-console/messages',
+    ADMIN_MESSAGE_DETAIL: '/examples/admin-console/messages/msg-2405',
+    ADMIN_DOCUMENTS: '/examples/admin-console/documents',
+    ADMIN_DOCUMENT_EDITOR: '/examples/admin-console/documents/doc-303',
     SKILLS: '/skills',
 } as const
 
 export const COMPONENTS_PATH = '/components'
 
-export const EXAMPLE_ROUTE_PATHS = [
+const LEGACY_EXAMPLE_ROUTE_PATHS = [
     ROUTE_PATH.PAAS_CONSOLE,
     ROUTE_PATH.AI_WORKBENCH,
     ROUTE_PATH.WORKSPACE_SETTINGS,
@@ -57,7 +65,22 @@ export const EXAMPLE_ROUTE_PATHS = [
     ROUTE_PATH.TECH_BLOG,
 ] as const
 
-export const LEGACY_ROUTE_REDIRECTS = EXAMPLE_ROUTE_PATHS.map((path) => ({ source: path.slice(ROUTE_PATH.EXAMPLES.length), destination: path }))
+export const EXAMPLE_ROUTE_PATHS = [...LEGACY_EXAMPLE_ROUTE_PATHS, ROUTE_PATH.ADMIN_CONSOLE] as const
+
+export const ADMIN_ROUTE_PATHS = [
+    ROUTE_PATH.ADMIN_CONSOLE,
+    ROUTE_PATH.ADMIN_MEMBERS,
+    ROUTE_PATH.ADMIN_MEMBER_DETAIL,
+    ROUTE_PATH.ADMIN_MESSAGES,
+    ROUTE_PATH.ADMIN_MESSAGE_DETAIL,
+    ROUTE_PATH.ADMIN_DOCUMENTS,
+    ROUTE_PATH.ADMIN_DOCUMENT_EDITOR,
+] as const
+
+export const LEGACY_ROUTE_REDIRECTS = LEGACY_EXAMPLE_ROUTE_PATHS.map((path) => ({
+    source: path.slice(ROUTE_PATH.EXAMPLES.length),
+    destination: path,
+}))
 
 export const PERMANENT_REDIRECT_STATUS = 308
 
@@ -95,6 +118,9 @@ export const TOC_RAIL_WIDTH_PX = 40
 export const CONTROL_HEIGHT_ROW_PX = 32
 export const CONTROL_HEIGHT_BAR_PX = 36
 export const CONTROL_HEIGHT_COMPACT_PX = 28
+export const LIST_ROW_HEIGHT_PX = { SINGLE: 36, DOUBLE: 56, PROPERTY: 32 } as const
+export const LIST_BAR_HEIGHT_PX = 36
+export const TABLE_HEAD_HEIGHT_PX = 32
 export const HAIRLINE_WIDTH_PX = 1
 export const TOUCH_TARGET_MIN_PX = 44
 export const SMALL_ICON_BUTTON_MAX_PX = 28
@@ -111,6 +137,8 @@ export const SLOT = {
     SIDEBAR_HEADER: '[data-slot="sidebar-header"]',
     SIDEBAR_NAV_ITEM: '[data-slot="sidebar-nav-item"]',
     SUB_BAR: '[data-slot="sub-bar"]',
+    BOTTOM_BAR: '[data-slot="bottom-bar"]',
+    ADMIN_SHELL: '[data-slot="admin-shell"]',
     SCROLLBAR_TOC_RAIL: '[data-slot="scrollbar-toc-rail"]',
     GO_TO_TOP_RAIL: '[data-slot="go-to-top-rail"]',
     BUTTON_GROUP: '[data-slot="button-group"]',

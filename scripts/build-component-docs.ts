@@ -110,6 +110,7 @@ const EXAMPLE_IDS = [
     'media-studio',
     'developer-portal',
     'tech-blog',
+    'admin-console',
 ] as const satisfies readonly ComponentDocExampleId[]
 
 const CHANGE_CATEGORIES = ['추가', '변경', '수정', '제거'] as const satisfies readonly ComponentDocChangeCategory[]

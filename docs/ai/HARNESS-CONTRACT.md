@@ -9,7 +9,7 @@ Claude Code, Codex, Gemini, Cursor, OpenCode, Pi 등 어떤 AI 코딩 하네스�
     - 타깃 환경에 맞는 어댑터 1개만 추가 로드합니다(`docs/adapters/nextjs-shadcn.md` | `nuxt.md` | `svelte.md` | `react-native-expo.md`).
     - 사용할 컴포넌트의 정확한 props·클래스는 `docs/components/`의 해당 카테고리 문서와 `docs/tokens.json`에서 확인합니다.
 2. **Decide (추측 금지 · 근거 매핑)**
-    - 페이지 유형을 6종 블루프린트(`docs/patterns/SHOWCASE-BLUEPRINTS.md`) 중 하나에 매핑합니다.
+    - 페이지 유형을 7종 블루프린트(`docs/patterns/SHOWCASE-BLUEPRINTS.md`) 중 하나에 매핑합니다.
     - Next.js 환경이면 먼저 **Server Component 영역(`app/`, `widgets/`)과 최소 `'use client'` 리프 영역(`features/*/*.client.tsx`, 1파일 1컴포넌트)** 을 분리하고, 감싸는 상태 컨테이너에는 `children`/슬롯 인터리빙을 설계합니다.
 3. **Build (단일 진실 소스 및 실동작 준수)**
     - 색·반경·굵기·치수·그림자는 반드시 `tokens/*.json`에서 생성된 토큰(`--sp-*` 또는 Tailwind 매핑 클래스, RN은 `SHARPENING_NATIVE_TOKENS`)만 사용합니다.

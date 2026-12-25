@@ -255,7 +255,7 @@ export const expectFixedHeightRows = async (surface: Locator, rows: Locator, row
 /**
  * Asserts that a hairline card grid draws every line exactly once: items carry no borders of their own and their surfaces fill them,
  * neighbours sit exactly one gap apart so the grid background shows as single lines, the outer items touch the grid edges, and the
- * item count fills every column so no empty slot shows the line color as a block. Edges are compared after rounding to whole device pixels
+ * column spans of each row add up to the column count so no empty slot shows the line color as a block. Edges are compared after rounding to whole device pixels
  * (`deviceScaleFactor` 1), the position Chromium paints a box edge at, because fractional grid tracks leave layout remainders of 1/64px
  * that never reach the screen.
  * @param grid - grid container whose direct children are the cards
@@ -279,6 +279,7 @@ export const expectHairlineGridTiling = async (grid: Locator, hairlinePx: number
             const surfaceRect = surface?.getBoundingClientRect()
 
             return {
+                columnSpan: Number(/^span (\d+)$/.exec(getComputedStyle(item).gridColumnStart)?.[1] ?? 1),
                 top: Math.round(itemRect.top),
                 right: Math.round(itemRect.right),
                 bottom: Math.round(itemRect.bottom),
@@ -308,8 +309,6 @@ export const expectHairlineGridTiling = async (grid: Locator, hairlinePx: number
     const rows = Object.values(Object.groupBy(tiling.items, (item) => String(item.top))).flatMap((row) => (row ? [row] : []))
 
     expect(tiling.items.length).toBeGreaterThan(0)
-    expect(tiling.items.length % tiling.columnCount).toBe(0)
-    expect(rows).toHaveLength(tiling.items.length / tiling.columnCount)
     expect(tiling.gridBorders).toEqual([0, 0, 0, 0])
     expect(tiling.columnGap).toBe(hairlinePx)
     expect(tiling.rowGap).toBe(hairlinePx)
@@ -320,7 +319,7 @@ export const expectHairlineGridTiling = async (grid: Locator, hairlinePx: number
     }
 
     for (const [rowIndex, row] of rows.entries()) {
-        expect(row).toHaveLength(tiling.columnCount)
+        expect(row.reduce((total, item) => total + item.columnSpan, 0)).toBe(tiling.columnCount)
         expect(row[0].left).toBe(tiling.bounds.left)
         expect(row.at(-1)?.right).toBe(tiling.bounds.right)
 

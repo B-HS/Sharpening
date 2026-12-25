@@ -73,4 +73,15 @@ export const SHOWCASE_LIST: readonly ShowcaseMeta[] = [
         route: '/examples/tech-blog',
         summary: '2D 관성 물리 가로 VirtualScroll, 실시간 분할 Markdown Editor, ScrollbarToc, 필터·페이지네이션, 댓글·마이크로 로그 피드',
     },
+    {
+        id: 'admin-console',
+        index: '07',
+        title: '운영 관리 콘솔',
+        navLabel: '운영 관리',
+        layoutType: 'AppShell + 상세 화면 3종',
+        dnaFocus: '36px · 56px 고정 행 + 40px 하단 바',
+        sourceOrigin: '레코드 상세 · 나누어 보기 · 편집 상세',
+        route: '/examples/admin-console',
+        summary: '회원 레코드 상세, 메시지 나누어 보기, 문서 편집 상세, 높이가 같은 나란한 목록, 사이드바 푸터와 이어지는 하단 바',
+    },
 ] as const

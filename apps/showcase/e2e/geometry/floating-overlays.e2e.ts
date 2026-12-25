@@ -32,7 +32,8 @@ import { applyViewport } from '../support/viewport'
 
 const SINGLE_LINE = 1
 const ROW_DIRECTION = 'row'
-const HOVER_TARGET_SELECTOR = 'button, a[href], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"]'
+const HOVER_TARGET_SELECTOR =
+    ':is(button, a[href], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"]):not([data-disabled])'
 const VISUALLY_HIDDEN_TOOLTIP_SELECTOR = '[role="tooltip"]'
 const NAVIGATION_MENU_LINK_COUNT = 2
 const SURFACE_CORNER_COUNT = 4

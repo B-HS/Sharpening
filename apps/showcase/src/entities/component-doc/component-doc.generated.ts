@@ -78,6 +78,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'media-studio', href: '/examples/media-studio' },
                 { id: 'developer-portal', href: '/examples/developer-portal' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -301,6 +302,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
                 { id: 'paas-console', href: '/examples/paas-console' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -383,7 +385,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`display: flex` + `.sp-input`',
-        usage: { examples: [{ id: 'ai-workbench', href: '/examples/ai-workbench' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'ai-workbench', href: '/examples/ai-workbench' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary: '`Input` 앞뒤에 아이콘 · 고정 문구 · 개수 같은 보조 표시를 붙여 한 칸의 입력 컨트롤로 묶는 컨테이너입니다.',
             description: [
@@ -600,6 +609,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -670,7 +680,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-label`',
-        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'workspace-settings', href: '/examples/workspace-settings' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary: '입력 · 체크박스 같은 폼 컨트롤에 이름을 붙이는 라벨로, Radix `Label`을 감싼 `<label>`입니다.',
             description: [
@@ -802,7 +819,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-field`, `.sp-field-hint`, `.sp-field-error`',
-        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'workspace-settings', href: '/examples/workspace-settings' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary: '라벨 · 컨트롤 · 설명 · 오류 문구를 하나의 폼 필드로 묶고, 필드 여러 개를 묶음과 제목으로 정리하는 폼 레이아웃 합성입니다.',
             description: [
@@ -965,7 +989,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: "`<input type='radio'>` + `.sp-row`",
-        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'workspace-settings', href: '/examples/workspace-settings' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary:
                 '여러 선택지 중 하나만 고르게 하는 라디오 묶음으로, Radix `RadioGroup`을 `RadioGroup` · `RadioGroupItem` 두 컴포넌트로 감쌉니다.',
@@ -1040,6 +1071,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -1389,7 +1421,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-select`',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'paas-console', href: '/examples/paas-console' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary: 'Radix `Select` 기반 선택 목록으로, 트리거 아래에 트리거 폭에 맞춘 떠 있는 목록을 열어 값 하나를 고릅니다.',
             description: [
@@ -2126,7 +2165,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-shell`, `.sp-sidebar`, `.sp-nav-item`',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'paas-console', href: '/examples/paas-console' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary: '데스크톱에서는 접을 수 있는 왼쪽 레일로, 모바일에서는 왼쪽 시트로 열리는 주 내비게이션 사이드바입니다.',
             description: [
@@ -2316,6 +2362,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'developer-portal', href: '/examples/developer-portal' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -2439,6 +2486,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'developer-portal', href: '/examples/developer-portal' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'media-studio', href: '/examples/media-studio' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -3279,6 +3327,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -3630,6 +3679,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -3714,6 +3764,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -3875,6 +3926,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
                 { id: 'media-studio', href: '/examples/media-studio' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -3995,6 +4047,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -4478,6 +4531,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
                 { id: 'developer-portal', href: '/examples/developer-portal' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -4599,7 +4653,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: '`.sp-micro-label`, `.sp-eyebrow`, `.sp-tabular`',
-        usage: { examples: [{ id: 'developer-portal', href: '/examples/developer-portal' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'developer-portal', href: '/examples/developer-portal' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary: '제목 · 본문 · 수치 · 레이블 · 인라인 코드 12가지 글자 스타일을 한 컴포넌트로 제공하고 변형에 맞는 시맨틱 태그를 고릅니다.',
             description: [
@@ -4716,6 +4777,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'developer-portal', href: '/examples/developer-portal' },
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -4861,6 +4923,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -5030,6 +5093,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -5420,7 +5484,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: '`.sp-overlay` (좌/우 고정)',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'paas-console', href: '/examples/paas-console' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary: '화면 네 가장자리 중 한쪽에서 밀려 나오는 모달 보조 패널입니다.',
             description: [
@@ -5448,6 +5519,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '페이지 예시 07 운영 관리 콘솔(`/examples/admin-console`): 개요, 회원 목록과 빠른 보기, 회원 상세, 메시지 나누어 보기, 문서 목록, 문서 편집 상세. 나란한 목록의 행 높이와 개수, 사이드바 푸터와 하단 바의 높이가 맞는 화면 틀과, 상세를 보여 주는 세 가지 방법(`Sheet` 빠른 보기, 상세 페이지, 나누어 보기)을 보입니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -5923,7 +6001,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-overlay`',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: true, globalPlacements: ['header'] },
+        usage: {
+            examples: [
+                { id: 'paas-console', href: '/examples/paas-console' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: true,
+            globalPlacements: ['header'],
+        },
         content: {
             summary: '버튼으로 여는 동작 · 선택 메뉴로, 일반 항목 · 체크 항목 · 라디오 항목 · 라벨 · 구분선 · 단축키 표시를 지원합니다.',
             description: [
@@ -6209,6 +6294,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'media-studio', href: '/examples/media-studio' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -6524,6 +6610,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'media-studio', href: '/examples/media-studio' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'developer-portal', href: '/examples/developer-portal' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -6588,6 +6675,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -6737,7 +6825,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-progress` + `.sp-progress-bar`',
-        usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'paas-console', href: '/examples/paas-console' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary: '작업의 완료 비율을 가로 막대로 보여 주는 진행률 표시입니다.',
             description: [
@@ -6978,6 +7073,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -7221,6 +7317,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'media-studio', href: '/examples/media-studio' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -7694,6 +7791,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'media-studio', href: '/examples/media-studio' },
+                { id: 'admin-console', href: '/examples/admin-console' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -8335,7 +8433,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: '`.sp-virtual-track[data-visible]`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: true, globalPlacements: ['providers'] },
+        usage: {
+            examples: [
+                { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: true,
+            globalPlacements: ['providers'],
+        },
         content: {
             summary: '네이티브 스크롤 위에 자동 숨김 오버레이 스크롤바와 마우스 드래그 스와이프 · 관성 · 휠 가로 변환을 얹는 스크롤 컨테이너입니다.',
             description: [
@@ -9028,7 +9133,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             { exportName: 'Paginator', prop: 'variant', values: ['default', 'flush'], defaultValue: "'default'", source: 'union', cvaName: null },
         ],
         cssEquivalent: '`.sp-btn-group` + `.sp-tabular`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary: '현재 페이지 주변만 보여 주는 스마트 윈도우 페이지 이동 컴포넌트로, 클라이언트 전환과 URL 링크 방식을 모두 지원합니다.',
             description: [
@@ -9119,7 +9231,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-prose` + `.sp-code-block` + `.sp-table`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary: 'GFM Markdown 문자열을 동기 파서로 해석해 Server Component에서 바로 렌더링하는 본문 컴포넌트입니다.',
             description: [
@@ -9299,7 +9418,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             },
         ],
         cssEquivalent: '`.sp-panel` + `contenteditable` + `.sp-prose`',
-        usage: { examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'admin-console', href: '/examples/admin-console' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary: '서식 툴바, 실행 취소 히스토리, 이미지 업로드와 실시간 `Markdown` 미리보기를 갖춘 Markdown 원문 편집기입니다.',
             description: [

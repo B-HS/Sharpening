@@ -1,5 +1,15 @@
 # PROCESS
 
+## 작업: 페이지 예시 07 운영 관리 콘솔 (완료)
+
+사용자 지시(2026-12-25): 관리 화면에 맞는 상세 화면 예시가 없어 모두 `Sheet`로 처리하게 되므로 예시를 더 만든다. 붙어 있는 행의 높이는 같아야 하고, 사이드바 푸터와 페이지의 페이징 바 높이도 같아야 한다. 화면을 확인받은 뒤 커밋한다.
+
+- [x] 1. 화면 — 개요, 회원 목록과 빠른 보기 `Sheet`, 회원 상세, 메시지 나누어 보기, 문서 목록, 문서 편집 상세(7개 경로). `768px` 이상은 고정 높이 셸이고 칸마다 머리와 하단 바가 있다
+- [x] 2. 규칙과 문서 — `docs/ai/RULES.md` 5 · 7 · 9절, `CHECKLIST.md` 8 · 10 · 12번, `DECISION-MATRIX.md`, `docs/patterns/layouts-and-states.md` 5절, `SHOWCASE-BLUEPRINTS.md` 시안 07, 사용자용 skill
+- [x] 3. 검사 — 새 스펙 `admin-console-shell` 59건, `admin-console-rows` 91건. 기존 경로 · 모달 · 플로팅 목록에 새 화면 등록. 전체 2676건 -> 4028건
+- [x] 4. 검토 — 규칙, 배치, 측정, 동작으로 나눠 세 차례 검토하고 고침
+- [x] 5. 사용자 확인(2026-12-25) 뒤 기준 이미지 241장 추가와 82장 갱신, 전체 E2E, 경로 지도 갱신
+
 ## 작업: trusted publishing 전환과 `0.3.1` 게시 (완료)
 
 사용자 작업(2026-12-19): npmjs.com 에서 네 패키지(`@sharpening/core` · `css` · `scrollbar-toc` · `native`)에 trusted publisher 등록(GitHub Actions, `B-HS` / `Sharpening`, `release.yml`, environment 없음, `Allow npm publish`). 등록은 2일 안에 게시가 성공해야 유효하다. 절차는 `docs/memory/npm-publishing.md` 12절.

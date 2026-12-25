@@ -36,7 +36,7 @@ export const ExampleCoverageMatrix: FC = () => (
                         설명
                     </TableHead>
                     {SHOWCASE_LIST.map((showcase) => (
-                        <TableHead key={showcase.id} scope='col' className='h-auto px-1.5 py-1.5 text-center normal-case'>
+                        <TableHead key={showcase.id} scope='col' className='h-auto px-1 py-1.5 text-center normal-case sm:px-1.5'>
                             <span className='flex flex-col items-center gap-0.5'>
                                 <span className='font-mono tabular-nums'>{showcase.index}</span>
                                 <span className='sr-only'>{showcase.navLabel}</span>
@@ -78,12 +78,12 @@ export const ExampleCoverageMatrix: FC = () => (
                             </TableCell>
                             {SHOWCASE_LIST.map((showcase) =>
                                 doc.usage.examples.some((example) => example.id === showcase.id) ? (
-                                    <TableCell key={showcase.id} className='px-1.5 text-center'>
+                                    <TableCell key={showcase.id} className='px-1 text-center sm:px-1.5'>
                                         <Check aria-hidden='true' className='mx-auto block size-3.5' />
                                         <span className='sr-only'>사용</span>
                                     </TableCell>
                                 ) : (
-                                    <TableCell key={showcase.id} className='px-1.5 text-center'>
+                                    <TableCell key={showcase.id} className='px-1 text-center sm:px-1.5'>
                                         <span className='sr-only'>미사용</span>
                                     </TableCell>
                                 ),

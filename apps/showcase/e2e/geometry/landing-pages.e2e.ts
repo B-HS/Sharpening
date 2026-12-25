@@ -248,7 +248,7 @@ test.describe(`메인과 페이지 예시 목록 진입 링크 ${VIEWPORT.DESKTO
         expect(await page.locator(COMPONENT_DOC_SLOT.CATEGORY).evaluateAll((sections) => sections.map((section) => section.id))).toEqual(categoryIds)
     })
 
-    test(`${ROUTE_PATH.HOME} 페이지 예시 카드가 예시 6종을 순서대로 가리킨다`, async ({ page }) => {
+    test(`${ROUTE_PATH.HOME} 페이지 예시 카드가 예시 ${EXAMPLE_ROUTE_PATHS.length}종을 순서대로 가리킨다`, async ({ page }) => {
         await gotoStable(page, ROUTE_PATH.HOME)
         const exampleLinks = page.locator(HOME_EXAMPLES_GRID_SELECTOR).getByRole('link')
         await expect(exampleLinks).toHaveCount(EXAMPLE_ROUTE_PATHS.length)
@@ -258,7 +258,7 @@ test.describe(`메인과 페이지 예시 목록 진입 링크 ${VIEWPORT.DESKTO
         await expectRoutesRespond(page, hrefs)
     })
 
-    test(`${ROUTE_PATH.EXAMPLES} 예시 카드마다 예시 열기 링크 하나가 예시 6종을 순서대로 가리킨다`, async ({ page }) => {
+    test(`${ROUTE_PATH.EXAMPLES} 예시 카드마다 예시 열기 링크 하나가 예시 ${EXAMPLE_ROUTE_PATHS.length}종을 순서대로 가리킨다`, async ({ page }) => {
         await gotoStable(page, ROUTE_PATH.EXAMPLES)
         const cards = page.getByRole('region', { name: EXAMPLES_GRID_NAME }).getByRole('article')
         await expect(cards).toHaveCount(EXAMPLE_ROUTE_PATHS.length)

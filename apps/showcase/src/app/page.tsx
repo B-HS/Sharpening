@@ -129,7 +129,7 @@ const HomePage = () => (
 
         <section aria-labelledby='home-examples' className='flex flex-col'>
             <SectionBar id='home-examples' title='페이지 예시' count={SHOWCASE_LIST.length} href='/examples' actionLabel='전체 예시' />
-            <ul className='grid grid-cols-1 gap-px bg-border sm:grid-cols-2 xl:grid-cols-3 4xl:grid-cols-6'>
+            <ul className='grid grid-cols-1 gap-px bg-border sm:grid-cols-2 sm:max-xl:*:last:col-span-2 xl:grid-cols-12 xl:max-4xl:*:col-span-3 xl:max-4xl:*:nth-[-n+3]:col-span-4 4xl:grid-cols-7'>
                 {SHOWCASE_LIST.map((showcase) => (
                     <li key={showcase.id} className='flex'>
                         <Link href={showcase.route} className={ENTRY_CELL_CLASS}>

@@ -23,7 +23,9 @@ const ExamplesPage = () => (
             </div>
         </section>
 
-        <section aria-label='페이지 예시 목록' className='grid grid-cols-1 gap-px bg-border md:grid-cols-2 xl:grid-cols-3 4xl:grid-cols-6'>
+        <section
+            aria-label='페이지 예시 목록'
+            className='grid grid-cols-1 gap-px bg-border md:grid-cols-2 md:max-xl:*:last:col-span-2 xl:grid-cols-12 xl:max-4xl:*:col-span-3 xl:max-4xl:*:nth-[-n+3]:col-span-4 4xl:grid-cols-7'>
             {SHOWCASE_LIST.map((showcase) => (
                 <article key={showcase.id} className='flex flex-col justify-between bg-card p-0'>
                     <div className='flex flex-col gap-2 p-4'>

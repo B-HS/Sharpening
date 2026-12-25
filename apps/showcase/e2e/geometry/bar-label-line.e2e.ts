@@ -1,13 +1,20 @@
 import { expect, test } from '@playwright/test'
-import { ROUTE_PATH, SLOT, SUB_BAR_HEIGHT_PX, VIEWPORTS } from '../support/constants'
-import { readRect, readTextLineCount } from '../support/geometry'
+import { ADMIN_ROUTE_PATHS, ROUTE_PATH, SLOT, SUB_BAR_HEIGHT_PX, VIEWPORTS } from '../support/constants'
+import { readOverflowingDescendants, readRect, readTextLineCount } from '../support/geometry'
 import { gotoStable } from '../support/navigation'
 import { applyViewport } from '../support/viewport'
 
 const DIRECTION_BUTTON_NAME = /텍스트 방향 전환/
 const SINGLE_LINE = 1
 const DEVELOPER_PORTAL_NAVIGATION_CELL_COUNT = 3
-const TAB_ROUTE_PATHS = [ROUTE_PATH.PAAS_CONSOLE, ROUTE_PATH.MEDIA_STUDIO, ROUTE_PATH.DEVELOPER_PORTAL, ROUTE_PATH.TECH_BLOG] as const
+const TAB_ROUTE_PATHS = [
+    ROUTE_PATH.PAAS_CONSOLE,
+    ROUTE_PATH.MEDIA_STUDIO,
+    ROUTE_PATH.DEVELOPER_PORTAL,
+    ROUTE_PATH.TECH_BLOG,
+    ROUTE_PATH.ADMIN_MEMBER_DETAIL,
+] as const
+const FIXED_BAR_SELECTOR = `${SLOT.SUB_BAR}, ${SLOT.BOTTOM_BAR}`
 
 for (const viewport of VIEWPORTS) {
     test.describe(`고정 높이 바 라벨 한 줄 유지 ${viewport.id}`, () => {
@@ -49,6 +56,20 @@ for (const viewport of VIEWPORTS) {
             }
             expect(await navigationList.evaluate((element) => element.scrollHeight - element.clientHeight)).toBe(0)
         })
+
+        for (const path of ADMIN_ROUTE_PATHS) {
+            test(`${path} 머리와 하단 바가 ${SUB_BAR_HEIGHT_PX}px 한 줄이고 내용이 바 밖으로 넘치지 않는다`, async ({ page }) => {
+                await gotoStable(page, path)
+                const bars = page.locator(FIXED_BAR_SELECTOR).filter({ visible: true })
+                expect(await bars.count()).toBeGreaterThan(1)
+
+                for (const bar of await bars.all()) {
+                    expect((await readRect(bar)).height).toBe(SUB_BAR_HEIGHT_PX)
+                    expect(await bar.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0)
+                    expect(await readOverflowingDescendants(bar)).toEqual([])
+                }
+            })
+        }
 
         for (const path of TAB_ROUTE_PATHS) {
             test(`${path} 탭 라벨이 모두 한 줄이고 탭 바에 세로 스크롤이 생기지 않는다`, async ({ page }) => {

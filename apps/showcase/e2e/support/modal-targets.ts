@@ -12,6 +12,8 @@ export const LIGHTBOX_NEXT_BUTTON_NAME = '다음 이미지'
 const DIALOG_MAX_WIDTH_PX = 448
 const LIGHTBOX_MAX_WIDTH_PX = 1024
 const LIGHTBOX_DIALOG_NAME = '이미지 상세 보기'
+const LEAVE_DIALOG_NAME = '저장하지 않고 나갈까요?'
+const UNSAVED_VALUE = '저장하지 않은 값'
 const ALL_SIDES_BORDER = { top: HAIRLINE_WIDTH_PX, right: HAIRLINE_WIDTH_PX, bottom: HAIRLINE_WIDTH_PX, left: HAIRLINE_WIDTH_PX }
 const NO_BORDER = { top: 0, right: 0, bottom: 0, left: 0 }
 const ALERT_SEMANTIC_BAR_EDGE = { slot: 'alert', side: 'left', width: 4 }
@@ -27,6 +29,7 @@ export type ModalTarget = {
     thickBorderEdges: readonly { slot: string; side: string; width: number }[]
     centeredMaxWidthPx: number | null
     closeButtonInset: typeof CORNER_CLOSE_BUTTON_INSET | null
+    prepare?: (page: Page) => Promise<void>
     locateTrigger: (page: Page) => Locator
     locateOverlay: (page: Page) => Locator
     locateBackdrop: ((page: Page) => Locator) | null
@@ -42,6 +45,16 @@ const waitForLightboxImage = async (overlay: Locator) => {
     await expect(image).toHaveCSS('opacity', '1')
     await expect(overlay.locator(SLOT.SKELETON)).toHaveCount(0)
 }
+
+const fillOnce = async (field: Locator, value: string) => {
+    if ((await field.inputValue()) !== value) {
+        await field.fill(value)
+    }
+}
+
+const editMemberMemo = (page: Page) => fillOnce(page.getByRole('textbox', { name: '메모', exact: true }), UNSAVED_VALUE)
+
+const editDocumentTitle = (page: Page) => fillOnce(page.getByRole('textbox', { name: '제목', exact: true }), UNSAVED_VALUE)
 
 export const MODAL_TARGET = {
     INVITE_DIALOG: {
@@ -204,6 +217,169 @@ export const MODAL_TARGET = {
         locateFooter: (overlay) => overlay.locator(SLOT.ALERT_DIALOG_FOOTER),
         waitUntilReady: null,
     },
+    OVERVIEW_REQUESTS_SHEET: {
+        id: 'overview-requests-sheet',
+        title: '최근 요청 전체 보기 Sheet',
+        path: ROUTE_PATH.ADMIN_CONSOLE,
+        viewports: VIEWPORTS,
+        surfaceSlot: 'sheet-content',
+        borderWidths: { ...NO_BORDER, left: HAIRLINE_WIDTH_PX },
+        thickBorderEdges: [],
+        centeredMaxWidthPx: null,
+        closeButtonInset: CORNER_CLOSE_BUTTON_INSET,
+        locateTrigger: (page) => page.getByRole('button', { name: '요청 전체 보기 12', exact: true }),
+        locateOverlay: (page) => page.getByRole('dialog', { name: '최근 요청' }),
+        locateBackdrop: (page) => page.locator(SLOT.SHEET_OVERLAY),
+        locateFooter: null,
+        waitUntilReady: null,
+    },
+    ADMIN_MOBILE_SIDEBAR_SHEET: {
+        id: 'admin-mobile-sidebar-sheet',
+        title: '운영 관리 모바일 Sidebar Sheet',
+        path: ROUTE_PATH.ADMIN_CONSOLE,
+        viewports: BELOW_MD_VIEWPORTS,
+        surfaceSlot: 'sheet-content',
+        borderWidths: { ...NO_BORDER, right: HAIRLINE_WIDTH_PX },
+        thickBorderEdges: [],
+        centeredMaxWidthPx: null,
+        closeButtonInset: null,
+        locateTrigger: (page) => page.getByRole('button', { name: '메뉴 열기', exact: true }),
+        locateOverlay: (page) => page.getByRole('dialog', { name: '운영 관리' }),
+        locateBackdrop: (page) => page.locator(SLOT.SHEET_OVERLAY),
+        locateFooter: null,
+        waitUntilReady: null,
+    },
+    MEMBER_QUICK_VIEW_SHEET: {
+        id: 'member-quick-view-sheet',
+        title: '회원 빠른 보기 Sheet',
+        path: ROUTE_PATH.ADMIN_MEMBERS,
+        viewports: VIEWPORTS,
+        surfaceSlot: 'sheet-content',
+        borderWidths: { ...NO_BORDER, left: HAIRLINE_WIDTH_PX },
+        thickBorderEdges: [],
+        centeredMaxWidthPx: null,
+        closeButtonInset: CORNER_CLOSE_BUTTON_INSET,
+        locateTrigger: (page) => page.getByRole('button', { name: '서하준 빠른 보기', exact: true }),
+        locateOverlay: (page) => page.getByRole('dialog', { name: '서하준' }),
+        locateBackdrop: (page) => page.locator(SLOT.SHEET_OVERLAY),
+        locateFooter: null,
+        waitUntilReady: null,
+    },
+    MEMBER_SUSPEND_DIALOG: {
+        id: 'member-suspend-dialog',
+        title: '회원 이용 정지 Dialog',
+        path: ROUTE_PATH.ADMIN_MEMBER_DETAIL,
+        viewports: VIEWPORTS,
+        surfaceSlot: 'dialog-content',
+        borderWidths: ALL_SIDES_BORDER,
+        thickBorderEdges: [],
+        centeredMaxWidthPx: DIALOG_MAX_WIDTH_PX,
+        closeButtonInset: CORNER_CLOSE_BUTTON_INSET,
+        locateTrigger: (page) => page.getByRole('button', { name: '정지', exact: true }),
+        locateOverlay: (page) => page.getByRole('dialog', { name: '이서연 이용 정지' }),
+        locateBackdrop: (page) => page.locator(SLOT.DIALOG_OVERLAY),
+        locateFooter: (overlay) => overlay.locator(SLOT.DIALOG_FOOTER),
+        waitUntilReady: null,
+    },
+    MEMBER_DELETE_ALERT_DIALOG: {
+        id: 'member-delete-alert-dialog',
+        title: '회원 삭제 AlertDialog',
+        path: ROUTE_PATH.ADMIN_MEMBER_DETAIL,
+        viewports: VIEWPORTS,
+        surfaceSlot: 'alert-dialog-content',
+        borderWidths: ALL_SIDES_BORDER,
+        thickBorderEdges: [],
+        centeredMaxWidthPx: DIALOG_MAX_WIDTH_PX,
+        closeButtonInset: null,
+        locateTrigger: (page) => page.getByRole('button', { name: '삭제', exact: true }),
+        locateOverlay: (page) => page.getByRole('alertdialog', { name: '이서연 회원을 삭제할까요?' }),
+        locateBackdrop: (page) => page.locator(SLOT.ALERT_DIALOG_OVERLAY),
+        locateFooter: (overlay) => overlay.locator(SLOT.ALERT_DIALOG_FOOTER),
+        waitUntilReady: null,
+    },
+    MESSAGE_DELETE_ALERT_DIALOG: {
+        id: 'message-delete-alert-dialog',
+        title: '메시지 삭제 AlertDialog',
+        path: ROUTE_PATH.ADMIN_MESSAGE_DETAIL,
+        viewports: VIEWPORTS,
+        surfaceSlot: 'alert-dialog-content',
+        borderWidths: ALL_SIDES_BORDER,
+        thickBorderEdges: [],
+        centeredMaxWidthPx: DIALOG_MAX_WIDTH_PX,
+        closeButtonInset: null,
+        locateTrigger: (page) => page.getByRole('button', { name: '삭제', exact: true }),
+        locateOverlay: (page) => page.getByRole('alertdialog', { name: '메시지를 삭제할까요?' }),
+        locateBackdrop: (page) => page.locator(SLOT.ALERT_DIALOG_OVERLAY),
+        locateFooter: (overlay) => overlay.locator(SLOT.ALERT_DIALOG_FOOTER),
+        waitUntilReady: null,
+    },
+    MEMBER_END_SESSIONS_ALERT_DIALOG: {
+        id: 'member-end-sessions-alert-dialog',
+        title: '활성 세션 전체 종료 AlertDialog',
+        path: ROUTE_PATH.ADMIN_MEMBER_DETAIL,
+        viewports: VIEWPORTS,
+        surfaceSlot: 'alert-dialog-content',
+        borderWidths: ALL_SIDES_BORDER,
+        thickBorderEdges: [],
+        centeredMaxWidthPx: DIALOG_MAX_WIDTH_PX,
+        closeButtonInset: null,
+        locateTrigger: (page) => page.getByRole('button', { name: '전체 종료', exact: true }),
+        locateOverlay: (page) => page.getByRole('alertdialog', { name: '활성 세션을 모두 종료할까요?' }),
+        locateBackdrop: (page) => page.locator(SLOT.ALERT_DIALOG_OVERLAY),
+        locateFooter: (overlay) => overlay.locator(SLOT.ALERT_DIALOG_FOOTER),
+        waitUntilReady: null,
+    },
+    MEMBER_LEAVE_ALERT_DIALOG: {
+        id: 'member-leave-alert-dialog',
+        title: '회원 상세 떠나기 AlertDialog',
+        path: ROUTE_PATH.ADMIN_MEMBER_DETAIL,
+        viewports: VIEWPORTS,
+        surfaceSlot: 'alert-dialog-content',
+        borderWidths: ALL_SIDES_BORDER,
+        thickBorderEdges: [],
+        centeredMaxWidthPx: DIALOG_MAX_WIDTH_PX,
+        closeButtonInset: null,
+        prepare: editMemberMemo,
+        locateTrigger: (page) => page.getByRole('link', { name: '회원 목록으로', exact: true }),
+        locateOverlay: (page) => page.getByRole('alertdialog', { name: LEAVE_DIALOG_NAME }),
+        locateBackdrop: (page) => page.locator(SLOT.ALERT_DIALOG_OVERLAY),
+        locateFooter: (overlay) => overlay.locator(SLOT.ALERT_DIALOG_FOOTER),
+        waitUntilReady: null,
+    },
+    DOCUMENT_REVERT_ALERT_DIALOG: {
+        id: 'document-revert-alert-dialog',
+        title: '문서 되돌리기 AlertDialog',
+        path: ROUTE_PATH.ADMIN_DOCUMENT_EDITOR,
+        viewports: VIEWPORTS,
+        surfaceSlot: 'alert-dialog-content',
+        borderWidths: ALL_SIDES_BORDER,
+        thickBorderEdges: [],
+        centeredMaxWidthPx: DIALOG_MAX_WIDTH_PX,
+        closeButtonInset: null,
+        prepare: editDocumentTitle,
+        locateTrigger: (page) => page.getByRole('button', { name: '되돌리기', exact: true }),
+        locateOverlay: (page) => page.getByRole('alertdialog', { name: '변경을 되돌릴까요?' }),
+        locateBackdrop: (page) => page.locator(SLOT.ALERT_DIALOG_OVERLAY),
+        locateFooter: (overlay) => overlay.locator(SLOT.ALERT_DIALOG_FOOTER),
+        waitUntilReady: null,
+    },
+    DOCUMENT_LEAVE_ALERT_DIALOG: {
+        id: 'document-leave-alert-dialog',
+        title: '문서 떠나기 AlertDialog',
+        path: ROUTE_PATH.ADMIN_DOCUMENT_EDITOR,
+        viewports: VIEWPORTS,
+        surfaceSlot: 'alert-dialog-content',
+        borderWidths: ALL_SIDES_BORDER,
+        thickBorderEdges: [],
+        centeredMaxWidthPx: DIALOG_MAX_WIDTH_PX,
+        closeButtonInset: null,
+        prepare: editDocumentTitle,
+        locateTrigger: (page) => page.getByRole('link', { name: '문서 목록으로', exact: true }),
+        locateOverlay: (page) => page.getByRole('alertdialog', { name: LEAVE_DIALOG_NAME }),
+        locateBackdrop: (page) => page.locator(SLOT.ALERT_DIALOG_OVERLAY),
+        locateFooter: (overlay) => overlay.locator(SLOT.ALERT_DIALOG_FOOTER),
+        waitUntilReady: null,
+    },
 } as const satisfies Record<string, ModalTarget>
 
 export const MODAL_TARGETS: readonly ModalTarget[] = Object.values(MODAL_TARGET)
@@ -216,11 +392,13 @@ export const listModalTargets = (viewport: (typeof VIEWPORTS)[number]) => MODAL_
 
 /**
  * Opens a modal target on a page that already shows its route and resolves once the surface is open, settled and holds focus.
+ * A target whose surface only opens after an edit runs its `prepare` step first. The step leaves an already prepared page untouched.
  * @param page - page showing the route of the target
  * @param target - entry of `MODAL_TARGET`
  * @param activation - how the trigger is activated, keyboard by default
  */
 export const openModalTarget = async (page: Page, target: ModalTarget, activation: OverlayActivation = 'keyboard') => {
+    await target.prepare?.(page)
     const trigger = target.locateTrigger(page)
     const overlay = target.locateOverlay(page)
     const backdrop = target.locateBackdrop?.(page)

@@ -35,7 +35,7 @@ description: 사용자 프로젝트에서 Sharpening 디자인 시스템 규칙�
 | 바 · 헤더 · 탭                                 | `references/docs/ai/RULES.md` 5절, `references/docs/patterns/layouts-and-states.md` 2절 · 4절, `references/docs/components/layout-and-navigation.md` 1절 · 2절, `references/docs/ai/DECISION-MATRIX.md` 4절                                            |
 | 폼                                             | `references/docs/components/forms-and-actions.md`, `references/docs/adapters/nextjs-shadcn.md` 4절, `references/docs/ai/RULES.md` 4절(포커스 표시) · 5절(같은 행 높이) · 6절(모바일 상하, 태블릿 · PC 좌우)                                            |
 | 오버레이(모달 · 메뉴 · 팝오버 · 툴팁 · 토스트) | `references/docs/components/overlays-and-feedback.md` 1절 ~ 3절, `references/docs/ai/RULES.md` 4절(그림자 허용 목록, 가운데 정렬) · 5절(메뉴 행 높이, 모션) · 6절(뷰포트 안 배치) · 7절(모달 포커스 복귀), `references/docs/ai/DECISION-MATRIX.md` 4절 |
-| 데이터 화면(표 · 목록 · 지표)                  | `references/docs/ai/DECISION-MATRIX.md` 3절, `references/docs/patterns/layouts-and-states.md` 3절, `references/docs/components/data-display-and-typography.md`, `references/docs/ai/RULES.md` 2절 · 7절                                                |
+| 데이터 화면(표 · 목록 · 지표)                  | `references/docs/ai/DECISION-MATRIX.md` 3절, `references/docs/patterns/layouts-and-states.md` 3절 · 5절, `references/docs/components/data-display-and-typography.md`, `references/docs/ai/RULES.md` 2절 · 5절(나란한 목록) · 7절                       |
 | 에디토리얼 · 스크롤 · 목차                     | `references/docs/components/editorial-and-scroll.md`, `references/docs/ai/RULES.md` 5절(해시 · 포커스 · 목차 이동 위치) · 6절(뷰포트 고정 오버레이 레일, 가로 스크롤 레일), `references/docs/patterns/layouts-and-states.md` 2절                       |
 | AI · 대화 · 관측                               | `references/docs/components/ai-and-observability.md`, `references/docs/patterns/SHOWCASE-BLUEPRINTS.md`의 시안 02                                                                                                                                      |
 | 타깃(하나만 읽음)                              | Next.js 는 `references/docs/adapters/nextjs-shadcn.md`, Nuxt 와 그 밖의 순수 CSS 웹은 `references/docs/adapters/nuxt.md`, SvelteKit 은 `references/docs/adapters/svelte.md`, React Native · Expo 는 `references/docs/adapters/react-native-expo.md`    |
@@ -56,7 +56,7 @@ description: 사용자 프로젝트에서 Sharpening 디자인 시스템 규칙�
 코드를 쓰기 전에 아래 질문에 답합니다. 답은 추측으로 정하지 않고 사본에 맞춥니다. 사본에서 근거를 찾지 못하면 사용자에게 묻습니다.
 
 1. 타깃 환경은 무엇입니까. 프로젝트의 프레임워크와 Sharpening 설치 방식(패키지, 레지스트리, 순수 CSS, React Native)으로 정하고 어댑터는 하나만 읽습니다.
-2. 페이지 유형은 6종 블루프린트 중 무엇입니까. 근거: `references/docs/ai/DECISION-MATRIX.md` 1절, `references/docs/patterns/SHOWCASE-BLUEPRINTS.md`.
+2. 페이지 유형은 7종 블루프린트 중 무엇입니까. 근거: `references/docs/ai/DECISION-MATRIX.md` 1절, `references/docs/patterns/SHOWCASE-BLUEPRINTS.md`.
 3. Next.js 타깃이면 어디까지가 Server Component 이고 어느 리프가 클라이언트입니까. 근거: `references/docs/ai/DECISION-MATRIX.md` 2절, `references/docs/adapters/nextjs-shadcn.md` 3절. 사본의 `app` · `widgets` · `features` 폴더 이름은 원본의 구조이므로 프로젝트의 구조에 맞춰 옮깁니다.
 4. 카탈로그에 있는 컴포넌트로 됩니까. 근거: `references/docs/components/CATALOG.md`, `references/docs/ai/DECISION-MATRIX.md` 3절 · 4절. 없으면 멈추고 사용자에게 알립니다. 프로젝트에 컴포넌트를 직접 만들기로 하면 `references/docs/ai/EXTENDING-SHADCN.md` 3 ~ 6단계의 치환과 7단계의 쓰기 방향 · 포커스 표시 · 떠 있는 표면 항목을 따릅니다.
 5. 헤더는 몇 단이고 어느 바가 고정됩니까. 근거: `references/docs/ai/RULES.md` 5절, `references/docs/patterns/layouts-and-states.md` 2절 · 4절.

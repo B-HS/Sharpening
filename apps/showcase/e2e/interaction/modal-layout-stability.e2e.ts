@@ -24,6 +24,7 @@ test.describe('모달 오버레이를 열어도 문서 레이아웃이 밀리지
                     expect(closedGutter.nativeScrollbarWidth).toBeGreaterThan(0)
                     expect(closedGutter.documentGutter).toBe(0)
 
+                    await target.prepare?.(page)
                     await target.locateTrigger(page).scrollIntoViewIfNeeded()
                     const layoutRecord = await recordSettledLayout(page)
                     const closedScroll = await readWindowScroll(page)
