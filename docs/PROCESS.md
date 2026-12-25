@@ -1,5 +1,14 @@
 # PROCESS
 
+## 작업: `1.1.0` 게시 (진행 중)
+
+사용자 결정(2026-12-25): 날짜 직접 입력과 이미지 상태, 사이드바 값 자리를 `1.1.0`으로 게시한다. 절차는 `docs/memory/npm-publishing.md` 4절.
+
+- [x] 1. 버전 올림 — `bun run release minor --apply`, 버전을 예로 적은 문서 수정, 생성물
+- [x] 2. 검증 게이트, 기준 이미지, 게시 예행 — `format:check` · `typecheck` · `lint` · `verify` · `bun test` 799건 · `build:packages` · `test:consumer` · `build` 통과. `test:e2e` 4042건 가운데 `/skills`의 버전 표기 25건만 달라 갱신했고 다시 실행해 25건 통과. `publish:packages --git-tag=v1.1.0` 네 패키지 dry-run 통과
+- [ ] 3. 커밋 · CI, 태그 `v1.1.0`의 `Release`
+- [ ] 4. 게시 뒤 확인과 기록
+
 ## 작업: 날짜 직접 입력, 이미지 상태, 사이드바 값 자리 (완료, 게시 전)
 
 사용자 결정(2026-12-25): 이 디자인 시스템을 쓰는 사이트들의 화면 시안을 승인했고, 그 시안에 필요한 보강 다섯 가지(`DatePicker` · `Calendar`, `ImageLightbox`, `MediaImage`, `SidebarNavItem`, `CodeBlock`)만 더한다. 지금 쓰는 곳은 고치지 않아도 모양과 동작이 같아야 한다. 결정 기록: `docs/acknowledge/2026-12-25-date-input-and-media-states.md`.

@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-25
+
 ### 추가
 
 - `DatePicker`의 날짜 직접 입력(`hasDateInput`): 달력 위 입력 줄에 숫자 8자리나 `2026-12-25` · `2026. 12. 25.` · `2026년 12월 25일` 같은 날짜를 적거나 붙여 넣습니다. 월과 일이 두 자리면 적는 동안, 한 자리면 `Enter` · 입력 줄 벗어나기 · 닫기에서 `onChange`를 부르고, 없는 날짜와 고를 수 없는 날짜는 입력 줄 아래에 오류로 알립니다. 켠 곳은 열 때 고른 날에 포커스를 둡니다. 함께 더한 속성은 `dateFormat`(`YYYY-MM-DD` 기본, `YYYY.MM.DD`), `onClear`, `name`(폼으로 `YYYY-MM-DD` 전송), `defaultMonth`, `aria-invalid`, `aria-describedby`, `ref`, `labels`입니다. 켠 팝오버는 화면에 남은 높이를 넘지 않고 안에서 스크롤합니다. 모두 선택이고 넘기지 않으면 지금과 같습니다(`docs/acknowledge/2026-12-25-date-input-and-media-states.md`)
