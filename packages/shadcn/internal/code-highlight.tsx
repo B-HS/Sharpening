@@ -75,8 +75,12 @@ const TOKEN_CLASS: Record<HighlightTokenKind, string | undefined> = {
     property: 'text-foreground',
 }
 
+const URL_SCHEME_TAIL_MAX_LENGTH = 31
+const URL_PATTERN = `\\b[A-Za-z][\\w+.-]{0,${URL_SCHEME_TAIL_MAX_LENGTH}}:\\/\\/(?=\\S)[^\\s'"\`<>]*`
+
 const TOKEN_PATTERN = new RegExp(
-    '(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/|#[^\\n]*|\'(?:\\\\.|[^\'\\\\])*\'|"(?:\\\\.|[^"\\\\])*"|`(?:\\\\.|[^`\\\\])*`|\\b\\d+(?:\\.\\d+)?\\b|\\b[A-Za-z_$][\\w$]*\\b)',
+    `(${URL_PATTERN}|` +
+        '\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/|#[^\\n]*|\'(?:\\\\.|[^\'\\\\])*\'|"(?:\\\\.|[^"\\\\])*"|`(?:\\\\.|[^`\\\\])*`|\\b\\d+(?:\\.\\d+)?\\b|\\b[A-Za-z_$][\\w$]*\\b)',
     'g',
 )
 
