@@ -58,7 +58,12 @@ export const ENGLISH_LABELS: SharpeningLabels = {
         confirmDelete: 'Delete',
     },
     dataTable: { emptyMessage: 'No data to show.' },
-    datePicker: { placeholder: 'Select a date' },
+    datePicker: {
+        placeholder: 'Select a date',
+        dateInput: 'Type a date',
+        invalidDateMessage: 'Enter a valid date in the {format} format.',
+        unavailableDateMessage: 'This date is not available.',
+    },
     dialog: { close: 'Close dialog' },
     drawer: { close: 'Close drawer' },
     editor: {
@@ -89,7 +94,14 @@ export const ENGLISH_LABELS: SharpeningLabels = {
         characterCount: 'Characters: {count}',
     },
     goToTop: { ariaLabel: 'Go to top' },
-    imageLightbox: { title: 'Image details', close: 'Close lightbox', previousImage: 'Previous image', nextImage: 'Next image' },
+    imageLightbox: {
+        title: 'Image details',
+        close: 'Close lightbox',
+        previousImage: 'Previous image',
+        nextImage: 'Next image',
+        loading: 'Loading the image',
+        failureMessage: 'Could not open the image',
+    },
     inputOtp: { ariaLabel: 'Verification code' },
     logFeed: {
         bodyPlaceholder: 'Write a short work log...',
@@ -108,7 +120,7 @@ export const ENGLISH_LABELS: SharpeningLabels = {
         confirmDelete: 'Delete',
     },
     markdown: { headingLink: 'Link to {heading}', checked: 'Done', unchecked: 'Not done' },
-    mediaImage: { fallbackLabel: 'Could not load the image' },
+    mediaImage: { fallbackLabel: 'Could not load the image', failureMessage: '' },
     messageScroller: { scrollToLatest: 'Go to the latest message' },
     pagination: {
         navigation: 'Pages',

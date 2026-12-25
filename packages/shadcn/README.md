@@ -93,6 +93,7 @@ export const AppLocale = ({ children }: { children: React.ReactNode }) => (
 | `@sharpening/core/lib/cn`                              | `cn`, the class name merge utility                                                        |
 | `@sharpening/core/lib/locale`                          | `LocaleProvider`, `useLabels`, and `useSharpeningLocale`                                  |
 | `@sharpening/core/lib/labels`                          | The `SharpeningLabels` types, `formatLabel`, `formatLabelParts`, and `resolveLabels`      |
+| `@sharpening/core/lib/date`                            | `formatDate` and `parseDate` for local calendar dates                                     |
 | `@sharpening/core/theme`, `@sharpening/core/theme.css` | Tailwind CSS v4 theme (`@theme inline` mapping, `@custom-variant dark`, motion keyframes) |
 | `@sharpening/core/registry`                            | `registry.json`, the source index of the registry                                         |
 
@@ -101,7 +102,7 @@ export const AppLocale = ({ children }: { children: React.ReactNode }) => (
 | Package                                        | Range                                     |
 | ---------------------------------------------- | ----------------------------------------- |
 | `@sharpening/css`, `@sharpening/scrollbar-toc` | Caret range of this package's own version |
-| `react`                                        | `^19.0.0`                                 |
+| `react`, `react-dom`                           | `^19.0.0`                                 |
 | `radix-ui`                                     | `^1.0.0`                                  |
 | `lucide-react`                                 | `^1.0.0`                                  |
 | `sonner`                                       | `^2.0.0`                                  |
@@ -127,7 +128,7 @@ bunx shadcn@latest add @sharpening/theme @sharpening/button
 
 - To use unpkg, the URL is `https://unpkg.com/@sharpening/core@<version>/dist/r/{name}.json`.
 - Dependencies between items are recorded as `@sharpening/<name>`, so they are fetched through the same `registries` entry.
-- Components are placed in `aliases.ui`. Support modules are placed under `aliases.lib`, in `sharpening/cn.ts`, `sharpening/labels.ts`, `sharpening/locale.tsx`, and `sharpening/internal/*`.
+- Components are placed in `aliases.ui`. Support modules are placed under `aliases.lib`, in `sharpening/cn.ts`, `sharpening/date.ts`, `sharpening/labels.ts`, `sharpening/locale.tsx`, and `sharpening/internal/*`.
 - The `theme` item merges the `@theme inline` mapping and the `--sp-*` tokens into your project's Tailwind CSS file.
 - The npm dependencies of the items (`radix-ui`, `lucide-react`, and others) are recorded with the ranges in this package's `peerDependencies`. The `scrollbar-toc` item declares `@sharpening/scrollbar-toc` as an npm dependency.
 

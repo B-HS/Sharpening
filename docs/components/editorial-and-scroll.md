@@ -138,18 +138,19 @@
 
 ### ImageLightbox (`@shared/ui/image-lightbox`, `'use client'`)
 
-- **Props**: `images: readonly { id, url, alt?, caption? }[]`, `initialIndex?: number`, `isOpen`, `onOpenChange`, `labels?`, `className?`.
+- **Props**: `images: readonly { id, url, alt?, caption?, previewUrl?, status? }[]`, `initialIndex?: number`, `isOpen`, `onOpenChange`, `labels?`, `className?`.
 - `Dialog` 기반 풀뷰포트 라이트박스, 좌우 방향키 탐색(이미지 2장 이상일 때, 처음과 끝은 순환), `h-sub-bar` 헤더의 `tabular-nums` 페이지 카운터(`n / total`)와 `bar-icon` 닫기 버튼(`aria-label='라이트박스 닫기'`). 카운터는 `shrink-0 whitespace-nowrap`이라 좁은 폭에서도 한 줄이고, 모자란 폭은 캡션의 말줄임이 흡수합니다. `Trigger` 없이 `isOpen`으로 열지만 닫으면 포커스가 연 요소로 돌아옵니다(`DialogContent`의 `useOpenerFocus`).
 - 이전/다음 버튼(`aria-label='이전 이미지'` / `'다음 이미지'`)은 `variant='outline' size='icon'`이며 세로 중앙 정렬을 `absolute inset-y-0 my-auto`로 합니다. `-translate-y-1/2`는 `Button`의 `active:translate-y-px`와 같은 변수를 공유해 누르는 동안 버튼이 튀므로 쓰지 않습니다(`Button`을 절대 위치로 가운데 놓을 때 공통 규칙).
 - **이미지 영역의 좌우 여백**: 이전/다음 버튼은 이미지 영역 가장자리에서 `12px` 안쪽(`left-3`, `right-3`)에 뜨므로, 버튼이 있을 때(이미지 2장 이상) 이미지 영역의 좌우 패딩은 `px-14`(`56px` = `12` + 버튼 `32` + 간격 `12`)입니다. 이미지는 어떤 크기여도 버튼에서 `12px` 이상 떨어지고 버튼에 가려지지 않습니다. 이미지가 1장이면 버튼이 없어 `px-4 sm:px-8`을 씁니다. 위아래 패딩은 `py-4 sm:py-8`입니다.
-- 본문 이미지는 `MediaImage`를 사용합니다.
-- **문구**: `labels`(`imageLightbox` 묶음의 `title` · `close` · `previousImage` · `nextImage`).
+- 본문 이미지는 `MediaImage`를 사용합니다. `status`나 `previewUrl`을 한 번이라도 넘긴 이미지는 `id`로 기억해 아래 상태를 라이트박스가 직접 그리고, 실패 상자는 `MediaImage`와 같은 내부 모듈(`internal/media-failure.client.tsx`)입니다.
+- **불러오는 중과 실패**: 원본 주소를 나중에 받는 이미지는 `status: 'loading'`으로 창을 먼저 엽니다(`url`은 빈 문자열). 닫기 버튼 왼쪽 `40px` 칸에 `Spinner`가 돌고 그림 자리에는 `previewUrl`의 작은 그림, 없거나 아직 내려오지 않았으면 `16:9` `Skeleton`이 보입니다. `status`를 빼고 `url`을 채우면 `previewUrl`이 없어도 원본이 준비될 때까지 같은 표시를 두었다가 바꿉니다. 이때 `id`는 그대로여야 합니다. `status: 'error'`이거나 원본을 내려받지 못하면 실패 상자를 보이고 보이지 않는 `role='status'` 칸으로 이름(`alt`, 비어 있으면 `caption`, `id`)과 이유를 알리며, 이전 · 다음 이동과 닫기는 그대로 동작합니다. 상태는 이미지마다 둡니다.
+- **문구**: `labels`(`imageLightbox` 묶음의 `title` · `close` · `previousImage` · `nextImage` · `loading` · `failureMessage`). `title`은 `{name}` 자리(`caption`, 없으면 `alt`, `id`)를 쓸 수 있습니다. `failureMessage`는 기본이 빈 문자열이고, 비어 있으면 `MediaImage`의 실패 문구 규칙을 따릅니다. `status`나 `previewUrl`을 쓰는 이미지에서는 `alt` 대신 `mediaImage` 묶음의 `fallbackLabel`을 보입니다.
 
 ### MediaImage (`@shared/ui/media-image`, `'use client'`)
 
-- **Props**: `src`, `alt`, `subSrc?`, `containerClassName?`, `fallbackLabel?`(기본 `'이미지를 불러올 수 없습니다'`), 그 외 `img` 속성.
+- **Props**: `src`, `alt`, `subSrc?`, `containerClassName?`, `fallbackLabel?`(기본 `'이미지를 불러올 수 없습니다'`), `labels?`, 그 외 `img` 속성.
 - 로딩 `Skeleton`, 보조 URL(`subSrc`) 2차 폴백, 최종 오류 시 Sharpening 직각 플레이스홀더(`role='img'`, `data-slot='media-image'`)를 표시하는 이미지 프리미티브입니다. `src`가 바뀌면 로딩 상태로 되돌아갑니다.
-- **문구**: 실패 문구는 `fallbackLabel`이나 `LocaleProvider`의 `mediaImage` 묶음으로 바꿉니다. `labels`는 받지 않습니다.
+- **문구**: `labels`(`mediaImage` 묶음의 `fallbackLabel` · `failureMessage`). 실패하면 `failureMessage`, 없으면 `alt`, `alt`도 비어 있으면 `fallbackLabel`을 보입니다. `failureMessage`는 기본이 빈 문자열이라 넘기지 않으면 `alt`가 보이고, 넘기면 접근성 이름이 `<alt>, <failureMessage>`가 됩니다. `alt`가 파일 이름처럼 실패를 설명하지 못할 때 씁니다. `LocaleProvider`에 넣으면 `alt`를 비우고 `fallbackLabel`을 넘긴 곳에도 `failureMessage`가 보입니다. `fallbackLabel` 속성을 함께 넘기면 `labels.fallbackLabel`보다 그 속성을 씁니다.
 - **하이드레이션 전 로드·오류 동기화**: 서버 렌더링된 `img`는 React가 리스너를 붙이기 전에 `load` 또는 `error`가 끝날 수 있어, 마운트와 `activeSrc` 변경 직후 한 번 DOM 상태를 확인합니다.
     - 이미 로드가 끝났으면(`complete`, `naturalWidth > 0`) 스켈레톤만 걷어내며 `onLoad`는 호출하지 않습니다.
     - `complete`인데 `naturalWidth`가 `0`이고 이 주소의 `load`·`error`를 받은 적이 없으면 같은 주소를 `image.src`에 다시 넣어 브라우저가 이벤트를 다시 발생시키게 합니다. 깨진 이미지는 기존 오류 경로(`subSrc` 전환, 실패 표시, `onError`)를 타고, 고유 크기가 없는 정상 이미지(SVG 등)는 `onLoad` 경로를 탑니다. 처리한 주소는 기록해 같은 이벤트를 두 번 처리하지 않으며, 이 경우 하이드레이션 전에 실패한 이미지는 한 번 더 요청됩니다.

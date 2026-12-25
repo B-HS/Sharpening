@@ -84,10 +84,12 @@
 - `docs/acknowledge/2026-12-19-package-rename-core.md`: 컴포넌트 패키지의 게시 이름을 `@sharpening/shadcn`에서 `@sharpening/core`로 바꾼 결정(`0.3.0`부터, 폴더 `packages/shadcn`과 레지스트리 아이템 이름은 그대로, 지난 기록 문서는 옛 이름 유지)
 - `docs/acknowledge/2026-12-19-ci-e2e-selection-and-sharding.md`: CI 의 E2E 를 변경 영향 기준으로 고르고 러너 여러 대로 나눈 결정(측정, 캐시를 더하지 않은 근거, 기준 커밋, 전체 실행을 남기는 곳, `verify` 분리와 `Release` 병렬화)
 - `docs/acknowledge/2026-12-25-component-text-props.md`: 컴포넌트의 고정 문구를 `labels` 속성과 `LocaleProvider`로 바꾸게 한 결정(덮는 순서, 자리표시, Server Component 처리, 바꾸지 않은 문구, 기각한 방법, 감수한 점)
+- `docs/acknowledge/2026-12-25-date-input-and-media-states.md`: `DatePicker` 날짜 직접 입력(확정 규칙, 읽는 표기, 폼 값, 포커스)과 오늘 · 고를 수 없는 날, `ImageLightbox` · `MediaImage`의 불러오는 중과 실패 문구, `SidebarNavItem` 값 자리, `CodeBlock` 주소 색 결정(WAI-ARIA 날짜 선택 창 대조, 기각한 방법, 감수한 점)
 - `docs/quality-assurance/phase-8-playwright-visual-geometry.md`: Phase 8 Playwright 스냅샷·기하·인터랙션 E2E 구성, 실행 명령, 기준 이미지 갱신 절차, 테스트 부채
 - `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`: Phase 6 · 8 · 9와 후속 라운드(E2E 범위 확장 · 소비자 검증)의 검증하지 못한 항목의 재현 조건·생략 이유·남은 위험·필요 시점, 해소된 부채
 - `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`: `packages/scrollbar-toc` 이전 · 고도화의 기준선과 검증하지 못한 항목의 재현 조건 · 생략 이유 · 남은 위험 · 필요 시점
 - `docs/quality-assurance/2026-12-05-rtl-logical-direction-test-debt.md`: RTL 논리 방향 변환의 검증 항목(LTR 계산값 불변, RTL 거울 배치 E2E)과 테스트 부채
+- `docs/quality-assurance/2026-12-25-date-input-and-media-states-test-debt.md`: `DatePicker` 직접 입력과 `ImageLightbox` 상태에서 확인하지 못한 항목(iPhone Safari 입력 확대와 키보드, Safari 조합 입력, Firefox, 화면 낭독기, 리눅스 글꼴의 오류 줄 수)의 재현 조건 · 생략 이유 · 남은 위험 · 필요 시점
 - `docs/quality-assurance/2026-12-05-pitfalls-code-gaps.md`: 함정 목록(`docs/ai/PITFALLS.md`)이 권하는 방식과 다른 현행 코드 4건(P-05 · F-08 · A-10 · M-02)의 위치 · 재현 조건 · 고치지 않은 이유 · 남은 위험 · 확인이 필요해지는 시점
 - `docs/bug/2026-12-04-ai-workbench-sub-bar-wraps-on-mobile.md`: `/examples/ai-workbench` 모바일 보조 헤더에서 제목이 두 줄로 접히고 명령 팔레트 버튼이 잘리는 문제 기록
 - `docs/bug/2026-12-04-article-filter-tag-combobox-missing-name.md`: `ArticleFilter` 태그 필터 콤보박스에 접근성 이름이 없는 문제와 `tagFilterLabel` 기록

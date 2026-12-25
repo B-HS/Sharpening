@@ -5,6 +5,29 @@
 
 ## [Unreleased]
 
+### 추가
+
+- `DatePicker`의 날짜 직접 입력(`hasDateInput`): 달력 위 입력 줄에 숫자 8자리나 `2026-12-25` · `2026. 12. 25.` · `2026년 12월 25일` 같은 날짜를 적거나 붙여 넣습니다. 월과 일이 두 자리면 적는 동안, 한 자리면 `Enter` · 입력 줄 벗어나기 · 닫기에서 `onChange`를 부르고, 없는 날짜와 고를 수 없는 날짜는 입력 줄 아래에 오류로 알립니다. 켠 곳은 열 때 고른 날에 포커스를 둡니다. 함께 더한 속성은 `dateFormat`(`YYYY-MM-DD` 기본, `YYYY.MM.DD`), `onClear`, `name`(폼으로 `YYYY-MM-DD` 전송), `defaultMonth`, `aria-invalid`, `aria-describedby`, `ref`, `labels`입니다. 켠 팝오버는 화면에 남은 높이를 넘지 않고 안에서 스크롤합니다. 모두 선택이고 넘기지 않으면 지금과 같습니다(`docs/acknowledge/2026-12-25-date-input-and-media-states.md`)
+- `Calendar`와 `DatePicker`의 `hasTodayMark`(오늘 표시, `aria-current='date'`)와 `isDateDisabled`(고를 수 없는 날, `aria-disabled='true'`라 방향키가 지나감)
+- 날짜 도구 `@sharpening/core/lib/date`: 로컬 날짜를 글자로 바꾸는 `formatDate`와 적은 글자를 로컬 날짜로 읽는 `parseDate`, 타입 `DateFormat` · `ParsedDate`
+- `ImageLightbox` 이미지 항목의 `status`(`'loading' | 'error'`)와 `previewUrl`: 원본 주소를 받기 전에 창을 먼저 열어 원본이 준비될 때까지 `Spinner`와 작은 그림(없으면 `Skeleton`)을 보이고, 받지 못하면 실패 문구를 보이고 화면 낭독기에 알립니다. 이미지는 `id`로 기억하므로 주소를 받은 뒤에도 같은 `id`를 씁니다. `LogFeed`의 첨부 이미지는 두 값을 받지 않습니다. 문구 `loading` · `failureMessage`를 더했고 창 이름 `title`에 `{name}` 자리를 쓸 수 있습니다
+- `MediaImage`의 `labels`와 문구 `failureMessage`: 넘기면 불러오기에 실패했을 때 `alt` 대신 이 문구를 보이고 접근성 이름은 `<alt>, <문구>`가 됩니다. 넘기지 않으면 지금처럼 `alt`, 없으면 `fallbackLabel`입니다
+- `SidebarNavItem`의 `trailing`: 라벨 뒤 줄 끝에 개수 같은 값을 둡니다. 접으면 그리지 않고 숫자나 문자열은 접힌 항목의 이름에 함께 넣습니다
+- 규칙: 방향키로 지나가는 칸은 `disabled` 대신 `aria-disabled`로 막기, 누르는 동안 누르는 요소의 자리 고정(`docs/ai/RULES.md` 7절)
+- E2E 14건: 날짜 직접 입력(`date-picker-input`)과 크게 보기의 불러오는 중 · 실패(`image-lightbox-states`). `DatePicker` 데모에 직접 입력 예시를 더했습니다
+
+### 변경
+
+- `SharpeningLabels`의 `datePicker` · `imageLightbox` · `mediaImage` 묶음에 문구 이름이 늘었습니다. 모든 묶음을 빠짐없이 적은 `SharpeningLabels` 타입의 객체는 새 이름을 더해야 타입 검사를 통과합니다. 일부만 적는 `SharpeningLabelOverrides`는 고칠 것이 없습니다
+- 레지스트리로 복사해 쓰는 프로젝트가 문구가 있는 컴포넌트를 하나라도 다시 받으면, 프로젝트에 이미 있는 `date-picker` · `image-lightbox` · `media-image`도 함께 다시 받아야 타입 검사를 통과합니다. 함께 쓰는 `sharpening/labels.ts`가 새것으로 바뀌기 때문입니다(`docs/adapters/nextjs-shadcn.md`)
+- 레지스트리로 받을 때 `date-picker`는 `input` · `field` · `label`을, `image-lightbox`는 `spinner`를 함께 받습니다. 프로젝트에 같은 이름의 파일이 있으면 `--overwrite`가 그 파일도 덮어쓰므로, 먼저 커밋해 두고 받은 뒤 필요한 파일을 되돌립니다
+- `@sharpening/core`의 peer 의존성에 `react-dom`(`^19.0.0`)을 더했습니다. `DatePicker`가 `flushSync`를 씁니다. React 웹 앱에는 이미 설치돼 있어 고칠 것이 없습니다
+- `DatePicker`의 `value`에 유효하지 않은 날짜를 넘기면 `NaN-NaN-NaN` 대신 선택 전 문구를 보입니다. 서기 1000년 이전의 연도는 네 자리로 채웁니다
+
+### 수정
+
+- `CodeBlock`에서 따옴표 밖에 적은 주소(`https://example.com/v1`)의 `//` 뒤가 주석 색으로 보이던 문제. 주소는 공백 · 따옴표 · 꺾쇠 앞까지 본문 색을 유지합니다
+
 ## [1.0.0] - 2026-12-25
 
 첫 정식 버전입니다. `0.3.x`에서 호환이 깨지는 변경은 없어 버전만 올리면 됩니다. 의존성 범위가 `^0.3.0`이면 `1.0.0`을 받지 못하므로 `package.json`의 버전을 직접 바꿉니다.

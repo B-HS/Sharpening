@@ -2916,6 +2916,20 @@
                 "fb6af37d0205f180": ["/components/post-card"]
             }
         },
+        "interaction/date-picker-input.e2e.ts": {
+            "hash": "2e0261f6df50446380f9e65a34a34b8d0dd16287fb890b89cadfe6562304f330",
+            "tests": {
+                "1051fe03aaf12b1c": ["/components/date-picker"],
+                "2a53508094e09449": ["/components/date-picker"],
+                "3b50c30ef10b3677": ["/components/date-picker"],
+                "45543945eb862f5d": ["/components/date-picker"],
+                "7d80f52b93365128": ["/components/date-picker"],
+                "8108a941e37e77c2": ["/components/date-picker"],
+                "a51611605930c853": ["/components/date-picker"],
+                "a685e5275565e4a2": ["/components/date-picker"],
+                "d39828df556f262b": ["/components/date-picker"]
+            }
+        },
         "interaction/editor.e2e.ts": {
             "hash": "fdba8ec12b82bdc21254d2866fefb1ad2d280b8df0aa40b8ceff76579ad41ac0",
             "tests": {
@@ -3033,6 +3047,16 @@
                 "f6a029e2a83686f4": ["/examples/media-studio"],
                 "f957c80c18fb83c3": ["/examples/media-studio"],
                 "fe9f36f85a4243fd": ["/"]
+            }
+        },
+        "interaction/image-lightbox-states.e2e.ts": {
+            "hash": "662722164fe16a09096b53bcdb0562cab924a491666980748b5c477401cdbe8a",
+            "tests": {
+                "02c36ddb1a3c59fe": ["/examples/tech-blog"],
+                "622b35be58a82c24": ["/examples/tech-blog"],
+                "63db924dc4d6112d": ["/examples/tech-blog"],
+                "7c3fa1a1231aca48": ["/examples/tech-blog"],
+                "a0700253865a7ab1": ["/examples/tech-blog"]
             }
         },
         "interaction/image-lightbox.e2e.ts": {

@@ -1,5 +1,20 @@
 # PROCESS
 
+## 작업: 날짜 직접 입력, 이미지 상태, 사이드바 값 자리 (완료, 게시 전)
+
+사용자 결정(2026-12-25): 이 디자인 시스템을 쓰는 사이트들의 화면 시안을 승인했고, 그 시안에 필요한 보강 다섯 가지(`DatePicker` · `Calendar`, `ImageLightbox`, `MediaImage`, `SidebarNavItem`, `CodeBlock`)만 더한다. 지금 쓰는 곳은 고치지 않아도 모양과 동작이 같아야 한다. 결정 기록: `docs/acknowledge/2026-12-25-date-input-and-media-states.md`.
+
+- [x] 1. 설계와 결정 — 속성, 확정 규칙, 문구 이름, WAI-ARIA 날짜 선택 창 대조
+- [x] 2. 구현과 단위 시험 — `DatePicker` · `Calendar`(`lib/date.ts`), `ImageLightbox` · `MediaImage`(`internal/media-failure.client.tsx`), `SidebarNavItem` `trailing`, `CodeBlock` 주소 색(`docs/bug/2026-12-25-code-block-url-shown-as-comment.md`)
+- [x] 3. 문서와 데모 — 속성 표 설명 6개, `docs/components/*.md` 4개, 어댑터 4 · 5절, RULES 2 · 4 · 7 · 9절, 사용자용 skill `sharpening-ui`, 패키지 README, `CHANGELOG.md`, 생성물. 데모는 `DatePicker`에 직접 입력 예시 하나
+- [x] 4. E2E 스펙 추가 — `date-picker-input` 9건, `image-lightbox-states` 5건(전체 4028건 -> 4042건). 타입 검사와 목록만 확인했고, 같은 순서의 조작을 3288 이 아닌 포트의 빌드에서 손수 쓴 스크립트로 돌려 확인. 낮은 화면 2건과 확대한 화면 1건은 수정 전 코드에서 어긋나는 것도 확인
+- [x] 4-1. 검토 지적 반영 — 창 초점을 잃을 때 확정하지 않기, 낮은 화면의 팝오버 높이, 달을 넘겨도 글자와 오류 유지, 조합 중 `Escape`와 `229` 키, 작은 그림 없는 이미지의 불러오는 중 유지와 실패 알림, `LogFeed` 이미지 타입 좁히기, `DatePicker` 요약 문장 되돌리기(목록 화면의 기준 이미지를 바꾸지 않음), 레지스트리로 함께 다시 받을 컴포넌트 안내, 시험 보조 코드 통합, 테스트 부채 문서(`docs/quality-assurance/2026-12-25-date-input-and-media-states-test-debt.md`)
+- [x] 4-2. 두 번째 검토 지적 반영 — 키보드로 옮긴 포커스를 팝오버 안에서 보이는 자리까지 스크롤, `Tab`을 누를 때 포커스보다 먼저 확정(`flushSync`, `@sharpening/core` peer 에 `react-dom` 추가), 상태를 쓰는 이미지가 목록에 있으면 알림 칸을 늘 두기, 실패한 이미지의 이름을 `alt` · `caption` · `id` 순서로 고르기, `status`가 있으면 `url`을 요청하지 않는 것의 단위 시험, 단축키로 저장하는 화면의 주의와 `--overwrite`가 덮는 파일 안내
+- [x] 5. 검증 게이트(E2E 제외, 4-2 반영 뒤 다시 실행) — `format:check` · `typecheck` · `lint` · `verify`(위반 0건) · `bun test` 799건 · `build:packages`(레지스트리 98개) · `test:consumer` · `build` 통과, `skills:bundle` 실행
+- [x] 6. E2E 전체 실행(2026-12-25, darwin) — 4042건 가운데 4040건 통과(새 14건 포함), 시각 스냅샷 2건만 다름. `components/date-picker` 무대는 크기 `762x476` 그대로이고 `y` `290 ~ 364`에 더한 직접 입력 예시만 다르며 그 위는 차이 0, `components/image-lightbox` 무대는 원래 `530px`이 차이 0이고 아래에 빈 바탕 `26px`만 늘어남(의존 목록에 `internal/media-failure.client`가 더해져 한 줄 늘어남, 그 항목을 빼면 `530px`)
+- [x] 6-1. 기준 이미지 2장 갱신 뒤 전체 E2E 4042건 통과(실패 0, 6.3분), 경로 지도 다시 생성
+- [x] 7. 커밋 · 푸시. 버전 올림과 게시는 이 작업에 넣지 않는다
+
 ## 작업: `1.0.0` 게시 (완료)
 
 사용자 결정(2026-12-25): 다음 버전은 `0.4.0`이 아니라 `1.0.0`으로 게시한다. 호환이 깨지는 변경은 없고 첫 정식 버전으로 올린다. 절차는 `docs/memory/npm-publishing.md` 4절.

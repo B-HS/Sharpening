@@ -1,13 +1,10 @@
 'use client'
 
 import { useEffect, useRef, useState, type ComponentProps, type FC } from 'react'
-import { ImageOff } from 'lucide-react'
+import { MediaFailure } from '../internal/media-failure.client'
 import { cn } from '../lib/cn'
 import type { SharpeningLabels } from '../lib/labels'
-import { useLabels } from '../lib/locale'
 import { Skeleton } from './skeleton'
-
-const DEFAULT_LABELS: SharpeningLabels['mediaImage'] = { fallbackLabel: '이미지를 불러올 수 없습니다' }
 
 export type MediaImageProps = Omit<ComponentProps<'img'>, 'src'> & {
     src: string
@@ -15,16 +12,27 @@ export type MediaImageProps = Omit<ComponentProps<'img'>, 'src'> & {
     alt: string
     containerClassName?: string
     fallbackLabel?: string
+    labels?: Partial<SharpeningLabels['mediaImage']>
 }
 
-export const MediaImage: FC<MediaImageProps> = ({ src, subSrc, alt, className, containerClassName, fallbackLabel, onLoad, onError, ...props }) => {
+export const MediaImage: FC<MediaImageProps> = ({
+    src,
+    subSrc,
+    alt,
+    className,
+    containerClassName,
+    fallbackLabel,
+    labels,
+    onLoad,
+    onError,
+    ...props
+}) => {
     const imageRef = useRef<HTMLImageElement>(null)
     const settledSrcRef = useRef<string | null>(null)
     const [activeSrc, setActiveSrc] = useState(src)
     const [prevPropSrc, setPrevPropSrc] = useState(src)
     const [isLoaded, setIsLoaded] = useState(false)
     const [hasFailed, setHasFailed] = useState(false)
-    const text = useLabels('mediaImage', DEFAULT_LABELS, { fallbackLabel })
 
     if (src !== prevPropSrc) {
         setPrevPropSrc(src)
@@ -69,19 +77,7 @@ export const MediaImage: FC<MediaImageProps> = ({ src, subSrc, alt, className, c
     }, [activeSrc])
 
     if (hasFailed) {
-        return (
-            <div
-                data-slot='media-image'
-                role='img'
-                aria-label={alt || text.fallbackLabel}
-                className={cn(
-                    'flex min-h-24 w-full flex-col items-center justify-center gap-1.5 bg-muted/40 p-3 text-center text-2xs text-muted-foreground',
-                    containerClassName,
-                )}>
-                <ImageOff className='size-4 shrink-0' aria-hidden='true' />
-                <span className='leading-4'>{alt || text.fallbackLabel}</span>
-            </div>
-        )
+        return <MediaFailure alt={alt} labels={labels} fallbackLabel={fallbackLabel} className={containerClassName} />
     }
 
     return (

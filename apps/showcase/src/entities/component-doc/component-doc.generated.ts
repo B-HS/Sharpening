@@ -1791,6 +1791,24 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                             '날짜 버튼을 누르면 그 날 `00:00`(로컬 시간)의 `Date`로 호출됩니다. 선택 표시를 바꾸려면 받은 값을 `selected`로 다시 넘깁니다.',
                     },
                     {
+                        name: 'hasTodayMark',
+                        type: 'boolean',
+                        isRequired: false,
+                        defaultValue: 'false',
+                        origin: 'own',
+                        description:
+                            '`true`이면 오늘을 `600` 굵기와 `1px` 테두리로 표시하고 `aria-current="date"`를 줍니다. 오늘은 브라우저 시계로 정합니다.',
+                    },
+                    {
+                        name: 'isDateDisabled',
+                        type: '(date: Date) => boolean',
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '그 날 `00:00`(로컬 시간)의 `Date`를 받아 고를 수 없는 날이면 `true`를 돌려주는 함수입니다. 그 날은 흐려지고 `onSelect`를 호출하지 않습니다.',
+                    },
+                    {
                         name: 'labels',
                         type: "Partial<SharpeningLabels['calendar']>",
                         isRequired: false,
@@ -1820,7 +1838,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '`Calendar`는 `256px`(`w-64`) 카드 표면(`border border-border bg-card p-3`, 구조 반경 `0`)입니다. 위쪽 줄에 `24px` 이전 달 · 다음 달 버튼과 `2026.12` 형식의 `tabular-nums` 연월 표시를, 아래에 요일 머리글(기본 `일`~`토`)과 날짜 버튼 격자를 둡니다.',
                 '날짜 버튼은 `28px`(`h-7`) 높이의 `tabular-nums` 셀입니다. 선택된 날짜는 `bg-primary text-primary-foreground`로 채워지고, 나머지는 호버 때 배경만 `bg-muted`로 바뀝니다. 그 달의 첫 요일 앞은 빈 칸으로 채웁니다.',
                 '표시 월은 `selected`가 있으면 그 달, 없으면 `defaultMonth`의 달, 둘 다 없으면 브라우저 시계의 이번 달입니다. 서버 렌더링 결과에는 이번 달을 알 수 없어 고정된 기준 달(`2026년 12월`)을 그리고, 하이드레이션 직후 이번 달로 바꿉니다. 이동 버튼으로 옮긴 달은 표시 월로부터의 차이로 기억하며, `selected`가 다른 달로 바뀌면 그 달로 다시 맞춥니다.',
-                '선택 상태는 달력 안에 저장하지 않습니다. 날짜를 누르면 그 날 `00:00`(로컬 시간)의 `Date`로 `onSelect`가 호출되고, 사용처가 그 값을 `selected`로 다시 넘겨야 선택 표시가 바뀝니다. 날짜 하나만 고를 수 있고 범위 선택이나 날짜 비활성 기능은 없습니다. `DatePicker`가 이 달력을 팝오버 안에 씁니다.',
+                '선택 상태는 달력 안에 저장하지 않습니다. 날짜를 누르면 그 날 `00:00`(로컬 시간)의 `Date`로 `onSelect`가 호출되고, 사용처가 그 값을 `selected`로 다시 넘겨야 선택 표시가 바뀝니다. 날짜 하나만 고를 수 있고 범위 선택은 없습니다. `DatePicker`가 이 달력을 팝오버 안에 씁니다.',
+                '`hasTodayMark`를 켜면 브라우저 시계의 오늘을 `600` 굵기와 `1px` 테두리로 표시합니다. 고른 날과 겹치면 채운 바탕과 굵기만 남습니다. 서버 렌더링 결과에는 표시가 없고 하이드레이션 직후 나타납니다. `isDateDisabled`가 `true`를 돌려준 날은 숫자가 `opacity-40`으로 흐려지고 누를 수 없습니다. 이미 고른 날은 고를 수 없는 날이어도 흐려지지 않습니다.',
             ],
             usageNotes: [
                 '`Calendar`는 자체 테두리를 가진 카드입니다. 테두리가 있는 팝오버 · 패널 안에 넣을 때는 `className="border-0"`으로 테두리를 지워 `2px` 이중 선을 막습니다(`DatePicker`와 같은 방식).',
@@ -1828,11 +1847,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '이전 달 · 다음 달 버튼은 `24px`이지만 굵은 포인터에서 `COARSE_POINTER_TOUCH_TARGET`으로 중앙 `44px` 터치 영역을 가집니다. 버튼 주변을 더 좁히지 않습니다.',
                 '선택 값이 없는 달력은 이번 달을 표시합니다. 다른 달부터 보여 줘야 하거나 서버 렌더링 결과와 첫 화면을 같게 하려면 `defaultMonth`를 넘깁니다.',
                 '다른 언어로 보이려면 `LocaleProvider`로 감싸 `locale`과 `labels`를 함께 넘깁니다. `locale`(기본 `ko`)은 요일 머리글, 날짜 버튼 이름, `{yearMonth}`의 언어를 정하고 `labels`는 버튼 이름과 연월 표시를 정합니다. `Calendar` 자체에는 언어 속성이 없습니다.',
+                '고를 수 있는 기간도 `isDateDisabled` 하나로 정합니다(예: 여행 기간 밖이면 `true`). 달 이동은 막지 않습니다. 렌더링할 때마다 보이는 날 수만큼 호출되므로 가벼운 비교만 합니다.',
             ],
             accessibility: [
                 '이전 달 · 다음 달 버튼은 접근성 이름이 기본 `이전 달` · `다음 달`인 네이티브 `<button>`이고, 포커스는 테두리 색만 `ring`으로 바뀌는 한 줄로 표시됩니다.',
                 '날짜 격자는 `role="grid"`와 `aria-label`(예: `2026년 12월 달력`)을 갖고, 요일 머리글 줄과 주마다 `role="row"` 줄을 둡니다. 머리글 칸은 `role="columnheader"`, 날짜 버튼과 빈 칸은 `role="gridcell"`이며, 날짜 버튼은 `aria-selected`와 전체 날짜를 읽는 `aria-label`(예: `2026년 12월 18일`)을 가집니다.',
-                '날짜 버튼 중 하나만 `Tab` 순서에 들어갑니다(선택된 날짜, 없으면 그 달 1일). 격자 안에서는 `ArrowLeft` · `ArrowRight`가 하루, `ArrowUp` · `ArrowDown`이 일주일, `Home` · `End`가 그 주의 처음 · 끝, `PageUp` · `PageDown`이 한 달씩 포커스를 옮기고, 달 경계를 넘으면 표시 월도 따라 바뀝니다. `Enter` · `Space`로 포커스된 날짜를 선택합니다.',
+                '날짜 버튼 중 하나만 `Tab` 순서에 들어갑니다(선택된 날짜, 없으면 `hasTodayMark`를 켠 달력은 오늘, 그 밖에는 그 달 1일). 격자 안에서는 `ArrowLeft` · `ArrowRight`가 하루, `ArrowUp` · `ArrowDown`이 일주일, `Home` · `End`가 그 주의 처음 · 끝, `PageUp` · `PageDown`이 한 달씩 포커스를 옮기고, 달 경계를 넘으면 표시 월도 따라 바뀝니다. `Enter` · `Space`로 포커스된 날짜를 선택합니다.',
+                '`hasTodayMark`의 오늘 버튼에는 `aria-current="date"`가 붙습니다. 고를 수 없는 날은 `disabled`가 아니라 `aria-disabled="true"`라 방향키가 지나갈 수 있고, `Enter` · `Space`와 누르기는 아무 일도 하지 않습니다.',
             ],
         },
         demo: {
@@ -1841,6 +1862,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: "`Calendar`와 `DatePicker`의 `hasTodayMark`(오늘 표시, `aria-current='date'`)와 `isDateDisabled`(고를 수 없는 날, `aria-disabled='true'`라 방향키가 지나감)",
+                match: 'mention',
+            },
             {
                 version: '1.0.0',
                 date: '2026-12-25',
@@ -1909,7 +1937,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/date-picker',
         registryItemName: '@sharpening/date-picker',
-        dependencies: { npm: ['lucide-react'], registry: ['button', 'calendar', 'popover'], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
+        dependencies: {
+            npm: ['lucide-react'],
+            registry: ['button', 'calendar', 'field', 'input', 'popover'],
+            internal: ['lib/cn', 'lib/date', 'lib/labels', 'lib/locale'],
+        },
         exports: [
             { name: 'DatePickerProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -1927,7 +1959,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: null,
                         origin: 'own',
                         description:
-                            '선택된 날짜입니다. 트리거에 `YYYY-MM-DD`로 표시되고 달력이 이 날짜의 달로 열립니다. 없으면 `placeholder`가 보입니다.',
+                            '선택된 날짜입니다. 트리거에 `dateFormat` 표기로 표시되고 달력이 이 날짜의 달로 열립니다. 없거나 유효하지 않은 날짜(예: `new Date("")`)이면 `placeholder`가 보입니다.',
                     },
                     {
                         name: 'onChange',
@@ -1935,7 +1967,17 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: null,
                         origin: 'own',
-                        description: '달력에서 날짜를 누르면 그 날 `00:00`(로컬 시간)의 `Date`로 호출됩니다. 호출 뒤 팝오버는 닫힙니다.',
+                        description:
+                            '달력에서 날짜를 누르거나 입력 줄에 적은 날짜가 확정되면 그 날 `00:00`(로컬 시간)의 `Date`로 호출됩니다. 달력에서 누르면 호출 뒤 팝오버가 닫힙니다. 입력 줄에 지금 값과 같은 날짜를 적으면 호출하지 않습니다.',
+                    },
+                    {
+                        name: 'onClear',
+                        type: '() => void',
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '입력 줄을 비우고 `Enter`를 누르거나 입력 줄을 벗어나거나 팝오버를 닫을 때 호출됩니다. 넘기지 않으면 비울 수 없는 칸이라 이전 날짜로 돌아갑니다.',
                     },
                     {
                         name: 'size',
@@ -1947,13 +1989,55 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                             '트리거 버튼의 높이를 정합니다. `sm` `28px`, `default` `32px`, `lg` `36px`이고, `bar` · `bar-sm`은 테두리와 반경 없이 바 높이를 채우는 셀입니다.',
                     },
                     {
+                        name: 'dateFormat',
+                        type: 'DateFormat',
+                        isRequired: false,
+                        defaultValue: "'YYYY-MM-DD'",
+                        origin: 'own',
+                        description:
+                            '날짜 표기입니다. `YYYY-MM-DD` 또는 `YYYY.MM.DD`이고 트리거의 문구와 접근성 이름, 입력 줄에 쓰입니다. 폼으로 보내는 값(`name`)은 이 값과 상관없이 `YYYY-MM-DD`입니다.',
+                    },
+                    {
+                        name: 'hasDateInput',
+                        type: 'boolean',
+                        isRequired: false,
+                        defaultValue: 'false',
+                        origin: 'own',
+                        description: '`true`이면 달력 위에 날짜를 직접 적는 입력 줄을 둡니다.',
+                    },
+                    {
+                        name: 'hasTodayMark',
+                        type: 'boolean',
+                        isRequired: false,
+                        defaultValue: 'false',
+                        origin: 'own',
+                        description: '안의 `Calendar`에 넘기는 값입니다. `true`이면 오늘을 표시합니다.',
+                    },
+                    {
+                        name: 'isDateDisabled',
+                        type: '(date: Date) => boolean',
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '그 날 `00:00`(로컬 시간)의 `Date`를 받아 고를 수 없는 날이면 `true`를 돌려주는 함수입니다. 안의 `Calendar`에 넘기고, 입력 줄에 적은 날짜에도 적용합니다.',
+                    },
+                    {
+                        name: 'defaultMonth',
+                        type: 'Date',
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description: '`value`가 없을 때 열리는 달입니다. 종료일 칸을 시작일의 달에서 열 때 씁니다. 연도와 월만 씁니다.',
+                    },
+                    {
                         name: 'placeholder',
                         type: 'string',
                         isRequired: false,
                         defaultValue: null,
                         origin: 'own',
                         description:
-                            '`value`가 없을 때 트리거에 흐리게 보이는 문구입니다. `ariaLabel`이 없으면 트리거의 접근성 이름도 됩니다. 기본 문구는 `날짜 선택`이고 `LocaleProvider`의 `datePicker.placeholder`로도 바꿀 수 있습니다.',
+                            '`value`가 없을 때 트리거에 흐리게 보이는 문구입니다. `ariaLabel`이 없으면 트리거의 접근성 이름도 됩니다. 기본 문구는 `날짜 선택`이고 `labels`와 `LocaleProvider`의 `datePicker.placeholder`로도 바꿀 수 있습니다. 함께 넘기면 이 속성을 씁니다.',
                     },
                     {
                         name: 'id',
@@ -1965,6 +2049,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                             '트리거 버튼의 `id`입니다. `FieldLabel`의 `htmlFor`로 연결하면 라벨을 눌러도 달력이 열립니다. 라벨만 연결하면 접근성 이름이 라벨 문구로 바뀌어 날짜를 읽지 않으므로 `ariaLabel`을 함께 줍니다.',
                     },
                     {
+                        name: 'name',
+                        type: 'string',
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '폼으로 보낼 이름입니다. 넘기면 숨은 입력이 `YYYY-MM-DD` 값을 보냅니다. 값이 없으면 빈 문자열이고 `disabled`이면 보내지 않습니다.',
+                    },
+                    {
                         name: 'ariaLabel',
                         type: 'string',
                         isRequired: false,
@@ -1974,12 +2067,45 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                             '트리거의 필드 이름입니다. 접근성 이름은 이 값과 현재 문구(날짜 또는 `placeholder`)를 쉼표로 이은 문자열이 됩니다.',
                     },
                     {
+                        name: 'aria-invalid',
+                        type: "ComponentProps<'button'>['aria-invalid']",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description: '트리거에 붙습니다. 오류가 있는 필드이면 `true`를 넘겨 테두리를 `destructive` 색으로 바꿉니다.',
+                    },
+                    {
+                        name: 'aria-describedby',
+                        type: 'string',
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description: '트리거를 설명하는 요소의 `id`입니다. `FieldError`나 `FieldDescription`의 `id`를 넘깁니다.',
+                    },
+                    {
                         name: 'disabled',
                         type: 'boolean',
                         isRequired: false,
                         defaultValue: 'false',
                         origin: 'own',
                         description: '트리거를 비활성으로 만들어 달력을 열 수 없게 합니다.',
+                    },
+                    {
+                        name: 'ref',
+                        type: 'Ref<HTMLButtonElement>',
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description: '트리거 버튼을 가리킵니다. 폼 라이브러리가 오류가 난 칸으로 포커스를 옮길 때 씁니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['datePicker']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '선택 전 문구(`placeholder`), 입력 줄의 접근성 이름(`dateInput`, 기본 `날짜 직접 입력`), 잘못 적었을 때의 문구(`invalidDateMessage`, 기본 `{format} 형식의 올바른 날짜를 입력하세요.`), 고를 수 없는 날을 적었을 때의 문구(`unavailableDateMessage`, 기본 `고를 수 없는 날짜입니다.`)를 바꿉니다. 두 오류 문구는 `{format}` 자리에 `dateFormat` 값을 넣습니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
                     },
                     {
                         name: 'className',
@@ -2001,35 +2127,100 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 source: 'union',
                 cvaName: null,
             },
+            {
+                exportName: 'DatePicker',
+                prop: 'dateFormat',
+                values: ['YYYY-MM-DD', 'YYYY.MM.DD'],
+                defaultValue: "'YYYY-MM-DD'",
+                source: 'union',
+                cvaName: null,
+            },
         ],
         cssEquivalent: "`.sp-btn[data-variant='outline']` + `.sp-overlay`",
         usage: { examples: [{ id: 'paas-console', href: '/examples/paas-console' }], isUsedGlobally: false, globalPlacements: [] },
         content: {
             summary: '`outline` 버튼 트리거를 누르면 `Popover` 안에 `Calendar`를 열어 날짜 하나를 고르는 컨트롤입니다.',
             description: [
-                '트리거는 `Button`의 `outline` 변형에 `data-slot="date-picker"`를 준 버튼입니다. 왼쪽에 달력 아이콘을, 오른쪽에 선택한 날짜를 `YYYY-MM-DD`(로컬 시간) 형식의 `font-mono tabular-nums`로 보여 주며, 선택 전에는 `placeholder`를 본문 글꼴의 `text-muted-foreground`로 보여 줍니다.',
+                '트리거는 `Button`의 `outline` 변형에 `data-slot="date-picker"`를 준 버튼입니다. 왼쪽에 달력 아이콘을, 오른쪽에 선택한 날짜를 `dateFormat`(기본 `YYYY-MM-DD`, 로컬 시간) 표기의 `font-mono tabular-nums`로 보여 주며, 선택 전에는 `placeholder`를 본문 글꼴의 `text-muted-foreground`로 보여 줍니다.',
                 '누르면 `PopoverContent`(바깥 패딩 없음, 폭은 내용에 맞춤)가 트리거 왼쪽 끝에 맞춰 열리고, 그 안에 테두리를 지운 `Calendar`가 들어갑니다. 날짜를 누르면 `onChange`가 호출되고 팝오버가 닫힙니다.',
-                '열림 상태는 컴포넌트 안에서 관리하고, 날짜는 사용처가 `value`와 `onChange`로 제어합니다. `value`가 없으면 달력은 `Calendar`의 기본 표시 월인 이번 달로 열립니다. `disabled`이면 트리거가 `opacity-40`이 되고 열리지 않습니다.',
+                '`hasDateInput`을 켜면 달력 위에 높이 `32px` 입력 줄이 놓입니다. `20261225`, `2026-12-25`, `2026. 12. 25.`, `2026/1/2`, `2026년 12월 25일`처럼 연 · 월 · 일 순서로 적은 글자와 붙여 넣은 글자를 읽습니다. 월과 일을 두 자리로 적으면 적는 동안 바로 `onChange`를 호출하고 달력도 그 달로 옮깁니다. 한 자리(`2026.1.2`)는 뒤에 숫자가 이어질 수 있어 `Enter`를 누르거나 입력 줄을 벗어나거나 팝오버를 닫을 때 호출합니다.',
+                '없는 날짜와 고를 수 없는 날짜는 자릿수가 차면 바로, 덜 적은 글자는 `Enter`를 누르거나 입력 줄을 벗어날 때 입력 줄 아래에 오류를 보이고 `onChange`를 호출하지 않습니다. `Escape`는 확정하지 않은 글자를 버리고 닫습니다. 이미 확정한 값은 되돌리지 않습니다. 달을 넘기거나 고를 수 없는 날을 눌러도 적던 글자와 오류는 그대로이고, 다른 창이나 탭에 다녀오는 동안에는 확정하지 않습니다.',
+                '열림 상태는 컴포넌트 안에서 관리하고, 날짜는 사용처가 `value`와 `onChange`로 제어합니다. `value`가 없으면 달력은 `defaultMonth`의 달, 그것도 없으면 이번 달로 열립니다. `disabled`이면 트리거가 `opacity-40`이 되고 열리지 않습니다.',
+                '`hasDateInput`을 켠 팝오버는 화면에 남은 높이를 넘지 않습니다. 낮은 화면에서는 입력 줄이 먼저 보이고 달력의 나머지는 팝오버 안에서 스크롤하며, 키보드로 옮긴 포커스는 보이는 자리까지 스크롤합니다.',
             ],
             usageNotes: [
                 '같은 행에 놓이는 `Input` · `Select` · `Combobox` · `Button`과는 기본 크기(`default`, `32px`)로 높이를 맞춥니다.',
                 '헤더 · 필터 바 안에서는 `size="bar"`로 바 높이를 채우고, 이웃 셀과의 구분선은 `className`에 `border-s border-border` 또는 `border-e border-border` 한쪽만 더합니다.',
                 '트리거 폭은 날짜 문구에 맞춰 정해집니다. 같은 열의 다른 컨트롤과 폭을 맞춰야 하면 `className`으로 폭을 줍니다.',
-                '날짜 형식은 `YYYY-MM-DD`로 고정돼 있고 바꾸는 prop이 없습니다.',
+                '생일이나 만료일처럼 지금과 먼 날짜를 고르는 칸, 여러 날짜를 이어서 적는 폼에는 `hasDateInput`을 켭니다. 적는 동안 `onChange`가 여러 번 호출될 수 있으므로 값이 바뀔 때마다 저장하는 화면은 저장을 늦춥니다.',
+                '`onClear`를 넘기면 입력 줄을 비우고 확정할 때 호출됩니다. 눌러서 비우는 버튼은 그리지 않으므로 필요하면 옆에 따로 둡니다. `onClear`가 없으면 빈칸은 이전 날짜로 돌아갑니다.',
+                '값은 `Date`입니다. `2026-12-25` 같은 문자열을 `new Date`에 넣으면 UTC 자정이 되어 시간대에 따라 하루가 어긋나므로, 문자열은 `@sharpening/core/lib/date`의 `parseDate`로 읽고 `formatDate`로 씁니다.',
+                'react-hook-form에서는 `Controller`로 감싸 `field.ref`를 `ref`에 넘깁니다. 제출에 실패하면 오류가 난 칸의 트리거로 포커스가 갑니다. 일반 `form` 전송에는 `name`을 씁니다.',
                 '보이는 문구가 날짜뿐이라 어떤 날짜 필드인지 알 수 없으므로 `ariaLabel`로 필드 이름(예: `배포 예정일`)을 줍니다.',
                 '팝오버 안 `Calendar`의 요일과 버튼 이름은 `LocaleProvider`의 `locale`과 `calendar` 문구를 따릅니다. 달력 문구를 대신 받는 prop은 없습니다.',
             ],
             accessibility: [
-                '트리거는 `Popover` 트리거라 `aria-haspopup="dialog"`와 `aria-expanded`를 가집니다. `ariaLabel`을 주면 접근성 이름이 `배포 예정일, 2026-12-18`처럼 필드 이름과 현재 문구를 함께 읽고, 없으면 보이는 문구(선택한 날짜 또는 `placeholder`)입니다. `id`는 트리거 버튼에 붙습니다.',
+                '트리거는 `Popover` 트리거라 `aria-haspopup="dialog"`와 `aria-expanded`를 가집니다. `ariaLabel`을 주면 접근성 이름이 `배포 예정일, 2026-12-18`처럼 필드 이름과 현재 문구를 함께 읽고, 없으면 보이는 문구(선택한 날짜 또는 `placeholder`)입니다. `id` · `aria-invalid` · `aria-describedby`는 트리거 버튼에 붙습니다.',
                 '팝오버가 열리면 포커스가 안의 첫 버튼(기본 이름 `이전 달`)으로 옮겨지고, `Escape`나 바깥 클릭으로 닫힙니다. 달력 안의 조작과 이름은 `Calendar`와 같습니다.',
+                '`hasDateInput`을 켜면 포커스가 달력의 고른 날(없으면 `hasTodayMark`를 켠 곳은 오늘, 그 밖에는 1일)로 옮겨져 휴대폰에서 열자마자 키보드가 달력을 가리지 않습니다. `Tab` 한 번으로 입력 줄에 갑니다. 팝오버의 접근성 이름은 `ariaLabel`, 없으면 `placeholder` 문구입니다.',
+                '입력 줄의 접근성 이름은 기본 `날짜 직접 입력`입니다. 오류는 `role="alert"`로 알리고, 입력에 `aria-invalid`와 오류 문구를 가리키는 `aria-describedby`를 겁니다.',
             ],
         },
         demo: {
             fileName: 'date-picker-demo.client.tsx',
-            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { Button } from '@sharpening/core/components/button'\nimport { DatePicker } from '@sharpening/core/components/date-picker'\n\nconst INITIAL_DEPLOY_DATE = new Date(2026, 11, 18)\n\nconst INITIAL_LOG_DATE = new Date(2026, 11, 4)\n\nconst CONTRACT_END_DATE = new Date(2027, 2, 31)\n\nconst SIZES = ['sm', 'default', 'lg'] as const\n\ntype DatePickerDemoSize = (typeof SIZES)[number]\n\nexport const DatePickerDemo: FC = () => {\n    const [deployDate, setDeployDate] = useState(INITIAL_DEPLOY_DATE)\n    const [isScheduled, setIsScheduled] = useState(false)\n    const [dueDateBySize, setDueDateBySize] = useState<Partial<Record<DatePickerDemoSize, Date>>>({})\n    const [logDate, setLogDate] = useState(INITIAL_LOG_DATE)\n\n    return (\n        <div className='grid max-w-4xl gap-x-8 gap-y-5 lg:grid-cols-2'>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>기본 · 같은 행 버튼</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    <DatePicker\n                        ariaLabel='배포 예정일'\n                        value={deployDate}\n                        onChange={(nextDate) => {\n                            setDeployDate(nextDate)\n                            setIsScheduled(false)\n                        }}\n                    />\n                    <Button onClick={() => setIsScheduled(true)}>배포 예약</Button>\n                </div>\n                <p className='text-xs text-muted-foreground'>\n                    {isScheduled ? '선택한 날짜 오전 10시에 프로덕션 배포를 예약했습니다.' : '날짜를 고른 뒤 배포를 예약하세요.'}\n                </p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>비활성</p>\n                <DatePicker ariaLabel='계약 종료일' value={CONTRACT_END_DATE} disabled />\n                <p className='text-xs text-muted-foreground'>계약 종료일은 영업 담당자만 바꿀 수 있습니다.</p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>크기 · 선택 전 안내 문구</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    {SIZES.map((size) => (\n                        <DatePicker\n                            key={size}\n                            size={size}\n                            ariaLabel={`마감일 · ${size}`}\n                            value={dueDateBySize[size]}\n                            onChange={(nextDate) => setDueDateBySize((previous) => ({ ...previous, [size]: nextDate }))}\n                            placeholder='마감일 선택'\n                        />\n                    ))}\n                </div>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>바 안 셀 · 한쪽 선만</p>\n                <div className='flex h-10 items-stretch border border-border bg-card'>\n                    <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>감사 로그</span>\n                    <DatePicker\n                        size='bar'\n                        ariaLabel='감사 로그 기준일'\n                        value={logDate}\n                        onChange={setLogDate}\n                        className='shrink-0 border-s border-border'\n                    />\n                </div>\n            </section>\n        </div>\n    )\n}\n",
+            source: "'use client'\n\nimport { useState, type FC } from 'react'\nimport { Button } from '@sharpening/core/components/button'\nimport { DatePicker } from '@sharpening/core/components/date-picker'\n\nconst INITIAL_DEPLOY_DATE = new Date(2026, 11, 18)\n\nconst INITIAL_LOG_DATE = new Date(2026, 11, 4)\n\nconst CONTRACT_END_DATE = new Date(2027, 2, 31)\n\nconst INITIAL_INSPECTION_DATE = new Date(2026, 11, 21)\n\nconst WEEKEND_DAYS: readonly number[] = [0, 6]\n\nconst SIZES = ['sm', 'default', 'lg'] as const\n\ntype DatePickerDemoSize = (typeof SIZES)[number]\n\nconst isWeekend = (date: Date) => WEEKEND_DAYS.includes(date.getDay())\n\nexport const DatePickerDemo: FC = () => {\n    const [deployDate, setDeployDate] = useState(INITIAL_DEPLOY_DATE)\n    const [isScheduled, setIsScheduled] = useState(false)\n    const [dueDateBySize, setDueDateBySize] = useState<Partial<Record<DatePickerDemoSize, Date>>>({})\n    const [logDate, setLogDate] = useState(INITIAL_LOG_DATE)\n    const [inspectionDate, setInspectionDate] = useState<Date | undefined>(INITIAL_INSPECTION_DATE)\n\n    return (\n        <div className='grid max-w-4xl gap-x-8 gap-y-5 lg:grid-cols-2'>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>기본 · 같은 행 버튼</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    <DatePicker\n                        ariaLabel='배포 예정일'\n                        value={deployDate}\n                        onChange={(nextDate) => {\n                            setDeployDate(nextDate)\n                            setIsScheduled(false)\n                        }}\n                    />\n                    <Button onClick={() => setIsScheduled(true)}>배포 예약</Button>\n                </div>\n                <p className='text-xs text-muted-foreground'>\n                    {isScheduled ? '선택한 날짜 오전 10시에 프로덕션 배포를 예약했습니다.' : '날짜를 고른 뒤 배포를 예약하세요.'}\n                </p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>비활성</p>\n                <DatePicker ariaLabel='계약 종료일' value={CONTRACT_END_DATE} disabled />\n                <p className='text-xs text-muted-foreground'>계약 종료일은 영업 담당자만 바꿀 수 있습니다.</p>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>크기 · 선택 전 안내 문구</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    {SIZES.map((size) => (\n                        <DatePicker\n                            key={size}\n                            size={size}\n                            ariaLabel={`마감일 · ${size}`}\n                            value={dueDateBySize[size]}\n                            onChange={(nextDate) => setDueDateBySize((previous) => ({ ...previous, [size]: nextDate }))}\n                            placeholder='마감일 선택'\n                        />\n                    ))}\n                </div>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>바 안 셀 · 한쪽 선만</p>\n                <div className='flex h-10 items-stretch border border-border bg-card'>\n                    <span className='flex min-w-0 flex-1 items-center truncate px-3 text-xs font-semibold text-foreground'>감사 로그</span>\n                    <DatePicker\n                        size='bar'\n                        ariaLabel='감사 로그 기준일'\n                        value={logDate}\n                        onChange={setLogDate}\n                        className='shrink-0 border-s border-border'\n                    />\n                </div>\n            </section>\n            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>\n                <p className='text-2xs font-medium text-muted-foreground'>직접 입력 · 오늘 표시 · 고를 수 없는 날</p>\n                <div className='flex flex-wrap items-center gap-2'>\n                    <DatePicker\n                        hasDateInput\n                        hasTodayMark\n                        dateFormat='YYYY.MM.DD'\n                        ariaLabel='정기 점검일'\n                        value={inspectionDate}\n                        onChange={setInspectionDate}\n                        onClear={() => setInspectionDate(undefined)}\n                        isDateDisabled={isWeekend}\n                    />\n                </div>\n                <p className='text-xs text-muted-foreground'>\n                    20270315처럼 숫자만 적어도 됩니다. 주말은 고를 수 없고, 입력 줄을 비우면 선택을 지웁니다.\n                </p>\n            </section>\n        </div>\n    )\n}\n",
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '`DatePicker`의 날짜 직접 입력(`hasDateInput`): 달력 위 입력 줄에 숫자 8자리나 `2026-12-25` · `2026. 12. 25.` · `2026년 12월 25일` 같은 날짜를 적거나 붙여 넣습니다. 월과 일이 두 자리면 적는 동안, 한 자리면 `Enter` · 입력 줄 벗어나기 · 닫기에서 `onChange`를 부르고, 없는 날짜와 고를 수 없는 날짜는 입력 줄 아래에 오류로 알립니다. 켠 곳은 열 때 고른 날에 포커스를 둡니다. 함께 더한 속성은 `dateFormat`(`YYYY-MM-DD` 기본, `YYYY.MM.DD`), `onClear`, `name`(폼으로 `YYYY-MM-DD` 전송), `defaultMonth`, `aria-invalid`, `aria-describedby`, `ref`, `labels`입니다. 켠 팝오버는 화면에 남은 높이를 넘지 않고 안에서 스크롤합니다. 모두 선택이고 넘기지 않으면 지금과 같습니다(`docs/acknowledge/2026-12-25-date-input-and-media-states.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: "`Calendar`와 `DatePicker`의 `hasTodayMark`(오늘 표시, `aria-current='date'`)와 `isDateDisabled`(고를 수 없는 날, `aria-disabled='true'`라 방향키가 지나감)",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: 'E2E 14건: 날짜 직접 입력(`date-picker-input`)과 크게 보기의 불러오는 중 · 실패(`image-lightbox-states`). `DatePicker` 데모에 직접 입력 예시를 더했습니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '레지스트리로 복사해 쓰는 프로젝트가 문구가 있는 컴포넌트를 하나라도 다시 받으면, 프로젝트에 이미 있는 `date-picker` · `image-lightbox` · `media-image`도 함께 다시 받아야 타입 검사를 통과합니다. 함께 쓰는 `sharpening/labels.ts`가 새것으로 바뀌기 때문입니다(`docs/adapters/nextjs-shadcn.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '레지스트리로 받을 때 `date-picker`는 `input` · `field` · `label`을, `image-lightbox`는 `spinner`를 함께 받습니다. 프로젝트에 같은 이름의 파일이 있으면 `--overwrite`가 그 파일도 덮어쓰므로, 먼저 커밋해 두고 받은 뒤 필요한 파일을 되돌립니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`@sharpening/core`의 peer 의존성에 `react-dom`(`^19.0.0`)을 더했습니다. `DatePicker`가 `flushSync`를 씁니다. React 웹 앱에는 이미 설치돼 있어 고칠 것이 없습니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`DatePicker`의 `value`에 유효하지 않은 날짜를 넘기면 `NaN-NaN-NaN` 대신 선택 전 문구를 보입니다. 서기 1000년 이전의 연도는 네 자리로 채웁니다',
+                match: 'mention',
+            },
             {
                 version: '1.0.0',
                 date: '2026-12-25',
@@ -2225,6 +2416,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         description: '라벨 앞에 `16px`로 표시할 아이콘입니다. 접힌 상태에서는 이 아이콘만 남습니다.',
                     },
                     {
+                        name: 'trailing',
+                        type: 'ReactNode',
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '라벨 뒤 줄 끝에 둘 값입니다. 숫자와 문자열은 고정폭 숫자로, 요소는 넘긴 그대로 그립니다. 빈 문자열과 `null` · `undefined` · `true` · `false`이면 자리를 만들지 않고, 접힌 상태에서는 그리지 않습니다.',
+                    },
+                    {
                         name: 'asChild',
                         type: 'boolean',
                         isRequired: false,
@@ -2252,6 +2452,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '위에서부터 `h-sub-bar`(`40px`) 헤더, `children`이 들어가는 세로 스크롤 `nav`, `footer`를 넘겼을 때만 그리는 `40px` 푸터로 구성됩니다. 헤더에는 `onToggle`이 있을 때 `32px` 접기 · 펼치기 버튼이 놓이고, 펼친 상태에서만 `brand`를 표시합니다.',
                 '`onMobileOpenChange`를 넘기면 같은 `children` · `brand` · `footer`를 왼쪽 `Sheet`(`288px`, `w-72`)에도 그립니다. 시트에는 기본 닫기 버튼 대신 헤더 오른쪽 끝에 바 높이 닫기 셀(`Button size="bar-icon"`)이 있고, 시트를 여는 버튼은 사용처가 둡니다.',
                 '`SidebarNavItem`은 `36px`(`h-9`) 높이의 항목 링크입니다. `icon`을 라벨 앞에 `16px`로 두고, 활성 항목은 `bg-sidebar-accent` 배경과 `600` 굵기로 표시합니다. `asChild`를 주면 `next/link`의 `Link` 같은 자식 요소가 루트가 되고 그 자식 문구가 라벨로 감싸집니다.',
+                '`trailing`을 넘기면 라벨 뒤 줄 끝에 개수나 상태 같은 값이 놓입니다. 숫자와 문자열은 `font-mono text-2xs tabular-nums`로 그리고 숫자 `0`은 `text-muted-foreground`로 흐려집니다. 요소로 넘긴 값(`Badge` 등)에는 글꼴을 더하지 않습니다. 폭이 모자라면 라벨이 먼저 말줄임됩니다.',
                 '`isCollapsed`와 `collapsed`, `isActive`와 `active`는 같은 뜻의 두 이름이며 `is`로 시작하는 쪽이 주어지면 우선합니다. 키보드 단축키를 위해 `useEffect`를 쓰는 클라이언트 컴포넌트입니다.',
             ],
             usageNotes: [
@@ -2259,12 +2460,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '접을 때는 `SidebarNavItem`에도 같은 `isCollapsed`를 넘겨 라벨을 숨기고 아이콘만 가운데 둡니다. `footer`는 접힌 상태에서도 그려지므로 `48px` 폭에 들어가는 형태를 호출부가 따로 줍니다(예: `Ctrl+B` 대신 `^B`).',
                 '`768px` 미만에서는 레일이 숨으므로 보조 헤더 시작 쪽에 `md:hidden` 열기 버튼(`Button size="bar-icon"` + `aria-label`, `border-e`)을 두고 `isMobileOpen` · `onMobileOpenChange`로 시트를 제어합니다. 항목을 누르면 시트를 닫습니다.',
                 'Next.js 경로로 이동하는 항목은 `SidebarNavItem asChild` 안에 `Link`를 두고, 현재 경로의 항목에만 `isActive`를 줍니다.',
+                '`trailing`은 링크 안에 놓이므로 버튼이나 다른 링크를 넣지 않습니다. `12건`처럼 한글이 섞인 값은 문자열 대신 요소(`<span>`)로 넘겨 본문 글꼴로 둡니다. 접으면 그리지 않습니다.',
                 '페이지 전체 높이를 차지하는 사이드바는 `className`에 `md:sticky md:top-header md:h-[calc(100dvh-var(--sp-dim-header-height))] md:self-start`를 주어 주 헤더 아래에 고정합니다.',
             ],
             accessibility: [
                 '데스크톱 목록과 모바일 시트 목록은 접근성 이름이 기본 `주 메뉴`와 `모바일 주 메뉴`인 `nav` 랜드마크입니다. 활성 항목에는 `aria-current="page"`가 붙습니다.',
                 '헤더 버튼의 접근성 이름은 상태에 따라 기본 `사이드바 접기` · `사이드바 펼치기`로 바뀝니다. `hasKeyboardShortcut`과 `onToggle`이 함께 있으면 창 전체에서 `Ctrl+B`(macOS `Cmd+B`)로 접고 펼칩니다.',
-                '접힌 상태의 `SidebarNavItem`은 문자열 라벨을 `aria-label`과 `title`로 옮겨, 라벨이 보이지 않아도 이름이 읽히고 포인터를 올리면 보입니다. `asChild`일 때는 자식 요소의 문자열 자식을 라벨로 읽습니다.',
+                '접힌 상태의 `SidebarNavItem`은 문자열 라벨을 `aria-label`과 `title`로 옮겨, 라벨이 보이지 않아도 이름이 읽히고 포인터를 올리면 보입니다. `asChild`일 때는 자식 요소의 문자열 자식을 라벨로 읽습니다. 숫자나 문자열 `trailing`이 있으면 `문서, 12`처럼 라벨과 값을 쉼표로 이어 옮깁니다.',
                 '모바일 시트는 `Sheet` 기반 모달이라 `Escape`로 닫히고, 닫히면 시트를 연 버튼으로 포커스가 돌아옵니다. 시트 제목은 `brand`(없으면 기본 `메뉴`), 숨긴 설명은 기본 `모바일 내비게이션 메뉴`이고 닫기 셀의 이름은 기본 `닫기`입니다.',
                 '`SidebarNavItem`의 키보드 포커스는 전역 `1px` 아웃라인을 안쪽(`focus-visible:-outline-offset-1`)에 그려, 세로로 스크롤되는 목록 `nav`에 좌우가 잘리지 않습니다. 사용처가 따로 클래스를 더할 필요가 없습니다.',
                 '헤더 버튼은 `32px`이지만 굵은 포인터에서는 가운데에 `44px` 터치 영역을 둡니다.',
@@ -2276,6 +2478,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '`SidebarNavItem`의 `trailing`: 라벨 뒤 줄 끝에 개수 같은 값을 둡니다. 접으면 그리지 않고 숫자나 문자열은 접힌 항목의 이름에 함께 넣습니다',
+                match: 'mention',
+            },
             {
                 version: '1.0.0',
                 date: '2026-12-25',
@@ -4692,7 +4901,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '`CodeBlock`은 서버 컴포넌트입니다. 줄 번호와 `<pre><code>` 마크업은 서버에서 렌더링되고, 복사 버튼(`CodeBlockCopy`)과 본문을 감싸는 `VirtualScroll`만 클라이언트 리프입니다. `VirtualScroll`은 서버가 그린 코드를 `children`으로 받으므로 코드 글자는 첫 HTML 에 들어 있습니다. 반경 `0px`, `1px` 테두리, `bg-sidebar` 배경이며 그림자는 없습니다.',
                 '헤더는 높이 `32px`(`h-8`)에 `bg-card`와 아래 선을 가집니다. 왼쪽에는 대문자 `language` 라벨과 선택 `filename`, 오른쪽에는 복사 버튼이 놓입니다. 본문(`pre`)은 `p-3`의 `text-2xs` 고정폭입니다. 긴 줄은 블록 안에서 가로로 스크롤되고, 브라우저 스크롤바 대신 `VirtualScroll`의 가로 막대가 호버와 스크롤 중에만 본문 아래 여백에 나타납니다.',
                 '코드는 `code` 문자열 또는 `children` 중 하나로 넘깁니다. `code`가 문자열이면 그것을 쓰고, 아니면 `children`에서 텍스트를 뽑아 복사 · 줄 수 계산에 씁니다. `code`를 쓰면 줄마다 줄 번호와 구문 강조가 적용되고, `children`만 쓰면 넘긴 노드를 그대로 `<code>` 안에 그리므로 줄 번호와 자동 강조 없이 직접 색을 입힐 수 있습니다.',
-                '구문 강조는 한 줄씩 키워드 · 문자열 · 숫자 · 주석 · 대문자로 시작하는 타입 이름을 의미 토큰 색으로 칠하는 단순 규칙입니다. 슬래시 두 개로 시작하는 줄 주석과 블록 주석은 모든 언어에서, `#` 주석은 `bash` · `sh` · `zsh` · `py` · `python`에서만 주석으로 취급합니다. 줄 번호는 선택되지 않아(`select-none`) 코드를 드래그해도 따라오지 않습니다.',
+                '구문 강조는 한 줄씩 키워드 · 문자열 · 숫자 · 주석 · 대문자로 시작하는 타입 이름을 의미 토큰 색으로 칠하는 단순 규칙입니다. 슬래시 두 개로 시작하는 줄 주석과 블록 주석은 모든 언어에서, `#` 주석은 `bash` · `sh` · `zsh` · `py` · `python`에서만 주석으로 취급합니다. `https://example.com/v1`처럼 따옴표 밖에 적은 주소는 공백 · 따옴표 · 꺾쇠 앞까지 한 덩어리로 본문 색을 유지합니다. 줄 번호는 선택되지 않아(`select-none`) 코드를 드래그해도 따라오지 않습니다.',
             ],
             usageNotes: [
                 '복사 버튼은 줄 번호를 제외한 전체 코드를 클립보드에 복사하고 알림(토스트)으로 결과를 알립니다. 앱에 `Toaster`가 마운트돼 있어야 알림이 보입니다.',
@@ -4713,6 +4922,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`CodeBlock`에서 따옴표 밖에 적은 주소(`https://example.com/v1`)의 `//` 뒤가 주석 색으로 보이던 문제. 주소는 공백 · 따옴표 · 꺾쇠 앞까지 본문 색을 유지합니다',
+                match: 'mention',
+            },
             {
                 version: '1.0.0',
                 date: '2026-12-25',
@@ -6944,6 +7160,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: "`ImageLightbox` 이미지 항목의 `status`(`'loading' | 'error'`)와 `previewUrl`: 원본 주소를 받기 전에 창을 먼저 열어 원본이 준비될 때까지 `Spinner`와 작은 그림(없으면 `Skeleton`)을 보이고, 받지 못하면 실패 문구를 보이고 화면 낭독기에 알립니다. 이미지는 `id`로 기억하므로 주소를 받은 뒤에도 같은 `id`를 씁니다. `LogFeed`의 첨부 이미지는 두 값을 받지 않습니다. 문구 `loading` · `failureMessage`를 더했고 창 이름 `title`에 `{name}` 자리를 쓸 수 있습니다",
+                match: 'mention',
+            },
+            {
                 version: '0.1.0',
                 date: '2026-12-03',
                 category: '추가',
@@ -7016,6 +7239,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: "`ImageLightbox` 이미지 항목의 `status`(`'loading' | 'error'`)와 `previewUrl`: 원본 주소를 받기 전에 창을 먼저 열어 원본이 준비될 때까지 `Spinner`와 작은 그림(없으면 `Skeleton`)을 보이고, 받지 못하면 실패 문구를 보이고 화면 낭독기에 알립니다. 이미지는 `id`로 기억하므로 주소를 받은 뒤에도 같은 `id`를 씁니다. `LogFeed`의 첨부 이미지는 두 값을 받지 않습니다. 문구 `loading` · `failureMessage`를 더했고 창 이름 `title`에 `{name}` 자리를 쓸 수 있습니다",
+                match: 'mention',
+            },
             {
                 version: '0.1.0',
                 date: '2026-12-03',
@@ -10939,7 +11169,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: true,
                         defaultValue: null,
                         origin: 'own',
-                        description: '시간순으로 그릴 로그 항목 목록입니다. 항목마다 작성자, 작성 시각 문구, 본문, 선택 첨부 이미지를 가집니다.',
+                        description:
+                            '시간순으로 그릴 로그 항목 목록입니다. 항목마다 작성자, 작성 시각 문구, 본문, 선택 첨부 이미지를 가집니다. 첨부 이미지는 `ImageLightbox`의 `status`와 `previewUrl`을 받지 않습니다.',
                     },
                     {
                         name: 'canWrite',
@@ -11048,6 +11279,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: "`ImageLightbox` 이미지 항목의 `status`(`'loading' | 'error'`)와 `previewUrl`: 원본 주소를 받기 전에 창을 먼저 열어 원본이 준비될 때까지 `Spinner`와 작은 그림(없으면 `Skeleton`)을 보이고, 받지 못하면 실패 문구를 보이고 화면 낭독기에 알립니다. 이미지는 `id`로 기억하므로 주소를 받은 뒤에도 같은 `id`를 씁니다. `LogFeed`의 첨부 이미지는 두 값을 받지 않습니다. 문구 `loading` · `failureMessage`를 더했고 창 이름 `title`에 `{name}` 자리를 쓸 수 있습니다",
+                match: 'mention',
+            },
+            {
                 version: '1.0.0',
                 date: '2026-12-25',
                 category: '추가',
@@ -11101,7 +11339,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/image-lightbox',
         registryItemName: '@sharpening/image-lightbox',
-        dependencies: { npm: ['lucide-react'], registry: ['button', 'dialog', 'media-image'], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
+        dependencies: {
+            npm: ['lucide-react'],
+            registry: ['button', 'dialog', 'media-image', 'skeleton', 'spinner'],
+            internal: ['internal/media-failure.client', 'lib/cn', 'lib/labels', 'lib/locale'],
+        },
         exports: [
             { name: 'LightboxImageItem', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             { name: 'ImageLightboxProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -11119,7 +11361,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: true,
                         defaultValue: null,
                         origin: 'own',
-                        description: '`id` · `url`과 선택 항목 `alt` · `caption`으로 이루어진 이미지 목록이며, 목록 순서대로 넘겨 봅니다.',
+                        description:
+                            '`id` · `url`과 선택 항목 `alt` · `caption` · `previewUrl` · `status`로 이루어진 이미지 목록이며, 목록 순서대로 넘겨 봅니다. `previewUrl`은 원본이 그려질 때까지 같은 자리에 보일 작은 그림이고, `status`는 원본 주소를 받는 중(`loading`)이거나 받지 못했음(`error`)을 알립니다. `status`가 있으면 `url`은 쓰지 않습니다.',
                     },
                     {
                         name: 'initialIndex',
@@ -11152,7 +11395,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: null,
                         origin: 'own',
                         description:
-                            '대화상자 제목(`title`)과 닫기 · 이전 · 다음 버튼의 접근성 이름(`close` · `previousImage` · `nextImage`)을 바꿉니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
+                            '대화상자 제목(`title`), 닫기 · 이전 · 다음 버튼의 접근성 이름(`close` · `previousImage` · `nextImage`), 불러오는 중 표시의 이름(`loading`, 기본 `이미지 불러오는 중`), 실패 문구(`failureMessage`)를 바꿉니다. `title`은 `{name}` 자리에 지금 보이는 이미지의 `caption`, 없으면 `alt`, `id`를 넣습니다. `failureMessage`는 기본이 빈 문자열이고, 비어 있으면 `MediaImage`의 실패 문구 규칙을 따르되 `status`나 `previewUrl`을 쓰는 이미지에서는 `alt` 대신 `mediaImage.fallbackLabel`을 보입니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
                     },
                     {
                         name: 'className',
@@ -11175,17 +11418,22 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '표면은 높이 `90dvh`, 폭 `100% - 2rem`(최대 `max-w-5xl`)이고 바깥 패딩이 없습니다. 맨 위 `h-sub-bar`(`40px`) 헤더에 `tabular-nums` 카운터(`n / total`)와 현재 이미지의 `caption`, 줄 끝 쪽에 `border-s`로 나뉜 `bar-icon` 닫기 버튼을 둡니다. 기본 `Dialog` 닫기 버튼은 쓰지 않습니다.',
                 '본문은 `MediaImage`로 현재 이미지를 비율 그대로(`object-contain`, 최대 높이 `70dvh`) 가운데에 보입니다. 이미지가 2장 이상이면 좌우 `12px` 안쪽에 `outline` `icon` 크기 이전 · 다음 버튼이 뜨고, 이미지 영역 좌우 패딩이 `px-14`(`56px`)가 되어 이미지가 버튼에 가려지지 않습니다. 1장이면 버튼 없이 `px-4 sm:px-8`입니다.',
                 '이전 · 다음은 처음과 끝에서 순환합니다. 열릴 때마다, 그리고 열린 상태에서 `initialIndex`가 바뀔 때 `initialIndex`(목록 범위로 제한한 값)부터 보여 줍니다.',
+                '원본 주소를 나중에 받는 이미지는 항목에 `status`와 `previewUrl`을 둡니다. `status: "loading"`이면 닫기 버튼 왼쪽 `40px` 칸에 `Spinner`가 돌고, 그림 자리에는 `previewUrl`의 작은 그림이나 `16:9` `Skeleton`이 보입니다. 작은 그림도 내려오기 전에는 `Skeleton`입니다. 주소를 받아 `status`를 빼고 `url`을 채우면 원본이 준비될 때까지 같은 표시를 두었다가 그 자리에서 바꿉니다.',
+                '`status: "error"`이거나 원본을 내려받지 못하면 그림 자리에 `MediaImage`와 같은 실패 상자가 놓입니다. 이전 · 다음 이동과 닫기는 그대로 동작합니다.',
             ],
             usageNotes: [
                 '썸네일을 눌러 그 이미지부터 보여 주려면 누른 위치를 상태로 두고 `initialIndex`와 `isOpen`을 함께 바꿉니다.',
                 '헤더 카운터는 줄바꿈되지 않으며, 좁은 폭에서 모자란 공간은 `caption`의 말줄임이 흡수합니다. 캡션은 한 줄로 읽히게 짧게 씁니다.',
                 '이미지 대체 텍스트는 `alt`, 없으면 `caption`, 둘 다 없으면 `id`를 씁니다. 화면을 설명하는 `alt`를 줍니다.',
+                '주소를 받기 전에도 창을 먼저 열 수 있습니다. `url`은 필수라 `status`가 있는 동안에는 빈 문자열을 넘깁니다. 상태는 이미지마다 두므로 여러 장 가운데 하나만 기다릴 수 있습니다.',
+                '`status`나 `previewUrl`을 한 번이라도 넘긴 이미지는 `id`로 기억해 원본을 내려받는 동안에도 불러오는 중으로 보입니다. 주소를 받은 뒤에도 같은 `id`를 씁니다. 둘 다 쓰지 않은 이미지는 `MediaImage`의 기본 불러오기 표시입니다.',
                 '`images`가 비어 있으면 카운터가 `0 / 0`이고 본문이 비므로, 이미지가 있을 때만 엽니다.',
             ],
             accessibility: [
                 '`Dialog`를 따르므로 열리면 포커스가 표면 안으로 옮겨지고 `Tab` 이동이 표면 안에서만 돕니다. `Escape`나 배경 클릭으로 닫힙니다.',
                 '이미지가 2장 이상이면 열려 있는 동안 `ArrowLeft` · `ArrowRight`로 이전 · 다음 이미지로 넘깁니다.',
-                '닫기 · 이전 · 다음 버튼의 접근성 이름은 기본 `라이트박스 닫기` · `이전 이미지` · `다음 이미지`이고, 화면에 보이지 않는 대화상자 제목(`sr-only`)은 기본 `이미지 상세 보기`입니다.',
+                '닫기 · 이전 · 다음 버튼의 접근성 이름은 기본 `라이트박스 닫기` · `이전 이미지` · `다음 이미지`이고, 화면에 보이지 않는 대화상자 제목(`sr-only`)은 기본 `이미지 상세 보기`입니다. 이미지 이름을 넣으려면 `labels`의 `title`에 `{name}` 자리를 씁니다.',
+                '불러오는 중임은 `Spinner`의 이름(기본 `이미지 불러오는 중`)이 알리고, 실패 상자는 `role="img"`에 이미지 이름(`alt`, 비어 있으면 `caption`, `id`)과 실패 문구를 함께 이름으로 가집니다. `status`나 `previewUrl`을 쓰는 이미지가 실패하면 보이지 않는 `role="status"` 칸이 같은 이름을 알립니다.',
                 '트리거 없이 열지만 닫히면 열기 직전에 포커스가 있던 요소로 포커스가 돌아옵니다.',
             ],
         },
@@ -11195,6 +11443,27 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: "`ImageLightbox` 이미지 항목의 `status`(`'loading' | 'error'`)와 `previewUrl`: 원본 주소를 받기 전에 창을 먼저 열어 원본이 준비될 때까지 `Spinner`와 작은 그림(없으면 `Skeleton`)을 보이고, 받지 못하면 실패 문구를 보이고 화면 낭독기에 알립니다. 이미지는 `id`로 기억하므로 주소를 받은 뒤에도 같은 `id`를 씁니다. `LogFeed`의 첨부 이미지는 두 값을 받지 않습니다. 문구 `loading` · `failureMessage`를 더했고 창 이름 `title`에 `{name}` 자리를 쓸 수 있습니다",
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '레지스트리로 복사해 쓰는 프로젝트가 문구가 있는 컴포넌트를 하나라도 다시 받으면, 프로젝트에 이미 있는 `date-picker` · `image-lightbox` · `media-image`도 함께 다시 받아야 타입 검사를 통과합니다. 함께 쓰는 `sharpening/labels.ts`가 새것으로 바뀌기 때문입니다(`docs/adapters/nextjs-shadcn.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '레지스트리로 받을 때 `date-picker`는 `input` · `field` · `label`을, `image-lightbox`는 `spinner`를 함께 받습니다. 프로젝트에 같은 이름의 파일이 있으면 `--overwrite`가 그 파일도 덮어쓰므로, 먼저 커밋해 두고 받은 뒤 필요한 파일을 되돌립니다',
+                match: 'mention',
+            },
             {
                 version: '1.0.0',
                 date: '2026-12-25',
@@ -11277,7 +11546,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/media-image',
         registryItemName: '@sharpening/media-image',
-        dependencies: { npm: ['lucide-react'], registry: ['skeleton'], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
+        dependencies: { npm: [], registry: ['skeleton'], internal: ['internal/media-failure.client', 'lib/cn', 'lib/labels'] },
         exports: [
             { name: 'MediaImageProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -11294,7 +11563,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: true,
                         defaultValue: null,
                         origin: 'own',
-                        description: '이미지 대체 텍스트이며, 불러오기에 실패하면 플레이스홀더 문구와 접근성 이름으로도 쓰입니다.',
+                        description:
+                            '이미지 대체 텍스트이며, 불러오기에 실패하면 플레이스홀더의 접근성 이름으로도 쓰입니다. `failureMessage`가 없으면 플레이스홀더 문구로도 보입니다.',
                     },
                     {
                         name: 'src',
@@ -11327,7 +11597,16 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         defaultValue: null,
                         origin: 'own',
                         description:
-                            '불러오기에 실패했고 `alt`가 비어 있을 때 플레이스홀더에 보일 문구입니다. 기본 문구는 `이미지를 불러올 수 없습니다`이고 `LocaleProvider`의 `mediaImage.fallbackLabel`로도 바꿀 수 있습니다.',
+                            '불러오기에 실패했고 `alt`가 비어 있을 때 플레이스홀더에 보일 문구입니다. 기본 문구는 `이미지를 불러올 수 없습니다`이고 `labels`와 `LocaleProvider`의 `mediaImage.fallbackLabel`로도 바꿀 수 있습니다. 함께 넘기면 이 속성을 씁니다.',
+                    },
+                    {
+                        name: 'labels',
+                        type: "Partial<SharpeningLabels['mediaImage']>",
+                        isRequired: false,
+                        defaultValue: null,
+                        origin: 'own',
+                        description:
+                            '실패 문구를 바꿉니다. `failureMessage`는 `alt`가 있어도 플레이스홀더에 보일 문구이고 기본은 빈 문자열(쓰지 않음)입니다. `fallbackLabel`은 `failureMessage`와 `alt`가 모두 비어 있을 때의 문구입니다. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다.',
                     },
                 ],
             },
@@ -11340,17 +11619,18 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             description: [
                 '본문 이미지, 썸네일, 라이트박스처럼 불러오기 실패 가능성이 있는 이미지를 그릴 때 `<img>` 대신 씁니다. `use client` 컴포넌트이며 `ImageLightbox`와 `LogFeed` 썸네일도 이 컴포넌트를 씁니다.',
                 '`<img>`는 `relative overflow-hidden bg-muted/30` 컨테이너(`containerClassName`) 안에 놓이고, 불러오기 전에는 투명한 채로 그 위에 `Skeleton`이 컨테이너를 덮습니다. 불러오면 스켈레톤을 걷고 이미지를 `150ms` 페이드로 보입니다.',
-                '`src`를 불러오지 못하면 `subSrc`가 있을 때 한 번 그 주소로 바꿔 다시 불러옵니다. 그래도 실패하면 이미지 대신 `ImageOff` 아이콘과 `alt`(비어 있으면 `fallbackLabel`)를 담은 `bg-muted/40` 플레이스홀더(`min-h-24`, 안쪽 여백 `p-3`, `role="img"`)를 그리고 `onError`를 호출합니다. 플레이스홀더는 자체 테두리를 갖지 않아 성공 상태와 같은 상자입니다. 문구는 `leading-4`이고, `@sharpening/css/reset`이 한국어 `lang` 요소에 주는 어절 단위 줄바꿈(`word-break: keep-all`)을 따르므로 `128x96` 썸네일에서도 단어 중간에서 끊기지 않습니다.',
+                '`src`를 불러오지 못하면 `subSrc`가 있을 때 한 번 그 주소로 바꿔 다시 불러옵니다. 그래도 실패하면 이미지 대신 `ImageOff` 아이콘과 문구(`labels`의 `failureMessage`, 없으면 `alt`, `alt`도 비어 있으면 `fallbackLabel`)를 담은 `bg-muted/40` 플레이스홀더(`min-h-24`, 안쪽 여백 `p-3`, `role="img"`)를 그리고 `onError`를 호출합니다. 플레이스홀더는 자체 테두리를 갖지 않아 성공 상태와 같은 상자입니다. 문구는 `leading-4`이고, `@sharpening/css/reset`이 한국어 `lang` 요소에 주는 어절 단위 줄바꿈(`word-break: keep-all`)을 따르므로 `128x96` 썸네일에서도 단어 중간에서 끊기지 않습니다.',
                 '`src`가 바뀌면 로딩 상태로 되돌아갑니다. 서버 렌더링된 이미지가 하이드레이션 전에 이미 불러와졌으면 스켈레톤만 걷고 `onLoad`는 호출하지 않으며, 결과를 알 수 없으면 같은 주소를 한 번 더 요청해 로드 · 오류 경로를 다시 탑니다.',
             ],
             usageNotes: [
                 '크기는 `containerClassName`으로 컨테이너에 주고(예: `aspect-video`, `h-24 w-32`), `className`(`<img>`에 적용)에는 `size-full object-cover`처럼 채우는 방식을 줍니다. 실패 플레이스홀더도 `containerClassName`을 받으므로 같은 자리에 같은 크기로 그려집니다.',
                 '테두리가 필요하면 `containerClassName`에 줍니다(예: `border border-border`). 성공 · 실패 두 상태가 같은 테두리를 쓰고, 썸네일 버튼처럼 바깥 요소가 이미 테두리를 가지면 `containerClassName`에는 테두리를 주지 않아 선이 하나로 유지됩니다.',
+                '`alt`가 파일 이름처럼 실패를 설명하지 못하는 값이면 `labels`의 `failureMessage`로 이유를 보입니다. `LocaleProvider`의 `mediaImage.failureMessage`에 넣으면 그 아래 모든 `MediaImage`에 적용되고, `alt`를 비우고 `fallbackLabel`을 넘긴 곳에도 `failureMessage`가 보입니다.',
                 '`onError`는 `subSrc`까지 모두 실패한 뒤 한 번만 호출됩니다.',
                 '`src` · `alt` · `className`을 뺀 나머지 `<img>` 속성(`loading`, `width`, `onLoad` 등)은 `<img>`에 그대로 전달됩니다.',
             ],
             accessibility: [
-                '`alt`가 `<img>`의 대체 텍스트이고, 실패 플레이스홀더는 `role="img"`와 `aria-label`(`alt`, 비어 있으면 `fallbackLabel`)로 같은 이름을 유지합니다.',
+                '`alt`가 `<img>`의 대체 텍스트이고, 실패 플레이스홀더는 `role="img"`와 `aria-label`(`alt`, 비어 있으면 `fallbackLabel`)로 같은 이름을 유지합니다. `failureMessage`가 있으면 이름은 `alt`와 그 문구를 쉼표로 이은 문자열입니다.',
                 '플레이스홀더의 `ImageOff` 아이콘은 `aria-hidden="true"`입니다.',
             ],
         },
@@ -11360,6 +11640,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '추가',
+                text: '`MediaImage`의 `labels`와 문구 `failureMessage`: 넘기면 불러오기에 실패했을 때 `alt` 대신 이 문구를 보이고 접근성 이름은 `<alt>, <문구>`가 됩니다. 넘기지 않으면 지금처럼 `alt`, 없으면 `fallbackLabel`입니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '레지스트리로 복사해 쓰는 프로젝트가 문구가 있는 컴포넌트를 하나라도 다시 받으면, 프로젝트에 이미 있는 `date-picker` · `image-lightbox` · `media-image`도 함께 다시 받아야 타입 검사를 통과합니다. 함께 쓰는 `sharpening/labels.ts`가 새것으로 바뀌기 때문입니다(`docs/adapters/nextjs-shadcn.md`)',
+                match: 'mention',
+            },
             {
                 version: '1.0.0',
                 date: '2026-12-25',

@@ -10,15 +10,22 @@ const INITIAL_LOG_DATE = new Date(2026, 11, 4)
 
 const CONTRACT_END_DATE = new Date(2027, 2, 31)
 
+const INITIAL_INSPECTION_DATE = new Date(2026, 11, 21)
+
+const WEEKEND_DAYS: readonly number[] = [0, 6]
+
 const SIZES = ['sm', 'default', 'lg'] as const
 
 type DatePickerDemoSize = (typeof SIZES)[number]
+
+const isWeekend = (date: Date) => WEEKEND_DAYS.includes(date.getDay())
 
 export const DatePickerDemo: FC = () => {
     const [deployDate, setDeployDate] = useState(INITIAL_DEPLOY_DATE)
     const [isScheduled, setIsScheduled] = useState(false)
     const [dueDateBySize, setDueDateBySize] = useState<Partial<Record<DatePickerDemoSize, Date>>>({})
     const [logDate, setLogDate] = useState(INITIAL_LOG_DATE)
+    const [inspectionDate, setInspectionDate] = useState<Date | undefined>(INITIAL_INSPECTION_DATE)
 
     return (
         <div className='grid max-w-4xl gap-x-8 gap-y-5 lg:grid-cols-2'>
@@ -71,6 +78,24 @@ export const DatePickerDemo: FC = () => {
                         className='shrink-0 border-s border-border'
                     />
                 </div>
+            </section>
+            <section className='flex min-w-0 flex-col gap-2 lg:col-span-2'>
+                <p className='text-2xs font-medium text-muted-foreground'>직접 입력 · 오늘 표시 · 고를 수 없는 날</p>
+                <div className='flex flex-wrap items-center gap-2'>
+                    <DatePicker
+                        hasDateInput
+                        hasTodayMark
+                        dateFormat='YYYY.MM.DD'
+                        ariaLabel='정기 점검일'
+                        value={inspectionDate}
+                        onChange={setInspectionDate}
+                        onClear={() => setInspectionDate(undefined)}
+                        isDateDisabled={isWeekend}
+                    />
+                </div>
+                <p className='text-xs text-muted-foreground'>
+                    20270315처럼 숫자만 적어도 됩니다. 주말은 고를 수 없고, 입력 줄을 비우면 선택을 지웁니다.
+                </p>
             </section>
         </div>
     )

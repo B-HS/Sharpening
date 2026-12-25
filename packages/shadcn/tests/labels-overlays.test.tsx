@@ -144,9 +144,10 @@ describe('ImageLightbox 문구', () => {
     })
 
     test('LocaleProvider 의 문구를 따른다', async () => {
+        const { title, close, previousImage, nextImage } = ENGLISH_LABELS.imageLightbox
         const { labels, hasLeakedLabels } = await readRenderedLabels(withEnglishLabels(await createLightboxScene()))
 
-        expect(labels).toEqual(expect.arrayContaining(Object.values(ENGLISH_LABELS.imageLightbox)))
+        expect(labels).toEqual(expect.arrayContaining([title, close, previousImage, nextImage]))
         expect(findHangulLabels(labels)).toEqual([])
         expect(hasLeakedLabels).toBe(false)
     })

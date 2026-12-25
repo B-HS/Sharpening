@@ -70,6 +70,7 @@ bunx shadcn@latest view @sharpening/button
 
 - `list @sharpening`은 같은 주소의 `registry.json`(인덱스)을 읽어 아이템을 나열하고, `view`는 아이템 JSON을 출력합니다.
 - 다시 받기: `registries` 주소의 버전을 바꾼 뒤 `bunx shadcn@latest add <아이템> --overwrite`로 받습니다. `--overwrite` 없이 받으면 내용이 같은 파일은 건너뛰고, 내용이 다른 파일은 덮어쓸지 묻습니다(`--yes`를 줘도 묻습니다). 덮어쓰면 프로젝트에서 고친 내용이 사라집니다.
+- 문구 이름이 늘어난 버전을 다시 받을 때: 문구가 있는 컴포넌트(`dialog`, `calendar`, `date-picker` 등)는 `sharpening/labels.ts`를 함께 씁니다. 하나만 `--overwrite`로 받아도 이 파일이 새것으로 바뀌고, 프로젝트에 남은 옛 컴포넌트에는 새 문구가 없어 타입 검사가 깨집니다. 문구가 늘어난 컴포넌트를 함께 다시 받습니다. `1.0.0` 다음 버전에서는 `date-picker` · `image-lightbox` · `media-image` 셋이고, 프로젝트에 있는 것만 받으면 됩니다. 함께 받아지는 파일도 늘었습니다. `date-picker`는 `input` · `field` · `label`을, `image-lightbox`는 `spinner`를 함께 받습니다. 프로젝트에서 고쳐 쓰거나 shadcn 기본으로 둔 같은 이름의 파일이 있으면 `--overwrite`가 그 파일도 Sharpening 것으로 덮어쓰므로, 먼저 커밋해 두고 받은 뒤 필요한 파일을 되돌립니다. npm 패키지로 설치한 쪽은 해당하지 않습니다.
 - 검증 상태(2026-12-06, shadcn CLI `4.24.1`, Bun `1.4.5`):
     - 확인한 것: `bun run pack:packages`가 만든 `sharpening-core-0.1.0.tgz`를 풀어 두 CDN과 같은 경로 모양(`/npm/@sharpening/core@0.1.0/dist/r/`, `/@sharpening/core@0.1.0/dist/r/`)으로 로컬 정적 서버에 올리고, 새 Next.js 프로젝트의 `registries`에 그 주소를 등록해 위 명령을 실행했습니다. `theme`, `button`, `markdown`, `dialog`와 네임스페이스 의존 아이템 12개가 받아져 파일 15개가 쓰이고 npm 의존성 6개가 설치됐으며, 그 프로젝트의 `tsc --noEmit`과 `next build --webpack`이 통과했습니다.
     - 게시 뒤 확인한 것(2026-12-19, `@sharpening/core@0.3.0`): jsDelivr 의 `dist/r/registry.json` · `button.json` · `scrollbar-toc.json`과 unpkg 의 `dist/r/button.json`이 `200` · `application/json`으로 응답합니다.
@@ -82,7 +83,7 @@ bunx shadcn@latest add /abs/path/r/theme.json /abs/path/r/button.json
 ```
 
 - `--out-dir`로 지정한 디렉터리는 비우지 않습니다. 아이템 JSON과 `registry.json`만 새로 쓰거나 덮어쓰므로 컴포넌트를 삭제하거나 이름을 바꿨다면 남은 이전 JSON은 직접 지웁니다. `--out-dir` 없이 실행하면 `packages/shadcn/dist/`를 비운 뒤 `dist/r/`에 씁니다.
-- 설치 위치: 컴포넌트는 `aliases.ui`(예: `@/components/ui/button.tsx`), 내부 모듈은 `aliases.lib` 아래 `sharpening/cn.ts`, `sharpening/labels.ts`, `sharpening/locale.tsx`, `sharpening/internal/*`에 놓이며 import는 소비자 alias(`@/components/ui/*`, `@/lib/sharpening/*`)로 자동 변환됩니다. npm 의존성(`radix-ui`, `lucide-react` 등)은 `peerDependencies` 범위로 함께 설치됩니다. 워크스페이스 패키지 peer(`workspace:^`)는 그 패키지 버전의 범위로 바뀌어 기록됩니다(`scrollbar-toc` 아이템: `@sharpening/scrollbar-toc@^<현재 버전>`).
+- 설치 위치: 컴포넌트는 `aliases.ui`(예: `@/components/ui/button.tsx`), 내부 모듈은 `aliases.lib` 아래 `sharpening/cn.ts`, `sharpening/date.ts`, `sharpening/labels.ts`, `sharpening/locale.tsx`, `sharpening/internal/*`에 놓이며 import는 소비자 alias(`@/components/ui/*`, `@/lib/sharpening/*`)로 자동 변환됩니다. npm 의존성(`radix-ui`, `lucide-react` 등)은 `peerDependencies` 범위로 함께 설치됩니다. 워크스페이스 패키지 peer(`workspace:^`)는 그 패키지 버전의 범위로 바뀌어 기록됩니다(`scrollbar-toc` 아이템: `@sharpening/scrollbar-toc@^<현재 버전>`).
 - `scrollbar-toc` 아이템은 npm 패키지 `@sharpening/scrollbar-toc@^<현재 버전>`을 의존성으로 선언합니다. CLI는 파일을 쓰기 전에 의존성을 설치하므로, 이 패키지가 npm에 게시되기 전에는 `bun add`가 `404`로 실패하고 컴포넌트 파일도 쓰이지 않습니다. tarball로 `@sharpening/scrollbar-toc`를 미리 설치해 두어도 결과는 같습니다. `@sharpening/scrollbar-toc`는 2026-12-19 에 게시됐고 `bun add`로 `0.3.0`이 설치되는 것을 확인했습니다. CLI 로 이 아이템을 받는 설치는 아직 실행하지 않았습니다. 아직 게시하지 않은 저장소 소스의 `ScrollbarToc`가 필요하면 아래 패키지 방식의 tarball 설치를 씁니다.
 - `theme` 아이템은 소비자 Tailwind CSS 파일에 `@theme inline` 매핑(덮어쓰기), `--sp-*` 토큰 선택자(`data-palette`/`data-theme`/`data-radius`), `@custom-variant dark`, `@layer base`, 모션 `@keyframes`를 병합합니다. 소스가 프로젝트 안에 있으므로 `@source` 지정은 필요 없습니다.
 
@@ -99,7 +100,7 @@ bun info @sharpening/core version
 
 #### npm 에서 설치 (첫 게시 뒤)
 
-- 네 패키지는 같은 버전(lockstep)으로 게시됩니다. `@sharpening/core`는 `@sharpening/css`와 `@sharpening/scrollbar-toc`를 필수 peer 의존성으로 요구하므로 함께 설치합니다. `@sharpening/native`는 네이티브 토큰을 쓰는 경우에만 필요합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `sonner`, `tailwind-merge`)은 `peerDependencies`에 적혀 있고 bun, pnpm, npm이 자동으로 설치합니다.
+- 네 패키지는 같은 버전(lockstep)으로 게시됩니다. `@sharpening/core`는 `@sharpening/css`와 `@sharpening/scrollbar-toc`를 필수 peer 의존성으로 요구하므로 함께 설치합니다. `@sharpening/native`는 네이티브 토큰을 쓰는 경우에만 필요합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `react-dom`, `sonner`, `tailwind-merge`)은 `peerDependencies`에 적혀 있고 bun, pnpm, npm이 자동으로 설치합니다.
 
 ```bash
 bun add @sharpening/core @sharpening/css @sharpening/scrollbar-toc
@@ -120,7 +121,7 @@ bun pm pack --cwd packages/shadcn --destination /abs/path/tarballs
 bun pm pack --cwd packages/native --destination /abs/path/tarballs
 ```
 
-- 소비 프로젝트에서 tarball 4개를 한 명령으로 함께 설치합니다. `@sharpening/css`와 `@sharpening/scrollbar-toc`는 `@sharpening/core`의 필수 peer 의존성(저장소에서는 `workspace:^`, pack 결과에서는 `^<현재 버전>`)이고 첫 게시 전에는 npm에 없으므로 반드시 tarball로 같이 설치합니다. 빠뜨리면 `bun add`가 npm 레지스트리에서 찾지 못해 실패합니다. `@sharpening/native`는 네이티브 토큰을 쓰는 경우에 필요하며, 소비자 검증은 4개를 함께 설치한 상태를 확인합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `sonner`, `tailwind-merge`, `react-native`)은 bun, pnpm, npm이 npm 레지스트리에서 자동으로 설치합니다.
+- 소비 프로젝트에서 tarball 4개를 한 명령으로 함께 설치합니다. `@sharpening/css`와 `@sharpening/scrollbar-toc`는 `@sharpening/core`의 필수 peer 의존성(저장소에서는 `workspace:^`, pack 결과에서는 `^<현재 버전>`)이고 첫 게시 전에는 npm에 없으므로 반드시 tarball로 같이 설치합니다. 빠뜨리면 `bun add`가 npm 레지스트리에서 찾지 못해 실패합니다. `@sharpening/native`는 네이티브 토큰을 쓰는 경우에 필요하며, 소비자 검증은 4개를 함께 설치한 상태를 확인합니다. 나머지 peer 의존성(`class-variance-authority`, `clsx`, `lucide-react`, `radix-ui`, `react`, `react-dom`, `sonner`, `tailwind-merge`, `react-native`)은 bun, pnpm, npm이 npm 레지스트리에서 자동으로 설치합니다.
 
 ```bash
 bun add /abs/path/tarballs/sharpening-css-1.0.0.tgz /abs/path/tarballs/sharpening-scrollbar-toc-1.0.0.tgz /abs/path/tarballs/sharpening-core-1.0.0.tgz /abs/path/tarballs/sharpening-native-1.0.0.tgz
@@ -214,6 +215,27 @@ Next.js App Router에서 흔히 발생하는 오해를 막기 위해 아래 5가
 
 - 2개 이상의 입력을 다루는 설정·생성 폼(`WorkspaceGeneralForm`, `WorkspaceInviteDialog`)은 `entities/<domain>/<domain>.schema.ts`에 Zod 스키마와 `z.infer` 타입을 정의하고 `useForm` + `zodResolver`로 검증합니다.
 - 필드 오류는 `FieldError`(`role='alert'`)로 입력 아래에 인라인 표시하며, 인라인 검증 오류가 있을 때는 중복 에러 토스트를 띄우지 않습니다.
+- `DatePicker`는 입력 요소가 아니라 버튼이라 `form.register`로 연결하지 않고 `Controller`로 감쌉니다. `field.ref`를 `ref`에 넘기면 제출에 실패했을 때 그 칸의 트리거로 포커스가 갑니다. 폼 값이 `YYYY-MM-DD` 문자열이면 `@sharpening/core/lib/date`의 `parseDate`와 `formatDate`로 바꿉니다. `new Date('2026-12-25')`는 UTC 자정이라 쓰지 않습니다.
+
+```tsx
+<Controller
+    control={form.control}
+    name='startDate'
+    render={({ field, fieldState }) => (
+        <DatePicker
+            ref={field.ref}
+            id='trip-start-date'
+            ariaLabel={t('startDate')}
+            value={parseDate(field.value)?.date ?? undefined}
+            onChange={(date) => field.onChange(formatDate(date, 'YYYY-MM-DD'))}
+            onClear={() => field.onChange('')}
+            hasDateInput
+            aria-invalid={fieldState.invalid}
+            aria-describedby={fieldState.error && 'trip-start-date-error'}
+        />
+    )}
+/>
+```
 
 ## 5. 여러 언어 (문구 속성 `labels`와 `LocaleProvider`)
 
@@ -314,6 +336,6 @@ return (
 
 - 이름이나 개수가 들어가는 문구는 `{name}` 같은 자리를 가진 문자열이고 컴포넌트가 채웁니다. 쓸 수 있는 자리는 컴포넌트 문서의 `labels` 설명에 있습니다. 모르는 자리는 타입 오류 없이 적힌 그대로 보입니다. 함수는 받지 않습니다.
 - 개수 문구는 단수와 복수를 가르지 않습니다. 영어는 `Lines: {count}`, `Characters: {count}`처럼 수에 따라 바뀌지 않는 문장으로 씁니다.
-- `DataTable` · `DatePicker` · `GoToTop` · `InputOtp` · `MediaImage`는 문구가 이미 있는 속성 하나뿐이라 `labels`가 없습니다. 그 속성이나 `LocaleProvider`로 바꿉니다.
-- 언어와 무관하게 고정된 것: `Markdown` 콜아웃의 `NOTE` 등, `Editor`의 `MARKDOWN · GFM`, `ESC`와 단축키 표시, `DatePicker`의 `YYYY-MM-DD`, `DataTable`의 정렬 기준 언어(`ko`).
+- `DataTable` · `GoToTop` · `InputOtp`는 문구가 이미 있는 속성 하나뿐이라 `labels`가 없습니다. 그 속성이나 `LocaleProvider`로 바꿉니다.
+- 언어와 무관하게 고정된 것: `Markdown` 콜아웃의 `NOTE` 등, `Editor`의 `MARKDOWN · GFM`, `ESC`와 단축키 표시, `DatePicker`의 날짜 표기(`dateFormat`으로 고름), `DataTable`의 정렬 기준 언어(`ko`).
 - 패키지로 설치한 컴포넌트와 레지스트리로 복사한 컴포넌트를 섞어 쓰면 `LocaleProvider`가 다른 쪽에 듣지 않습니다. 레지스트리 방식은 컴포넌트와 함께 받아지는 `lib-locale` 아이템(`aliases.lib` 아래 `sharpening/locale.tsx`)의 `LocaleProvider`를 씁니다.

@@ -23,6 +23,8 @@ export type CalendarProps = {
     selected?: Date
     defaultMonth?: Date
     onSelect?: (date: Date) => void
+    hasTodayMark?: boolean
+    isDateDisabled?: (date: Date) => boolean
     labels?: Partial<SharpeningLabels['calendar']>
     className?: string
 }
@@ -35,6 +37,10 @@ const readCurrentMonthKey = () => {
 }
 
 const readServerMonthKey = () => `${SERVER_RENDER_MONTH.year}-${SERVER_RENDER_MONTH.month}`
+
+const readTodayKey = () => `${readCurrentMonthKey()}-${new Date().getDate()}`
+
+const readUnknownTodayKey = () => ''
 
 const getDaysInMonth = (year: number, month: number) => new Date(year, month + 1, 0).getDate()
 
@@ -66,7 +72,7 @@ const resolveKeyboardTarget = (key: string, year: number, month: number, day: nu
     return null
 }
 
-export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, labels, className }) => {
+export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, hasTodayMark = false, isDateDisabled, labels, className }) => {
     const gridRef = useRef<HTMLDivElement>(null)
     const shouldFocusTargetRef = useRef(false)
 
@@ -76,6 +82,7 @@ export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, 
     const locale = useSharpeningLocale()
     const text = useLabels('calendar', DEFAULT_LABELS, labels)
     const currentMonthKey = useSyncExternalStore(subscribeToCurrentMonth, readCurrentMonthKey, readServerMonthKey)
+    const todayKey = useSyncExternalStore(subscribeToCurrentMonth, hasTodayMark ? readTodayKey : readUnknownTodayKey, readUnknownTodayKey)
     const anchorDate = [selected, defaultMonth].find((date) => date && !Number.isNaN(date.getTime()))
     const [currentYear, currentMonth] = currentMonthKey.split('-').map(Number)
     const baseYear = anchorDate?.getFullYear() ?? currentYear ?? SERVER_RENDER_MONTH.year
@@ -108,6 +115,8 @@ export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, 
         yearMonth: new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long' }).format(viewDate),
     }
 
+    const isToday = (day: number) => `${viewKey}-${day}` === todayKey
+
     const resolveTabStopDay = () => {
         if (focusTarget && isInMonth(focusTarget, viewYear, viewMonth)) {
             return focusTarget.getDate()
@@ -117,7 +126,7 @@ export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, 
             return selected.getDate()
         }
 
-        return 1
+        return cells.find((day) => day !== null && isToday(day)) ?? 1
     }
 
     const tabStopDay = resolveTabStopDay()
@@ -188,6 +197,8 @@ export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, 
                             }
 
                             const isSelected = isInMonth(selected, viewYear, viewMonth) && selected?.getDate() === day
+                            const isMarkedToday = isToday(day)
+                            const isDisabled = isDateDisabled?.(new Date(viewYear, viewMonth, day)) ?? false
 
                             return (
                                 <button
@@ -196,14 +207,19 @@ export const Calendar: FC<CalendarProps> = ({ selected, defaultMonth, onSelect, 
                                     role='gridcell'
                                     tabIndex={day === tabStopDay ? 0 : -1}
                                     aria-selected={isSelected}
+                                    aria-current={isMarkedToday ? 'date' : undefined}
+                                    aria-disabled={isDisabled ? true : undefined}
                                     aria-label={dayFormat.format(new Date(viewYear, viewMonth, day))}
-                                    onClick={() => onSelect?.(new Date(viewYear, viewMonth, day))}
+                                    onClick={isDisabled ? undefined : () => onSelect?.(new Date(viewYear, viewMonth, day))}
                                     onKeyDown={(event) => handleDayKeyDown(event, day)}
                                     className={cn(
                                         'h-7 rounded-[var(--sp-radius-control)] text-2xs font-medium tabular-nums transition-colors focus-visible:-outline-offset-1',
-                                        isSelected ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-muted',
+                                        isSelected ? 'bg-primary text-primary-foreground' : 'text-foreground',
+                                        !isSelected && !isDisabled && 'hover:bg-muted',
+                                        isMarkedToday && 'font-semibold',
+                                        isMarkedToday && !isSelected && 'border border-border outline-none focus-visible:border-ring',
                                     )}>
-                                    {day}
+                                    {isDisabled && !isSelected ? <span className='opacity-40'>{day}</span> : day}
                                 </button>
                             )
                         })}

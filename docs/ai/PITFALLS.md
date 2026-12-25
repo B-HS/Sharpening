@@ -102,7 +102,7 @@
 - **F-04** 순수 CSS(`packages/css/components.css`)의 `.sp-*` 컨트롤도 포커스 표시 한 줄 원칙(`docs/ai/RULES.md` 4절)을 따릅니다. 변형이 있는 `.sp-btn`은 `.sp-btn[data-variant]:focus-visible`로 변형 테두리 색을 이깁니다. 이 범위는 E2E 가 덮지 않으므로 수정하면 직접 확인합니다. 근거: `docs/bug/2026-12-04-focus-indicator-double-line.md`, `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`
 - **R-06** `packages/native` 스타일에는 `border(Left|Right)*` · `margin(Left|Right)` · `padding(Left|Right)` 키를 쓰지 않고 논리 키(`borderEndWidth` 등)를 씁니다. 물리 키는 RTL 화면에서도 같은 쪽에 그려져 웹과 어긋나고, `sp-source-invariants.test.ts`가 이 키를 금지합니다. 근거: `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`
 - **R-07** 물리 → 논리 변환은 LTR 계산값을 바꾸지 않아야 합니다(LTR 기준 이미지 변경 없음). 기준 이미지가 덮지 않는 화면의 클래스를 일괄 변환할 때는 바뀐 줄의 수정 전 · 후 클래스를 컴파일해 LTR 물리 속성이 같은지 비교합니다. 비교 하니스는 저장소에 없어 그런 화면은 자동으로 확인되지 않습니다. 근거: `docs/acknowledge/2026-12-05-rtl-direction-and-toc-overflow-policy.md`, `docs/bug/2026-12-05-rtl-physical-direction-leftovers.md`, `docs/quality-assurance/2026-12-05-rtl-logical-direction-test-debt.md`
-- **N-01** 생략할 수 있는 옵션 · prop 의 기본값은 `||` 대신 `??`로 처리합니다. `||`는 `0` 같은 유효한 값을 기본값으로 덮습니다(`buttonHeight: 0`이 `16`으로 바뀜). 빈 문자열을 대체 문구로 바꾸는 것처럼 falsy 값 자체를 대체하는 것이 의도일 때만 `||`를 씁니다(`MediaImage`의 `alt || fallbackLabel`). 근거: `docs/bug/2026-12-05-scrollbar-toc-navigation-and-layout.md`
+- **N-01** 생략할 수 있는 옵션 · prop 의 기본값은 `||` 대신 `??`로 처리합니다. `||`는 `0` 같은 유효한 값을 기본값으로 덮습니다(`buttonHeight: 0`이 `16`으로 바뀜). 빈 문자열을 대체 문구로 바꾸는 것처럼 falsy 값 자체를 대체하는 것이 의도일 때만 `||`를 씁니다(`MediaImage` 실패 상자의 `failureMessage || alt || fallbackLabel`). 근거: `docs/bug/2026-12-05-scrollbar-toc-navigation-and-layout.md`
 
 ## 3. 테스트와 검증
 

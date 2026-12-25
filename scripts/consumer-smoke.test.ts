@@ -19,7 +19,7 @@ const ROOT_DIR = path.resolve(import.meta.dir, '..')
 const FIXTURE_DIR = path.join(ROOT_DIR, 'fixtures', 'consumer-next')
 const SHOWCASE_PINNED_DEPENDENCIES = ['next', 'react', 'react-dom', 'tailwindcss', '@tailwindcss/postcss', 'typescript'] as const
 const TARBALL_PACKAGE_DIRS = ['css', 'scrollbar-toc', 'shadcn', 'native'] as const
-const APP_DECLARED_PEERS = new Set(['react'])
+const APP_DECLARED_PEERS = new Set(['react', 'react-dom'])
 const LOCAL_SPEC_PATTERN = /^(?:workspace|file|link|portal):/
 const ADAPTER_CSS_BLOCK_PATTERN = /```css\n([\s\S]*?)```/
 
@@ -146,7 +146,7 @@ describe('소비자 템플릿 계약', () => {
         })
     })
 
-    test('react 를 제외한 tarball 패키지의 peer 는 직접 선언하지 않고 tarball 설치의 자동 설치에 맡긴다', async () => {
+    test('react 와 react-dom 을 제외한 tarball 패키지의 peer 는 직접 선언하지 않고 tarball 설치의 자동 설치에 맡긴다', async () => {
         const [fixture, ...packages] = await Promise.all([
             readManifestDependencies(path.join(FIXTURE_DIR, 'package.json')),
             ...TARBALL_PACKAGE_DIRS.map((packageDir) => readManifestDependencies(path.join(ROOT_DIR, 'packages', packageDir, 'package.json'))),

@@ -14,7 +14,7 @@
 3. 문구는 약한 것부터 기본 문구, 바깥 `LocaleProvider`, 안쪽 `LocaleProvider`, `labels`, 이미 있던 속성(`placeholder`, `ariaLabel` 등) 순으로 덮습니다. `undefined`는 앞의 문구를 지우지 않습니다.
 4. 문구는 모두 문자열입니다. 이름이나 개수가 들어가는 자리는 `{name}`, `{count}`로 적고 컴포넌트가 채웁니다. 함수가 아니므로 서버 컴포넌트에서 클라이언트 컴포넌트로 넘길 수 있습니다.
 5. 문구 이름은 `packages/shadcn/lib/labels.ts`의 `SharpeningLabels` 한 곳에 묶음별로 적습니다. 묶음 이름은 컴포넌트 파일 이름의 camelCase 입니다. 같은 뜻의 속성이 이미 있으면 그 속성과 같은 이름을 씁니다(`combobox.placeholder`, `dataTable.emptyMessage`, `mediaImage.fallbackLabel`).
-6. 문구가 이미 있는 속성 하나뿐인 컴포넌트(`DataTable`, `DatePicker`, `GoToTop`, `InputOtp`, `MediaImage`)에는 `labels`를 더하지 않습니다. 그 속성과 `LocaleProvider`로 바꿉니다.
+6. 문구가 이미 있는 속성 하나뿐인 컴포넌트(`DataTable`, `DatePicker`, `GoToTop`, `InputOtp`, `MediaImage`)에는 `labels`를 더하지 않습니다. 그 속성과 `LocaleProvider`로 바꿉니다. 문구가 둘 이상이 된 `DatePicker`와 `MediaImage`는 뒤에 `labels`를 받게 됐습니다(`docs/acknowledge/2026-12-25-date-input-and-media-states.md`).
 7. 서버 컴포넌트는 서버 컴포넌트로 남습니다. `Markdown`, `PaginationPrevious`, `PaginationNext`, `BreadcrumbEllipsis`, `PostCard`, `Trace`, `UserCard`는 `LocaleProvider`를 읽지 못하므로 `labels`로 받습니다. `CodeBlock`의 문구는 클라이언트인 복사 버튼에만 있어 `LocaleProvider`를 따릅니다.
 8. 요일, 날짜 버튼 이름, 달력 격자 이름의 연월은 `LocaleProvider`의 `locale`로 `Intl.DateTimeFormat`이 만듭니다. 기본값은 `ko`입니다. `Calendar`에 `locale` 속성을 따로 두지 않습니다. 한 곳만 바꾸려면 그 자리를 `LocaleProvider`로 감쌉니다. `Intl`은 유효하지 않은 날짜에 예외를 내므로, 유효하지 않은 `selected`와 `defaultMonth`는 넘기지 않은 것으로 다룹니다.
 9. 안에 든 클라이언트 컴포넌트의 문구를 대신 받는 속성은 만들지 않습니다. `DatePicker` 안의 `Calendar`, `LogFeed` 안의 `ImageLightbox`, `Markdown` 안의 복사 버튼은 스스로 `LocaleProvider`를 읽습니다.

@@ -1,6 +1,8 @@
 import { afterAll, beforeAll } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import type { ReactNode } from 'react'
+import { click } from './dom-events'
+import { mountScene } from './mount-scene'
 
 const DOCUMENT_URL = 'http://localhost/'
 const TEXT_ATTRIBUTES = ['aria-label', 'aria-roledescription', 'placeholder', 'alt', 'title'] as const
@@ -33,21 +35,10 @@ export const useDomEnvironment = () => {
  * Mounts a tree, clicks the given selectors in order, and returns every visible or announced text of the document.
  */
 export const readRenderedLabels = async (node: ReactNode, clickSelectors: readonly string[] = []) => {
-    const { act } = await import('react')
-    const { createRoot } = await import('react-dom/client')
-    const container = document.createElement('div')
-    document.body.append(container)
-    const root = createRoot(container)
-    await act(async () => root.render(node))
+    const scene = await mountScene(node)
 
     for (const selector of clickSelectors) {
-        const target = document.querySelector<HTMLElement>(selector)
-
-        if (!target) {
-            throw new Error(`클릭할 요소 없음: ${selector}`)
-        }
-
-        await act(async () => target.click())
+        await click(selector)
     }
 
     const attributes = Array.from(document.body.querySelectorAll('*')).flatMap((element) =>
@@ -57,8 +48,7 @@ export const readRenderedLabels = async (node: ReactNode, clickSelectors: readon
     joinedBody.normalize()
     const texts = collectTexts(joinedBody)
     const hasLeakedLabels = document.body.querySelector('[labels]') !== null
-    await act(async () => root.unmount())
-    container.remove()
+    await scene.unmount()
 
     return { labels: [...attributes, ...texts], hasLeakedLabels }
 }

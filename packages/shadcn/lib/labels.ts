@@ -53,7 +53,7 @@ export type SharpeningLabels = {
         confirmDelete: string
     }
     dataTable: { emptyMessage: string }
-    datePicker: { placeholder: string }
+    datePicker: { placeholder: string; dateInput: string; invalidDateMessage: string; unavailableDateMessage: string }
     dialog: { close: string }
     drawer: { close: string }
     editor: {
@@ -84,7 +84,7 @@ export type SharpeningLabels = {
         characterCount: string
     }
     goToTop: { ariaLabel: string }
-    imageLightbox: { title: string; close: string; previousImage: string; nextImage: string }
+    imageLightbox: { title: string; close: string; previousImage: string; nextImage: string; loading: string; failureMessage: string }
     inputOtp: { ariaLabel: string }
     logFeed: {
         bodyPlaceholder: string
@@ -103,7 +103,7 @@ export type SharpeningLabels = {
         confirmDelete: string
     }
     markdown: { headingLink: string; checked: string; unchecked: string }
-    mediaImage: { fallbackLabel: string }
+    mediaImage: { fallbackLabel: string; failureMessage: string }
     messageScroller: { scrollToLatest: string }
     pagination: {
         navigation: string

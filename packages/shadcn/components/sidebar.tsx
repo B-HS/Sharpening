@@ -125,6 +125,7 @@ export type SidebarNavItemProps = ComponentProps<'a'> & {
     isCollapsed?: boolean
     collapsed?: boolean
     icon?: ReactNode
+    trailing?: ReactNode
     asChild?: boolean
 }
 
@@ -135,6 +136,7 @@ export const SidebarNavItem: FC<SidebarNavItemProps> = ({
     isCollapsed,
     collapsed = false,
     icon,
+    trailing,
     asChild = false,
     children,
     ...props
@@ -143,11 +145,24 @@ export const SidebarNavItem: FC<SidebarNavItemProps> = ({
     const resolvedCollapsed = isCollapsed ?? collapsed
     const slottedElement = asChild && isValidElement<{ children?: ReactNode }>(children) ? children : null
     const label = slottedElement ? slottedElement.props.children : children
-    const fallbackLabel = typeof label === 'string' ? label : undefined
+    const isTextTrailing = typeof trailing === 'number' || (typeof trailing === 'string' && trailing !== '')
+    const hasTrailing = isTextTrailing || Boolean(trailing && trailing !== true)
+    const textLabel = typeof label === 'string' ? label : undefined
+    const fallbackLabel = textLabel && isTextTrailing ? `${textLabel}, ${trailing}` : textLabel
     const content = (
         <>
             {icon && <span className='inline-flex shrink-0 items-center justify-center [&>svg]:block [&>svg]:size-4'>{icon}</span>}
             {!resolvedCollapsed && <span className='truncate leading-normal'>{label}</span>}
+            {!resolvedCollapsed && hasTrailing && (
+                <span
+                    className={cn(
+                        'ms-auto flex shrink-0 items-center',
+                        isTextTrailing && 'font-mono text-2xs tabular-nums',
+                        trailing === 0 && 'text-muted-foreground',
+                    )}>
+                    {trailing}
+                </span>
+            )}
         </>
     )
     const slotChild = slottedElement ? cloneElement(slottedElement, undefined, content) : children

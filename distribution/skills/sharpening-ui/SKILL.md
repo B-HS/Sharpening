@@ -67,7 +67,8 @@ description: 사용자 프로젝트에서 Sharpening 디자인 시스템 규칙�
 9. 탭 · 버튼 묶음의 마지막 요소는 줄 끝 쪽 선을 유지합니까, 지웁니까. 근거: `references/docs/ai/RULES.md` 5절, `references/docs/patterns/layouts-and-states.md` 4절의 판별표.
 10. 데이터를 불러오는 블록이 있습니까. 있으면 로딩 · 오류 · 빈 상태 · 결과를 어디서 나눕니까. 근거: `references/docs/patterns/layouts-and-states.md` 3절, `references/docs/ai/RULES.md` 7절.
 11. 화면이 오른쪽에서 왼쪽으로 쓰는 언어(`dir='rtl'`)를 지원해야 합니까. 근거: `references/docs/ai/RULES.md` 4절의 쓰기 방향 항목.
-12. 화면이 한국어 말고 다른 언어도 보여야 합니까. 그렇다면 컴포넌트의 기본 문구(한국어)를 `LocaleProvider`와 `labels`로 바꿉니다. 근거: `references/docs/adapters/nextjs-shadcn.md` 5절.
+12. 날짜를 고르는 칸이 있습니까. 브라우저 기본 날짜 칸(`<input type='date'>`) 대신 `DatePicker`를 쓰고, 직접 적기(`hasDateInput`), 비우기(`onClear`), 고를 수 없는 날(`isDateDisabled`), 폼 연결(`name` 또는 `ref`)이 필요한지 정합니다. 근거: `references/docs/components/forms-and-actions.md` 6절, `references/docs/adapters/nextjs-shadcn.md` 4절.
+13. 화면이 한국어 말고 다른 언어도 보여야 합니까. 그렇다면 컴포넌트의 기본 문구(한국어)를 `LocaleProvider`와 `labels`로 바꿉니다. 근거: `references/docs/adapters/nextjs-shadcn.md` 5절.
 
 ## 4. 만들기
 
@@ -88,7 +89,7 @@ React Native 타깃은 아래 단계 대신 `references/docs/adapters/react-nati
 5. 같은 행에 놓인 컨트롤의 높이와 글자 · 아이콘 정렬을 맞춥니다.
     - 규칙: `references/docs/ai/RULES.md` 5절, `references/docs/components/forms-and-actions.md`의 공통 불변식
     - 함정: '레이아웃 · 반응형'
-6. 상태를 채웁니다. 데이터를 불러오는 블록마다 로딩 · 오류 · 빈 상태 · 결과를 두고, 모든 컨트롤에 실제 동작을 연결합니다.
+6. 상태를 채웁니다. 데이터를 불러오는 블록마다 로딩 · 오류 · 빈 상태 · 결과를 두고, 모든 컨트롤에 실제 동작을 연결합니다. 크게 보기의 원본 주소를 나중에 받으면 `ImageLightbox` 이미지의 `status` · `previewUrl`을, 이미지 실패의 이유를 보여야 하면 `MediaImage`의 `labels`를 씁니다(`references/docs/components/editorial-and-scroll.md` 3절).
     - 규칙: `references/docs/patterns/layouts-and-states.md` 3절, `references/docs/ai/RULES.md` 7절, `references/docs/ai/CHECKLIST.md` 12번
 7. 반응형 전 구간을 맞춥니다. `380px`부터 `3840px`까지 넘침, 줄바꿈, 빈 공간을 봅니다.
     - 규칙: `references/docs/ai/RULES.md` 6절

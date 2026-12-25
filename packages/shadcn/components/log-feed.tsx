@@ -40,13 +40,15 @@ const DEFAULT_LABELS: SharpeningLabels['logFeed'] = {
     confirmDelete: '삭제',
 }
 
+type LogFeedImage = Omit<LightboxImageItem, 'previewUrl' | 'status'>
+
 export type LogFeedEntry = {
     id: string
     authorName: string
     authorAvatar?: string
     createdAtLabel: string
     body: string
-    images?: readonly LightboxImageItem[]
+    images?: readonly LogFeedImage[]
 }
 
 export type LogFeedProps = {
@@ -88,7 +90,7 @@ export const LogFeed: FC<LogFeedProps> = ({
     const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
     const [lightboxState, setLightboxState] = useState<{
         isOpen: boolean
-        images: readonly LightboxImageItem[]
+        images: readonly LogFeedImage[]
         initialIndex: number
     }>({
         isOpen: false,

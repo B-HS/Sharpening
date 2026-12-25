@@ -22,7 +22,8 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     ],
     props: {
         LogFeed: {
-            entries: '시간순으로 그릴 로그 항목 목록입니다. 항목마다 작성자, 작성 시각 문구, 본문, 선택 첨부 이미지를 가집니다.',
+            entries:
+                '시간순으로 그릴 로그 항목 목록입니다. 항목마다 작성자, 작성 시각 문구, 본문, 선택 첨부 이미지를 가집니다. 첨부 이미지는 `ImageLightbox`의 `status`와 `previewUrl`을 받지 않습니다.',
             canWrite: '`true`이면 피드 맨 위에 로그 작성 영역을 그립니다.',
             canDelete: '`true`이고 `onDeleteEntry`가 있으면 항목마다 삭제 버튼을 그립니다.',
             hasMore: '`true`이면 맨 아래에 더 불러오기 행을 두고, 그 행이 화면에 들어오면 `onLoadMore`를 호출합니다.',
