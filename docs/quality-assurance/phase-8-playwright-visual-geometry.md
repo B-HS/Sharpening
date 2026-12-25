@@ -597,6 +597,7 @@
     - 전체 실행에서 이 99건만 실패했습니다. 99건 모두 차이 범위(`bbox`)와 세로 묶음을 쟀습니다. `skills/*` 25장은 버전 표기 세 곳, `examples/developer-portal/*` 25장은 코드 블록의 테마 import 한 줄(`90 x 11px`), `components/code-block` 무대 1장은 설치 명령 한 줄, `components/{button,slider,dialog}/first-screen--*` 48장(`768` 이상 4폭 x 프리셋 4종 x 3종)은 import 코드의 패키지 이름이고, `3840`의 `Button` · `Slider`는 히스토리의 도입 항목 한 줄이 더 다릅니다.
     - `Button` `2560` · `3840` `neutral-dark`, `Dialog` `1440` `neutral-light`, `/examples/developer-portal` `1440` `neutral-dark`, `code-block` 무대의 차이 영역을 기준 · 실제 이미지에서 잘라 열어 패키지 이름 말고 달라진 곳이 없음을 확인했습니다. 갱신 뒤 전체 2676건이 차이 0으로 통과했습니다.
 - 2026-12-19 `0.3.1` 버전 올림에서 `skills/*` 기준 이미지 25장을 갱신했습니다(추가 · 삭제 없음, 크기가 바뀐 이미지 0장). 전체 실행에서 이 25건만 실패했고 차이는 `0.3.0` 때와 같은 버전 표기 세 곳입니다(`1440` `neutral-dark`의 세로 묶음 `238 ~ 247`, `1729 ~ 1738`, `1770 ~ 1780`). 갱신 뒤 전체 2676건이 차이 0으로 통과했습니다.
+- 2026-12-25 `1.0.0` 버전 올림에서 기준 이미지 29장을 갱신했습니다(추가 · 삭제 없음). 활성 기준 이미지 합계는 753장, 111,732,104바이트입니다. `skills/*` 25장은 버전 표기 세 곳, `components/dialog/first-screen--uhd-3840x2160--*` 4장은 히스토리 첫 묶음의 머리(`Unreleased` -> `1.0.0`)입니다.
 - 2026-12-25 문구 속성 `labels`와 `LocaleProvider` 추가에서 기준 이미지 21장을 갱신했습니다(추가 · 삭제 없음). 활성 기준 이미지 합계는 753장, 111,731,072바이트입니다.
     - `components/calendar` 무대 1장은 영어 달력 예시가 늘어 높이가 `468 -> 640px`이고, `article-filter` · `attachment` · `carousel` · `comment-thread` · `pagination` · `paginator` · `sidebar` · `toast` 무대 8장은 옆 칸의 내부 모듈 목록이 길어져 높이만 `26px` 늘었습니다. `components/dialog` 첫 화면 12장(`1440` 이상 3폭)은 내부 모듈과 `labels` 속성 설명이 늘어난 자리입니다.
     - 페이지 예시와 메인은 한 장도 바뀌지 않았습니다. 문구를 넘기지 않은 화면이 예전과 같다는 확인입니다.

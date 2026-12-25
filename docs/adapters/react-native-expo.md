@@ -27,7 +27,7 @@ bun add @sharpening/native
 ```bash
 bun run --filter @sharpening/native build
 bun pm pack --cwd packages/native --destination <출력 디렉터리>
-cd <소비 앱 디렉터리> && bun add <출력 디렉터리>/sharpening-native-0.3.1.tgz
+cd <소비 앱 디렉터리> && bun add <출력 디렉터리>/sharpening-native-1.0.0.tgz
 ```
 
 - 빌드는 `tsc -p tsconfig.build.json`으로 `dist/`에 ESM(`.js`, JSX는 `react-jsx`로 컴파일)과 `.d.ts`를 내보낸 뒤 `packages/native/scripts/build-dist.ts`가 `scripts/lib/module-specifiers.ts`의 `fixDistImports`로 상대 import에 `.js` 확장자를 붙입니다. 테스트와 빌드 스크립트는 `dist/`에 포함되지 않습니다. 빌드 스크립트가 매번 `dist/`를 지우고 다시 생성하므로 이전 빌드 파일은 남지 않습니다.

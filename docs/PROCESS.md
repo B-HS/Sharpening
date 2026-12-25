@@ -1,5 +1,14 @@
 # PROCESS
 
+## 작업: `1.0.0` 게시 (진행 중)
+
+사용자 결정(2026-12-25): 다음 버전은 `0.4.0`이 아니라 `1.0.0`으로 게시한다. 호환이 깨지는 변경은 없고 첫 정식 버전으로 올린다. 절차는 `docs/memory/npm-publishing.md` 4절.
+
+- [x] 1. 버전 올림 — `bun run release 1.0.0 --apply`, 버전을 예로 적은 문서 수정, 생성물
+- [x] 2. 검증 게이트, 기준 이미지, 게시 예행 — `format:check` · `typecheck` · `lint` · `verify` · `bun test` 665건 · `build:packages` · `test:consumer` · `build` · `test:e2e` 4028건 통과(기준 이미지 29장 갱신), `publish:packages --git-tag=v1.0.0` 네 패키지 dry-run 통과
+- [ ] 3. 커밋 · 푸시 · CI, 태그 `v1.0.0` 푸시와 `Release` 확인
+- [ ] 4. 게시 뒤 확인과 기록
+
 ## 작업: 컴포넌트 문구 속성 `labels`와 `LocaleProvider` (게시 전)
 
 사용자 결정(2026-12-25): 컴포넌트에 언어별 문구 속성을 추가한다. 지금 쓰는 곳은 고치지 않아도 같은 한국어가 나와야 한다. 여러 개 고르기, 링크 컴포넌트 바꾸기 같은 다른 기능은 이번에 넣지 않는다. 결정 기록: `docs/acknowledge/2026-12-25-component-text-props.md`.

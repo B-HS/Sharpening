@@ -559,8 +559,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '이미 있던 속성에 더해 `LocaleProvider`로도 문구를 바꿀 수 있는 컴포넌트: `DataTable`(`emptyMessage`), `DatePicker`(`placeholder`), `GoToTop` · `InputOtp`(`ariaLabel`), `MediaImage`(`fallbackLabel`)',
                 match: 'mention',
@@ -1671,8 +1671,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -1842,15 +1842,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
             },
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '변경',
                 text: '`Calendar`의 `selected`나 `defaultMonth`에 유효하지 않은 날짜를 넘기면 `NaN`이 적힌 빈 달력 대신 넘기지 않은 것과 같은 달을 보여 줍니다',
                 match: 'mention',
@@ -2031,8 +2031,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '이미 있던 속성에 더해 `LocaleProvider`로도 문구를 바꿀 수 있는 컴포넌트: `DataTable`(`emptyMessage`), `DatePicker`(`placeholder`), `GoToTop` · `InputOtp`(`ariaLabel`), `MediaImage`(`fallbackLabel`)',
                 match: 'mention',
@@ -2277,8 +2277,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -2485,8 +2485,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Server Component: `BreadcrumbEllipsis`, `Markdown`, `PaginationPrevious`, `PaginationNext`, `PostCard`, `Trace`, `UserCard`. `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다',
                 match: 'mention',
@@ -3279,8 +3279,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -4315,8 +4315,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '이미 있던 속성에 더해 `LocaleProvider`로도 문구를 바꿀 수 있는 컴포넌트: `DataTable`(`emptyMessage`), `DatePicker`(`placeholder`), `GoToTop` · `InputOtp`(`ariaLabel`), `MediaImage`(`fallbackLabel`)',
                 match: 'mention',
@@ -4542,8 +4542,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -4714,8 +4714,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -5295,8 +5295,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -5503,8 +5503,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -5731,15 +5731,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '페이지 예시 07 운영 관리 콘솔(`/examples/admin-console`): 개요, 회원 목록과 빠른 보기, 회원 상세, 메시지 나누어 보기, 문서 목록, 문서 편집 상세. 나란한 목록의 행 높이와 개수, 사이드바 푸터와 하단 바의 높이가 맞는 화면 틀과, 상세를 보여 주는 세 가지 방법(`Sheet` 빠른 보기, 상세 페이지, 나누어 보기)을 보입니다',
                 match: 'mention',
             },
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -6712,8 +6712,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -7372,8 +7372,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Server Component: `BreadcrumbEllipsis`, `Markdown`, `PaginationPrevious`, `PaginationNext`, `PostCard`, `Trace`, `UserCard`. `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다',
                 match: 'mention',
@@ -7753,8 +7753,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -7974,8 +7974,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -8324,8 +8324,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -8594,8 +8594,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Server Component: `BreadcrumbEllipsis`, `Markdown`, `PaginationPrevious`, `PaginationNext`, `PostCard`, `Trace`, `UserCard`. `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다',
                 match: 'mention',
@@ -9340,8 +9340,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '이미 있던 속성에 더해 `LocaleProvider`로도 문구를 바꿀 수 있는 컴포넌트: `DataTable`(`emptyMessage`), `DatePicker`(`placeholder`), `GoToTop` · `InputOtp`(`ariaLabel`), `MediaImage`(`fallbackLabel`)',
                 match: 'mention',
@@ -9526,8 +9526,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -9642,8 +9642,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Server Component: `BreadcrumbEllipsis`, `Markdown`, `PaginationPrevious`, `PaginationNext`, `PostCard`, `Trace`, `UserCard`. `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다',
                 match: 'mention',
@@ -9848,8 +9848,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -10047,8 +10047,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Server Component: `BreadcrumbEllipsis`, `Markdown`, `PaginationPrevious`, `PaginationNext`, `PostCard`, `Trace`, `UserCard`. `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다',
                 match: 'mention',
@@ -10238,8 +10238,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -10447,8 +10447,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Server Component: `BreadcrumbEllipsis`, `Markdown`, `PaginationPrevious`, `PaginationNext`, `PostCard`, `Trace`, `UserCard`. `LocaleProvider`를 읽지 않으므로 여러 언어를 쓰는 화면에서는 직접 넘깁니다',
                 match: 'mention',
@@ -10864,8 +10864,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -11048,8 +11048,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -11196,8 +11196,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '문구 속성 `labels`를 받는 Client Component: `ArticleFilter`, `Attachment`, `Calendar`, `Carousel`, `Combobox`, `Command`, `CommentThread`, `DialogContent`, `DrawerContent`, `Editor`, `ImageLightbox`, `LogFeed`, `MessageScroller`, `Paginator`, `ResizableSplit`, `SheetContent`, `Sidebar`, `Toaster`. 넘기지 않은 문구는 `LocaleProvider`의 문구, 없으면 기본 문구입니다. `CodeBlock`은 Server Component지만 문구가 클라이언트인 복사 버튼에만 있어 같은 방식으로 받습니다',
                 match: 'mention',
@@ -11361,8 +11361,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.0.0',
+                date: '2026-12-25',
                 category: '추가',
                 text: '이미 있던 속성에 더해 `LocaleProvider`로도 문구를 바꿀 수 있는 컴포넌트: `DataTable`(`emptyMessage`), `DatePicker`(`placeholder`), `GoToTop` · `InputOtp`(`ariaLabel`), `MediaImage`(`fallbackLabel`)',
                 match: 'mention',
