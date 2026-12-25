@@ -1,13 +1,13 @@
 # PROCESS
 
-## 작업: `1.0.0` 게시 (진행 중)
+## 작업: `1.0.0` 게시 (완료)
 
 사용자 결정(2026-12-25): 다음 버전은 `0.4.0`이 아니라 `1.0.0`으로 게시한다. 호환이 깨지는 변경은 없고 첫 정식 버전으로 올린다. 절차는 `docs/memory/npm-publishing.md` 4절.
 
 - [x] 1. 버전 올림 — `bun run release 1.0.0 --apply`, 버전을 예로 적은 문서 수정, 생성물
 - [x] 2. 검증 게이트, 기준 이미지, 게시 예행 — `format:check` · `typecheck` · `lint` · `verify` · `bun test` 665건 · `build:packages` · `test:consumer` · `build` · `test:e2e` 4028건 통과(기준 이미지 29장 갱신), `publish:packages --git-tag=v1.0.0` 네 패키지 dry-run 통과
-- [ ] 3. 커밋 · 푸시 · CI, 태그 `v1.0.0` 푸시와 `Release` 확인
-- [ ] 4. 게시 뒤 확인과 기록
+- [x] 3. 커밋 `7e96cd6` · CI `51734928726` 통과, 태그 `v1.0.0`의 `Release` `51735925202` 통과, 네 패키지 `1.0.0` 게시와 Pages 배포
+- [x] 4. 게시 뒤 확인과 기록 — `latest` `1.0.0`, `@sharpening/core` peer `^1.0.0`, 새 폴더 `bun add` 설치, CDN 주소, Pages `manifest.txt`
 
 ## 작업: 컴포넌트 문구 속성 `labels`와 `LocaleProvider` (게시 전)
 
