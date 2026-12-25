@@ -1,13 +1,13 @@
 # PROCESS
 
-## 작업: `1.1.0` 게시 (진행 중)
+## 작업: `1.1.0` 게시 (완료)
 
 사용자 결정(2026-12-25): 날짜 직접 입력과 이미지 상태, 사이드바 값 자리를 `1.1.0`으로 게시한다. 절차는 `docs/memory/npm-publishing.md` 4절.
 
 - [x] 1. 버전 올림 — `bun run release minor --apply`, 버전을 예로 적은 문서 수정, 생성물
 - [x] 2. 검증 게이트, 기준 이미지, 게시 예행 — `format:check` · `typecheck` · `lint` · `verify` · `bun test` 799건 · `build:packages` · `test:consumer` · `build` 통과. `test:e2e` 4042건 가운데 `/skills`의 버전 표기 25건만 달라 갱신했고 다시 실행해 25건 통과. `publish:packages --git-tag=v1.1.0` 네 패키지 dry-run 통과
-- [ ] 3. 커밋 · CI, 태그 `v1.1.0`의 `Release`
-- [ ] 4. 게시 뒤 확인과 기록
+- [x] 3. 커밋 `0bdbd50` · CI `51765151278` 통과, 태그 `v1.1.0`의 `Release` `51766153302` 통과, 네 패키지 `1.1.0` 게시와 Pages 배포
+- [x] 4. 게시 뒤 확인과 기록 — `latest` `1.1.0`, `@sharpening/core` peer `^1.1.0`과 `react-dom` `^19.0.0`, 새 폴더 `bun add` 설치, CDN 주소, Pages `manifest.txt`. 게시가 끝난 뒤 레지스트리 목록에 네 패키지가 모두 보이기까지 약 3분이 걸렸다
 
 ## 작업: 날짜 직접 입력, 이미지 상태, 사이드바 값 자리 (완료, 게시 전)
 
