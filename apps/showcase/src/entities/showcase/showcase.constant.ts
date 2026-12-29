@@ -84,4 +84,15 @@ export const SHOWCASE_LIST: readonly ShowcaseMeta[] = [
         route: '/examples/admin-console',
         summary: '회원 레코드 상세, 메시지 나누어 보기, 문서 편집 상세, 높이가 같은 나란한 목록, 사이드바 푸터와 이어지는 하단 바',
     },
+    {
+        id: 'memo-workspace',
+        index: '08',
+        title: '메모 작업 공간',
+        navLabel: '메모',
+        layoutType: '1단 ~ 4단 작업 공간',
+        dnaFocus: '256 · 320 · 본문 · 320 칸 + 40px 하단 바',
+        sourceOrigin: '폴더 · 목록 · 본문 · 옆 칸을 한 화면에 두는 메모 앱',
+        route: '/examples/memo-workspace',
+        summary: '폴더 트리, 블록 편집과 넣기 메뉴, 목록 밀기, 찾기 창, 편집 이력 비교, 키보드 위 도구 막대, 폭에 따라 접히는 네 칸',
+    },
 ] as const

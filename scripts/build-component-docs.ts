@@ -111,6 +111,7 @@ const EXAMPLE_IDS = [
     'developer-portal',
     'tech-blog',
     'admin-console',
+    'memo-workspace',
 ] as const satisfies readonly ComponentDocExampleId[]
 
 const CHANGE_CATEGORIES = ['추가', '변경', '수정', '제거'] as const satisfies readonly ComponentDocChangeCategory[]

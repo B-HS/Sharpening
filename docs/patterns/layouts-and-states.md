@@ -1,6 +1,6 @@
 # 패턴 — 레이아웃 및 상태 계약 (Layouts & States)
 
-## 1. 7가지 표준 페이지 레이아웃 (`380px` 모바일 ~ `3840px` 4K UHD 대응)
+## 1. 8가지 표준 페이지 레이아웃 (`380px` 모바일 ~ `3840px` 4K UHD 대응)
 
 1. **2단 AppShell (`/examples/paas-console`)**: 좌측 `Sidebar`(`256px` / 접힘 `48px`, 상단 헤더 `h-sub-bar` `40px`) + 우측 풀폭 본문(2단 보조 헤더 `h-sub-bar` `40px`로 좌측 사이드바 헤더와 수평선 단차 `0px` 일치). `2xl:`(`>=1536px`, QHD/UHD)에서는 배포 `DataTable`(`8열`)과 실시간 리소스 쿼터 레일(`4열`)을 좌우 병렬 배치해 고해상도 공백을 없앱니다.
 2. **분할 Resizable 워크스페이스 (`/examples/ai-workbench`)**: 데스크톱에서 `lg:h-[calc(100dvh-var(--sp-dim-header-height))] lg:overflow-hidden`으로 이중 문서 스크롤을 차단하고 `1px`(`w-px`) `ResizableSplit`으로 대화 스트림(`MessageScroller`)과 실행 `Trace` 인스펙터를 분할하며, 내부 선택 카드(`Questionnaire`)는 모바일 1열·태블릿/PC 2열 좌우로 배치합니다.
@@ -9,6 +9,7 @@
 5. **다단 에디토리얼 문서·허브 (`/examples/developer-portal`)**: 수직선 정렬 `NavigationMenu`(`h-sub-bar`) + 상단 `xl:grid-cols-12`(문서·코드 `7열` + 가이드·FAQ `5열`) + 하단 `3xl:grid-cols-6` 풀폭 커버리지 매트릭스.
 6. **기술 블로그 & 마크다운 스튜디오 (`/examples/tech-blog`)**: `h-sub-bar` 보조 바 + 좌측 프로필·메타 레일(`256px`: `UserCard`, `MediaImage`, `LogInfoList`, `LinkGroup`) + 상단 2D 관성 물리 가로 `VirtualScroll` 시리즈 스트립 + `ArticleFilter`/`PostCard`/`Paginator` + `Markdown`/`Editor`/`ScrollbarToc`(`lg` 이상에서 우측 `40px`(`w-10`) 인디케이터 레일 `data-slot='scrollbar-toc-rail'`을 본문 행의 세 번째 열로 예약) + `CommentThread`/`LogFeed`/`ImageLightbox`.
 7. **운영 관리 AppShell + 상세 화면 3종 (`/examples/admin-console`)**: 좌측 `Sidebar`를 공유하는 고정 높이 셸 안에서 칸마다 머리(`h-sub-bar`) -> 안쪽 스크롤 본문 -> 하단 바(`h-sub-bar`)를 둡니다. 나란한 목록(운영 개요), 필터 · 표(회원 · 문서 목록)와 빠른 보기 `Sheet`(회원 목록), 레코드 상세(회원), 나누어 보기(메시지), 편집 상세(문서)를 한 셸에서 보여 줍니다. 상세를 고르는 기준은 5절입니다.
+8. **네 칸까지 늘어나는 작업 공간 (`/examples/memo-workspace`)**: `Sidebar`(`256px` / 접힘 `48px`) + 목록(`w-context-panel` `320px`) + 본문 + 옆 칸(`320px`). 옆 칸은 한 번에 하나만 열리고, 폭이 모자라면 6절의 차례로 접힙니다.
 
 ## 2. 반응형 스크롤, 2D VirtualScroll 및 Sticky 헤더 모델
 
@@ -67,3 +68,19 @@
 
 3. **상세 페이지의 머리**: 첫 칸은 목록으로 돌아가는 링크, 다음은 위치 표시(`Breadcrumb`)나 제목이고, 이전 · 다음 레코드 이동과 더보기는 줄 끝 쪽 셀에 둡니다. 화면의 `h1`은 하나입니다.
 4. **편집 상세의 저장 바**: 하단 바 시작 쪽에 저장 상태, 줄 끝 쪽에 되돌리기 · 저장 셀을 둡니다. 저장 버튼은 화면에 하나뿐이고 변경이 있을 때만 활성입니다. 저장하지 않은 채 떠나면 확인합니다(`docs/ai/RULES.md` 7절).
+
+## 6. 네 칸 작업 공간의 접힘 계약 (`/examples/memo-workspace` 기준)
+
+본문은 언제나 `480px` 이상을 지킵니다. 모자라면 아래 차례로 한 칸씩 접고, 옆 칸을 닫으면 되돌아옵니다. 계산은 `entities/memo/memo-layout.ts` 한 곳에 있습니다.
+
+| 옆 칸을 연 폭       | 옆 칸이 없는 폭    | 사이드바 | 목록               | 옆 칸                     |
+| ------------------- | ------------------ | -------- | ------------------ | ------------------------- |
+| `1376px` 이상       | `1056px` 이상      | `256px`  | 보임               | 칸 `320px`                |
+| `1168px` ~ `1375px` | `848px` ~ `1055px` | `48px`   | 보임               | 칸 `320px`                |
+| `848px` ~ `1167px`  | -                  | `48px`   | 본문과 번갈아 보임 | 칸 `320px`                |
+| `768px` ~ `847px`   | `768px` ~ `847px`  | `48px`   | 본문과 번갈아 보임 | `Sheet`(덮음)             |
+| `768px` 미만        | `768px` 미만       | 한 화면  | 한 화면씩 앞뒤로   | `Drawer`(아래에서 올라옴) |
+
+- 옆 칸은 하나입니다. 두 번째 것을 열면 앞의 것을 바꿉니다.
+- 편집 이력처럼 목록을 대신하는 화면은 옆 칸이 아니라 목록 칸에 엽니다.
+- 네 칸 모두 머리와 하단 바가 `h-sub-bar`(`40px`)이고 같은 줄에 놓입니다. 검증은 `apps/showcase/e2e/geometry/memo-workspace-columns.e2e.ts`입니다.

@@ -1,5 +1,18 @@
 # PROCESS
 
+## 작업: 페이지 예시 08 메모 작업 공간 (진행 중)
+
+사용자 결정(2026-12-29): 메모 앱의 화면 시안을 승인했고, 카탈로그에 없는 여섯 가지(폴더 트리, 블록 편집, 키보드 위 도구 막대, 목록 밀기, 두 줄 찾기 창, 이력 비교)를 예시로 먼저 만든다. 결정 기록: `docs/acknowledge/2026-12-29-memo-workspace-example.md`.
+
+- [x] 1. 순수 로직과 단위 시험 — `entities/memo`, `apps/showcase/tests/memo-model.test.ts` 23건
+- [x] 2. 화면 — `features/memo-workspace`, `widgets/memo-workspace`, `/examples/memo-workspace`
+- [x] 3. 등록과 문서 — 예시 목록, 카탈로그 시안 경로, 시안 08 블루프린트, 네 칸 접힘 계약, `CHANGELOG.md`, 생성물
+- [x] 4. E2E 스펙 — `interaction/memo-workspace`, `geometry/memo-workspace-columns`, 모달 대상 `MEMO_SEARCH_DIALOG`
+- [x] 5. 검증 게이트(E2E 제외) — `format:check` · `typecheck` · `lint` · `verify` · `bun test` · `build`
+- [ ] 6. CI 의 E2E 통과
+- [ ] 7. darwin 기준 이미지 추가와 갱신 — 새 경로, 예시 메뉴, 메인 · 예시 목록, 컴포넌트 문서의 예시 표시. macOS 에서 `bun run test:e2e:update` 뒤 `bun run test:e2e:routes`
+- [ ] 8. 여섯 가지 가운데 패키지 컴포넌트로 올릴 것 결정
+
 ## 작업: `1.1.0` 게시 (완료)
 
 사용자 결정(2026-12-25): 날짜 직접 입력과 이미지 상태, 사이드바 값 자리를 `1.1.0`으로 게시한다. 절차는 `docs/memory/npm-publishing.md` 4절.

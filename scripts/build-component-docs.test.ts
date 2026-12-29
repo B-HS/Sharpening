@@ -32,7 +32,16 @@ const SHOWCASE_SRC_DIR = path.join(ROOT_DIR, 'apps', 'showcase', 'src')
 const CHANGELOG_PATH = path.join(ROOT_DIR, 'CHANGELOG.md')
 const BASELINE_SLUGS = ['button', 'dialog', 'tabs', 'tooltip', 'toast'] as const
 const ALLOWED_PACKAGES = new Set(['react', 'lucide-react'])
-const EXAMPLE_IDS = ['paas-console', 'ai-workbench', 'workspace-settings', 'media-studio', 'developer-portal', 'tech-blog', 'admin-console'] as const
+const EXAMPLE_IDS = [
+    'paas-console',
+    'ai-workbench',
+    'workspace-settings',
+    'media-studio',
+    'developer-portal',
+    'tech-blog',
+    'admin-console',
+    'memo-workspace',
+] as const
 const FEATURES_ALIAS = '@features/'
 const SHARED_UI_ALIAS = '@shared/ui/'
 const GLOBAL_PLACEMENT_ENTRY_FILES = {
@@ -288,6 +297,7 @@ describe('문서 원천 파싱', () => {
             'developer-portal',
             'tech-blog',
             'admin-console',
+            'memo-workspace',
         ])
         expect(parseCatalogUsage('`/examples/tech-blog`, `/`')).toEqual({
             examples: [{ id: 'tech-blog', href: '/examples/tech-blog' }],

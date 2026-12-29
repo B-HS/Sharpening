@@ -11,6 +11,7 @@ export const LIGHTBOX_NEXT_BUTTON_NAME = '다음 이미지'
 
 const DIALOG_MAX_WIDTH_PX = 448
 const LIGHTBOX_MAX_WIDTH_PX = 1024
+const MEMO_SEARCH_MAX_WIDTH_PX = 672
 const LIGHTBOX_DIALOG_NAME = '이미지 상세 보기'
 const LEAVE_DIALOG_NAME = '저장하지 않고 나갈까요?'
 const UNSAVED_VALUE = '저장하지 않은 값'
@@ -378,6 +379,22 @@ export const MODAL_TARGET = {
         locateOverlay: (page) => page.getByRole('alertdialog', { name: LEAVE_DIALOG_NAME }),
         locateBackdrop: (page) => page.locator(SLOT.ALERT_DIALOG_OVERLAY),
         locateFooter: (overlay) => overlay.locator(SLOT.ALERT_DIALOG_FOOTER),
+        waitUntilReady: null,
+    },
+    MEMO_SEARCH_DIALOG: {
+        id: 'memo-search-dialog',
+        title: '메모 찾기 Dialog',
+        path: ROUTE_PATH.MEMO_WORKSPACE,
+        viewports: VIEWPORTS,
+        surfaceSlot: 'dialog-content',
+        borderWidths: ALL_SIDES_BORDER,
+        thickBorderEdges: [],
+        centeredMaxWidthPx: MEMO_SEARCH_MAX_WIDTH_PX,
+        closeButtonInset: null,
+        locateTrigger: (page) => page.getByRole('button', { name: /^(메모 )?찾기$/ }),
+        locateOverlay: (page) => page.getByRole('dialog', { name: '메모 찾기' }),
+        locateBackdrop: (page) => page.locator(SLOT.DIALOG_OVERLAY),
+        locateFooter: null,
         waitUntilReady: null,
     },
 } as const satisfies Record<string, ModalTarget>

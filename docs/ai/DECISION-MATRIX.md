@@ -13,6 +13,7 @@ UI 요구사항을 받았을 때 모호한 추측 없이 정확한 레이아웃,
 | 문서 · 개발자 포털 · 가이드 · FAQ            | 수직선 정렬 `NavigationMenu`(`h-sub-bar`) + 상단 `xl:grid-cols-12`(문서·코드 `7열` + FAQ `5열`) + 하단 `3xl:grid-cols-6` 매트릭스      | `/examples/developer-portal`   |
 | 기술 블로그 · 마크다운 에디터 · 로그 피드    | `h-sub-bar` 보조 바 + 좌측 프로필·메타 레일(`256px`) + 2D 물리 가로 `VirtualScroll` + `Editor`/`Markdown` + `ScrollbarToc` + 댓글·로그 | `/examples/tech-blog`          |
 | 운영 관리 · 레코드 상세 · 메시지 · 문서 편집 | `Sidebar` + 고정 높이 셸 + 칸마다 머리 · 안쪽 스크롤 본문 · 하단 바(`h-sub-bar`), 나란한 목록은 행 높이와 개수 일치                    | `/examples/admin-console`      |
+| 메모 · 노트 · 폴더와 목록이 있는 편집 앱     | `Sidebar`(폴더 트리) + 목록 `320px` + 본문(`480px` 이상) + 하나만 열리는 옆 칸 `320px`, 폭에 따라 차례로 접힘                          | `/examples/memo-workspace`     |
 
 ## 2. Next.js Server / Client 경계 선택
 

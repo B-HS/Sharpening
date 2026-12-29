@@ -57,7 +57,7 @@ description: 사용자 프로젝트에서 Sharpening 디자인 시스템 규칙�
 코드를 쓰기 전에 아래 질문에 답합니다. 답은 추측으로 정하지 않고 사본에 맞춥니다. 사본에서 근거를 찾지 못하면 사용자에게 묻습니다.
 
 1. 타깃 환경은 무엇입니까. 프로젝트의 프레임워크와 Sharpening 설치 방식(패키지, 레지스트리, 순수 CSS, React Native)으로 정하고 어댑터는 하나만 읽습니다.
-2. 페이지 유형은 7종 블루프린트 중 무엇입니까. 근거: `references/docs/ai/DECISION-MATRIX.md` 1절, `references/docs/patterns/SHOWCASE-BLUEPRINTS.md`.
+2. 페이지 유형은 8종 블루프린트 중 무엇입니까. 근거: `references/docs/ai/DECISION-MATRIX.md` 1절, `references/docs/patterns/SHOWCASE-BLUEPRINTS.md`.
 3. Next.js 타깃이면 어디까지가 Server Component 이고 어느 리프가 클라이언트입니까. 근거: `references/docs/ai/DECISION-MATRIX.md` 2절, `references/docs/adapters/nextjs-shadcn.md` 3절. 사본의 `app` · `widgets` · `features` 폴더 이름은 원본의 구조이므로 프로젝트의 구조에 맞춰 옮깁니다.
 4. 카탈로그에 있는 컴포넌트로 됩니까. 근거: `references/docs/components/CATALOG.md`, `references/docs/ai/DECISION-MATRIX.md` 3절 · 4절. 없으면 멈추고 사용자에게 알립니다. 프로젝트에 컴포넌트를 직접 만들기로 하면 `references/docs/ai/EXTENDING-SHADCN.md` 3 ~ 6단계의 치환과 7단계의 쓰기 방향 · 포커스 표시 · 떠 있는 표면 항목을 따릅니다.
 5. 헤더는 몇 단이고 어느 바가 고정됩니까. 근거: `references/docs/ai/RULES.md` 5절, `references/docs/patterns/layouts-and-states.md` 2절 · 4절.

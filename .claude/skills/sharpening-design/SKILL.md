@@ -57,7 +57,7 @@ description: Sharpening 디자인 시스템 규칙에 따라 화면 · 위젯 UI
 코드를 쓰기 전에 아래 질문에 답합니다. 답은 추측으로 정하지 않고 근거 문서에 맞춥니다(`docs/ai/HARNESS-CONTRACT.md` 1절 2번). 문서에서 근거를 찾지 못하면 사용자에게 묻습니다.
 
 1. 타깃 환경은 무엇입니까. 이 저장소의 쇼케이스(`apps/showcase`)는 Next.js 입니다(`AGENTS.md`). 그 밖의 타깃은 `docs/llms.txt`의 상황별 필독 라우팅에서 어댑터를 고릅니다. 근거: `docs/ai/HARNESS-CONTRACT.md` 1절 1번(어댑터는 하나만 읽음).
-2. 페이지 유형은 7종 블루프린트 중 무엇입니까. 근거: `docs/ai/DECISION-MATRIX.md` 1절, `docs/patterns/SHOWCASE-BLUEPRINTS.md`. 기준 시안의 실제 구현 파일 경로는 뒤 문서의 시안별 항목에 적혀 있습니다.
+2. 페이지 유형은 8종 블루프린트 중 무엇입니까. 근거: `docs/ai/DECISION-MATRIX.md` 1절, `docs/patterns/SHOWCASE-BLUEPRINTS.md`. 기준 시안의 실제 구현 파일 경로는 뒤 문서의 시안별 항목에 적혀 있습니다.
 3. Next.js 타깃이면 어디까지가 Server Component 이고 어느 리프가 클라이언트입니까. 근거: `docs/ai/DECISION-MATRIX.md` 2절, `docs/adapters/nextjs-shadcn.md` 3.2절 · 3.3절.
 4. 카탈로그에 있는 컴포넌트로 됩니까. 근거: `docs/components/CATALOG.md`, `docs/ai/DECISION-MATRIX.md` 3절 · 4절. 없으면 여기서 멈춥니다. 패키지에 새 컴포넌트를 더하는 일은 요청 범위를 넓히므로 사용자에게 먼저 확인한 뒤 `sharpening-extend`로 넘깁니다. 그 절차가 끝나면 5번부터 이어 갑니다.
 5. 헤더는 몇 단이고 어느 바가 고정됩니까. 근거: `docs/ai/RULES.md` 5절, `docs/patterns/layouts-and-states.md` 2절 · 4절.

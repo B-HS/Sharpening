@@ -51,6 +51,7 @@ export const ROUTE_PATH = {
     ADMIN_MESSAGE_DETAIL: '/examples/admin-console/messages/msg-2405',
     ADMIN_DOCUMENTS: '/examples/admin-console/documents',
     ADMIN_DOCUMENT_EDITOR: '/examples/admin-console/documents/doc-303',
+    MEMO_WORKSPACE: '/examples/memo-workspace',
     SKILLS: '/skills',
 } as const
 
@@ -65,7 +66,7 @@ const LEGACY_EXAMPLE_ROUTE_PATHS = [
     ROUTE_PATH.TECH_BLOG,
 ] as const
 
-export const EXAMPLE_ROUTE_PATHS = [...LEGACY_EXAMPLE_ROUTE_PATHS, ROUTE_PATH.ADMIN_CONSOLE] as const
+export const EXAMPLE_ROUTE_PATHS = [...LEGACY_EXAMPLE_ROUTE_PATHS, ROUTE_PATH.ADMIN_CONSOLE, ROUTE_PATH.MEMO_WORKSPACE] as const
 
 export const ADMIN_ROUTE_PATHS = [
     ROUTE_PATH.ADMIN_CONSOLE,
@@ -139,6 +140,7 @@ export const SLOT = {
     SUB_BAR: '[data-slot="sub-bar"]',
     BOTTOM_BAR: '[data-slot="bottom-bar"]',
     ADMIN_SHELL: '[data-slot="admin-shell"]',
+    MEMO_SHELL: '[data-slot="memo-shell"]',
     SCROLLBAR_TOC_RAIL: '[data-slot="scrollbar-toc-rail"]',
     GO_TO_TOP_RAIL: '[data-slot="go-to-top-rail"]',
     BUTTON_GROUP: '[data-slot="button-group"]',
