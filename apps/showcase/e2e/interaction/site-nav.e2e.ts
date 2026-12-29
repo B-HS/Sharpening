@@ -20,6 +20,7 @@ const EXAMPLE_NAV_LABEL_BY_PATH: Record<(typeof EXAMPLE_ROUTE_PATHS)[number], { 
     [ROUTE_PATH.DEVELOPER_PORTAL]: { index: '05', label: '개발자 포털' },
     [ROUTE_PATH.TECH_BLOG]: { index: '06', label: '기술 블로그' },
     [ROUTE_PATH.ADMIN_CONSOLE]: { index: '07', label: '운영 관리' },
+    [ROUTE_PATH.MEMO_WORKSPACE]: { index: '08', label: '메모' },
 }
 
 const CURRENT_ITEM_CASES = [

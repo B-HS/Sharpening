@@ -1,6 +1,6 @@
-# 7종 실전 시안 블루프린트 (SHOWCASE-BLUEPRINTS)
+# 8종 실전 시안 블루프린트 (SHOWCASE-BLUEPRINTS)
 
-`R-BMS`의 8종 웹 아키타입, `image-crop-scanner`의 2대 핵심 화면, `bblog` + `scrollbar-toc`의 기술 블로그·마크다운·마이크로 로그 아키타입, 그리고 운영 관리 화면의 상세 화면 유형을 `apps/showcase`의 7개 표준 시안으로 통합한 기준 설계도입니다.
+`R-BMS`의 8종 웹 아키타입, `image-crop-scanner`의 2대 핵심 화면, `bblog` + `scrollbar-toc`의 기술 블로그·마크다운·마이크로 로그 아키타입, 운영 관리 화면의 상세 화면 유형, 그리고 네 칸까지 늘어나는 메모 작업 공간을 `apps/showcase`의 8개 표준 시안으로 통합한 기준 설계도입니다.
 
 ## 시안 01 — PaaS 배포·관측 콘솔 (`/examples/paas-console`)
 
@@ -74,3 +74,18 @@
         - `message-*.client.tsx`: 목록 칸과 본문 칸이 함께 쓰는 읽음 · 보관 상태, 하단 바에서 여는 답장 폼.
         - `document-*.client.tsx`: 같은 값을 폼 · JSON · 미리 보기로 바꿔 보는 편집기와 저장 바.
         - `admin-leave-guard.client.tsx`: 저장하지 않은 변경이 있을 때 링크 이동은 `AlertDialog`로, 새로고침과 탭 닫기는 `beforeunload`로 확인합니다.
+
+## 시안 08 — 메모 작업 공간 (`/examples/memo-workspace`)
+
+- **계승 아키타입**: 시안 07의 고정 높이 셸과 나누어 보기 + 본문 옆에 하나만 열리는 옆 칸. 폴더 · 목록 · 본문 · 옆 칸의 네 칸이 폭에 따라 한 칸까지 접힙니다. 폭 기준은 `docs/patterns/layouts-and-states.md` 6절입니다.
+- **경로**: 하나(`/examples/memo-workspace`)입니다. 새 메모가 화면 안에서 생기므로 메모별 정적 경로를 두지 않습니다. 메모를 서버에 저장하는 제품에서는 메모마다 경로를 둡니다.
+- **Server / Client 경계**:
+    - **Server (`app/examples/memo-workspace/page.tsx`, `widgets/memo-workspace/memo-workspace.tsx`)**: 상태 공급자와 셸을 잇습니다.
+    - **순수 로직 (`entities/memo/*.ts`)**: 폴더 트리의 줄과 방향키(`memo-tree.ts`), 블록 나누기 · 합치기 · 옮기기(`memo-block.ts`), 줄 비교(`memo-diff.ts`), 찾기와 낱말 나누기(`memo-search.ts`), 폭에 따른 칸(`memo-layout.ts`), 밀기 판정(`memo-swipe.ts`). `apps/showcase/tests/memo-model.test.ts`가 시험합니다.
+    - **Client 리프 (`features/memo-workspace/*.client.tsx`, 각 1파일 1컴포넌트)**: 카탈로그에 없는 여섯 가지를 기존 컴포넌트와 토큰으로 조합합니다.
+        - 폴더 트리 `memo-folder-tree`: `SidebarNavItem` 위의 `role='tree'`. 줄 `36px`, 단계마다 `16px`, `Tab` 멈춤은 하나이고 방향키로 옮깁니다.
+        - 블록 편집 `memo-editor-body` · `memo-block-row` · `memo-block-menu` · `memo-block-handle`: 줄마다 높이가 글을 따르는 `textarea`, `/`로 여는 넣기 메뉴(`Popover` + `listbox`), 끌어서 옮기는 손잡이. 끌기로 하는 일은 손잡이 메뉴와 `Alt` + 위아래 화살표로도 됩니다.
+        - 키보드 위 도구 막대 `memo-block-toolbar`: `768px` 이상은 머리 아래 `36px`, 미만은 글을 쓰는 동안 하단 바 자리에 `40px`. 화면 키보드가 올라오면 `visualViewport`로 잰 높이만큼 올려 붙입니다.
+        - 목록 밀기 `memo-swipe-row`: 터치에서만 밀리고, 같은 동작이 `ContextMenu`에 있습니다. 닫힌 줄의 버튼은 `inert`입니다.
+        - 두 줄 찾기 창 `memo-search-dialog`: `Dialog` + `combobox` · `listbox`, 결과 `56px`, 찾은 낱말은 `bg-signal/20`.
+        - 이력 비교 줄 `memo-diff-row`: 더한 줄 `success`, 지운 줄 `destructive`의 시작 쪽 `4px` 선과 `15%` 바탕. 색만으로 알리지 않도록 더하기 · 빼기 아이콘과 숨김 문구를 함께 둡니다.

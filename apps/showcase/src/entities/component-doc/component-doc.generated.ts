@@ -73,6 +73,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         usage: {
             examples: [
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
                 { id: 'media-studio', href: '/examples/media-studio' },
@@ -618,6 +619,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'admin-console', href: '/examples/admin-console' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -692,6 +694,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
                 { id: 'admin-console', href: '/examples/admin-console' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -907,6 +910,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -1080,6 +1084,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'admin-console', href: '/examples/admin-console' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -2441,6 +2446,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'admin-console', href: '/examples/admin-console' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -4248,6 +4254,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'media-studio', href: '/examples/media-studio' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'admin-console', href: '/examples/admin-console' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -5480,6 +5487,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'workspace-settings', href: '/examples/workspace-settings' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'admin-console', href: '/examples/admin-console' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -5690,7 +5698,14 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: '`.sp-overlay` (하단 고정)',
-        usage: { examples: [{ id: 'workspace-settings', href: '/examples/workspace-settings' }], isUsedGlobally: false, globalPlacements: [] },
+        usage: {
+            examples: [
+                { id: 'workspace-settings', href: '/examples/workspace-settings' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
+            ],
+            isUsedGlobally: false,
+            globalPlacements: [],
+        },
         content: {
             summary: '화면 아래에서 올라오고 위쪽 손잡이를 끌어내려 닫을 수 있는 모달 하단 패널입니다.',
             description: [
@@ -5915,6 +5930,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'admin-console', href: '/examples/admin-console' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -6105,6 +6121,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'paas-console', href: '/examples/paas-console' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -6439,6 +6456,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'admin-console', href: '/examples/admin-console' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: true,
             globalPlacements: ['header'],
@@ -6593,6 +6611,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'paas-console', href: '/examples/paas-console' },
                 { id: 'media-studio', href: '/examples/media-studio' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -6729,6 +6748,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'ai-workbench', href: '/examples/ai-workbench' },
                 { id: 'admin-console', href: '/examples/admin-console' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -7070,6 +7090,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'developer-portal', href: '/examples/developer-portal' },
                 { id: 'admin-console', href: '/examples/admin-console' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: false,
             globalPlacements: [],
@@ -9003,6 +9024,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             examples: [
                 { id: 'tech-blog', href: '/examples/tech-blog' },
                 { id: 'admin-console', href: '/examples/admin-console' },
+                { id: 'memo-workspace', href: '/examples/memo-workspace' },
             ],
             isUsedGlobally: true,
             globalPlacements: ['providers'],
@@ -9543,7 +9565,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         ],
         variants: [],
         cssEquivalent: "`.sp-btn[data-size='icon']` (fixed)",
-        usage: { examples: [], isUsedGlobally: true, globalPlacements: ['providers'] },
+        usage: { examples: [{ id: 'memo-workspace', href: '/examples/memo-workspace' }], isUsedGlobally: true, globalPlacements: ['providers'] },
         content: {
             summary: '스크롤이 기준 거리를 넘으면 화면 오른쪽 아래에 나타나 맨 위로 되돌려 주는 플로팅 아이콘 버튼입니다.',
             description: [
