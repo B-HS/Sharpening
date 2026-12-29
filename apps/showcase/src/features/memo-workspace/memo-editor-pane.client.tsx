@@ -2,7 +2,8 @@
 
 import { ArrowLeft, FileText, History, MessageSquare, Pin } from 'lucide-react'
 import { useRef, useState, type FC, type FocusEvent } from 'react'
-import type { MemoBlockKind } from '@entities/memo/memo.type'
+import { flushSync } from 'react-dom'
+import type { MemoBlock, MemoBlockKind } from '@entities/memo/memo.type'
 import { MEMO_FOLDERS, MEMO_REVISIONS } from '@entities/memo/memo.constant'
 import { applyMemoBlockKind, countMemoCharacters, indentMemoBlock, moveMemoBlock } from '@entities/memo/memo-block'
 import { readMemoTitle } from '@entities/memo/memo-search'
@@ -52,10 +53,28 @@ export const MemoEditorPane: FC<MemoEditorPaneProps> = ({ hasListButton }) => {
     const latestRevision = MEMO_REVISIONS.find((revision) => revision.memoId === selectedMemo.id)
     const isCommentsOpen = panel?.kind === 'comments'
 
+    const updateKeepingFocus = (blockId: string, nextBlocks: readonly MemoBlock[]) => {
+        const field = rowRefs.current.get(blockId)?.querySelector('textarea')
+        const caret = field?.selectionStart ?? 0
+        const hadFocus = field !== null && field === document.activeElement
+
+        flushSync(() => updateBlocks(nextBlocks))
+
+        if (!hadFocus) return
+
+        const nextField = rowRefs.current.get(blockId)?.querySelector('textarea')
+
+        nextField?.focus()
+        nextField?.setSelectionRange(caret, caret)
+    }
+
     const handleKindToggle = (kind: MemoBlockKind) => {
         if (!activeBlock) return
 
-        updateBlocks(applyMemoBlockKind(blocks, activeBlock.id, activeBlock.kind === kind ? 'text' : kind, crypto.randomUUID()).blocks)
+        updateKeepingFocus(
+            activeBlock.id,
+            applyMemoBlockKind(blocks, activeBlock.id, activeBlock.kind === kind ? 'text' : kind, crypto.randomUUID()).blocks,
+        )
     }
 
     const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
@@ -67,8 +86,8 @@ export const MemoEditorPane: FC<MemoEditorPaneProps> = ({ hasListButton }) => {
         isFirst: activeIndex === 0,
         isLast: activeIndex === blocks.length - 1,
         onKindToggle: handleKindToggle,
-        onIndent: (step: number) => activeBlock && updateBlocks(indentMemoBlock(blocks, activeBlock.id, step)),
-        onMove: (step: number) => activeBlock && updateBlocks(moveMemoBlock(blocks, activeBlock.id, activeIndex + step)),
+        onIndent: (step: number) => activeBlock && updateKeepingFocus(activeBlock.id, indentMemoBlock(blocks, activeBlock.id, step)),
+        onMove: (step: number) => activeBlock && updateKeepingFocus(activeBlock.id, moveMemoBlock(blocks, activeBlock.id, activeIndex + step)),
     }
 
     return (

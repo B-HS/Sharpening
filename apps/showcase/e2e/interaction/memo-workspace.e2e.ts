@@ -11,6 +11,8 @@ const MEMO_TITLE = '주간 회의록'
 const SWIPED_TITLE = '배포 순서'
 const SWIPE_DISTANCE_PX = 140
 const SWIPE_STEP_COUNT = 7
+const SWIPE_STEP_MS = 16
+const MS_PER_SECOND = 1000
 const KEYBOARD_HEIGHT_PX = 291
 const DRAG_STEP_COUNT = 6
 
@@ -130,11 +132,15 @@ test.describe(`메모 작업 공간 ${VIEWPORT.DESKTOP.id}`, () => {
         await field.click()
         await page.getByRole('button', { name: '인용', exact: true }).click()
         await expect(locateBlock(page, 1)).toHaveAttribute('data-kind', 'quote')
+        await expect(field).toBeFocused()
 
         await page.getByRole('button', { name: '들여쓰기', exact: true }).click()
         await expect(page.getByRole('button', { name: '내어쓰기', exact: true })).toBeEnabled()
         await page.getByRole('button', { name: '인용', exact: true }).click()
         await expect(locateBlock(page, 1)).toHaveAttribute('data-kind', 'text')
+
+        await page.getByRole('button', { name: '줄 아래로', exact: true }).click()
+        await expect(locateField(page, 2)).toBeFocused()
     })
 
     test('찾기 창은 단축키로 열리고 찾은 낱말을 두 줄 결과에 표시하며 Enter 로 연다', async ({ page }) => {
@@ -197,20 +203,25 @@ test.describe(`메모 작업 공간 터치 ${VIEWPORT.MOBILE.id}`, () => {
         const startX = rect.right - 24
         const y = rect.top + rect.height / 2
         const session = await page.context().newCDPSession(page)
-        await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: startX, y }] })
+        const startSeconds = Date.now() / MS_PER_SECOND
+        const toTimestamp = (step: number) => startSeconds + (step * SWIPE_STEP_MS) / MS_PER_SECOND
+        await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: startX, y }], timestamp: toTimestamp(0) })
 
         for (let step = 1; step <= SWIPE_STEP_COUNT; step += 1) {
             await session.send('Input.dispatchTouchEvent', {
                 type: 'touchMove',
                 touchPoints: [{ x: startX - (SWIPE_DISTANCE_PX * step) / SWIPE_STEP_COUNT, y }],
+                timestamp: toTimestamp(step),
             })
         }
 
-        await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+        await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [], timestamp: toTimestamp(SWIPE_STEP_COUNT * 2) })
+        await session.detach()
         await expect(row).toHaveAttribute('data-open', 'true')
         await expect(actions).not.toHaveAttribute('inert', '')
 
         await row.getByRole('button', { name: '고정', exact: true }).tap()
+        await expect(row).toHaveAttribute('data-open', 'false')
         await expect(page.getByRole('region', { name: '고정', exact: true }).getByRole('button', { name: SWIPED_TITLE })).toBeVisible()
     })
 
