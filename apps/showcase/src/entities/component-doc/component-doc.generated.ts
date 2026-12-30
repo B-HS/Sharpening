@@ -652,15 +652,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.2.0',
+                date: '2026-12-30',
                 category: '변경',
                 text: '`Textarea`, `Command`, `Combobox`, `DatePicker`(`hasDateInput`)의 안쪽 스크롤에 브라우저 스크롤바 대신 `VirtualScroll`의 막대를 씁니다. 막대는 내용 위에 겹쳐 크기와 배치가 그대로이고 쓰는 쪽은 고칠 것이 없습니다. 막대의 빈 자리는 누르기를 막지 않습니다(`docs/acknowledge/2026-12-30-inner-virtual-scroll.md`)',
                 match: 'mention',
             },
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.2.0',
+                date: '2026-12-30',
                 category: '변경',
                 text: '`Textarea`는 `<textarea>` 바로 앞에 막대를 형제로 그립니다. 부모의 첫째 자식을 고르는 선택자로 `<textarea>`를 찾던 곳만 확인합니다. CSS 앵커 위치를 지원하지 않는 브라우저(Chrome 125 · Safari 26 · Firefox 147 미만)에서는 브라우저 스크롤바가 그대로 보입니다',
                 match: 'mention',
@@ -1696,15 +1696,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.2.0',
+                date: '2026-12-30',
                 category: '변경',
                 text: '`Textarea`, `Command`, `Combobox`, `DatePicker`(`hasDateInput`)의 안쪽 스크롤에 브라우저 스크롤바 대신 `VirtualScroll`의 막대를 씁니다. 막대는 내용 위에 겹쳐 크기와 배치가 그대로이고 쓰는 쪽은 고칠 것이 없습니다. 막대의 빈 자리는 누르기를 막지 않습니다(`docs/acknowledge/2026-12-30-inner-virtual-scroll.md`)',
                 match: 'mention',
             },
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.2.0',
+                date: '2026-12-30',
                 category: '변경',
                 text: "`Command`와 `Combobox`에서 스크롤되는 요소가 `role='listbox'`에서 그 바깥의 `data-slot='virtual-scroll-viewport'`로 바뀌었습니다",
                 match: 'mention',
@@ -2212,8 +2212,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.2.0',
+                date: '2026-12-30',
                 category: '변경',
                 text: '`Textarea`, `Command`, `Combobox`, `DatePicker`(`hasDateInput`)의 안쪽 스크롤에 브라우저 스크롤바 대신 `VirtualScroll`의 막대를 씁니다. 막대는 내용 위에 겹쳐 크기와 배치가 그대로이고 쓰는 쪽은 고칠 것이 없습니다. 막대의 빈 자리는 누르기를 막지 않습니다(`docs/acknowledge/2026-12-30-inner-virtual-scroll.md`)',
                 match: 'mention',
@@ -8270,15 +8270,15 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.2.0',
+                date: '2026-12-30',
                 category: '변경',
                 text: '`Textarea`, `Command`, `Combobox`, `DatePicker`(`hasDateInput`)의 안쪽 스크롤에 브라우저 스크롤바 대신 `VirtualScroll`의 막대를 씁니다. 막대는 내용 위에 겹쳐 크기와 배치가 그대로이고 쓰는 쪽은 고칠 것이 없습니다. 막대의 빈 자리는 누르기를 막지 않습니다(`docs/acknowledge/2026-12-30-inner-virtual-scroll.md`)',
                 match: 'mention',
             },
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.2.0',
+                date: '2026-12-30',
                 category: '변경',
                 text: "`Command`와 `Combobox`에서 스크롤되는 요소가 `role='listbox'`에서 그 바깥의 `data-slot='virtual-scroll-viewport'`로 바뀌었습니다",
                 match: 'mention',
@@ -9117,29 +9117,29 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         },
         history: [
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.2.0',
+                date: '2026-12-30',
                 category: '변경',
                 text: '`Textarea`, `Command`, `Combobox`, `DatePicker`(`hasDateInput`)의 안쪽 스크롤에 브라우저 스크롤바 대신 `VirtualScroll`의 막대를 씁니다. 막대는 내용 위에 겹쳐 크기와 배치가 그대로이고 쓰는 쪽은 고칠 것이 없습니다. 막대의 빈 자리는 누르기를 막지 않습니다(`docs/acknowledge/2026-12-30-inner-virtual-scroll.md`)',
                 match: 'mention',
             },
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.2.0',
+                date: '2026-12-30',
                 category: '변경',
                 text: '레지스트리로 받을 때 네 컴포넌트가 `virtual-scroll`과 내부 모듈을 함께 받습니다. 프로젝트에 이미 있는 `virtual-scroll`도 다시 받아야 합니다',
                 match: 'mention',
             },
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.2.0',
+                date: '2026-12-30',
                 category: '수정',
                 text: '`VirtualScroll`: 막대가 보이는 동안 화면이 다시 그려지면 숨기는 타이머가 지워져 다음 스크롤까지 막대가 남던 문제',
                 match: 'mention',
             },
             {
-                version: 'Unreleased',
-                date: null,
+                version: '1.2.0',
+                date: '2026-12-30',
                 category: '수정',
                 text: '`VirtualScroll`의 `targetRef`가 크기는 그대로이고 글만 바뀌는 요소(`textarea`)일 때 막대가 이전 길이로 남던 문제',
                 match: 'mention',
