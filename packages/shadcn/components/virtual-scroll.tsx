@@ -590,6 +590,8 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
 
         scrollEventTarget.addEventListener('scroll', handleScroll, { passive: true })
         window.addEventListener('resize', handleResize, { passive: true })
+        element?.addEventListener('input', handleResize, { passive: true })
+        element?.addEventListener('pointerenter', handleResize, { passive: true })
 
         if (element && enableWheelHorizontal && hasHorizontal) {
             element.addEventListener('wheel', handleWheel, { passive: false })
@@ -619,6 +621,8 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
         return () => {
             scrollEventTarget.removeEventListener('scroll', handleScroll)
             window.removeEventListener('resize', handleResize)
+            element?.removeEventListener('input', handleResize)
+            element?.removeEventListener('pointerenter', handleResize)
 
             if (element && enableWheelHorizontal && hasHorizontal) {
                 element.removeEventListener('wheel', handleWheel)
@@ -631,13 +635,18 @@ export const VirtualScroll: FC<VirtualScrollProps> = ({
                 window.cancelAnimationFrame(syncRafRef.current)
                 syncRafRef.current = null
             }
+        }
+    })
 
+    useEffect(
+        () => () => {
             if (hideTimerRef.current) {
                 clearTimeout(hideTimerRef.current)
                 hideTimerRef.current = null
             }
-        }
-    })
+        },
+        [],
+    )
 
     const trackNodes = (
         <>

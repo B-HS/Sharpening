@@ -321,6 +321,16 @@
 - [x] 래퍼가 `dir='rtl'`이면 뷰포트 방향이 `rtl`, `scrollLeft`가 `0`, 썸이 오른쪽 끝 쪽에 있고, 썸을 왼쪽으로 끌면 `scrollLeft`가 음수가 됩니다. 방향을 바꾼 뒤 `resize`로 위치를 다시 맞춥니다(무대 안에 `dir='ltr'` 요소가 있어 `html`이 아닌 래퍼에 줍니다).
 - [x] 문서 응답 HTML 에 표 글자, `table-container`, `virtual-scroll-viewport`가 들어 있습니다.
 
+#### 컴포넌트 안쪽 세로 가상 스크롤 (`inner-scrollbars.e2e.ts`, 5건, `1440x900` · `720x240`)
+
+`Textarea` · `Command` · `Combobox` · `DatePicker` 문서의 미리보기 무대에서 봅니다. 예시 목록은 넘치지 않으므로 `Command`와 `Combobox`는 뷰포트의 최대 높이를 `84px`로 낮춰서 잽니다.
+
+- [x] `Textarea`: 넘칠 때만 호버에서 막대가 보이고, 막대 틀의 위치와 크기가 `<textarea>`와 같으며, 썸을 끌면 `scrollTop`이 늘어납니다.
+- [x] `Textarea` 막대는 `aria-hidden`이고 포커스를 받는 요소가 없습니다.
+- [x] `Command`: 썸을 끌면 목록이 움직이고, 트랙의 빈 자리의 맨 위 요소가 목록입니다.
+- [x] `Combobox`: 방향키로 옮긴 옵션이 보이는 자리에 있고, 다시 그려진 뒤에도 막대가 숨습니다.
+- [x] `DatePicker`: 낮은 화면에서 팝오버가 화면을 넘지 않고 막대가 보입니다.
+
 #### Editor Undo/Redo (`editor.e2e.ts`, 5건, `1440x900`)
 
 - [x] 첫 진입 시 `실행 취소`, `다시 실행` 버튼이 모두 비활성입니다.

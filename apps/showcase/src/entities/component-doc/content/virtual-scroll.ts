@@ -34,7 +34,8 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
                 '`true`이면 가로 축이 있는 컨테이너 위의 세로 휠 입력을 가로 스크롤로 바꾸고, 좌우 끝에 닿으면 문서 스크롤로 넘깁니다.',
             enableDragSwipe: '`true`이면 가로 축이 있는 컨테이너에서 마우스 드래그 스와이프와 관성 이동을 켜고 뷰포트 커서를 `grab`으로 바꿉니다.',
             friction: '관성 이동의 프레임당 속도 감쇠 계수로, `1`에 가까울수록 더 멀리 미끄러집니다.',
-            targetRef: '`container` 모드에서 내부 뷰포트 대신 스크롤을 읽고 움직일 외부 요소를 가리킵니다.',
+            targetRef:
+                '`container` 모드에서 내부 뷰포트 대신 스크롤을 읽고 움직일 외부 요소를 가리킵니다. 크기가 그대로인 채 글만 바뀌는 요소(`textarea`)도 입력할 때와 포인터가 들어올 때 다시 잽니다.',
             viewportClassName: '`container` 모드의 뷰포트 요소에 더할 클래스로, 고정 높이나 내부 배치(`flex` 등)를 여기서 정합니다.',
             className: '루트 요소(`relative min-w-0`)에 더할 클래스로, 테두리 · 배경 · 바깥 배치를 정합니다.',
             children: '`container` 모드 뷰포트 안에서 스크롤될 내용이며, 넘기면 `mode`를 생략해도 `container` 모드가 됩니다.',

@@ -19,6 +19,9 @@
 - **스크롤바 표시**:
     - 트랙은 `data-slot='virtual-scroll-track-x'` / `'virtual-scroll-track-y'`, 썸은 `'virtual-scroll-thumb-x'` / `'virtual-scroll-thumb-y'`입니다. 트랙의 `data-scrollable`은 내용이 넘칠 때만 `'true'`, `data-visible`은 현재 표시 여부(`'true'` / `'false'`)이며 CSS(`.sp-virtual-track`)가 `opacity`와 `pointer-events`로 반영합니다. 드래그 상태는 컨테이너 모드의 뷰포트(`data-slot='virtual-scroll-viewport'`)의 `data-dragging`에 있습니다.
     - `alwaysVisible`이어도 `data-scrollable='false'`(넘치지 않음)이면 트랙을 표시하지 않고 호버에도 숨은 상태를 유지합니다. `alwaysVisible`이면 뷰포트에 스크롤바 자리(가로 `pb-3`, 세로 `pr-3`, `12px`)를 넘침 여부와 무관하게 예약합니다.
+    - 숨기는 타이머는 컴포넌트를 치울 때만 지웁니다. 막대가 보이는 동안 다시 그려져도 `hideDelayMs` 뒤에 숨습니다.
+    - 위치는 스크롤 · 크기 변화 · 스크롤 요소의 `input`과 `pointerenter`에서 다시 맞춥니다. `<textarea>`는 글이 늘어도 크기가 그대로라 크기 변화만으로는 알 수 없습니다.
+    - 누르는 항목이나 글 위에 겹치는 막대(`Textarea`, `Command`, `Combobox`, `DatePicker`)는 `internal/overlay-track.ts`의 `OVERLAY_TRACK_CLASS_NAME`으로 트랙의 빈 자리가 포인터를 받지 않게 합니다. 트랙을 눌러 건너뛰기는 할 수 없고 썸은 끌 수 있습니다.
     - `alwaysVisible`이 아니면 스크롤·드래그·휠 입력 때 트랙이 나타나고 마지막 입력 후 `hideDelayMs`(기본 `1200ms`)가 지나면 숨습니다. 컨테이너나 트랙 위에 마우스가 있거나 썸을 끄는 중에는 숨지 않고, 벗어난 시점부터 지연이 다시 시작됩니다.
     - 썸이 움직이는 구간은 트랙 요소의 양 끝에서 `4px`(`SCROLL_TRACK_MARGIN_PX`) 안쪽이고, 썸 길이는 `round(뷰포트 / 내용 × 구간 길이)`를 `28px`(`SCROLL_THUMB_MIN_SIZE_PX`) 이상으로 제한한 값입니다. 두 상수는 `packages/shadcn/internal/virtual-scroll-physics.ts`에 있고 `ScrollbarToc`가 같은 값을 씁니다.
     - `window` 모드의 세로 트랙은 `html`의 `scroll-padding-top` 계산값에서 시작해 뷰포트 아래 끝에서 끝납니다(위치를 맞출 때마다 읽어 트랙 요소의 `top`에 씀). `@sharpening/css/reset`이 이 값을 고정 크롬 높이로 두므로 트랙은 주 헤더 아래에서, 고정 서브 바가 있는 화면에서는 서브 바 아래(`84px`)에서 시작해 썸이 고정 크롬의 줄 끝 셀을 덮지 않습니다. 계산값이 길이가 아니면(`reset`을 쓰지 않는 앱) 클래스의 `top-header-mobile md:top-header`가 그대로 쓰입니다. 이 구간이 `ScrollbarToc`의 트랙과 같아, 헤딩으로 이동했을 때 썸의 위쪽 끝이 그 헤딩의 막대와 같은 높이에 놓입니다(`docs/bug/2026-12-13-scrollbar-toc-markers-off-window-scrollbar-thumb.md`).

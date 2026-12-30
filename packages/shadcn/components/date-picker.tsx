@@ -14,6 +14,7 @@ import {
 } from 'react'
 import { flushSync } from 'react-dom'
 import { Calendar as CalendarIcon } from 'lucide-react'
+import { OVERLAY_TRACK_CLASS_NAME } from '../internal/overlay-track'
 import { cn } from '../lib/cn'
 import { formatDate, parseDate, type DateFormat } from '../lib/date'
 import { formatLabel, type SharpeningLabels } from '../lib/labels'
@@ -23,6 +24,7 @@ import { Calendar } from './calendar'
 import { FieldError } from './field'
 import { Input } from './input'
 import { Popover, PopoverContent, PopoverTrigger } from './popover'
+import { VirtualScroll } from './virtual-scroll'
 
 const DEFAULT_LABELS: SharpeningLabels['datePicker'] = {
     placeholder: '날짜 선택',
@@ -295,33 +297,37 @@ export const DatePicker: FC<DatePickerProps> = ({
                     aria-label={hasDateInput ? (ariaLabel ?? text.placeholder) : undefined}
                     onOpenAutoFocus={hasDateInput ? handleOpenAutoFocus : undefined}
                     onEscapeKeyDown={handleEscapeKeyDown}
-                    className={cn('w-auto p-0', hasDateInput && 'max-h-(--radix-popover-content-available-height) overflow-y-auto')}>
+                    className={cn('w-auto p-0', hasDateInput && 'flex max-h-(--radix-popover-content-available-height) flex-col')}>
                     {hasDateInput ? (
-                        <div onFocus={handleFocusInside} className='w-64'>
-                            <Input
-                                type='text'
-                                inputMode='numeric'
-                                autoComplete='off'
-                                enterKeyHint='done'
-                                aria-label={text.dateInput}
-                                aria-invalid={errorMessage === null ? undefined : true}
-                                aria-describedby={errorMessage ? errorId : undefined}
-                                placeholder={dateFormat}
-                                value={draft?.text ?? selectedDateText}
-                                onChange={handleChangeText}
-                                onBlur={handleBlurInput}
-                                onKeyDown={handleInputKeyDown}
-                                className='rounded-none border-0 border-b border-border px-3 font-mono tabular-nums'
-                            />
-                            {errorMessage && (
-                                <FieldError id={errorId} className='px-3 pt-2 leading-4'>
-                                    {errorMessage}
-                                </FieldError>
-                            )}
-                            <div ref={calendarRef} onMouseDown={handlePressCalendar}>
-                                {calendar}
+                        <VirtualScroll
+                            className={cn('isolate flex min-h-0 flex-col', OVERLAY_TRACK_CLASS_NAME)}
+                            viewportClassName='relative min-h-0 flex-auto'>
+                            <div onFocus={handleFocusInside} className='w-64'>
+                                <Input
+                                    type='text'
+                                    inputMode='numeric'
+                                    autoComplete='off'
+                                    enterKeyHint='done'
+                                    aria-label={text.dateInput}
+                                    aria-invalid={errorMessage === null ? undefined : true}
+                                    aria-describedby={errorMessage ? errorId : undefined}
+                                    placeholder={dateFormat}
+                                    value={draft?.text ?? selectedDateText}
+                                    onChange={handleChangeText}
+                                    onBlur={handleBlurInput}
+                                    onKeyDown={handleInputKeyDown}
+                                    className='rounded-none border-0 border-b border-border px-3 font-mono tabular-nums'
+                                />
+                                {errorMessage && (
+                                    <FieldError id={errorId} className='px-3 pt-2 leading-4'>
+                                        {errorMessage}
+                                    </FieldError>
+                                )}
+                                <div ref={calendarRef} onMouseDown={handlePressCalendar}>
+                                    {calendar}
+                                </div>
                             </div>
-                        </div>
+                        </VirtualScroll>
                     ) : (
                         calendar
                     )}

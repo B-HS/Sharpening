@@ -2,12 +2,14 @@
 
 import { useId, useState, type FC, type KeyboardEvent } from 'react'
 import { Check, ChevronsUpDown } from 'lucide-react'
+import { OVERLAY_TRACK_CLASS_NAME } from '../internal/overlay-track'
 import { cn } from '../lib/cn'
 import type { SharpeningLabels } from '../lib/labels'
 import { useLabels } from '../lib/locale'
 import { Button } from './button'
 import { Input } from './input'
 import { Popover, PopoverContent, PopoverTrigger } from './popover'
+import { VirtualScroll } from './virtual-scroll'
 
 const DEFAULT_LABELS: SharpeningLabels['combobox'] = {
     placeholder: '항목 선택',
@@ -131,35 +133,37 @@ export const Combobox: FC<ComboboxProps> = ({
                     placeholder={text.searchPlaceholder}
                     className='h-8 rounded-none border-0 border-b border-border px-2.5 text-xs focus-visible:ring-0'
                 />
-                <div id={listboxId} role='listbox' aria-label={text.placeholder} className='max-h-48 overflow-y-auto p-1'>
-                    {filtered.length === 0 ? (
-                        <p className='px-2 py-3 text-center text-2xs text-muted-foreground'>{text.emptyMessage}</p>
-                    ) : (
-                        filtered.map((option, index) => {
-                            const isSelected = option.value === value
-                            const isHighlighted = index === safeActiveIndex
+                <VirtualScroll className={cn('isolate', OVERLAY_TRACK_CLASS_NAME)} viewportClassName='relative max-h-48'>
+                    <div id={listboxId} role='listbox' aria-label={text.placeholder} className='p-1'>
+                        {filtered.length === 0 ? (
+                            <p className='px-2 py-3 text-center text-2xs text-muted-foreground'>{text.emptyMessage}</p>
+                        ) : (
+                            filtered.map((option, index) => {
+                                const isSelected = option.value === value
+                                const isHighlighted = index === safeActiveIndex
 
-                            return (
-                                <button
-                                    key={option.value}
-                                    id={getOptionId(index)}
-                                    type='button'
-                                    role='option'
-                                    tabIndex={-1}
-                                    aria-selected={isSelected}
-                                    onMouseEnter={() => setActiveIndex(index)}
-                                    onClick={() => handleSelectOption(option.value)}
-                                    className={cn(
-                                        'flex h-7 w-full items-center justify-between rounded-[var(--sp-radius-control)] px-2 text-start text-xs leading-none transition-colors [&_svg]:block [&_svg]:shrink-0',
-                                        isHighlighted ? 'bg-muted text-foreground' : 'hover:bg-muted',
-                                    )}>
-                                    <span className='truncate leading-normal'>{option.label}</span>
-                                    {isSelected && <Check className='size-3 text-signal' />}
-                                </button>
-                            )
-                        })
-                    )}
-                </div>
+                                return (
+                                    <button
+                                        key={option.value}
+                                        id={getOptionId(index)}
+                                        type='button'
+                                        role='option'
+                                        tabIndex={-1}
+                                        aria-selected={isSelected}
+                                        onMouseEnter={() => setActiveIndex(index)}
+                                        onClick={() => handleSelectOption(option.value)}
+                                        className={cn(
+                                            'flex h-7 w-full items-center justify-between rounded-[var(--sp-radius-control)] px-2 text-start text-xs leading-none transition-colors [&_svg]:block [&_svg]:shrink-0',
+                                            isHighlighted ? 'bg-muted text-foreground' : 'hover:bg-muted',
+                                        )}>
+                                        <span className='truncate leading-normal'>{option.label}</span>
+                                        {isSelected && <Check className='size-3 text-signal' />}
+                                    </button>
+                                )
+                            })
+                        )}
+                    </div>
+                </VirtualScroll>
             </PopoverContent>
         </Popover>
     )
