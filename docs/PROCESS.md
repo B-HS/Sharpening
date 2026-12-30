@@ -1,5 +1,16 @@
 # PROCESS
 
+## 작업: 안쪽 스크롤을 `VirtualScroll`로 (진행 중)
+
+사용자 지시(2026-12-30): 이 디자인 시스템을 쓰는 곳은 모두 `VirtualScroll`의 막대를 쓴다. 스크롤이 컴포넌트 안에 있는 `Textarea` · `Command` · `Combobox` · `DatePicker`를 바꾼다. 결정 기록: `docs/acknowledge/2026-12-30-inner-virtual-scroll.md`.
+
+- [x] 1. 구현과 단위 시험 — 네 컴포넌트, `internal/overlay-track.ts`, `internal/textarea-scrollbar.client.tsx`, `VirtualScroll`의 숨기는 타이머와 길이 다시 재기
+- [x] 2. 문서와 E2E 스펙 — 내용 문서 5개, `docs/components/*.md` 3개, `CHANGELOG.md`, `inner-scrollbars` 5건
+- [ ] 3. 버전 올림 — `bun run release minor --apply`, `bun.lock`, 어댑터 문서의 tarball 이름, 생성물
+- [ ] 4. CI 통과와 사용자 확인 뒤 `main` 병합
+- [ ] 5. darwin 기준 이미지 갱신 — `/skills`의 버전 표기, 컴포넌트 문서의 히스토리와 의존 목록. macOS 에서 `bun run test:e2e:update` 뒤 `bun run test:e2e:routes`
+- [ ] 6. 태그 `v1.2.0` 푸시와 `Release` 확인
+
 ## 작업: 페이지 예시 08 메모 작업 공간 (진행 중)
 
 사용자 결정(2026-12-29): 메모 앱의 화면 시안을 승인했고, 카탈로그에 없는 여섯 가지(폴더 트리, 블록 편집, 키보드 위 도구 막대, 목록 밀기, 두 줄 찾기 창, 이력 비교)를 예시로 먼저 만든다. 결정 기록: `docs/acknowledge/2026-12-29-memo-workspace-example.md`.

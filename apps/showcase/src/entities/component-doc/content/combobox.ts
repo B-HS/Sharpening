@@ -4,7 +4,7 @@ export const COMPONENT_DOC_CONTENT: ComponentDocContent = {
     summary: '검색어로 옵션을 좁혀 하나를 고르는 검색형 선택 컨트롤로, `Popover` 안에 검색 입력과 옵션 목록을 둡니다.',
     description: [
         '트리거는 `Button`의 `outline` 변형에 `role="combobox"`와 `data-slot="combobox"`를 준 버튼입니다. 선택된 옵션의 `label`(없으면 `text-muted-foreground`로 흐린 `placeholder`)과 `ChevronsUpDown` 아이콘을 양 끝에 두고, 기본 폭은 `w-48`입니다.',
-        '누르면 `224px`(`w-56`) `PopoverContent`가 트리거 왼쪽 끝에 맞춰 열립니다. 표면은 바깥 패딩 없이(`p-0`) 맨 위에 아래 선만 가진 검색 `Input`을, 그 아래에 최대 `192px`(`max-h-48`)까지 세로로 스크롤되는 옵션 목록을 둡니다.',
+        '누르면 `224px`(`w-56`) `PopoverContent`가 트리거 왼쪽 끝에 맞춰 열립니다. 표면은 바깥 패딩 없이(`p-0`) 맨 위에 아래 선만 가진 검색 `Input`을, 그 아래에 최대 `192px`(`max-h-48`)까지 `VirtualScroll`의 막대로 세로 스크롤되는 옵션 목록을 둡니다.',
         '옵션은 `28px`(`h-7`) 행이고, 검색어가 `label`에 대소문자 구분 없이 포함된 옵션만 남습니다. 강조된 행은 `bg-muted`, 선택된 행은 오른쪽에 시그널 색 `Check`가 붙습니다. 화살표 키로 강조를 옮기면 목록이 강조된 행까지 스크롤됩니다. 일치하는 옵션이 없으면 안내 문구(기본 `일치하는 항목이 없습니다.`)를 보여 줍니다.',
         '항상 제어 컴포넌트입니다. `value`와 `onChange`를 함께 주고, 옵션을 고르면 `onChange`가 호출된 뒤 목록이 닫히고 검색어와 강조 위치가 초기화됩니다. `disabled`이면 트리거가 `opacity-40`이 되고 목록이 열리지 않습니다. 선택 해제 기능은 없습니다.',
     ],

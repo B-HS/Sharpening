@@ -599,7 +599,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: false,
         importPath: '@sharpening/core/components/textarea',
         registryItemName: '@sharpening/textarea',
-        dependencies: { npm: [], registry: [], internal: ['lib/cn'] },
+        dependencies: { npm: [], registry: [], internal: ['internal/textarea-scrollbar.client', 'lib/cn'] },
         exports: [
             { name: 'TextareaProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             {
@@ -627,14 +627,16 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         content: {
             summary: '여러 줄 텍스트를 입력받는 기본 입력 컨트롤로, `Input`과 같은 테두리 · 포커스 · 오류 표현을 가진 네이티브 `<textarea>`입니다.',
             description: [
-                '`Textarea`는 네이티브 `<textarea>`에 `data-slot="textarea"`와 디자인 시스템 스타일만 더한 컴포넌트입니다. `value`, `defaultValue`, `rows`, `maxLength`, `placeholder`, `disabled` 같은 속성은 모두 그대로 전달됩니다.',
+                '`Textarea`는 네이티브 `<textarea>`에 `data-slot="textarea"`와 디자인 시스템 스타일만 더하고, 글이 넘치면 보이는 `VirtualScroll` 막대를 함께 그리는 컴포넌트입니다. `value`, `defaultValue`, `rows`, `maxLength`, `placeholder`, `disabled` 같은 속성은 모두 그대로 전달됩니다.',
                 '최소 높이는 `80px`(`min-h-20`)이고 폭은 부모를 채웁니다(`w-full min-w-0`). 안쪽 여백은 좌우 `10px` · 상하 `8px`, 글자는 `text-xs`이며, `1px` `border-input` 테두리와 컨트롤 반경(`var(--sp-radius-control)`)을 가지고 그림자가 없습니다.',
-                '`use client` 없이 작성된 컴포넌트라 Server Component에서 바로 렌더링할 수 있습니다. 글자 수 표시처럼 값을 상태로 다룰 때만 사용하는 쪽을 클라이언트 컴포넌트로 둡니다.',
+                '글이 넘치면 브라우저 스크롤바 대신 `VirtualScroll`의 막대가 호버 · 스크롤 중에 나타납니다. 막대(`data-slot="textarea-scrollbar"`)는 `<textarea>`를 감싸지 않고 바로 앞의 형제로 두어 CSS 앵커 위치로 겹칩니다. 그래서 `className` · `ref` · 배치는 `<textarea>`에 그대로 적용됩니다. 앵커 위치를 지원하지 않는 브라우저에서는 브라우저 스크롤바가 보입니다.',
+                '`use client` 없이 작성된 컴포넌트라 Server Component에서 바로 렌더링할 수 있습니다(막대만 클라이언트 리프입니다). 글자 수 표시처럼 값을 상태로 다룰 때만 사용하는 쪽을 클라이언트 컴포넌트로 둡니다.',
             ],
             usageNotes: [
                 '다줄 `Textarea` 옆에 한 줄 `Button`을 나란히 두지 않습니다. 제출 · 취소 버튼은 입력 아래 행에 둡니다.',
                 '라벨 · 설명 · 오류 문구와 함께 쓸 때는 `Field` 안에 `FieldLabel htmlFor`, `Textarea id`, `FieldDescription`, `FieldError`를 차례로 둡니다.',
                 '오류 상태는 `aria-invalid`로 표시합니다. 테두리가 `border-destructive`로 바뀌고, 라벨에는 `data-invalid`를 주어 함께 색을 바꿉니다.',
+                '`<textarea>` 앞에 `position: absolute`인 형제가 하나 있습니다. 부모에서 첫째 자식을 고르는 선택자(`first:` · `:first-child`)는 `<textarea>`에 맞지 않고, 마지막 자식을 고르는 선택자는 그대로 맞습니다. `<textarea>` 자체를 `absolute` · `fixed`로 두면 막대가 놓이지 않으므로 감싼 요소에 위치를 줍니다.',
                 '최소 높이를 바꿀 때는 `className`에 `min-h-*`를 줍니다. 글자 수 표시는 `tabular-nums`로 두고, 아직 입력이 없어 `0`이면 `text-muted-foreground`로 낮춥니다.',
             ],
             accessibility: [
@@ -649,6 +651,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`Textarea`, `Command`, `Combobox`, `DatePicker`(`hasDateInput`)의 안쪽 스크롤에 브라우저 스크롤바 대신 `VirtualScroll`의 막대를 씁니다. 막대는 내용 위에 겹쳐 크기와 배치가 그대로이고 쓰는 쪽은 고칠 것이 없습니다. 막대의 빈 자리는 누르기를 막지 않습니다(`docs/acknowledge/2026-12-30-inner-virtual-scroll.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`Textarea`는 `<textarea>` 바로 앞에 막대를 형제로 그립니다. 부모의 첫째 자식을 고르는 선택자로 `<textarea>`를 찾던 곳만 확인합니다. CSS 앵커 위치를 지원하지 않는 브라우저(Chrome 125 · Safari 26 · Firefox 147 미만)에서는 브라우저 스크롤바가 그대로 보입니다',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',
@@ -1538,7 +1554,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/combobox',
         registryItemName: '@sharpening/combobox',
-        dependencies: { npm: ['lucide-react'], registry: ['button', 'input', 'popover'], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
+        dependencies: {
+            npm: ['lucide-react'],
+            registry: ['button', 'input', 'popover', 'virtual-scroll'],
+            internal: ['internal/overlay-track', 'lib/cn', 'lib/labels', 'lib/locale'],
+        },
         exports: [
             { name: 'ComboboxOption', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             { name: 'ComboboxProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -1652,7 +1672,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             summary: '검색어로 옵션을 좁혀 하나를 고르는 검색형 선택 컨트롤로, `Popover` 안에 검색 입력과 옵션 목록을 둡니다.',
             description: [
                 '트리거는 `Button`의 `outline` 변형에 `role="combobox"`와 `data-slot="combobox"`를 준 버튼입니다. 선택된 옵션의 `label`(없으면 `text-muted-foreground`로 흐린 `placeholder`)과 `ChevronsUpDown` 아이콘을 양 끝에 두고, 기본 폭은 `w-48`입니다.',
-                '누르면 `224px`(`w-56`) `PopoverContent`가 트리거 왼쪽 끝에 맞춰 열립니다. 표면은 바깥 패딩 없이(`p-0`) 맨 위에 아래 선만 가진 검색 `Input`을, 그 아래에 최대 `192px`(`max-h-48`)까지 세로로 스크롤되는 옵션 목록을 둡니다.',
+                '누르면 `224px`(`w-56`) `PopoverContent`가 트리거 왼쪽 끝에 맞춰 열립니다. 표면은 바깥 패딩 없이(`p-0`) 맨 위에 아래 선만 가진 검색 `Input`을, 그 아래에 최대 `192px`(`max-h-48`)까지 `VirtualScroll`의 막대로 세로 스크롤되는 옵션 목록을 둡니다.',
                 '옵션은 `28px`(`h-7`) 행이고, 검색어가 `label`에 대소문자 구분 없이 포함된 옵션만 남습니다. 강조된 행은 `bg-muted`, 선택된 행은 오른쪽에 시그널 색 `Check`가 붙습니다. 화살표 키로 강조를 옮기면 목록이 강조된 행까지 스크롤됩니다. 일치하는 옵션이 없으면 안내 문구(기본 `일치하는 항목이 없습니다.`)를 보여 줍니다.',
                 '항상 제어 컴포넌트입니다. `value`와 `onChange`를 함께 주고, 옵션을 고르면 `onChange`가 호출된 뒤 목록이 닫히고 검색어와 강조 위치가 초기화됩니다. `disabled`이면 트리거가 `opacity-40`이 되고 목록이 열리지 않습니다. 선택 해제 기능은 없습니다.',
             ],
@@ -1675,6 +1695,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`Textarea`, `Command`, `Combobox`, `DatePicker`(`hasDateInput`)의 안쪽 스크롤에 브라우저 스크롤바 대신 `VirtualScroll`의 막대를 씁니다. 막대는 내용 위에 겹쳐 크기와 배치가 그대로이고 쓰는 쪽은 고칠 것이 없습니다. 막대의 빈 자리는 누르기를 막지 않습니다(`docs/acknowledge/2026-12-30-inner-virtual-scroll.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: "`Command`와 `Combobox`에서 스크롤되는 요소가 `role='listbox'`에서 그 바깥의 `data-slot='virtual-scroll-viewport'`로 바뀌었습니다",
+                match: 'mention',
+            },
             {
                 version: '1.0.0',
                 date: '2026-12-25',
@@ -1944,8 +1978,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         registryItemName: '@sharpening/date-picker',
         dependencies: {
             npm: ['lucide-react'],
-            registry: ['button', 'calendar', 'field', 'input', 'popover'],
-            internal: ['lib/cn', 'lib/date', 'lib/labels', 'lib/locale'],
+            registry: ['button', 'calendar', 'field', 'input', 'popover', 'virtual-scroll'],
+            internal: ['internal/overlay-track', 'lib/cn', 'lib/date', 'lib/labels', 'lib/locale'],
         },
         exports: [
             { name: 'DatePickerProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -2151,7 +2185,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                 '`hasDateInput`을 켜면 달력 위에 높이 `32px` 입력 줄이 놓입니다. `20261225`, `2026-12-25`, `2026. 12. 25.`, `2026/1/2`, `2026년 12월 25일`처럼 연 · 월 · 일 순서로 적은 글자와 붙여 넣은 글자를 읽습니다. 월과 일을 두 자리로 적으면 적는 동안 바로 `onChange`를 호출하고 달력도 그 달로 옮깁니다. 한 자리(`2026.1.2`)는 뒤에 숫자가 이어질 수 있어 `Enter`를 누르거나 입력 줄을 벗어나거나 팝오버를 닫을 때 호출합니다.',
                 '없는 날짜와 고를 수 없는 날짜는 자릿수가 차면 바로, 덜 적은 글자는 `Enter`를 누르거나 입력 줄을 벗어날 때 입력 줄 아래에 오류를 보이고 `onChange`를 호출하지 않습니다. `Escape`는 확정하지 않은 글자를 버리고 닫습니다. 이미 확정한 값은 되돌리지 않습니다. 달을 넘기거나 고를 수 없는 날을 눌러도 적던 글자와 오류는 그대로이고, 다른 창이나 탭에 다녀오는 동안에는 확정하지 않습니다.',
                 '열림 상태는 컴포넌트 안에서 관리하고, 날짜는 사용처가 `value`와 `onChange`로 제어합니다. `value`가 없으면 달력은 `defaultMonth`의 달, 그것도 없으면 이번 달로 열립니다. `disabled`이면 트리거가 `opacity-40`이 되고 열리지 않습니다.',
-                '`hasDateInput`을 켠 팝오버는 화면에 남은 높이를 넘지 않습니다. 낮은 화면에서는 입력 줄이 먼저 보이고 달력의 나머지는 팝오버 안에서 스크롤하며, 키보드로 옮긴 포커스는 보이는 자리까지 스크롤합니다.',
+                '`hasDateInput`을 켠 팝오버는 화면에 남은 높이를 넘지 않습니다. 낮은 화면에서는 입력 줄이 먼저 보이고 달력의 나머지는 팝오버 안에서 `VirtualScroll`의 막대로 스크롤하며, 키보드로 옮긴 포커스는 보이는 자리까지 스크롤합니다.',
             ],
             usageNotes: [
                 '같은 행에 놓이는 `Input` · `Select` · `Combobox` · `Button`과는 기본 크기(`default`, `32px`)로 높이를 맞춥니다.',
@@ -2177,6 +2211,13 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`Textarea`, `Command`, `Combobox`, `DatePicker`(`hasDateInput`)의 안쪽 스크롤에 브라우저 스크롤바 대신 `VirtualScroll`의 막대를 씁니다. 막대는 내용 위에 겹쳐 크기와 배치가 그대로이고 쓰는 쪽은 고칠 것이 없습니다. 막대의 빈 자리는 누르기를 막지 않습니다(`docs/acknowledge/2026-12-30-inner-virtual-scroll.md`)',
+                match: 'mention',
+            },
             {
                 version: '1.1.0',
                 date: '2026-12-25',
@@ -8138,7 +8179,11 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         isClientComponent: true,
         importPath: '@sharpening/core/components/command',
         registryItemName: '@sharpening/command',
-        dependencies: { npm: ['lucide-react'], registry: ['kbd'], internal: ['lib/cn', 'lib/labels', 'lib/locale'] },
+        dependencies: {
+            npm: ['lucide-react'],
+            registry: ['kbd', 'virtual-scroll'],
+            internal: ['internal/overlay-track', 'lib/cn', 'lib/labels', 'lib/locale'],
+        },
         exports: [
             { name: 'CommandItemEntry', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
             { name: 'CommandProps', kind: 'type', aliasOf: null, dataSlots: [], bases: [], inheritedPropsNote: null, props: [] },
@@ -8201,7 +8246,7 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
         content: {
             summary: '검색어로 명령과 화면을 걸러 키보드만으로 실행하는 명령 팔레트입니다.',
             description: [
-                '`Command`는 위쪽 입력 줄(`h-9`)과 아래쪽 목록으로 이루어진 하나의 컴포넌트입니다. 입력 줄에는 검색 아이콘, 검색 입력창, `ESC` `Kbd`가 있고, 목록은 `max-h-64`(`256px`)를 넘으면 안쪽에서 세로 스크롤됩니다.',
+                '`Command`는 위쪽 입력 줄(`h-9`)과 아래쪽 목록으로 이루어진 하나의 컴포넌트입니다. 입력 줄에는 검색 아이콘, 검색 입력창, `ESC` `Kbd`가 있고, 목록은 `max-h-64`(`256px`)를 넘으면 안쪽에서 `VirtualScroll`의 막대로 세로 스크롤됩니다.',
                 '`items`의 각 항목은 `id`, `group`, `label`, `onSelect`와 선택 항목 `shortcut`을 가집니다. 검색어는 `label`과 `group`에 대소문자 구분 없이 부분 일치로 적용되며, 결과는 `group`별로 묶여 처음 나타난 순서대로 그려집니다. 일치하는 항목이 없으면 안내 문구(기본 `검색 결과가 없습니다.`)를 보여 줍니다.',
                 '항목 행은 `h-7`(`28px`) 고정 높이이고 `shortcut`이 있으면 오른쪽에 `Kbd`로 표시됩니다. 활성 항목은 `bg-muted`로 강조되며, 마우스를 올리면 그 항목이 활성 항목이 됩니다.',
                 "표면은 `bg-popover`에 `1px` 테두리와 직각(`rounded-none`)이고, 입력창에는 자체 테두리가 없어 포커스는 입력 줄의 아래 선이 `border-ring`으로 바뀌어 표시합니다. 검색어와 활성 항목 위치는 컴포넌트 안에서 관리하며 `'use client'` 모듈입니다.",
@@ -8224,6 +8269,20 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: true,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`Textarea`, `Command`, `Combobox`, `DatePicker`(`hasDateInput`)의 안쪽 스크롤에 브라우저 스크롤바 대신 `VirtualScroll`의 막대를 씁니다. 막대는 내용 위에 겹쳐 크기와 배치가 그대로이고 쓰는 쪽은 고칠 것이 없습니다. 막대의 빈 자리는 누르기를 막지 않습니다(`docs/acknowledge/2026-12-30-inner-virtual-scroll.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: "`Command`와 `Combobox`에서 스크롤되는 요소가 `role='listbox'`에서 그 바깥의 `data-slot='virtual-scroll-viewport'`로 바뀌었습니다",
+                match: 'mention',
+            },
             {
                 version: '1.0.0',
                 date: '2026-12-25',
@@ -8979,7 +9038,8 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
                         isRequired: false,
                         defaultValue: null,
                         origin: 'own',
-                        description: '`container` 모드에서 내부 뷰포트 대신 스크롤을 읽고 움직일 외부 요소를 가리킵니다.',
+                        description:
+                            '`container` 모드에서 내부 뷰포트 대신 스크롤을 읽고 움직일 외부 요소를 가리킵니다. 크기가 그대로인 채 글만 바뀌는 요소(`textarea`)도 입력할 때와 포인터가 들어올 때 다시 잽니다.',
                     },
                     {
                         name: 'viewportClassName',
@@ -9056,6 +9116,34 @@ export const COMPONENT_DOCS: readonly ComponentDoc[] = [
             isClient: false,
         },
         history: [
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '`Textarea`, `Command`, `Combobox`, `DatePicker`(`hasDateInput`)의 안쪽 스크롤에 브라우저 스크롤바 대신 `VirtualScroll`의 막대를 씁니다. 막대는 내용 위에 겹쳐 크기와 배치가 그대로이고 쓰는 쪽은 고칠 것이 없습니다. 막대의 빈 자리는 누르기를 막지 않습니다(`docs/acknowledge/2026-12-30-inner-virtual-scroll.md`)',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '변경',
+                text: '레지스트리로 받을 때 네 컴포넌트가 `virtual-scroll`과 내부 모듈을 함께 받습니다. 프로젝트에 이미 있는 `virtual-scroll`도 다시 받아야 합니다',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`VirtualScroll`: 막대가 보이는 동안 화면이 다시 그려지면 숨기는 타이머가 지워져 다음 스크롤까지 막대가 남던 문제',
+                match: 'mention',
+            },
+            {
+                version: 'Unreleased',
+                date: null,
+                category: '수정',
+                text: '`VirtualScroll`의 `targetRef`가 크기는 그대로이고 글만 바뀌는 요소(`textarea`)일 때 막대가 이전 길이로 남던 문제',
+                match: 'mention',
+            },
             {
                 version: '0.2.0',
                 date: '2026-12-19',

@@ -2,10 +2,12 @@
 
 import { useId, useState, type FC, type KeyboardEvent } from 'react'
 import { Search } from 'lucide-react'
+import { OVERLAY_TRACK_CLASS_NAME } from '../internal/overlay-track'
 import { cn } from '../lib/cn'
 import type { SharpeningLabels } from '../lib/labels'
 import { useLabels } from '../lib/locale'
 import { Kbd } from './kbd'
+import { VirtualScroll } from './virtual-scroll'
 
 const DEFAULT_LABELS: SharpeningLabels['command'] = {
     placeholder: '명령어 또는 화면 검색...',
@@ -95,41 +97,43 @@ export const Command: FC<CommandProps> = ({ items, placeholder, onEscape, labels
                 />
                 <Kbd>ESC</Kbd>
             </div>
-            <div id={listboxId} role='listbox' aria-label={text.list} className='max-h-64 overflow-y-auto p-1'>
-                {groups.length === 0 ? (
-                    <p className='py-6 text-center text-2xs text-muted-foreground'>{text.emptyMessage}</p>
-                ) : (
-                    groups.map((group) => (
-                        <div key={group} role='group' aria-label={group} className='mb-1 last:mb-0'>
-                            <p className='px-2 py-1 text-3xs font-medium tracking-[0.12em] text-muted-foreground uppercase'>{group}</p>
-                            {filtered
-                                .filter((item) => item.group === group)
-                                .map((item) => {
-                                    const isFocused = activeItem?.id === item.id
-                                    const itemIndex = filtered.findIndex((candidate) => candidate.id === item.id)
+            <VirtualScroll className={cn('isolate', OVERLAY_TRACK_CLASS_NAME)} viewportClassName='relative max-h-64'>
+                <div id={listboxId} role='listbox' aria-label={text.list} className='p-1'>
+                    {groups.length === 0 ? (
+                        <p className='py-6 text-center text-2xs text-muted-foreground'>{text.emptyMessage}</p>
+                    ) : (
+                        groups.map((group) => (
+                            <div key={group} role='group' aria-label={group} className='mb-1 last:mb-0'>
+                                <p className='px-2 py-1 text-3xs font-medium tracking-[0.12em] text-muted-foreground uppercase'>{group}</p>
+                                {filtered
+                                    .filter((item) => item.group === group)
+                                    .map((item) => {
+                                        const isFocused = activeItem?.id === item.id
+                                        const itemIndex = filtered.findIndex((candidate) => candidate.id === item.id)
 
-                                    return (
-                                        <button
-                                            key={item.id}
-                                            id={`${listboxId}-${item.id}`}
-                                            type='button'
-                                            role='option'
-                                            aria-selected={isFocused}
-                                            onMouseEnter={() => setActiveIndex(itemIndex)}
-                                            onClick={item.onSelect}
-                                            className={cn(
-                                                'flex h-7 w-full items-center justify-between rounded-[var(--sp-radius-control)] px-2 text-start text-xs leading-none transition-colors',
-                                                isFocused ? 'bg-muted text-foreground' : 'hover:bg-muted',
-                                            )}>
-                                            <span>{item.label}</span>
-                                            {item.shortcut && <Kbd>{item.shortcut}</Kbd>}
-                                        </button>
-                                    )
-                                })}
-                        </div>
-                    ))
-                )}
-            </div>
+                                        return (
+                                            <button
+                                                key={item.id}
+                                                id={`${listboxId}-${item.id}`}
+                                                type='button'
+                                                role='option'
+                                                aria-selected={isFocused}
+                                                onMouseEnter={() => setActiveIndex(itemIndex)}
+                                                onClick={item.onSelect}
+                                                className={cn(
+                                                    'flex h-7 w-full items-center justify-between rounded-[var(--sp-radius-control)] px-2 text-start text-xs leading-none transition-colors',
+                                                    isFocused ? 'bg-muted text-foreground' : 'hover:bg-muted',
+                                                )}>
+                                                <span>{item.label}</span>
+                                                {item.shortcut && <Kbd>{item.shortcut}</Kbd>}
+                                            </button>
+                                        )
+                                    })}
+                            </div>
+                        ))
+                    )}
+                </div>
+            </VirtualScroll>
         </div>
     )
 }
