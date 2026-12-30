@@ -1,15 +1,15 @@
 # PROCESS
 
-## 작업: 안쪽 스크롤을 `VirtualScroll`로, `1.2.0` 준비 (진행 중)
+## 작업: 안쪽 스크롤을 `VirtualScroll`로, `1.2.0` 게시 (완료)
 
 사용자 지시(2026-12-30): 이 디자인 시스템을 쓰는 곳은 모두 `VirtualScroll`의 막대를 쓴다. 스크롤이 컴포넌트 안에 있는 `Textarea` · `Command` · `Combobox` · `DatePicker`를 바꾼다. 결정 기록: `docs/acknowledge/2026-12-30-inner-virtual-scroll.md`.
 
 - [x] 1. 구현과 단위 시험 — 네 컴포넌트, `internal/overlay-track.ts`, `internal/textarea-scrollbar.client.tsx`, `VirtualScroll`의 숨기는 타이머와 길이 다시 재기
 - [x] 2. 문서와 E2E 스펙 — 내용 문서 5개, `docs/components/*.md` 3개, `CHANGELOG.md`, `inner-scrollbars` 5건
 - [x] 3. 버전 올림 — `bun run release minor --apply`, `bun.lock`, 어댑터 문서의 tarball 이름, 생성물
-- [ ] 4. CI 통과와 사용자 확인 뒤 `main` 병합
-- [ ] 5. darwin 기준 이미지 갱신 — `/skills`의 버전 표기, 컴포넌트 문서의 히스토리와 의존 목록. macOS 에서 `bun run test:e2e:update` 뒤 `bun run test:e2e:routes`
-- [ ] 6. 태그 `v1.2.0` 푸시와 `Release` 확인
+- [x] 4. CI 통과와 사용자 확인 뒤 `main` 병합 — `b0941ad`
+- [x] 5. darwin 기준 이미지 갱신 — 커밋 `6ed2792`. `test:e2e:update` 4183건 통과, 바뀐 이미지 139장과 새 이미지 29장(`examples/memo-workspace`), 경로 지도 스펙 45개 · 테스트 3400건. `examples/developer-portal` 25장은 `GoToTop` 행의 쓰인 예시에 `08 메모`가 더해진 것이고 크기와 배치는 같다
+- [x] 6. 태그 `v1.2.0` 푸시와 `Release` 확인 — `main` CI `52728512047` 통과, `Release` `52728891732` 통과(전체 E2E 포함). 네 패키지 `latest` `1.2.0`, `@sharpening/core` peer `^1.2.0`, `workspace:` 없음, Pages `manifest.txt` `version=1.2.0`
 
 ## 작업: 페이지 예시 08 메모 작업 공간 (진행 중)
 
