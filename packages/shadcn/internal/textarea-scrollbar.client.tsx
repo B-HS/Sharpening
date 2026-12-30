@@ -36,7 +36,7 @@ export const TextareaScrollbar: FC = () => {
             style={{ positionAnchor: anchorName }}
             className={cn(
                 'group/textarea-scrollbar pointer-events-none absolute z-1 m-0 hidden border-0 p-0 supports-[anchor-name:--a]:block print:hidden',
-                '[top:anchor(top)] [left:anchor(left)] [width:anchor-size(width)] [height:anchor-size(height)] [position-visibility:anchors-visible]',
+                '[top:anchor(top)] [left:anchor(left)] [width:anchor-size(width)] [height:anchor-size(height)]',
                 'pointer-fine:[&:has(+textarea:hover)_[data-scrollable=true]]:opacity-100 pointer-fine:[&:has(+textarea:hover)_[data-scrollable=true]>*]:pointer-events-auto',
                 OVERLAY_TRACK_CLASS_NAME,
             )}>

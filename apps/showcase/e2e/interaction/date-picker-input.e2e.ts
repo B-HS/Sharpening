@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 import { COMPONENT_DOC_SLOT, findComponentDocPage, recordPageProblems } from '../support/component-docs'
 import { SLOT, VIEWPORT } from '../support/constants'
 import { readOverflowingDescendants, readRect } from '../support/geometry'
+import { VIRTUAL_SCROLL_SLOT } from '../support/interaction'
 import { gotoStable, waitForLayoutFrames } from '../support/navigation'
 import { closeOverlayWithEscape, expectInsideViewport, openOverlay, readViewportFit } from '../support/overlay'
 import { applyViewport } from '../support/viewport'
@@ -183,7 +184,7 @@ for (const { viewport, spaceBelowTriggerPx, side } of SHORT_SCREENS) {
             await input.press('Enter')
             await expect(error).toHaveText(INVALID_MESSAGE)
             await waitForLayoutFrames(page)
-            expect((await readViewportFit(popover)).contentOverflow.vertical).toBeGreaterThan(0)
+            expect((await readViewportFit(popover.locator(VIRTUAL_SCROLL_SLOT.VIEWPORT))).contentOverflow.vertical).toBeGreaterThan(0)
             await expect(popover).toHaveAttribute('data-side', side)
             await expectInsideViewport(popover)
             await expectInsideViewport(input)
