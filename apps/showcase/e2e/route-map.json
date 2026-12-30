@@ -1,7 +1,7 @@
 {
     "specs": {
         "geometry/admin-console-rows.e2e.ts": {
-            "hash": "cb6d0570ed1950b1666369b8a202be3db3a6c924730cc50323be7efbe84176ad",
+            "hash": "204077e460fb70c4dddbd429937ac2318139e29a216950b9ef349cacb903ec00",
             "tests": {
                 "032ebcaac8c6ed1f": ["/examples/admin-console/messages"],
                 "07d57db5e4091ecf": ["/examples/admin-console/members/m-1003"],
@@ -97,7 +97,7 @@
             }
         },
         "geometry/admin-console-shell.e2e.ts": {
-            "hash": "dd60a8f8424da06065083b425d44f17f9a1764ed5f29a6a0a223e350db27930d",
+            "hash": "8fa3b533b2ce967182fe2284f60252eaec519e34d8428852c082a92fe8117d1e",
             "tests": {
                 "00ec8513d3d9af43": ["/examples/admin-console/messages/msg-2405"],
                 "0345fc0cd31b20ed": ["/examples/admin-console/members/m-1003"],
@@ -161,7 +161,7 @@
             }
         },
         "geometry/bar-label-line.e2e.ts": {
-            "hash": "0a9ac6889f0acaf98e1bc60db12dcaa2b5022dea192ff921f7cec7afb0c02607",
+            "hash": "e102af867a0a3045294e0a661a0896bb9c1231e651bed8bec5117c0459999a77",
             "tests": {
                 "05e7a2e41f8604c1": ["/examples/developer-portal"],
                 "0848530238c845bc": ["/examples/admin-console/members/m-1003"],
@@ -236,7 +236,7 @@
             }
         },
         "geometry/component-doc-layout.e2e.ts": {
-            "hash": "bbd269d6cbb3f5804923320e6f1fa5f128ce07ad8f3a5dbff8e7ce2f80c1809b",
+            "hash": "0a39b2acecc0c69f651de94be93438fa9d4c164802134b67516a1e1e583bbd9b",
             "tests": {
                 "0685ace1c5a55d8b": ["/components"],
                 "07eeb0d105855176": ["/components"],
@@ -318,7 +318,7 @@
             }
         },
         "geometry/control-row-height.e2e.ts": {
-            "hash": "336bcc6a1d10b90fc1509e360781f0d1d9c809691450b3e6f58322d32f084a93",
+            "hash": "e94200e6ef917f8e003ad0bda9d2886658059a4ad0d912a285611a91c2204317",
             "tests": {
                 "02345bb16d70ec58": ["/examples/ai-workbench"],
                 "02d809a23a1ba185": ["/examples/workspace-settings"],
@@ -353,10 +353,11 @@
             }
         },
         "geometry/document-scroll.e2e.ts": {
-            "hash": "a1784a21a43bb059d665776a754263c194af0acec7f1cbd03f64d0708648fc63",
+            "hash": "73a2638caf89a13549fa1662cb79bcdb5502fc6ee9f5247fc79b9ade29bf2244",
             "tests": {
                 "016161a73e6fbade": ["/examples/admin-console/documents"],
                 "05717389ac6317be": ["/examples/admin-console/messages/msg-2405"],
+                "08fc7b41bd0f6d40": ["/examples/memo-workspace"],
                 "0af6925d2ed90737": ["/examples/workspace-settings"],
                 "11fe0a6fceed5b55": ["/examples/media-studio"],
                 "125601f6c2467e7a": ["/examples"],
@@ -382,6 +383,7 @@
                 "37be564a81295e90": ["/examples/admin-console/members/m-1003"],
                 "39a8fc38e767d8d1": ["/examples"],
                 "39b2e50a1ca5f80a": ["/examples/workspace-settings"],
+                "39f960a0a4f6bd63": ["/examples/memo-workspace"],
                 "3f87850514ae95e2": ["/skills"],
                 "46b81572e7600d57": ["/examples/media-studio"],
                 "492e225077dc88bf": ["/examples/tech-blog"],
@@ -406,6 +408,7 @@
                 "8428a9be89af5384": ["/examples/admin-console/messages"],
                 "8505217a04d788af": ["/examples/admin-console"],
                 "9181887974deb404": ["/examples/developer-portal"],
+                "918543be8107657c": ["/examples/memo-workspace"],
                 "929444699a2c32e8": ["/examples/admin-console/documents/doc-303"],
                 "935fd370657931eb": ["/examples/admin-console/members/m-1003"],
                 "99457e13a7729acf": ["/examples/media-studio"],
@@ -427,11 +430,13 @@
                 "cd7d5c030022fbfd": ["/examples/ai-workbench"],
                 "d2591e146ae0f7ca": ["/examples/paas-console"],
                 "d9f9098e3c6b174b": ["/examples/media-studio"],
+                "da996221cc0c8fb2": ["/examples/memo-workspace"],
                 "dbf2b43772af6392": ["/examples/admin-console/messages"],
                 "dc167b2fa79de40b": ["/"],
                 "e174fb6a38e31e0e": ["/"],
                 "e1d5dd285f9c6e18": ["/examples/admin-console/members"],
                 "e378cb8e9d26cdce": ["/examples/admin-console"],
+                "e4d21cefd53eacf4": ["/examples/memo-workspace"],
                 "e747cd3dd7240e3d": ["/"],
                 "e878b0aea7d1d102": ["/examples/media-studio"],
                 "eacda22feb8881c6": ["/skills"],
@@ -444,7 +449,7 @@
             }
         },
         "geometry/floating-overlays.e2e.ts": {
-            "hash": "df858d8df0789e3a513ffadc7afd0532d12e4a037ec9e1773a4b2950e450d37e",
+            "hash": "38c0cc779ba3fe4467650de04fce87f268ac67882578ffcdfeac86086093fbd3",
             "tests": {
                 "0040d8af8e48dc77": ["/"],
                 "014c6ca68c19f58f": ["/examples/paas-console"],
@@ -989,15 +994,17 @@
             }
         },
         "geometry/focus-indicator.e2e.ts": {
-            "hash": "ab044dd744c9d79bbcc3bdb757055e90e71c94898d7f9829cded25cfedaefe99",
+            "hash": "93cf8f78723f5e4f0de09d73005f94059ee123b209738cce53dda63b81b4737a",
             "tests": {
                 "000e075018daf832": ["/examples/media-studio"],
                 "01986f226f73588b": ["/examples/paas-console"],
                 "01b6965a8eab5649": ["/examples/paas-console"],
                 "02bd79d58f2e183b": ["/examples/tech-blog"],
                 "037d6f829c44aecc": ["/examples/admin-console/messages/msg-2405"],
+                "05b5ec87a95bc680": ["/examples/memo-workspace"],
                 "05fc829ca8d56481": ["/examples/paas-console"],
                 "061a26eda2186139": ["/examples"],
+                "06f538086bdfc39f": ["/examples/memo-workspace"],
                 "0790f117abb6bd55": ["/examples/workspace-settings"],
                 "079f214a18466e11": ["/examples/admin-console/members"],
                 "0830a982b6b074dc": ["/examples/paas-console"],
@@ -1009,6 +1016,7 @@
                 "0eb9d2ea9212392c": ["/examples/workspace-settings"],
                 "10f3f7fe0461d090": ["/examples/tech-blog"],
                 "113996a498b20159": ["/examples/developer-portal"],
+                "12799035acd53841": ["/examples/memo-workspace"],
                 "130283092d7b56eb": ["/examples/workspace-settings"],
                 "135059b9492d0887": ["/examples/tech-blog"],
                 "14873e9219651914": ["/examples"],
@@ -1099,10 +1107,12 @@
                 "674c260d17158898": ["/examples/admin-console/documents/doc-303"],
                 "69ee7fa1ef7a4a62": ["/examples/admin-console/documents"],
                 "6d066a9f5545200c": ["/examples/developer-portal"],
+                "6f38e844027e4784": ["/examples/memo-workspace"],
                 "701fb3ffdea4dff7": ["/examples/tech-blog"],
                 "703e9c42fd3276b2": ["/examples/admin-console/documents/doc-303"],
                 "721a46640e36f6a3": ["/examples/admin-console/messages/msg-2405"],
                 "72c7ae6f9e75d8d5": ["/examples"],
+                "7516a96bb0401f6f": ["/examples/memo-workspace"],
                 "79f050733103fee5": ["/examples/paas-console"],
                 "79ff5e2272b36ff9": ["/examples/admin-console/members/m-1003"],
                 "7b4ed4aeeb2c57a4": ["/examples/admin-console/messages/msg-2405"],
@@ -1112,6 +1122,7 @@
                 "8095fa93f042671c": ["/examples/tech-blog"],
                 "818cb6b67e1a7c69": ["/examples/admin-console/members"],
                 "8275d88339c53526": ["/examples/paas-console"],
+                "828f62c364029d47": ["/examples/memo-workspace"],
                 "82f74672db139548": ["/examples/tech-blog"],
                 "832da32f27ebc107": ["/examples/paas-console"],
                 "8349512a151796da": ["/examples/admin-console/messages"],
@@ -1152,6 +1163,7 @@
                 "a4de3df9cefc9bbc": ["/examples/admin-console/members/m-1003"],
                 "a50ba137ceb0ee5e": ["/examples/tech-blog"],
                 "a5125637d7262e23": ["/examples/admin-console/documents/doc-303"],
+                "a63fa4dff0d59965": ["/examples/memo-workspace"],
                 "a8a7323e27301dc1": ["/examples/admin-console/members"],
                 "ac766ac62f0343be": ["/examples/media-studio"],
                 "ac85317076b51cb1": ["/examples/paas-console"],
@@ -1190,6 +1202,7 @@
                 "ca3f12e986bc74b5": ["/examples/developer-portal"],
                 "ca4b376dc18edb85": ["/"],
                 "cabad3596dbb6558": ["/examples/paas-console"],
+                "cca5f46ca13da6e4": ["/examples/memo-workspace"],
                 "cda564cb6aee3a1c": ["/"],
                 "cee3d57a2b9de8e8": ["/examples/paas-console"],
                 "d245873dde06f0f3": ["/examples/tech-blog"],
@@ -1202,6 +1215,7 @@
                 "e007c2595a47aeeb": ["/examples/developer-portal"],
                 "e01d1829c6b5b387": ["/examples/developer-portal"],
                 "e09b0cae72fe91f0": ["/examples/paas-console"],
+                "e0cf554d4cafbdf6": ["/examples/memo-workspace"],
                 "e1796c562af191f8": ["/examples/paas-console"],
                 "e1e18c724cac93b1": ["/examples/admin-console/members/m-1003"],
                 "e1efac40b4b975c7": ["/examples/workspace-settings"],
@@ -1229,6 +1243,7 @@
                 "f91fabcfb54dc6ea": ["/"],
                 "f93330f5e777f5e4": ["/examples/paas-console"],
                 "fb1e37fbd1313397": ["/examples/admin-console/documents/doc-303"],
+                "fc6e7738c069ba20": ["/examples/memo-workspace"],
                 "fc75b3b8f5891611": ["/examples/admin-console/members/m-1003"],
                 "fc8285a392a87b73": ["/examples/admin-console/members"],
                 "fd6312144d11a6d9": ["/examples/admin-console"],
@@ -1241,8 +1256,9 @@
             }
         },
         "geometry/go-to-top-rail.e2e.ts": {
-            "hash": "3e92b9db0607f243b616648c7e576085eda40001649869e4d8a5c6e963068b42",
+            "hash": "d54f4465c8660db0c47cf79c252d66b15b2b6dfa4f7a84c7484f6fb28caa9620",
             "tests": {
+                "007680f686c1f574": ["/examples/memo-workspace"],
                 "0465f4ee8755c888": ["/skills"],
                 "051b4d94bfd833d1": ["/examples/admin-console/members/m-1003"],
                 "06085132d95bd748": ["/examples/admin-console/members/m-1003"],
@@ -1272,9 +1288,11 @@
                 "1f5cf35eb522296c": ["/examples"],
                 "21cda02258c23701": ["/examples/ai-workbench"],
                 "21d3a2d0d640f4aa": ["/examples/admin-console/members/m-1003"],
+                "225b0a5655b2a6f6": ["/examples/memo-workspace"],
                 "22b8969f3e98a4f6": ["/examples/admin-console/messages"],
                 "2420f3fe681e18e7": ["/skills"],
                 "25512b3367565d14": ["/examples/admin-console/messages"],
+                "2587dd74fbb28be1": ["/examples/memo-workspace"],
                 "2787a3aa48303cc7": ["/examples/paas-console"],
                 "29337746336e4909": ["/examples/admin-console/documents/doc-303"],
                 "2990dabb36949f13": ["/examples/paas-console"],
@@ -1301,6 +1319,7 @@
                 "47d1c9e9492bedfc": ["/examples/admin-console/messages/msg-2405"],
                 "49044fa3bc9804f0": ["/examples/developer-portal"],
                 "4c2977a3d6435249": ["/examples/paas-console"],
+                "53ad07cd32f45a8c": ["/examples/memo-workspace"],
                 "54616f44b78aac5b": ["/examples/admin-console/documents/doc-303"],
                 "567e29e4bfa540af": ["/examples/admin-console/documents"],
                 "58bbe4697cd42c8d": ["/examples/admin-console"],
@@ -1329,6 +1348,7 @@
                 "8132b7469b0e5559": ["/examples/tech-blog"],
                 "817b87d50e8a28f8": ["/examples/admin-console/documents/doc-303"],
                 "822caf3ad85a7496": ["/examples/paas-console"],
+                "82d6b664794fe017": ["/examples/memo-workspace"],
                 "8382b392056d387a": ["/examples/ai-workbench"],
                 "83f5b45cc3273ffa": ["/examples/media-studio"],
                 "849df84b929f24a1": ["/"],
@@ -1341,12 +1361,16 @@
                 "8d6d331665b01af3": ["/examples/developer-portal"],
                 "8de59be66b5f3a24": ["/examples/admin-console/members"],
                 "8e7e088dd7c9662d": ["/examples/admin-console/messages"],
+                "93712d26f1bd1cad": ["/examples/memo-workspace"],
                 "93cc73c4208918b9": ["/skills"],
                 "957b84b3e1905167": ["/examples/media-studio"],
                 "969270bf76fa9f50": ["/examples/media-studio"],
                 "96f063eb62b0667d": ["/examples/media-studio"],
+                "9887e959e7d140bb": ["/examples/memo-workspace"],
                 "9c4be3d52fd98779": ["/"],
                 "9fee5fa269a35d24": ["/"],
+                "a02f67404e657219": ["/examples/memo-workspace"],
+                "a0eff7af1c62474b": ["/examples/memo-workspace"],
                 "a1045ce4eb7b2588": ["/examples/media-studio"],
                 "a108358d61255776": ["/examples"],
                 "a1892a4fd546fe29": ["/examples/admin-console/members"],
@@ -1385,6 +1409,7 @@
                 "de04d01cf287de3f": ["/examples"],
                 "deb2b9469c7c59f6": ["/examples"],
                 "df90121b5078744d": ["/examples/workspace-settings"],
+                "e027f37b74958eed": ["/examples/memo-workspace"],
                 "e153dd15d7d65807": ["/examples/admin-console/documents/doc-303"],
                 "e2d5bf68d46753d6": ["/"],
                 "e426c0c5a157fd75": ["/examples"],
@@ -1406,7 +1431,7 @@
             }
         },
         "geometry/hangul-line-break.e2e.ts": {
-            "hash": "317c8377b10940a0af83f61b39721acef2107b300ecb0aadb6f5a9bd4c177e48",
+            "hash": "c082cc6ae53c7997c1ac8f444d10fb0a3bf97753eb12674a522731fa793970e5",
             "tests": {
                 "000605f5b66eb853": ["/"],
                 "00923e687563d4d8": ["/examples/paas-console"],
@@ -1427,6 +1452,7 @@
                 "1e148acfe6746c11": ["/examples/admin-console/documents"],
                 "2276c30091ce9d56": ["/examples/admin-console/members/m-1003"],
                 "246af9f6613acf40": ["/"],
+                "2725088e387c8cde": ["/examples/memo-workspace"],
                 "27edcd920722f28f": ["/skills"],
                 "295875c13972686b": ["/examples/tech-blog"],
                 "2c7b8f79350b2280": ["/examples/admin-console"],
@@ -1464,6 +1490,7 @@
                 "8b1b82f3474d9c1c": ["/examples/admin-console/members"],
                 "8db610325472165e": ["/examples/admin-console/documents/doc-303"],
                 "915f4d8e7f047da7": ["/"],
+                "9ba76c6814fa24eb": ["/examples/memo-workspace"],
                 "9bd9db5d2aa18d06": ["/examples/admin-console/members"],
                 "b085b870cbbbc4e7": ["/examples/developer-portal"],
                 "b5cac203333819e6": ["/examples/admin-console/messages"],
@@ -1472,11 +1499,13 @@
                 "c3fb1d2166103764": ["/"],
                 "c4371854aa4cfc47": ["/examples/paas-console"],
                 "c5f628f35939c3ba": ["/examples/media-studio"],
+                "c711d5fe04ddf567": ["/examples/memo-workspace"],
                 "c8c7e012c1d0e05a": ["/"],
                 "d0cd40c40b942860": ["/examples/developer-portal"],
                 "d3c81e7b36ded999": ["/examples/media-studio"],
                 "d4dfca887b94f8fb": ["/components"],
                 "d5bacbc68ff032b7": ["/examples/admin-console/members/m-1003"],
+                "d5f225eaecbebde8": ["/examples/memo-workspace"],
                 "d7b7ad1f09bbc35a": ["/examples/admin-console/members/m-1003"],
                 "dac12b69d2df7423": ["/examples/admin-console/documents/doc-303"],
                 "db7d9f3e56bf9106": ["/examples/tech-blog"],
@@ -1493,11 +1522,12 @@
                 "efe217b72658e782": ["/examples/admin-console/documents"],
                 "f6e4da485a53defa": ["/examples/developer-portal"],
                 "f9793a9680050c16": ["/components"],
-                "fe1426ad9764a7df": ["/examples/admin-console/messages"]
+                "fe1426ad9764a7df": ["/examples/admin-console/messages"],
+                "ff60b2a0852065c2": ["/examples/memo-workspace"]
             }
         },
         "geometry/landing-pages.e2e.ts": {
-            "hash": "9a509b1d162cc2b2652ad5278992afccf949292a7bec2a260696bb0b0032ba69",
+            "hash": "6062f12fee2efa7a085b4079c7656b1a09838ea3389ce4d433ba739a858eac0b",
             "tests": {
                 "0623dc6b01c57e67": ["/examples"],
                 "07831dafacf7ac87": ["/examples"],
@@ -1551,6 +1581,7 @@
                 "7dec8f13b8bcfc88": ["/examples"],
                 "7f37dde4a00e3ea6": ["/"],
                 "7f5b4bde23afadd1": ["/"],
+                "7fcd69a51265ff35": ["/examples"],
                 "801fe62ad60c192d": ["/examples"],
                 "83df89739b10de67": ["/"],
                 "840bc195002149b2": ["/"],
@@ -1568,7 +1599,6 @@
                 "9b73f94b8b86a525": ["/"],
                 "9bbe286811c5be17": ["/examples"],
                 "9d06f29142a57bf0": ["/examples"],
-                "a34dd58bf4b4b070": ["/"],
                 "a46cf66ce1ec7def": ["/"],
                 "a7f4e05be62b1393": ["/examples"],
                 "a8fc078136f33e58": ["/examples"],
@@ -1582,7 +1612,6 @@
                 "b4d1c0b576a8feea": ["/examples"],
                 "b586ba1aac7d4005": ["/"],
                 "b8a61fef800f1234": ["/"],
-                "bb16d419b6bcef7a": ["/examples"],
                 "bd105a58fc2fc616": ["/"],
                 "c3acfe075bd7dd0a": ["/examples"],
                 "c4fe3a561103e2dc": ["/"],
@@ -1593,6 +1622,7 @@
                 "cd8070b2147188a0": ["/"],
                 "cff3f37c5da96dbe": ["/examples"],
                 "d03cf6bdbceb4eb9": ["/examples"],
+                "d8767dac43234f91": ["/"],
                 "dc746ba8e469eabf": ["/"],
                 "dce8493cdef22f81": ["/examples"],
                 "dd8153c9ded9a106": ["/examples"],
@@ -1616,8 +1646,24 @@
                 "ff9c8ad5bd126104": ["/"]
             }
         },
+        "geometry/memo-workspace-columns.e2e.ts": {
+            "hash": "6d288951e9ee95e548e7ecb58fd06b2f737da2f398c46ac0a1a47a7bc1ab386d",
+            "tests": {
+                "0ada257e38ae8208": ["/examples/memo-workspace"],
+                "11b79163453566cc": ["/examples/memo-workspace"],
+                "3e1d92ed473ca55d": ["/examples/memo-workspace"],
+                "4f2a09911a676dc5": ["/examples/memo-workspace"],
+                "641b529f8d21d528": ["/examples/memo-workspace"],
+                "64eec33ce9bceef0": ["/examples/memo-workspace"],
+                "7efc5d23c9549945": ["/examples/memo-workspace"],
+                "d289fd046167b6b2": ["/examples/memo-workspace"],
+                "e2a8711939f2a0c7": ["/examples/memo-workspace"],
+                "efddd06cbe3d91d7": ["/examples/memo-workspace"],
+                "faeabc949db5cb71": ["/examples/memo-workspace"]
+            }
+        },
         "geometry/message-scroller.e2e.ts": {
-            "hash": "4620364a4fe8e5bf65d187012fd30afb99802821b7f83bfb19fa252fb3814487",
+            "hash": "715a88c682ecece7596c18678d1b91f9d27d0eb06365d0ba3f82306b2225ff55",
             "tests": {
                 "42a57a2f998d92ca": ["/examples/ai-workbench"],
                 "552e923298c9cd59": ["/examples/ai-workbench"],
@@ -1629,7 +1675,7 @@
             }
         },
         "geometry/modal-overlays.e2e.ts": {
-            "hash": "5dc8618b01cba260bf1f5691c87d15535730437045ba4565dfc163e376b51cdc",
+            "hash": "b2fc6c80b306dad098231ce071c88b3d277099915d430c0bca8efb83ec3e09f8",
             "tests": {
                 "0035ecebc8311063": ["/examples/admin-console/documents/doc-303"],
                 "005f5ef0b49575fc": ["/examples/admin-console/documents/doc-303"],
@@ -1662,6 +1708,7 @@
                 "12a2c7bd34eb3a6c": ["/examples/workspace-settings"],
                 "1519ca4e18a50b89": ["/examples/workspace-settings"],
                 "1584d10556c6eb7a": ["/examples/admin-console/messages/msg-2405"],
+                "16806f8a10a88f58": ["/examples/memo-workspace"],
                 "19d0ffcc7d56d3e2": ["/examples/paas-console"],
                 "1a36a998cc5a06dc": ["/examples/workspace-settings"],
                 "1b31ce6ab1a8420d": ["/examples/admin-console/members/m-1003"],
@@ -1687,6 +1734,7 @@
                 "251f683ae7e64ba4": ["/examples/admin-console/members/m-1003"],
                 "26824d9aa7f96a10": ["/examples/paas-console"],
                 "2782bd0c76b25bfa": ["/examples/admin-console/documents/doc-303"],
+                "27ac290cae4198c3": ["/examples/memo-workspace"],
                 "27ceee5bf6e755d4": ["/examples/paas-console"],
                 "28509686169136d3": ["/examples/workspace-settings"],
                 "285ae1fa9091b3ef": ["/examples/admin-console"],
@@ -1694,6 +1742,7 @@
                 "290792049a9c65e2": ["/examples/admin-console/documents/doc-303"],
                 "29490d7074e9cfad": ["/examples/tech-blog"],
                 "29f78f232d843324": ["/examples/admin-console/messages/msg-2405"],
+                "2b07be9e541d8583": ["/examples/memo-workspace"],
                 "2b64f411b4889f94": ["/examples/admin-console/members/m-1003"],
                 "2bac2fd3d878e049": ["/examples/tech-blog"],
                 "2be557a72224a962": ["/examples/admin-console/members/m-1003"],
@@ -1714,6 +1763,7 @@
                 "32b17dc54f591173": ["/examples/workspace-settings"],
                 "331893f30f6a8123": ["/examples/paas-console"],
                 "3398267ab9dd8076": ["/examples/admin-console/members/m-1003"],
+                "341b6e456d1e9bfb": ["/examples/memo-workspace"],
                 "354762ac7e18991a": ["/examples/admin-console/members"],
                 "35b590a1f04a2325": ["/examples/admin-console/members/m-1003"],
                 "35d5c08f6b803604": ["/examples/admin-console/members/m-1003"],
@@ -1759,6 +1809,7 @@
                 "4aa247570dd524e7": ["/examples/admin-console/members/m-1003"],
                 "4b78b630525a1ec0": ["/examples/workspace-settings"],
                 "4e5196c68ed08840": ["/examples/admin-console/documents/doc-303"],
+                "4e8307d3c35c2ac0": ["/examples/memo-workspace"],
                 "4e9c6fad8d62edfe": ["/examples/workspace-settings"],
                 "4f323e74ddf683f7": ["/examples/admin-console/documents/doc-303"],
                 "4f625aed2c2e4d1e": ["/examples/workspace-settings"],
@@ -1786,6 +1837,7 @@
                 "5a257f03aca26238": ["/examples/admin-console/members/m-1003"],
                 "5a77960f4ad33c8d": ["/examples/tech-blog"],
                 "5b1d94406901b170": ["/examples/tech-blog"],
+                "5b75955b1022412f": ["/examples/memo-workspace"],
                 "5c11c76897cef7a8": ["/examples/admin-console/members/m-1003"],
                 "5dc040406ddb6b12": ["/examples/tech-blog"],
                 "5dc4571621399123": ["/examples/admin-console/members/m-1003"],
@@ -1801,6 +1853,7 @@
                 "61c6ecae8cf26704": ["/examples/admin-console/documents/doc-303"],
                 "630591dc3c96a703": ["/examples/workspace-settings"],
                 "643affb165134b01": ["/examples/workspace-settings"],
+                "6526f5f648f765cd": ["/examples/memo-workspace"],
                 "65cbeb316c391056": ["/examples/tech-blog"],
                 "66719bce61fa8794": ["/examples/admin-console/members/m-1003"],
                 "66f06bea445856cb": ["/examples/tech-blog"],
@@ -1848,6 +1901,7 @@
                 "7d1baa3e8dbd3574": ["/examples/tech-blog"],
                 "7d272a5b70f463cd": ["/examples/tech-blog"],
                 "7e22c6e9e247bb25": ["/examples/tech-blog"],
+                "7e69d32ee6f26f88": ["/examples/memo-workspace"],
                 "7e6af2717ec3c6a3": ["/examples/ai-workbench"],
                 "7ea76e0befa1a6d3": ["/examples/tech-blog"],
                 "7f79d998c4b790de": ["/examples/admin-console/members/m-1003"],
@@ -1864,6 +1918,7 @@
                 "83bd7836f598678f": ["/examples/ai-workbench"],
                 "84455a77f3283832": ["/examples/admin-console/members/m-1003"],
                 "84d0cb6861b8feb4": ["/examples/admin-console/members/m-1003"],
+                "84dc75d165773f37": ["/examples/memo-workspace"],
                 "84e13c0aebd6c804": ["/examples/tech-blog"],
                 "855ba87d4b43dc5a": ["/examples/admin-console/members"],
                 "88011c69e961b75c": ["/examples/tech-blog"],
@@ -1942,6 +1997,7 @@
                 "b1e3ba624804ebad": ["/examples/ai-workbench"],
                 "b2082e253960a3f7": ["/examples/admin-console/documents/doc-303"],
                 "b2a371934e628fb4": ["/examples/admin-console/members/m-1003"],
+                "b37c8e3b456495bb": ["/examples/memo-workspace"],
                 "b38383ed8b5a1e83": ["/examples/workspace-settings"],
                 "b3a27a37e4955832": ["/examples/workspace-settings"],
                 "b3c1036bd2d3c9eb": ["/examples/paas-console"],
@@ -1955,6 +2011,7 @@
                 "ba077970bac195d7": ["/examples/workspace-settings"],
                 "bb0b693df1eeb069": ["/examples/tech-blog"],
                 "bb44aef8a8fc8ddb": ["/examples/tech-blog"],
+                "bc4ee434f9fd71a8": ["/examples/memo-workspace"],
                 "bcd5f8a129c3bdef": ["/examples/tech-blog"],
                 "bda67897f1d53d64": ["/examples/admin-console/documents/doc-303"],
                 "bdbaa1884aaece77": ["/examples/admin-console/members"],
@@ -1967,6 +2024,7 @@
                 "c19171da913de5ba": ["/examples/tech-blog"],
                 "c1d888906eabb776": ["/examples/admin-console/members/m-1003"],
                 "c3ab0cdb51ee0649": ["/examples/workspace-settings"],
+                "c531640c596c4d05": ["/examples/memo-workspace"],
                 "c5c4eb96d2f4c603": ["/examples/workspace-settings"],
                 "c5d862f4a0ae476a": ["/examples/workspace-settings"],
                 "c62a7e7236a6f13f": ["/examples/admin-console/members/m-1003"],
@@ -1977,6 +2035,7 @@
                 "ca7bb442469794d5": ["/examples/admin-console/documents/doc-303"],
                 "cafd2085f08d9e47": ["/examples/paas-console"],
                 "cc291ccd3b839d21": ["/examples/admin-console/members/m-1003"],
+                "cc3b8fdf5d146a1c": ["/examples/memo-workspace"],
                 "ccb4150a648e3b64": ["/examples/tech-blog"],
                 "cd261d0d10e587c8": ["/examples/tech-blog"],
                 "cdd5faffb66e23f6": ["/examples/tech-blog"],
@@ -1986,6 +2045,7 @@
                 "cfd48a855056b276": ["/examples/tech-blog"],
                 "d1418a546d609c97": ["/examples/tech-blog"],
                 "d18fa21c06f7836b": ["/examples/admin-console"],
+                "d22dc14575915b5b": ["/examples/memo-workspace"],
                 "d28139b9eb658340": ["/examples/tech-blog"],
                 "d2bd8eb7b7154ece": ["/examples/tech-blog"],
                 "d3071f91e49084a9": ["/examples/admin-console/members/m-1003"],
@@ -1993,12 +2053,14 @@
                 "d347455f774f9b1d": ["/examples/paas-console"],
                 "d3a3abd77036edc8": ["/examples/admin-console/members/m-1003"],
                 "d66d1f81402cfc78": ["/examples/admin-console/members/m-1003"],
+                "d6e4be9e29dc548a": ["/examples/memo-workspace"],
                 "d6f07242795a7a52": ["/examples/admin-console/members/m-1003"],
                 "d80d610443d6b623": ["/examples/admin-console/members/m-1003"],
                 "d87c5e86ed77efa4": ["/examples/tech-blog"],
                 "dac39fe4cb8a1a6a": ["/examples/admin-console/members/m-1003"],
                 "dadd002a0a4304b7": ["/examples/admin-console/members/m-1003"],
                 "db82558d58a2772c": ["/examples/workspace-settings"],
+                "dbf07a657abdab3d": ["/examples/memo-workspace"],
                 "dce3d165d9f96233": ["/examples/admin-console/documents/doc-303"],
                 "dda71ce638961af4": ["/examples/tech-blog"],
                 "df4c113cb4d7c6dd": ["/examples/workspace-settings"],
@@ -2017,7 +2079,9 @@
                 "e7669a603cc9fd5c": ["/examples/admin-console/members/m-1003"],
                 "e799fd9d1efc9d4c": ["/examples/tech-blog"],
                 "e923a3f8df30c16a": ["/examples/admin-console"],
+                "e930fc5e112e6d3c": ["/examples/memo-workspace"],
                 "e9768545a57b0e97": ["/examples/tech-blog"],
+                "ea0850e0027c070a": ["/examples/memo-workspace"],
                 "ea5adbff7dcb3b5c": ["/examples/admin-console/messages/msg-2405"],
                 "ea67a774e13cbc7a": ["/examples/workspace-settings"],
                 "eb26d64346881cbb": ["/examples/admin-console/members"],
@@ -2029,6 +2093,7 @@
                 "ed4d91f7ab81b052": ["/examples/ai-workbench"],
                 "ee64428ec1e1e93b": ["/examples/workspace-settings"],
                 "ef097e6cb0594a5f": ["/examples/tech-blog"],
+                "efaee3c20f190ead": ["/examples/memo-workspace"],
                 "f057c9e81c880dff": ["/examples/tech-blog"],
                 "f081b4e9f4e178ae": ["/examples/workspace-settings"],
                 "f0c02d1af651c2f7": ["/examples/workspace-settings"],
@@ -2056,11 +2121,12 @@
                 "fb6b2170b4f734da": ["/examples/admin-console/documents/doc-303"],
                 "fbd630712d74fbbf": ["/examples/admin-console/messages/msg-2405"],
                 "fbf465287c1e9343": ["/examples/tech-blog"],
-                "fd9b1073dfeee311": ["/examples/tech-blog"]
+                "fd9b1073dfeee311": ["/examples/tech-blog"],
+                "ff1372a992312186": ["/examples/memo-workspace"]
             }
         },
         "geometry/rtl-logical-direction.e2e.ts": {
-            "hash": "c0b2c01f5f827a59289984b2b4c0aabe455fe97b462c0b0ce3aa0eb6265df47e",
+            "hash": "981747b62396afec6b61b6925748d3c62cb753d86ba4b575b721254c50e723fd",
             "tests": {
                 "013893f28d8c465b": ["/components/attachment"],
                 "04d91039763546bf": ["/components/markdown"],
@@ -2108,7 +2174,7 @@
             }
         },
         "geometry/series-strip.e2e.ts": {
-            "hash": "61eed571640b80aa773369152fc1d856e41ccec79d5b40758191cdd25192bd73",
+            "hash": "0f60cb8da6fb12f7899ff64aa40cb9e5baa912b0e4401b81ebe9f7477449ce48",
             "tests": {
                 "125ab4a3f18d9e51": ["/examples/tech-blog"],
                 "16b6ee49e8fec65f": ["/examples/tech-blog"],
@@ -2123,7 +2189,7 @@
             }
         },
         "geometry/sharp-radius.e2e.ts": {
-            "hash": "0fdc8773a4325b40cf9037183853aa7705862b7918e89b6e96b40383267ceed4",
+            "hash": "8f30cd71a1ffb7c34b2d021c8bf9927d562f2af1c9f05a5d576b9c76a761b049",
             "tests": {
                 "0133f175cdb88b18": ["/examples/tech-blog"],
                 "018986d3b94892e3": ["/examples/workspace-settings"],
@@ -2167,6 +2233,7 @@
                 "3901f2c632cb37c7": ["/examples"],
                 "3c42723171d50fcf": ["/examples"],
                 "3d1100c9636925b8": ["/examples/tech-blog"],
+                "3d6396d53acd4363": ["/examples/memo-workspace"],
                 "3dce89942baa6091": ["/examples/admin-console/documents"],
                 "41a2f09b15e9e4a1": ["/examples/admin-console/documents"],
                 "43c6a741de2e2e1d": ["/"],
@@ -2187,10 +2254,13 @@
                 "62eb57a859e818c3": ["/examples/tech-blog"],
                 "64dfa0ff688f8bed": ["/examples/tech-blog"],
                 "679c0d8a05c980de": ["/examples"],
+                "67c41aaf4780ab05": ["/examples/memo-workspace"],
                 "6960eca191122eff": ["/examples/admin-console/messages"],
+                "6bb2a1199e03ae03": ["/examples/memo-workspace"],
                 "6e05b4929801b70c": ["/skills"],
                 "6f6e8a4ecb513343": ["/examples/admin-console/documents/doc-303"],
                 "6fcb70046995e6c5": ["/examples/admin-console/documents"],
+                "71d31887965862a3": ["/examples/memo-workspace"],
                 "728510755ba89718": ["/examples/developer-portal"],
                 "744c5fa898d60f9a": ["/examples"],
                 "744eba9e3f9f7896": ["/examples/admin-console/documents/doc-303"],
@@ -2200,7 +2270,9 @@
                 "7a2492b00da0f4af": ["/examples/admin-console/messages/msg-2405"],
                 "7b9e8a8afe29684f": ["/examples/developer-portal"],
                 "7c3d28318c93eaa9": ["/examples/admin-console/messages"],
+                "7ce150c6fbcbf5a2": ["/examples/memo-workspace"],
                 "7f151a03f1818000": ["/examples/admin-console/members/m-1003"],
+                "7f324310cfdb1045": ["/examples/memo-workspace"],
                 "7fef71d7e481efa2": ["/examples"],
                 "83056dfdc3d4f058": ["/examples/media-studio"],
                 "838d7517aab9317b": ["/examples/ai-workbench"],
@@ -2217,6 +2289,7 @@
                 "8fe36eb3718e827c": ["/examples/ai-workbench"],
                 "90541dd1dc6580fa": ["/examples/media-studio"],
                 "915db3efb9eefa22": ["/examples/paas-console"],
+                "92840ec098bdabbc": ["/examples/memo-workspace"],
                 "92a70f3c16b7b165": ["/examples/admin-console/members"],
                 "935430ca42153860": ["/"],
                 "93c19896706aae0a": ["/examples/ai-workbench"],
@@ -2251,9 +2324,11 @@
                 "b69832bdcab97331": ["/examples/admin-console/members"],
                 "b773d92d85b81f5e": ["/examples/tech-blog"],
                 "b8ae457e92b032bf": ["/examples/workspace-settings"],
+                "bb0e65eda93646f3": ["/examples/memo-workspace"],
                 "be2160d22720ee01": ["/examples/media-studio"],
                 "c01d683811e4d2ac": ["/examples/admin-console/messages/msg-2405"],
                 "c13743ff4eceb259": ["/examples/ai-workbench"],
+                "c390703857e7ecac": ["/examples/memo-workspace"],
                 "c3b1cfea402db332": ["/examples/paas-console"],
                 "c6e783899cb73edf": ["/examples/admin-console/messages"],
                 "c8dabff635914afe": ["/examples/admin-console"],
@@ -2265,6 +2340,7 @@
                 "ce38c1558e4b6f1e": ["/examples"],
                 "d6aa6c41fed15d5a": ["/examples/media-studio"],
                 "da3e10b16b881a1a": ["/examples/admin-console/documents/doc-303"],
+                "dacd8c5fac487c55": ["/examples/memo-workspace"],
                 "db02cd93f703f00a": ["/examples/admin-console/messages"],
                 "dbf2061e120bf55a": ["/examples/admin-console"],
                 "dd3c7412504a79af": ["/examples/admin-console/messages"],
@@ -2288,7 +2364,7 @@
             }
         },
         "geometry/sidebar-collapsed.e2e.ts": {
-            "hash": "48c6af8391fbde87353fc863c7638bc20ce74a9f4785a91b215d3556cdd8c35d",
+            "hash": "3c32ebdc0ec5c4237deb885a24287b3862d86d2f361a78c8611e9ce56dd3d853",
             "tests": {
                 "09b59821e9ce440e": ["/examples/paas-console"],
                 "1a47e1dad98446b3": ["/examples/paas-console"],
@@ -2309,7 +2385,7 @@
             }
         },
         "geometry/sidebar-sub-bar.e2e.ts": {
-            "hash": "75e097048787ddf54e9fb56c3d97f95e3ac7625f7d889309a44da5cfce101408",
+            "hash": "85ed9112221fad95bff930c6d27237e6f8d3a1490e5a87ee2e086c1c7d98e13b",
             "tests": {
                 "006c488b8ea13d0f": ["/examples/admin-console/documents"],
                 "0315dca852f5d40e": ["/examples/admin-console/messages"],
@@ -2378,7 +2454,7 @@
             }
         },
         "geometry/theme-bar.e2e.ts": {
-            "hash": "900be9e2419239182e96ce976ced67523147ac3d2c4b57c7d8569a7b5fd90760",
+            "hash": "602230e1af5a11d2f8c9f9fa9791fa839e392b49e8b5e69d709abaa38c7cf875",
             "tests": {
                 "000f18bc7014d76f": ["/examples/admin-console/messages"],
                 "0247e0de57909255": ["/examples/paas-console"],
@@ -2386,11 +2462,13 @@
                 "03cec955417f5539": ["/examples/admin-console/messages/msg-2405"],
                 "03e2e1dea6b397e2": ["/"],
                 "0511129d2d204237": ["/examples/admin-console/messages/msg-2405"],
+                "067c9a2a1d07b69d": ["/examples/memo-workspace"],
                 "078ec1df188a7471": ["/"],
                 "07d0851147f4323d": ["/examples/admin-console/messages/msg-2405"],
                 "0bc1e35b8106b915": ["/skills"],
                 "0be59f4d09aad15f": ["/examples/admin-console/messages"],
                 "0e39c80b3f4e32f6": ["/examples"],
+                "0e767ff78ab44c82": ["/examples/memo-workspace"],
                 "0ed11bf431e0a8b9": ["/examples/admin-console"],
                 "0f384ad789fc77c1": ["/"],
                 "0ff69b839d6fdc0e": ["/examples"],
@@ -2483,6 +2561,7 @@
                 "7a58f28ec294dbe0": ["/examples/admin-console/documents/doc-303"],
                 "7a7b47d89e40fcdb": ["/examples/developer-portal"],
                 "7ce978d2293d01f6": ["/examples/paas-console"],
+                "7d315edcbd0b63b3": ["/examples/memo-workspace"],
                 "7e65d430361ff41e": ["/skills"],
                 "7ec958c6869d3a34": ["/examples/tech-blog"],
                 "7f8127329aa37e50": ["/examples/workspace-settings"],
@@ -2504,6 +2583,7 @@
                 "8edd91b1ad52bc86": ["/examples/paas-console"],
                 "906ad54438ccbcfd": ["/examples/admin-console/documents"],
                 "90e122ab9ee45a66": ["/examples/tech-blog"],
+                "9109c97096e20178": ["/examples/memo-workspace"],
                 "91326580db292180": ["/examples/paas-console"],
                 "9158a2321f182233": ["/"],
                 "915c7586396c4343": ["/"],
@@ -2544,10 +2624,12 @@
                 "bc6939d844771b8d": ["/examples/admin-console"],
                 "bd06848ef8f452be": ["/components"],
                 "bf4c2a44e60f7810": ["/examples/paas-console"],
+                "bf775849a7c4489d": ["/examples/memo-workspace"],
                 "c032253d227761d7": ["/examples/tech-blog"],
                 "c0b876b68f2ccd3c": ["/examples"],
                 "c12fbfa80e2059c7": ["/examples/tech-blog"],
                 "c1dd6a5ce500c9e4": ["/examples/paas-console"],
+                "c31d8d183e224430": ["/examples/memo-workspace"],
                 "c34853b870ee6b49": ["/examples/admin-console/members/m-1003"],
                 "c37a6385891d1c12": ["/examples"],
                 "c49900db6d96a139": ["/examples/admin-console/messages/msg-2405"],
@@ -2581,6 +2663,7 @@
                 "de8bfb02c1afb2a1": ["/skills"],
                 "de8c2c2ce11654af": ["/examples/developer-portal"],
                 "df4b8aebe3fa5b29": ["/examples/admin-console/members"],
+                "df9825bd5aa46970": ["/examples/memo-workspace"],
                 "e083731d505050f1": ["/examples/developer-portal"],
                 "e1e71d41a0952040": ["/examples/workspace-settings"],
                 "e271ca9be30c47f8": ["/examples/media-studio"],
@@ -2594,6 +2677,7 @@
                 "ec19e6fe22a87713": ["/skills"],
                 "ed3a5fcd35b2b142": ["/"],
                 "edc1884fbbb1660c": ["/components"],
+                "ee60069c4bac85aa": ["/examples/memo-workspace"],
                 "ee8e348db216fb60": ["/examples/admin-console/messages"],
                 "ef80cd3eed5f137f": ["/examples/paas-console"],
                 "efc89224f5366cfc": ["/"],
@@ -2604,11 +2688,13 @@
                 "f9e15aded4dcb055": ["/examples/paas-console"],
                 "fcae353b7112b40c": ["/examples/tech-blog"],
                 "fce8b33e5f12915d": ["/examples/tech-blog"],
+                "fe026b5097c8dbb4": ["/examples/memo-workspace"],
+                "ff45530c8e38ed13": ["/examples/memo-workspace"],
                 "ff92d9cf3c905e85": ["/examples/paas-console"]
             }
         },
         "geometry/toast-stack.e2e.ts": {
-            "hash": "595a2fc18b404e0568567ca7d3b42c645a1369250cabfce6c6282d6d10c09735",
+            "hash": "aa648c9b9555ed59634b42ae9131b51ff9b7c926a1f3cb5a750848142aca3e4a",
             "tests": {
                 "06fe64b2668c10e8": ["/examples/paas-console"],
                 "1359febe8b7689f4": ["/examples/paas-console"],
@@ -2628,13 +2714,13 @@
             }
         },
         "geometry/token-color-space.e2e.ts": {
-            "hash": "9ac24efd88a9089d7d0ac87a8f3a162663a1544ab4d6f11538bb91d7ed1b573d",
+            "hash": "75993dd6e1bfcdff4d0e95f69109249cca07fd193623cdc9c32af1dddfce984a",
             "tests": {
                 "f70073e537072b25": ["/"]
             }
         },
         "geometry/workbench-sub-bar.e2e.ts": {
-            "hash": "71251fc3bd50a687a08a0a48f50324a453f95cc6656389c8908b84a12243a0c2",
+            "hash": "22702fab7a51c8817a9c0d1d029f9f3b12cf8fc8d45d6f342d31e5c69a4f3f9d",
             "tests": {
                 "11a87d8388b2835b": ["/examples/media-studio"],
                 "14872ef84f2949c9": ["/examples/media-studio"],
@@ -2645,14 +2731,14 @@
             }
         },
         "hydration/media-image.e2e.ts": {
-            "hash": "d79dab562dc8062f6b66e791030185ef48824c7fdf0b75767004446d9e085ddf",
+            "hash": "2ffcb2c7770a9e11aff736cd237a4873e8a71b673623b37b761a322979ce2af6",
             "tests": {
                 "32c4ab49372b8c37": ["/examples/tech-blog"],
                 "c84590a9fff495cf": ["/examples/tech-blog"]
             }
         },
         "interaction/article-filter.e2e.ts": {
-            "hash": "afb15854ade99c09724a2f5be3e4a61b11a00835737408a6ad2e51b1ead4b300",
+            "hash": "7ad2a8260b3484c862396f8a0c53fa29aade93eb591c735bd6140cd8816d3085",
             "tests": {
                 "148803a4c506d4a3": ["/examples/tech-blog"],
                 "1af122bbe80f0cfc": ["/examples/tech-blog"],
@@ -2662,7 +2748,7 @@
             }
         },
         "interaction/code-block-scroll.e2e.ts": {
-            "hash": "0ca30bd88572004736d88f0fbd34dd1fb28a48721b283e338158c52625cce5c0",
+            "hash": "d53e4fe17c6379a1dba7e4bdb0cf90adfff8350b9f2dc71a5d42635c8c8576f3",
             "tests": {
                 "081849c2dea921df": ["/components/code-block"],
                 "17b1ff774baee98b": ["/components/code-block"],
@@ -2674,7 +2760,7 @@
             }
         },
         "interaction/component-defect-regressions.e2e.ts": {
-            "hash": "3db2c8df3db5fee268b570818182c0fcaa285cb7152510c04ff867723965cddb",
+            "hash": "1efcd91318f1699c841913ca479de876e7188ad1175fb2bf5437f3a4281ec298",
             "tests": {
                 "04c098b6423deebc": ["/components/direction"],
                 "05c4f69221cb2656": ["/components/select"],
@@ -2718,7 +2804,7 @@
             }
         },
         "interaction/component-doc-navigation.e2e.ts": {
-            "hash": "f7c5c5b72ff795b17165bc788012ac07f143a9eb0557abd84afe841903621d7a",
+            "hash": "1c9085809d37118d88196179cd21e1ea9808812fc39ce29996ccfcb68f43956d",
             "tests": {
                 "066ddc7e4299177b": ["/components","/does-not-exist"],
                 "1575d22da2367844": ["/components/button","/components/button-group"],
@@ -2749,7 +2835,7 @@
             }
         },
         "interaction/component-doc-pages.e2e.ts": {
-            "hash": "05101ba71cc1b4185230af66301a6352b5131b72359db0baf597acf5851c3e99",
+            "hash": "5fe08b59d0ca54a4ef1f402447e5f2abe88c441d6a2decec9045bfb6e3a2541f",
             "tests": {
                 "00a8acf68d4cecd9": ["/components/spinner"],
                 "00c930ca353ac006": ["/components/button"],
@@ -2917,7 +3003,7 @@
             }
         },
         "interaction/date-picker-input.e2e.ts": {
-            "hash": "2e0261f6df50446380f9e65a34a34b8d0dd16287fb890b89cadfe6562304f330",
+            "hash": "ebb8aa0e26c2d1ccca6ddf705fed1e98b66ea74f531886fd211c9480e26e3fd9",
             "tests": {
                 "1051fe03aaf12b1c": ["/components/date-picker"],
                 "2a53508094e09449": ["/components/date-picker"],
@@ -2931,7 +3017,7 @@
             }
         },
         "interaction/editor.e2e.ts": {
-            "hash": "fdba8ec12b82bdc21254d2866fefb1ad2d280b8df0aa40b8ceff76579ad41ac0",
+            "hash": "91ec04237c39862cccb731ce48bd5ca07940bba43ddbe583983b625247293fe2",
             "tests": {
                 "460a3f3e1c64bc8f": ["/examples/tech-blog"],
                 "478e425bdfb026a6": ["/examples/tech-blog"],
@@ -2941,7 +3027,7 @@
             }
         },
         "interaction/floating-overlays.e2e.ts": {
-            "hash": "594548f41ce65f990fb380d5fcb2a33b3f4b7c983806cdd0604d15dc456f8a69",
+            "hash": "03646b238091711034c7aceb3945168b4dfe2bbcf4b364746e2925f642ad3e00",
             "tests": {
                 "014feb32c02cbd75": ["/examples/ai-workbench"],
                 "02d66ae3670c3b08": ["/examples/paas-console"],
@@ -3050,7 +3136,7 @@
             }
         },
         "interaction/image-lightbox-states.e2e.ts": {
-            "hash": "662722164fe16a09096b53bcdb0562cab924a491666980748b5c477401cdbe8a",
+            "hash": "73a7006b52b923b8ed9d94b68f027f34d65962fc8b117ea9a10b592360cccd03",
             "tests": {
                 "02c36ddb1a3c59fe": ["/examples/tech-blog"],
                 "622b35be58a82c24": ["/examples/tech-blog"],
@@ -3060,7 +3146,7 @@
             }
         },
         "interaction/image-lightbox.e2e.ts": {
-            "hash": "c1d9e520854e47049a382110bd4ceba479e6225f101f165e1a43cecdf41f4326",
+            "hash": "900b00f8dabccd0f415d19c54dfcb263753c50ae833840bbf3874c86271bd217",
             "tests": {
                 "11ef403d93ec18f5": ["/examples/tech-blog"],
                 "19b59640cd8affc8": ["/examples/tech-blog"],
@@ -3074,8 +3160,18 @@
                 "f3628ee06a3e4f93": ["/examples/tech-blog"]
             }
         },
+        "interaction/inner-scrollbars.e2e.ts": {
+            "hash": "d7de70068a17f2e33aa7b116cd08d6d535b33e5f907aae2eb2f9f39a6029eaed",
+            "tests": {
+                "19d09a49aa4759da": ["/components/command"],
+                "26cf601098dad0d6": ["/components/date-picker"],
+                "b36c051d3e89bddd": ["/components/textarea"],
+                "e97b1f15ce97b535": ["/components/combobox"],
+                "ea1844dbfc0aa781": ["/components/textarea"]
+            }
+        },
         "interaction/legacy-redirects.e2e.ts": {
-            "hash": "8b68d358567c84f8da44f6f1a37da32c7a2c9e3864a7d98d7f0d3923b5780a86",
+            "hash": "698288b6b9e1a523310354a534bbf1d71641c764a1201b99cbe1978795279cd8",
             "tests": {
                 "8845fe6fec4a8b23": ["/examples/media-studio"],
                 "b3b8f5d1a15612d2": ["/examples/tech-blog"],
@@ -3085,9 +3181,26 @@
                 "f14c40a1df6a236f": ["/examples/ai-workbench"]
             }
         },
-        "interaction/modal-layout-stability.e2e.ts": {
-            "hash": "fe346b03e638e26330f0144dfa9ae81e8b6fc32d6cc0c1804ecaba4d8346db61",
+        "interaction/memo-workspace.e2e.ts": {
+            "hash": "4040a12eeab46a947a70a8a57f10fca5fdb3701035db32deb79a8436ef7b92f9",
             "tests": {
+                "085f68d5351bca8f": ["/examples/memo-workspace"],
+                "1b3a33e33ef15d1d": ["/examples/memo-workspace"],
+                "2f18fc461ddc5266": ["/examples/memo-workspace"],
+                "3437e8ae1a36f841": ["/examples/memo-workspace"],
+                "3f24fc201490c605": ["/examples/memo-workspace"],
+                "484a821bf70f4cd7": ["/examples/memo-workspace"],
+                "67a485aa853307c2": ["/examples/memo-workspace"],
+                "7c5d59355c89a5ed": ["/examples/memo-workspace"],
+                "a54a0183e28b561e": ["/examples/memo-workspace"],
+                "ab5aa8940ba57a30": ["/examples/memo-workspace"],
+                "b175776a2e51c66c": ["/examples/memo-workspace"]
+            }
+        },
+        "interaction/modal-layout-stability.e2e.ts": {
+            "hash": "4e7f0f8ada1f3d565bb5d4a065104720ec136ca848b2b8289e2b780628b97591",
+            "tests": {
+                "0b324664151ab8d3": ["/examples/memo-workspace"],
                 "0c37b7c8cdf2ac85": ["/examples/admin-console"],
                 "0d9b4c97de798d02": ["/examples/admin-console/documents/doc-303"],
                 "110ff313fe286c63": ["/examples/admin-console/members"],
@@ -3131,6 +3244,7 @@
                 "7a829477164a25a8": ["/examples/admin-console"],
                 "7b70192b6b9a45e1": ["/examples/paas-console"],
                 "7ce3071fdd7d2a2f": ["/examples/tech-blog"],
+                "7e4a7f523036ecc4": ["/examples/memo-workspace"],
                 "7fde74f2e0bae74b": ["/examples/admin-console/documents/doc-303"],
                 "82c9380b845e7846": ["/examples/tech-blog"],
                 "84a6b88208a2f82b": ["/examples/workspace-settings"],
@@ -3139,11 +3253,13 @@
                 "889a32ca15eb0670": ["/examples/tech-blog"],
                 "8c558aec8fd3c5fa": ["/examples/tech-blog"],
                 "8ca6db8004442c23": ["/examples/tech-blog"],
+                "8f8b880afeeebb9d": ["/examples/memo-workspace"],
                 "915fecdb9b272042": ["/examples/admin-console"],
                 "934af9c3ee5c216b": ["/examples/admin-console"],
                 "96c79acd53e63a71": ["/examples/tech-blog"],
                 "989c695cd03775f3": ["/examples/workspace-settings"],
                 "989ca05e454eeae9": ["/examples/admin-console/documents/doc-303"],
+                "99ebcf099924ec2d": ["/examples/memo-workspace"],
                 "9ba1bb0e5e59765d": ["/examples/admin-console/documents/doc-303"],
                 "9edce7c63d3228dc": ["/examples/workspace-settings"],
                 "9efb620a838a4c77": ["/examples/tech-blog"],
@@ -3168,6 +3284,7 @@
                 "d8232b98abd2a593": ["/examples/admin-console/members/m-1003"],
                 "db5cd245c880c1b8": ["/examples/admin-console"],
                 "dbb1446bf1a37b3a": ["/examples/admin-console/members/m-1003"],
+                "dc39290c3a1f7f89": ["/examples/memo-workspace"],
                 "e20560912dd2ca4e": ["/examples/admin-console/members/m-1003"],
                 "e2169eba9f9e3dde": ["/examples/admin-console/members/m-1003"],
                 "e5659cf41b3b437c": ["/examples/ai-workbench"],
@@ -3183,7 +3300,7 @@
             }
         },
         "interaction/modal-overlays.e2e.ts": {
-            "hash": "79b3eea8b1d00584d6f426505bff389a7ae055c60036839f31cb96a78d6c9821",
+            "hash": "1713289d7238a8b50142f4732d689a85561996703d0b77c0a17f5182be2adf4d",
             "tests": {
                 "042330de8cbf7972": ["/examples/workspace-settings"],
                 "043b3d3dc5e52561": ["/examples/admin-console/messages/msg-2405"],
@@ -3198,6 +3315,7 @@
                 "1849aacef840ed44": ["/examples/paas-console"],
                 "1db6aa79483f85a3": ["/examples/admin-console/members/m-1003"],
                 "2003adc2be85a4cd": ["/examples/ai-workbench"],
+                "2098752f1f248108": ["/examples/memo-workspace"],
                 "29d6833965b95a85": ["/examples/admin-console/documents/doc-303"],
                 "2b6b71aae5f05042": ["/examples/workspace-settings"],
                 "33ad5d80c03aca6d": ["/examples/admin-console"],
@@ -3244,6 +3362,7 @@
                 "97b50caf427edd93": ["/examples/admin-console/members"],
                 "97fb44d475393874": ["/examples/workspace-settings"],
                 "9ca42653f87ce0e1": ["/examples/tech-blog"],
+                "9e6a1a32f98920a6": ["/examples/memo-workspace"],
                 "a004037108ab9e29": ["/examples/admin-console/members/m-1003"],
                 "a249cdce4be902ce": ["/examples/admin-console/members/m-1003"],
                 "a3d8daf58a84f341": ["/examples/admin-console/members/m-1003"],
@@ -3266,6 +3385,7 @@
                 "c8fb81a3b6a1c15f": ["/examples/admin-console/members/m-1003"],
                 "c9d65a249e8c34fd": ["/examples/tech-blog"],
                 "d3242a9dea62a1fe": ["/examples/admin-console/members/m-1003"],
+                "d474cd5931972965": ["/examples/memo-workspace"],
                 "d5818f5761088344": ["/examples/workspace-settings"],
                 "dbe06663c94a24de": ["/examples/ai-workbench"],
                 "e4e8ab48dd2856bc": ["/examples/workspace-settings"],
@@ -3279,12 +3399,13 @@
                 "f1c19308d1c969ea": ["/examples/ai-workbench"],
                 "f24844e2e9eae5af": ["/examples/admin-console/members/m-1003"],
                 "f4cd1f1b6b02d1e3": ["/examples/tech-blog"],
+                "f89161350256afd3": ["/examples/memo-workspace"],
                 "fb803f2e20ceca3a": ["/examples/admin-console/documents/doc-303"],
                 "feb83028e01b683b": ["/examples/tech-blog"]
             }
         },
         "interaction/scrollbar-toc.e2e.ts": {
-            "hash": "bd4f408405e1bb055d91fe21350405fd82709e70457223a45a4d7b88f3c430b2",
+            "hash": "19a0be53dba8ca88c15ce2795601788b82dbd24686aeecc97db3fb205a74c2d5",
             "tests": {
                 "019834cfe5397e5f": ["/examples/tech-blog"],
                 "060b9f5aff61cf5c": ["/examples/tech-blog"],
@@ -3360,50 +3481,54 @@
             }
         },
         "interaction/site-nav.e2e.ts": {
-            "hash": "5ffc77a57b94ee30197e8c0841b30376e5518dac43812415858ba0cc8eae9c2e",
+            "hash": "a91dd9061478752b5080dbc48e4bf36a29ac762be2104a3334b3789a51f173f7",
             "tests": {
-                "00053ad470d68470": ["/examples/workspace-settings"],
+                "04b13aa5563cd652": ["/examples/developer-portal"],
+                "08202c9606d1cdbd": ["/examples/admin-console"],
+                "09cc823e03bf0fd2": ["/examples/ai-workbench"],
                 "0d9f80f81c6f55cf": ["/examples/ai-workbench"],
+                "0e8d04eb1de8ae9d": ["/examples/memo-workspace"],
+                "0fb93fee90503265": ["/examples"],
                 "1183dbb2110dc06b": ["/examples/admin-console"],
+                "160c30c79a5611bb": ["/examples/media-studio"],
                 "1f2c2b2c09c7a64e": ["/components","/examples"],
-                "36c63aa9999145cc": ["/examples/media-studio"],
                 "384b66a70a84756f": ["/examples/paas-console","/examples/tech-blog"],
-                "4105b13e4ba30861": ["/examples/paas-console"],
-                "425d896d2d346161": ["/examples/workspace-settings"],
-                "4db97114d92a94a2": ["/examples/admin-console"],
+                "3d4ab6ca17bca0c1": ["/"],
+                "3e087a8e481a7f00": ["/examples"],
+                "43e41ec9d6fb1250": ["/examples/workspace-settings"],
+                "44cee9e0a5997645": ["/examples/memo-workspace"],
                 "500920efe5382e3b": ["/examples/developer-portal"],
+                "53e455517784cb44": ["/examples/media-studio"],
+                "5f476165860f6334": ["/examples/memo-workspace"],
                 "62bb5fc732b83add": ["/examples/media-studio"],
                 "688143b9e42fd899": ["/examples/ai-workbench"],
                 "69b68bcdbf0a7714": ["/examples","/examples/tech-blog"],
-                "69cc0b4934f15f33": ["/examples"],
-                "71450e92cfc154be": ["/examples/paas-console"],
-                "78480529be00f755": ["/examples/ai-workbench"],
-                "7e9c047d3b8ab976": ["/examples"],
+                "6e18864dfcee5721": ["/examples/memo-workspace"],
                 "81d785432da181cc": ["/examples/paas-console"],
+                "8537f1f80cb27a56": ["/examples/tech-blog"],
                 "867cff9c2e125098": ["/examples","/examples/tech-blog"],
-                "89260ff1b761c045": ["/examples/media-studio"],
                 "94119c2f18ae0be5": ["/examples/paas-console","/examples/tech-blog"],
                 "9789c54b7ce345ae": ["/examples/tech-blog"],
+                "97b33351e6a0d7e2": ["/examples/admin-console"],
+                "996edb181ef43aae": ["/examples/paas-console"],
                 "9975e18d7eccaf08": ["/examples/workspace-settings"],
                 "acfaa2111cdb4f80": ["/components","/examples"],
                 "adf3fa8d05abb2c5": ["/examples/workspace-settings"],
                 "b266752bfc4d95c7": ["/examples/admin-console"],
-                "b5a8c77eff97d268": ["/"],
-                "c2ebdd465a0d0cfe": ["/examples/developer-portal"],
-                "c714ea4ee5107de4": ["/examples/tech-blog"],
-                "c905fd65d66e41c5": ["/examples/tech-blog"],
-                "ca7e3325b080e513": ["/examples/admin-console"],
+                "bcf9c880ee84b14d": ["/examples/paas-console"],
                 "d2a5a05dbf88554a": ["/examples/developer-portal"],
+                "deae113aa31a5de9": ["/examples/ai-workbench"],
                 "e249987b287c4e44": ["/examples/media-studio"],
                 "e342e09b1b9efe9c": ["/examples/paas-console"],
-                "ea833b608e055b9f": ["/"],
-                "f71ea81e542df3b5": ["/examples/ai-workbench"],
-                "f88de87f35f8b7cc": ["/examples/developer-portal"],
-                "f97ed104cec7f3ab": ["/examples/tech-blog"]
+                "e48584e5dcd62ad7": ["/"],
+                "ee401095bb15e4e9": ["/examples/developer-portal"],
+                "f65d01d901427f5d": ["/examples/tech-blog"],
+                "f97ed104cec7f3ab": ["/examples/tech-blog"],
+                "fd5cd446f5023af0": ["/examples/workspace-settings"]
             }
         },
         "interaction/skills-guide.e2e.ts": {
-            "hash": "34dd813888e909b32b71cabb3fd7434344982cbe25d0e88647baa2ede206ec88",
+            "hash": "940d828dacae6aaab189686db64d7150e8794b468db8bbeff2b605631eedf888",
             "tests": {
                 "0cb750fecb0b923d": ["/skills"],
                 "0fc0cb1aff6573dc": ["/","/skills"],
@@ -3414,7 +3539,7 @@
             }
         },
         "interaction/table-scroll.e2e.ts": {
-            "hash": "8540eb6c9657df781d1a54a5ae19e616db2d853053f26363f4cbf8d7902d5830",
+            "hash": "d77d7af53ef82fdc7382d8a33c90c09f34e57f05dee52949dec0dbc4b8ab57d5",
             "tests": {
                 "48c8133beaac3b48": ["/components/table"],
                 "5bd142880e8ff434": ["/components/table"],
@@ -3426,7 +3551,7 @@
             }
         },
         "interaction/touch-viewport.e2e.ts": {
-            "hash": "892a1cb106a01ef0ef4d6d113665e043bf944c443a0b02a3fe6a1ce5bf62bc41",
+            "hash": "7b2656595df110eefce761e85d3cbcb1646deb94181328cda1a74ca00524e851",
             "tests": {
                 "03d3aa6038f9b260": ["/examples/tech-blog"],
                 "08c7adab3dd907c1": ["/examples/developer-portal"],
@@ -3437,6 +3562,7 @@
                 "268a24b955b664ab": ["/examples/workspace-settings"],
                 "358386b60c3e4137": ["/examples/tech-blog"],
                 "387ee29727d1177f": ["/examples"],
+                "4262b5a49c923df4": ["/examples/memo-workspace"],
                 "44d74260b84060ae": ["/examples/tech-blog"],
                 "450a21b057ee0d23": ["/examples/ai-workbench"],
                 "4f45bd2fa3c4accf": ["/examples/ai-workbench"],
@@ -3455,6 +3581,7 @@
                 "963f0723321914c7": ["/examples/paas-console"],
                 "a11c63407ca93087": ["/examples/paas-console"],
                 "a3298cba7d04fc7f": ["/examples/admin-console/messages"],
+                "a6b38bc90d15f74b": ["/examples/memo-workspace"],
                 "b54023a6cd8edd87": ["/"],
                 "bdfdd0f84c4704bf": ["/examples/paas-console"],
                 "bec559d33a750b3d": ["/examples/ai-workbench"],
@@ -3479,7 +3606,7 @@
             }
         },
         "interaction/virtual-scroll.e2e.ts": {
-            "hash": "1e21c9497e08934a6c019bccd98a485a3df7e792fe34fefed33b8f5e3eb8dfee",
+            "hash": "d67036a5ea7b7e1763f2d54b7271e1fbfab684986c24c0654c8dd34dea0a656f",
             "tests": {
                 "017317205f04510f": ["/examples/tech-blog"],
                 "0ac44e0d7ef77dd0": ["/examples/tech-blog"],
