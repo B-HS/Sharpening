@@ -8,4 +8,5 @@
     - `trailing`과 접힌 `brand`는 `visibility`까지 감춰 초점과 화면 낭독기에서 빠집니다. 항목의 이름은 전처럼 `aria-label`이 맡습니다.
     - `footer`의 내용은 접으면 바로 `47px` 폭 안에 놓입니다. 사용처의 가운데 정렬은 고칠 필요가 없습니다.
     - 레일과 항목은 `overflow-clip`입니다. `overflow-hidden`은 초점이 옮겨질 때 안쪽이 스크롤될 수 있습니다.
+- 전후 비교: `docs/quality-assurance/images/2026-12-31-sidebar-collapse.jpg`(`examples/paas-console`, 전환을 멈추고 찍은 화면과 아이콘의 `x`)
 - 재발 방지: `apps/showcase/e2e/geometry/sidebar-collapsed.e2e.ts`가 전환을 `0` · `45` · `90` · `135` · `180ms`에 멈추고 접기와 펴기의 모든 아이콘 좌표가 처음과 같은지 확인합니다. 수정 전 코드에서는 `12`가 아닌 `119.5`로 실패합니다.
