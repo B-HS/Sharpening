@@ -6,9 +6,10 @@
 
 - [x] 1. 구현과 시험 — `sidebar.tsx`, 단위 시험 2건, `sidebar-collapsed` E2E에 전환 중 좌표 확인
 - [x] 2. 문서 — 내용 문서, `docs/components/layout-and-navigation.md`, `CHANGELOG.md`
-- [ ] 3. 버전 올림, CI 통과, `main` 병합
-- [ ] 4. 태그 `v1.2.1` 푸시와 `Release` 확인
-- [ ] 5. darwin 기준 이미지 갱신 — 사이드바가 있는 화면. macOS 에서 `bun run test:e2e:update`
+- [x] 3. 버전 올림 — `bun run release patch --apply`, `bun.lock`, 어댑터 문서의 tarball 이름, 생성물
+- [ ] 4. CI 통과와 `main` 병합
+- [ ] 5. 태그 `v1.2.1` 푸시와 `Release` 확인
+- [ ] 6. darwin 기준 이미지 갱신 — 사이드바가 있는 화면. macOS 에서 `bun run test:e2e:update`
 
 ## 작업: 안쪽 스크롤을 `VirtualScroll`로, `1.2.0` 게시 (완료)
 
