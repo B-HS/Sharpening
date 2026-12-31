@@ -5,11 +5,12 @@ import { SidebarNavItem } from '../components/sidebar'
 
 const HREF = '/documents'
 const LABEL = '문서'
-const LABEL_MARKUP = `<span class="truncate leading-normal">${LABEL}</span>`
+const LABEL_MARKUP = `<span class="leading-normal truncate transition-[text-overflow] duration-180 ease-[step-end] transition-discrete">${LABEL}</span>`
+const FADE_CLASS = 'transition-[opacity,visibility] duration-180 ease-standard'
 const TEXT_TRAILING_CLASS = 'ms-auto flex shrink-0 items-center font-mono text-2xs tabular-nums'
-const NODE_TRAILING_CLASS = 'ms-auto flex shrink-0 items-center'
+const NODE_TRAILING_CLASS = `ms-auto flex shrink-0 items-center ${FADE_CLASS}`
 const EMPTY_TRAILINGS = [undefined, null, false, true, ''] as const
-const COLLAPSED_MARKUP_PATTERN = /^<a [^>]*><\/a>$/
+const HIDDEN_TRAILING_PATTERN = /<span class="[^"]*\binvisible opacity-0">[^<]*<\/span><\/a>$/
 
 const readAttribute = (markup: string, name: string) => markup.match(new RegExp(` ${name}="([^"]*)"`))?.[1]
 
@@ -42,8 +43,8 @@ describe('SidebarNavItem trailing', () => {
         )
 
         expect(contents).toEqual([
-            `${LABEL_MARKUP}<span class="${TEXT_TRAILING_CLASS}">12</span>`,
-            `${LABEL_MARKUP}<span class="${TEXT_TRAILING_CLASS}">1.2k</span>`,
+            `${LABEL_MARKUP}<span class="${TEXT_TRAILING_CLASS} ${FADE_CLASS}">12</span>`,
+            `${LABEL_MARKUP}<span class="${TEXT_TRAILING_CLASS} ${FADE_CLASS}">1.2k</span>`,
         ])
     })
 
@@ -54,7 +55,7 @@ describe('SidebarNavItem trailing', () => {
             </SidebarNavItem>,
         )
 
-        expect(readContent(markup)).toBe(`${LABEL_MARKUP}<span class="${TEXT_TRAILING_CLASS} text-muted-foreground">0</span>`)
+        expect(readContent(markup)).toBe(`${LABEL_MARKUP}<span class="${TEXT_TRAILING_CLASS} text-muted-foreground ${FADE_CLASS}">0</span>`)
     })
 
     test('요소로 넘긴 값에는 글꼴을 더하지 않는다', () => {
@@ -78,7 +79,7 @@ describe('SidebarNavItem trailing', () => {
         expect(markup.match(/<a /g)).toHaveLength(1)
         expect(readAttribute(markup, 'href')).toBe(HREF)
         expect(readAttribute(markup, 'data-slot')).toBe('sidebar-nav-item')
-        expect(readContent(markup)).toEndWith(`<svg></svg></span>${LABEL_MARKUP}<span class="${TEXT_TRAILING_CLASS}">3</span>`)
+        expect(readContent(markup)).toEndWith(`<svg></svg></span>${LABEL_MARKUP}<span class="${TEXT_TRAILING_CLASS} ${FADE_CLASS}">3</span>`)
     })
 
     test('펼친 항목에는 이름을 따로 붙이지 않는다', () => {
@@ -92,7 +93,7 @@ describe('SidebarNavItem trailing', () => {
         expect(readAttribute(markup, 'title')).toBeUndefined()
     })
 
-    test('접으면 그리지 않고 숫자와 문자열은 이름과 title 에 합친다', () => {
+    test('접으면 가리고 숫자와 문자열은 이름과 title 에 합친다', () => {
         const markups = [0, 3, '1.2k'].flatMap((trailing) => [
             renderToStaticMarkup(
                 <SidebarNavItem href={HREF} isCollapsed trailing={trailing}>
@@ -107,7 +108,7 @@ describe('SidebarNavItem trailing', () => {
         ])
         const names = ['문서, 0', '문서, 0', '문서, 3', '문서, 3', '문서, 1.2k', '문서, 1.2k']
 
-        expect(markups.filter((markup) => !COLLAPSED_MARKUP_PATTERN.test(markup))).toEqual([])
+        expect(markups.filter((markup) => !HIDDEN_TRAILING_PATTERN.test(markup))).toEqual([])
         expect(markups.map((markup) => readAttribute(markup, 'aria-label'))).toEqual(names)
         expect(markups.map((markup) => readAttribute(markup, 'title'))).toEqual(names)
     })
@@ -134,5 +135,32 @@ describe('SidebarNavItem trailing', () => {
 
         expect(readAttribute(markup, 'aria-label')).toBe('새 문서 3개')
         expect(readAttribute(markup, 'title')).toBe('')
+    })
+})
+
+describe('SidebarNavItem 접기', () => {
+    const renderClasses = (isCollapsed: boolean) =>
+        readAttribute(
+            renderToStaticMarkup(
+                <SidebarNavItem href={HREF} icon={<svg />} isCollapsed={isCollapsed}>
+                    {LABEL}
+                </SidebarNavItem>,
+            ),
+            'class',
+        )
+
+    test('아이콘이 제자리에 남도록 펼친 항목과 접힌 항목의 여백과 정렬이 같다', () => {
+        expect(renderClasses(true)).toBe(renderClasses(false))
+        expect(renderClasses(true)?.split(' ')).toContain('px-4')
+    })
+
+    test('접어도 라벨을 지우지 않아 줄어드는 폭에 잘린다', () => {
+        const markup = renderToStaticMarkup(
+            <SidebarNavItem href={HREF} icon={<svg />} isCollapsed>
+                {LABEL}
+            </SidebarNavItem>,
+        )
+
+        expect(readContent(markup)).toEndWith(`<span class="leading-normal overflow-hidden text-clip whitespace-nowrap">${LABEL}</span>`)
     })
 })
