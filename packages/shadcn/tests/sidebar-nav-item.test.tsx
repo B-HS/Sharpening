@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Badge } from '../components/badge'
-import { SidebarNavItem } from '../components/sidebar'
+import { useDomEnvironment } from './support/rendered-labels'
 
 const HREF = '/documents'
 const LABEL = '문서'
@@ -12,12 +11,22 @@ const NODE_TRAILING_CLASS = `ms-auto flex shrink-0 items-center ${FADE_CLASS}`
 const EMPTY_TRAILINGS = [undefined, null, false, true, ''] as const
 const HIDDEN_TRAILING_PATTERN = /<span class="[^"]*\binvisible opacity-0">[^<]*<\/span><\/a>$/
 
+const loadComponents = async () => {
+    const { Badge } = await import('../components/badge')
+    const { SidebarNavItem } = await import('../components/sidebar')
+
+    return { Badge, SidebarNavItem }
+}
+
 const readAttribute = (markup: string, name: string) => markup.match(new RegExp(` ${name}="([^"]*)"`))?.[1]
 
 const readContent = (markup: string) => markup.replace(/^<a [^>]*>/, '').replace(/<\/a>$/, '')
 
+useDomEnvironment()
+
 describe('SidebarNavItem trailing', () => {
-    test('넘기지 않거나 그릴 것이 없으면 라벨만 그린다', () => {
+    test('넘기지 않거나 그릴 것이 없으면 라벨만 그린다', async () => {
+        const { SidebarNavItem } = await loadComponents()
         const contents = EMPTY_TRAILINGS.map((trailing) =>
             readContent(
                 renderToStaticMarkup(
@@ -31,7 +40,8 @@ describe('SidebarNavItem trailing', () => {
         expect(contents).toEqual(EMPTY_TRAILINGS.map(() => LABEL_MARKUP))
     })
 
-    test('숫자와 문자열은 라벨 뒤에 고정폭 글자로 그린다', () => {
+    test('숫자와 문자열은 라벨 뒤에 고정폭 글자로 그린다', async () => {
+        const { SidebarNavItem } = await loadComponents()
         const contents = [12, '1.2k'].map((trailing) =>
             readContent(
                 renderToStaticMarkup(
@@ -48,7 +58,8 @@ describe('SidebarNavItem trailing', () => {
         ])
     })
 
-    test('0 도 그리고 흐리게 보인다', () => {
+    test('0 도 그리고 흐리게 보인다', async () => {
+        const { SidebarNavItem } = await loadComponents()
         const markup = renderToStaticMarkup(
             <SidebarNavItem href={HREF} trailing={0}>
                 {LABEL}
@@ -58,7 +69,8 @@ describe('SidebarNavItem trailing', () => {
         expect(readContent(markup)).toBe(`${LABEL_MARKUP}<span class="${TEXT_TRAILING_CLASS} text-muted-foreground ${FADE_CLASS}">0</span>`)
     })
 
-    test('요소로 넘긴 값에는 글꼴을 더하지 않는다', () => {
+    test('요소로 넘긴 값에는 글꼴을 더하지 않는다', async () => {
+        const { Badge, SidebarNavItem } = await loadComponents()
         const badge = <Badge variant='signal'>새 글</Badge>
         const markup = renderToStaticMarkup(
             <SidebarNavItem href={HREF} trailing={badge}>
@@ -69,7 +81,8 @@ describe('SidebarNavItem trailing', () => {
         expect(readContent(markup)).toBe(`${LABEL_MARKUP}<span class="${NODE_TRAILING_CLASS}">${renderToStaticMarkup(badge)}</span>`)
     })
 
-    test('asChild 이면 넘긴 요소 안에 아이콘, 라벨, 값 순서로 들어간다', () => {
+    test('asChild 이면 넘긴 요소 안에 아이콘, 라벨, 값 순서로 들어간다', async () => {
+        const { SidebarNavItem } = await loadComponents()
         const markup = renderToStaticMarkup(
             <SidebarNavItem asChild icon={<svg />} trailing={3}>
                 <a href={HREF}>{LABEL}</a>
@@ -82,7 +95,8 @@ describe('SidebarNavItem trailing', () => {
         expect(readContent(markup)).toEndWith(`<svg></svg></span>${LABEL_MARKUP}<span class="${TEXT_TRAILING_CLASS} ${FADE_CLASS}">3</span>`)
     })
 
-    test('펼친 항목에는 이름을 따로 붙이지 않는다', () => {
+    test('펼친 항목에는 이름을 따로 붙이지 않는다', async () => {
+        const { SidebarNavItem } = await loadComponents()
         const markup = renderToStaticMarkup(
             <SidebarNavItem href={HREF} trailing={3}>
                 {LABEL}
@@ -93,7 +107,8 @@ describe('SidebarNavItem trailing', () => {
         expect(readAttribute(markup, 'title')).toBeUndefined()
     })
 
-    test('접으면 가리고 숫자와 문자열은 이름과 title 에 합친다', () => {
+    test('접으면 가리고 숫자와 문자열은 이름과 title 에 합친다', async () => {
+        const { SidebarNavItem } = await loadComponents()
         const markups = [0, 3, '1.2k'].flatMap((trailing) => [
             renderToStaticMarkup(
                 <SidebarNavItem href={HREF} isCollapsed trailing={trailing}>
@@ -113,7 +128,8 @@ describe('SidebarNavItem trailing', () => {
         expect(markups.map((markup) => readAttribute(markup, 'title'))).toEqual(names)
     })
 
-    test('접었을 때 합칠 글자가 없으면 이름은 라벨 그대로다', () => {
+    test('접었을 때 합칠 글자가 없으면 이름은 라벨 그대로다', async () => {
+        const { Badge, SidebarNavItem } = await loadComponents()
         const markups = [undefined, '', <Badge key='badge'>새 글</Badge>].map((trailing) =>
             renderToStaticMarkup(
                 <SidebarNavItem href={HREF} isCollapsed trailing={trailing}>
@@ -126,7 +142,8 @@ describe('SidebarNavItem trailing', () => {
         expect(markups.map((markup) => readAttribute(markup, 'title'))).toEqual([LABEL, LABEL, LABEL])
     })
 
-    test('접었을 때 넘긴 이름이 합친 이름보다 강하다', () => {
+    test('접었을 때 넘긴 이름이 합친 이름보다 강하다', async () => {
+        const { SidebarNavItem } = await loadComponents()
         const markup = renderToStaticMarkup(
             <SidebarNavItem href={HREF} isCollapsed trailing={3} aria-label='새 문서 3개' title=''>
                 {LABEL}
@@ -139,8 +156,10 @@ describe('SidebarNavItem trailing', () => {
 })
 
 describe('SidebarNavItem 접기', () => {
-    const renderClasses = (isCollapsed: boolean) =>
-        readAttribute(
+    const renderClasses = async (isCollapsed: boolean) => {
+        const { SidebarNavItem } = await loadComponents()
+
+        return readAttribute(
             renderToStaticMarkup(
                 <SidebarNavItem href={HREF} icon={<svg />} isCollapsed={isCollapsed}>
                     {LABEL}
@@ -148,13 +167,17 @@ describe('SidebarNavItem 접기', () => {
             ),
             'class',
         )
+    }
 
-    test('아이콘이 제자리에 남도록 펼친 항목과 접힌 항목의 여백과 정렬이 같다', () => {
-        expect(renderClasses(true)).toBe(renderClasses(false))
-        expect(renderClasses(true)?.split(' ')).toContain('px-4')
+    test('아이콘이 제자리에 남도록 펼친 항목과 접힌 항목의 여백과 정렬이 같다', async () => {
+        const collapsedClasses = await renderClasses(true)
+
+        expect(collapsedClasses).toBe(await renderClasses(false))
+        expect(collapsedClasses?.split(' ')).toContain('px-4')
     })
 
-    test('접어도 라벨을 지우지 않아 줄어드는 폭에 잘린다', () => {
+    test('접어도 라벨을 지우지 않아 줄어드는 폭에 잘린다', async () => {
+        const { SidebarNavItem } = await loadComponents()
         const markup = renderToStaticMarkup(
             <SidebarNavItem href={HREF} icon={<svg />} isCollapsed>
                 {LABEL}
