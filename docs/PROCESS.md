@@ -1,5 +1,15 @@
 # PROCESS
 
+## 작업: `Sidebar`를 접을 때 아이콘을 제자리에, `1.2.1` 게시 (진행 중)
+
+사용자 지시(2026-12-31): 접을 때 아이콘은 그 자리에 있고 글자만 가려져야 한다. 공통 컴포넌트면 고쳐서 태그로 게시한다. 기록: `docs/bug/2026-12-31-sidebar-icons-jump-on-collapse.md`.
+
+- [x] 1. 구현과 시험 — `sidebar.tsx`, 단위 시험 2건, `sidebar-collapsed` E2E에 전환 중 좌표 확인
+- [x] 2. 문서 — 내용 문서, `docs/components/layout-and-navigation.md`, `CHANGELOG.md`
+- [ ] 3. 버전 올림, CI 통과, `main` 병합
+- [ ] 4. 태그 `v1.2.1` 푸시와 `Release` 확인
+- [ ] 5. darwin 기준 이미지 갱신 — 사이드바가 있는 화면. macOS 에서 `bun run test:e2e:update`
+
 ## 작업: 안쪽 스크롤을 `VirtualScroll`로, `1.2.0` 게시 (완료)
 
 사용자 지시(2026-12-30): 이 디자인 시스템을 쓰는 곳은 모두 `VirtualScroll`의 막대를 쓴다. 스크롤이 컴포넌트 안에 있는 `Textarea` · `Command` · `Combobox` · `DatePicker`를 바꾼다. 결정 기록: `docs/acknowledge/2026-12-30-inner-virtual-scroll.md`.
