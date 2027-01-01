@@ -38,6 +38,7 @@ export const COMPONENT_SERVER_DEMO_LOADERS: Readonly<Partial<Record<string, () =
     message: async () => (await import('@features/component-demo/message-demo')).MessageDemo,
     'message-scroller': async () => (await import('@features/component-demo/message-scroller-demo')).MessageScrollerDemo,
     trace: async () => (await import('@features/component-demo/trace-demo')).TraceDemo,
+    sparkline: async () => (await import('@features/component-demo/sparkline-demo')).SparklineDemo,
     'virtual-scroll': async () => (await import('@features/component-demo/virtual-scroll-demo')).VirtualScrollDemo,
     markdown: async () => (await import('@features/component-demo/markdown-demo')).MarkdownDemo,
     'post-card': async () => (await import('@features/component-demo/post-card-demo')).PostCardDemo,

@@ -7,6 +7,8 @@
 
 ### 추가
 
+- `@sharpening/core` 컴포넌트 `time-series-chart`, `sparkline`, `heatmap`, `flame-graph`, `trace-waterfall`: 관측 화면에 쓰는 시계열 차트, 작은 추이, 열지도, 불꽃 그래프, 접고 펴는 추적 표입니다. 새 npm 의존성은 없습니다. 컴포넌트는 81종에서 86종이 되었습니다(`docs/acknowledge/2027-01-02-observability-components.md`)
+- 페이지 예시 01 PaaS 콘솔에 관측 탭을 더했습니다
 - iOS 디자인 시스템: iPhone 화면의 규칙(`docs/ios/RULES.md`), 화면 종류(`docs/ios/SCREENS.md`), iOS 치수 토큰(`tokens/ios.json`), SwiftUI 패키지 `SharpeningUI`(`ios`). 뼈대(내비게이션 바, 떠 있는 단추, 시트)는 iOS 의 모양을, 내용(목록, 입력칸, 단추)은 Sharpening 의 모양을 씁니다. 로컬 Swift 패키지로 쓰고 npm 패키지 네 개는 바뀌지 않았습니다(`docs/adapters/ios-swiftui.md`, `docs/acknowledge/2027-01-01-ios-design-system.md`)
 
 ## [1.2.1] - 2026-12-31

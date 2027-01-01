@@ -83,7 +83,9 @@ export type SharpeningLabels = {
         lineCount: string
         characterCount: string
     }
+    flameGraph: { emptyMessage: string; reset: string; frameDescription: string }
     goToTop: { ariaLabel: string }
+    heatmap: { emptyMessage: string }
     imageLightbox: { title: string; close: string; previousImage: string; nextImage: string; loading: string; failureMessage: string }
     inputOtp: { ariaLabel: string }
     logFeed: {
@@ -126,8 +128,10 @@ export type SharpeningLabels = {
         mobileClose: string
         mobileNavigation: string
     }
+    timeSeriesChart: { emptyMessage: string; legend: string; missingValue: string }
     toaster: { containerAriaLabel: string; close: string }
     trace: { span: string; timeline: string; duration: string }
+    traceWaterfall: { span: string; duration: string; expand: string; collapse: string; emptyMessage: string; hiddenCount: string }
     userCard: { links: string }
 }
 

@@ -218,6 +218,6 @@ export const INITIAL_LOG_FEED_ENTRIES: readonly LogFeedEntry[] = [
         id: 'log-2',
         authorName: 'Hyunseok Byun',
         createdAtLabel: '2026. 12. 03 19:30:04',
-        body: 'bblog의 Editor, Markdown, Paginator, UserCard, LinkGroup, LogInfoList, CommentThread, LogFeed, ImageLightbox 15종을 Sharpening 81종 체계에 통합 완료했습니다.',
+        body: 'bblog의 Editor, Markdown, Paginator, UserCard, LinkGroup, LogInfoList, CommentThread, LogFeed, ImageLightbox 15종을 Sharpening 86종 체계에 통합 완료했습니다.',
     },
 ] as const

@@ -54,13 +54,13 @@ export const SHOWCASE_LIST: readonly ShowcaseMeta[] = [
     {
         id: 'developer-portal',
         index: '05',
-        title: '개발자 포털 & 81종 커버리지 허브',
+        title: '개발자 포털 & 86종 커버리지 허브',
         navLabel: '개발자 포털',
         layoutType: '1단 에디토리얼 + Navigation Menu',
         dnaFocus: '통합 DNA + AI 문서 포털',
         sourceOrigin: 'R-BMS /guide + image-crop-scanner 에디토리얼',
         route: '/examples/developer-portal',
-        summary: '시맨틱 문서 타이포그래피, 프레임워크별 어댑터 스니펫, FAQ 아코디언, 81종 전체 컴포넌트 실시간 검색 매트릭스',
+        summary: '시맨틱 문서 타이포그래피, 프레임워크별 어댑터 스니펫, FAQ 아코디언, 86종 전체 컴포넌트 실시간 검색 매트릭스',
     },
     {
         id: 'tech-blog',

@@ -1,5 +1,16 @@
 # PROCESS
 
+## 작업: 관측 화면의 컴포넌트 다섯, `1.3.0` 게시 (진행 중)
+
+사용자 지시(2027-01-02): 관측 서버의 화면을 Sharpening 으로 만들면서 모자란 컴포넌트를 더하고 태그로 게시한다. 결정 기록: `docs/acknowledge/2027-01-02-observability-components.md`.
+
+- [x] 1. 구현과 단위 시험 — `time-series-chart`, `sparkline`, `heatmap`, `flame-graph`, `trace-waterfall`, 내부 모듈 3개
+- [x] 2. 문서와 쇼케이스 — 내용 문서 5개, `CATALOG.md`, `ai-and-observability.md`, `CHANGELOG.md`, PaaS 콘솔의 관측 탭
+- [x] 3. 실제 화면에서 확인 — 관측 서버의 화면 26개를 `1440`과 `390`에서 열어 보고, 시간 축의 마지막 글자가 잘리던 것을 고쳤다
+- [ ] 4. 버전 올림과 darwin 기준 이미지 갱신
+- [ ] 5. CI 통과와 `main` 병합
+- [ ] 6. 태그 `v1.3.0` 푸시와 `Release` 확인
+
 ## 작업: iOS 디자인 시스템 (진행 중)
 
 사용자 지시(2027-01-01): 메모 앱의 iPhone 화면에서 정한 규칙을 Sharpening 의 iOS 디자인 시스템으로 만든다. 컴포넌트보다 규칙이 중심이다. 결정 기록: `docs/acknowledge/2027-01-01-ios-design-system.md`.

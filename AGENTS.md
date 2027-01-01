@@ -11,7 +11,7 @@
 1. 실행 계약 · 핸드오프 · 근거 확인: `docs/HANDOFF.md`, `docs/ai/HARNESS-CONTRACT.md`, `docs/foundations/PROVENANCE.md`
 2. 규칙 확인: `docs/ai/RULES.md` (반경/굵기/그림자/색/모션/스크롤/2단 헤더·사이드바 정합/SSR·CSR 제약)
 3. 레이아웃·컴포넌트·경계 선택: `docs/ai/DECISION-MATRIX.md`, `docs/patterns/SHOWCASE-BLUEPRINTS.md`
-4. 토큰·명세 조회: `docs/tokens.json`, `docs/components/CATALOG.md` (81종) 및 카테고리별 명세
+4. 토큰·명세 조회: `docs/tokens.json`, `docs/components/CATALOG.md` (86종) 및 카테고리별 명세
 5. 타깃 프레임워크 적용: `docs/adapters/nextjs-shadcn.md`, `nuxt.md`, `svelte.md`, `react-native-expo.md`, `ios-swiftui.md`. iPhone 화면은 `docs/ios/RULES.md`(규칙의 정본)와 `docs/ios/SCREENS.md`를 함께 읽습니다
 6. 신규 shadcn 컴포넌트 추가: `docs/ai/EXTENDING-SHADCN.md`. 패키지 빌드·묶음·릴리스는 `bun run build:packages`, `bun run pack:packages`(`dist/packages/*.tgz`), `bun run release`, `CHANGELOG.md`. npm 게시는 `v<버전>` 태그를 푸시하면 GitHub Actions `Release`가 하며 절차는 `docs/memory/npm-publishing.md`입니다. 쇼케이스는 skills 묶음과 한 GitHub Pages 사이트(`https://b-hs.github.io/Sharpening/`)로 `bun run pages:build`가 조립하며, 라우트 · 내부 링크 · `next.config.ts`를 바꾸면 이 명령과 링크 규칙(`docs/memory/pages-site.md`)을 따릅니다. 이 저장소 안에서는 `shadcn add`를 실행하지 않습니다
 7. 완료 전 검증: `docs/ai/CHECKLIST.md`와 `docs/ai/HARNESS-CONTRACT.md` 1절 4번(Verify)의 검증 게이트. 항상 `bun run format:check` · `bun run typecheck` · `bun run lint` · `bun run verify` · `bun test` · `bun run build`이고, 토큰 값 변경은 `bun run tokens:build`, 컴포넌트 소스 · 컴포넌트 문서 원천 변경은 `bun run components:build`, 패키지 변경은 `bun run build:packages`와 `bun run test:consumer`(`.tgz`를 외부 Next.js 앱에 설치해 검증), 화면이나 인터랙션 변경은 `bun run test:e2e:ci`(darwin 에서는 시각 스냅샷 포함 `bun run test:e2e`, 의도한 시각 변경 뒤 기준 이미지는 `bun run test:e2e:update`, 절차는 `docs/quality-assurance/phase-8-playwright-visual-geometry.md`)를 더합니다

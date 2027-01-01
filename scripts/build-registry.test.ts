@@ -23,7 +23,7 @@ import { isStringArray, isStringRecord } from './lib/json-guards'
 import { appendJsExtensions, fixDistImports, rewriteModuleSpecifiers } from './lib/module-specifiers'
 import { hasUseClientDirective } from './lib/use-client-directive'
 
-const COMPONENT_COUNT = 81
+const COMPONENT_COUNT = 86
 const ITEM_TYPES = ['registry:ui', 'registry:lib', 'registry:theme'] as const
 const FILE_TYPES = ['registry:ui', 'registry:lib'] as const
 const FRAMEWORK_PACKAGES = ['react', 'react-dom'] as const
@@ -71,7 +71,7 @@ const expectedItemName = (specifier: string) => {
 }
 
 describe('shadcn 레지스트리 빌드', () => {
-    test('registry.json 의 81종 컴포넌트를 같은 이름의 registry:ui 아이템으로 모두 생성한다', () => {
+    test('registry.json 의 86종 컴포넌트를 같은 이름의 registry:ui 아이템으로 모두 생성한다', () => {
         expect(componentItems).toHaveLength(COMPONENT_COUNT)
         expect(componentItems.map((item) => item.name)).toEqual(input.registry.items.map((item) => item.name))
         expect(itemByName.get('theme')?.type).toBe('registry:theme')

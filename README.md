@@ -9,7 +9,7 @@ A design system built from one set of design tokens: a `0px` structural radius w
 
 | Package                                               | Contents                                                               |
 | ----------------------------------------------------- | ---------------------------------------------------------------------- |
-| [`@sharpening/core`](packages/shadcn)                 | 81 React components, a Tailwind CSS v4 theme, and shadcn registry JSON |
+| [`@sharpening/core`](packages/shadcn)                 | 86 React components, a Tailwind CSS v4 theme, and shadcn registry JSON |
 | [`@sharpening/css`](packages/css)                     | Plain CSS: tokens, reset, layout, and component classes (`.sp-*`)      |
 | [`@sharpening/scrollbar-toc`](packages/scrollbar-toc) | A table of contents indicator drawn as bars along the viewport edge    |
 | [`@sharpening/native`](packages/native)               | Tokens and 7 primitive components for React Native                     |
@@ -149,7 +149,7 @@ The documents in `docs/` are written in Korean.
 | `docs/adapters/react-native-expo.md` | React Native tokens and primitives, and how web rules map to them      |
 | `docs/adapters/ios-swiftui.md`       | The Swift package for iPhone apps                                      |
 | `docs/ios/RULES.md`                  | Design rules for iPhone screens                                        |
-| `docs/components/CATALOG.md`         | Index of the 81 components                                             |
+| `docs/components/CATALOG.md`         | Index of the 86 components                                             |
 | `docs/foundations/design-tokens.md`  | Color, depth, typography, dimension, radius, shadow, and motion tokens |
 | `docs/ai/RULES.md`                   | Rules for radius, lines, shadows, color, motion, and scrolling         |
 

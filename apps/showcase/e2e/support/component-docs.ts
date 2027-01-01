@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test'
 import { COMPONENT_DOCS } from '../../src/entities/component-doc/component-doc.generated'
 import { COMPONENTS_PATH, toRouteId } from './constants'
 
-export const COMPONENT_DOC_COUNT = 81
+export const COMPONENT_DOC_COUNT = 86
 export const COMPONENT_CATEGORY_COUNT = 6
 
 export const COMPONENT_DOC_SLOT = {

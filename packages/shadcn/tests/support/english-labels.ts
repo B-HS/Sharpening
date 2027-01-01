@@ -93,7 +93,9 @@ export const ENGLISH_LABELS: SharpeningLabels = {
         lineCount: 'Lines: {count}',
         characterCount: 'Characters: {count}',
     },
+    flameGraph: { emptyMessage: 'No samples.', reset: 'Reset', frameDescription: '{name}, {value}, {percent}% of all' },
     goToTop: { ariaLabel: 'Go to top' },
+    heatmap: { emptyMessage: 'No values in this time range.' },
     imageLightbox: {
         title: 'Image details',
         close: 'Close lightbox',
@@ -143,7 +145,16 @@ export const ENGLISH_LABELS: SharpeningLabels = {
         mobileClose: 'Close menu',
         mobileNavigation: 'Mobile main menu',
     },
+    timeSeriesChart: { emptyMessage: 'No values in this time range.', legend: 'Series', missingValue: 'None' },
     toaster: { containerAriaLabel: 'Messages', close: 'Close message' },
     trace: { span: 'Step', timeline: 'Time', duration: 'Length' },
+    traceWaterfall: {
+        span: 'Operation',
+        duration: 'Duration',
+        expand: 'Expand',
+        collapse: 'Collapse',
+        emptyMessage: 'No operations.',
+        hiddenCount: '{count} hidden',
+    },
     userCard: { links: 'Links of {name}' },
 }

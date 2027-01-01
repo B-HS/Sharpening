@@ -42,12 +42,12 @@
         - `scanner-studio.client.tsx`: `Menubar` 및 전역 단축키(`Ctrl+O`, `Ctrl+W`, `R`), 로컬 이미지 드래그앤드롭·파일 선택을 지원하는 4코너 `.sp-reticle` `Empty` 드롭존, 실시간 필터·회전이 반영되는 다크 캔버스 `Carousel`+`AspectRatio`, `ContextMenu`, ICC `HoverCard`.
         - `scanner-inspector.client.tsx`: 우측 `ScrollArea` 보정 레일(`Marker` 변경 감지, 색 공간 `ToggleGroup`, `톤 · 선명도` / `회전 · 포맷` `Tabs`, `.range-edge` DNA `Slider`, `PNG` 선택 시 압축 품질 슬라이더 자동 생략).
 
-## 시안 05 — 개발자 포털 & 81종 커버리지 허브 (`/examples/developer-portal`)
+## 시안 05 — 개발자 포털 & 86종 커버리지 허브 (`/examples/developer-portal`)
 
 - **계승 아키타입**: `R-BMS` `/guide`(`max-w-3xl` 좌측 정렬 문서) + 멀티프레임워크 컴포넌트 포털.
 - **Server / Client 경계**:
     - **Server (`widgets/developer-portal/developer-portal.tsx`)**: `NavigationMenu`(`h-sub-bar`), `Breadcrumb`(`asChild` + `Link`), 시맨틱 `Typography`(`h1`, `doc`, `eyebrow`), `Alert`, 프레임워크별 설치 `Tabs` + 서버 `CodeBlock`, FAQ `Accordion`을 서버에서 렌더링합니다.
-    - **Client 리프 (`features/coverage-matrix/coverage-matrix.client.tsx`)**: 81종 전체 컴포넌트 실시간 검색 `Input`과 빈 결과 초기화(`Empty`) 및 헤어라인 `Card` 매트릭스만 클라이언트로 분리합니다.
+    - **Client 리프 (`features/coverage-matrix/coverage-matrix.client.tsx`)**: 86종 전체 컴포넌트 실시간 검색 `Input`과 빈 결과 초기화(`Empty`) 및 헤어라인 `Card` 매트릭스만 클라이언트로 분리합니다.
 
 ## 시안 06 — 기술 블로그 & 마크다운 스튜디오 (`/examples/tech-blog`)
 

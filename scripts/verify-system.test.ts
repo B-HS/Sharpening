@@ -14,10 +14,10 @@ describe('시스템 정합성 검증 게이트', () => {
         expect(hasDisallowedCodeComment('<div>{/* JSX 주석 */}</div>')).toBe(true)
     })
 
-    test('전체 저장소가 81종 커버리지·디자인·RSC·FSD·문서 불변식을 위반 0건으로 통과한다', async () => {
+    test('전체 저장소가 86종 커버리지·디자인·RSC·FSD·문서 불변식을 위반 0건으로 통과한다', async () => {
         const summary = await verifySharpeningSystem()
 
-        expect(summary.totalComponents).toBe(81)
+        expect(summary.totalComponents).toBe(86)
         expect(summary.errors).toEqual([])
     })
 })

@@ -1,6 +1,6 @@
 # @sharpening/core
 
-The React component package of the [Sharpening](https://github.com/B-HS/Sharpening) design system. It contains 81 components that follow the shadcn/ui setup (Radix UI + Tailwind CSS v4), a Tailwind CSS v4 theme, and shadcn registry JSON.
+The React component package of the [Sharpening](https://github.com/B-HS/Sharpening) design system. It contains 86 components that follow the shadcn/ui setup (Radix UI + Tailwind CSS v4), a Tailwind CSS v4 theme, and shadcn registry JSON.
 
 There are two ways to use it.
 
@@ -144,7 +144,7 @@ The CDN URLs above respond only after the package is published to npm. Namespace
 The documentation is written in Korean.
 
 - [Next.js App Router setup and installation options](https://github.com/B-HS/Sharpening/blob/main/docs/adapters/nextjs-shadcn.md)
-- [Index of the 81 components](https://github.com/B-HS/Sharpening/blob/main/docs/components/CATALOG.md)
+- [Index of the 86 components](https://github.com/B-HS/Sharpening/blob/main/docs/components/CATALOG.md)
 - [Design rules](https://github.com/B-HS/Sharpening/blob/main/docs/ai/RULES.md)
 - [Design token specification](https://github.com/B-HS/Sharpening/blob/main/docs/foundations/design-tokens.md)
 

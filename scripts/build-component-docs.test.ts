@@ -326,7 +326,7 @@ describe('문서 원천 파싱', () => {
         }
     })
 
-    test('실제 카탈로그는 81종 모두 /examples 경로로 읽히고 전역 배치 표시는 그 자리에서 실제로 import 하는 컴포넌트에만 붙는다', async () => {
+    test('실제 카탈로그는 86종 모두 /examples 경로로 읽히고 전역 배치 표시는 그 자리에서 실제로 import 하는 컴포넌트에만 붙는다', async () => {
         const placedSlugs = {
             providers: await readPlacedUiSlugs(GLOBAL_PLACEMENT_ENTRY_FILES.providers),
             header: await readPlacedUiSlugs(GLOBAL_PLACEMENT_ENTRY_FILES.header),
@@ -341,9 +341,9 @@ describe('문서 원천 파싱', () => {
         expect(claims.filter((claim) => !placedSlugs[claim.placement].has(claim.slug))).toEqual([])
     })
 
-    test('81종을 6개 카테고리 순서와 카탈로그 표시 이름으로 모두 싣는다', () => {
-        expect(build.docs).toHaveLength(81)
-        expect(build.docs.map((doc) => doc.order)).toEqual(Array.from({ length: 81 }, (_, index) => index + 1))
+    test('86종을 6개 카테고리 순서와 카탈로그 표시 이름으로 모두 싣는다', () => {
+        expect(build.docs).toHaveLength(86)
+        expect(build.docs.map((doc) => doc.order)).toEqual(Array.from({ length: 86 }, (_, index) => index + 1))
         expect(build.docs.filter((doc) => doc.category.id === 'editorial-and-scroll')).toHaveLength(15)
         expect(build.docs.find((doc) => doc.slug === 'alert-dialog')).toMatchObject({
             name: 'Alert Dialog',

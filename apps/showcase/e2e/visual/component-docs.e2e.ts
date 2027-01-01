@@ -40,7 +40,7 @@ const readStagePageClip = (page: Page) =>
 test.describe(`컴포넌트 무대 시각 회귀 ${STAGE_VIEWPORT.id} ${STAGE_PRESET.id}`, { tag: '@visual' }, () => {
     applyViewport(STAGE_VIEWPORT, { storageState: createPresetStorageState(STAGE_PRESET.preset) })
 
-    test('무대 캡처 대상은 생성 데이터의 81종이다', () => {
+    test('무대 캡처 대상은 생성 데이터의 86종이다', () => {
         expect(COMPONENT_DOC_PAGES).toHaveLength(COMPONENT_DOC_COUNT)
     })
 

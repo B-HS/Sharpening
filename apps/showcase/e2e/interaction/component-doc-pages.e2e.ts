@@ -43,7 +43,7 @@ const readPreviewCodeLines = (page: Page) =>
         .locator(`${COMPONENT_DOC_SLOT.SECTION}[data-section="preview"] ${COMPONENT_DOC_SLOT.CODE_BLOCK} pre code > div`)
         .evaluateAll((lines) => lines.map((line) => line.lastElementChild?.textContent ?? ''))
 
-test('컴포넌트 문서 생성 데이터는 81종을 담는다', () => {
+test('컴포넌트 문서 생성 데이터는 86종을 담는다', () => {
     expect(COMPONENT_DOC_PAGES).toHaveLength(COMPONENT_DOC_COUNT)
     expect(new Set(COMPONENT_DOC_PAGES.map((docPage) => docPage.slug)).size).toBe(COMPONENT_DOC_COUNT)
 })

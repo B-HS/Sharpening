@@ -34,7 +34,7 @@ const AUTHOR_LINKS = [
 const BLOG_META_ITEMS = [
     { id: 'repo', icon: <GitBranch />, label: '원본 출처', value: 'bblog · scrollbar-toc', isMono: true },
     { id: 'updated', icon: <Calendar />, label: '최종 동기화', value: '2026-12-03', isMono: true },
-    { id: 'components', icon: <FileText />, label: '편입 컴포넌트', value: '15종 (총 81종)', isMono: true },
+    { id: 'components', icon: <FileText />, label: '편입 컴포넌트', value: '15종 (총 86종)', isMono: true },
     { id: 'engine', icon: <Terminal />, label: '스크롤 엔진', value: 'RAF 2D Physics', isMono: true },
 ] as const
 

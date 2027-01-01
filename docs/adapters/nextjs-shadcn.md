@@ -14,7 +14,7 @@ Sharpening의 네이티브 기준 구현 환경입니다. Next.js 16 App Router,
 @import '@sharpening/css/components';
 ```
 
-- `@sharpening/core/theme`에는 `@source './components';`와 `@source './internal';`이 포함되어 있어 모노레포 외부 디렉터리에 있는 81종 컴포넌트의 유틸리티 클래스가 누락 없이 스캔됩니다.
+- `@sharpening/core/theme`에는 `@source './components';`와 `@source './internal';`이 포함되어 있어 모노레포 외부 디렉터리에 있는 86종 컴포넌트의 유틸리티 클래스가 누락 없이 스캔됩니다.
 - `@sharpening/css/{reset,layout,components}`는 각각 `@layer base`와 `@layer components`로 감싸져 있어 Tailwind v4의 `@layer utilities`(`border-primary`, `border-transparent`, `outline-none` 등)를 덮어쓰지 않습니다.
 - 루트 `layout.tsx`의 `<html>`에는 기본 프리셋 속성과 `suppressHydrationWarning`, 그리고 Next.js 16에서 `scroll-behavior: smooth` 라우트 전환 경고를 차단하는 **`data-scroll-behavior='smooth'`** 를 반드시 함께 선언합니다.
 - `@sharpening/css/reset`이 앱에 기대하는 계약:
@@ -36,7 +36,7 @@ Sharpening의 네이티브 기준 구현 환경입니다. Next.js 16 App Router,
 
 ### 레지스트리 방식 (shadcn CLI)
 
-- 빌드 산출물: `packages/shadcn/dist/r/`에 81종 컴포넌트(`registry:ui`), 내부 모듈(`lib-*`, `internal-*`, `registry:lib`), 테마(`theme`, `registry:theme`) 아이템 JSON과 인덱스 `registry.json`이 생성됩니다. `package.json`의 `files`에 `dist`가 있어 `@sharpening/core` 패키지 tarball에 `dist/r/`가 그대로 실립니다.
+- 빌드 산출물: `packages/shadcn/dist/r/`에 86종 컴포넌트(`registry:ui`), 내부 모듈(`lib-*`, `internal-*`, `registry:lib`), 테마(`theme`, `registry:theme`) 아이템 JSON과 인덱스 `registry.json`이 생성됩니다. `package.json`의 `files`에 `dist`가 있어 `@sharpening/core` 패키지 tarball에 `dist/r/`가 그대로 실립니다.
 - 호스팅: 레지스트리를 따로 호스팅하지 않고, npm 패키지의 파일을 경로 그대로 서빙하는 npm CDN 주소를 씁니다(`docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` 사용자 결정 5번). `<버전>`은 쓸 패키지 버전(예: `1.0.0`)으로 바꿉니다.
 
 | CDN      | `registries`에 넣는 주소                                                  |
