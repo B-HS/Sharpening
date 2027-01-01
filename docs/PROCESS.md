@@ -7,7 +7,7 @@
 - [x] 1. 구현과 단위 시험 — `time-series-chart`, `sparkline`, `heatmap`, `flame-graph`, `trace-waterfall`, 내부 모듈 3개
 - [x] 2. 문서와 쇼케이스 — 내용 문서 5개, `CATALOG.md`, `ai-and-observability.md`, `CHANGELOG.md`, PaaS 콘솔의 관측 탭
 - [x] 3. 실제 화면에서 확인 — 관측 서버의 화면 26개를 `1440`과 `390`에서 열어 보고, 시간 축의 마지막 글자가 잘리던 것을 고쳤다
-- [ ] 4. 버전 올림과 darwin 기준 이미지 갱신
+- [x] 4. 버전 올림과 darwin 기준 이미지 갱신 — `bun run release minor --apply`, 어댑터 문서의 tarball 이름, 생성물. `test:e2e:update` 4201건 통과, 1건은 부하 중 창이 열리는 도중에 잰 높이(`55.16px`)라 실패했고 그 파일만 다시 돌려 11건 통과. 사이드바가 있는 화면의 `1.2.1` 변경도 이때 함께 갱신
 - [ ] 5. CI 통과와 `main` 병합
 - [ ] 6. 태그 `v1.3.0` 푸시와 `Release` 확인
 
@@ -32,7 +32,7 @@
 - [x] 3. 버전 올림 — `bun run release patch --apply`, `bun.lock`, 어댑터 문서의 tarball 이름, 생성물
 - [x] 4. CI 통과와 `main` 병합 — `60ee45e`, `bee49a9`. 시험 파일의 순서에 따라 실패하던 문구 시험을 함께 고쳤다(`docs/bug/2026-12-31-label-tests-depend-on-file-order.md`)
 - [x] 5. 태그 `v1.2.1` 푸시와 `Release` 확인 — `main` CI `52882033663` 통과, `Release` `52884622377` 통과(전체 E2E 포함). 네 패키지 `latest` `1.2.1`, `@sharpening/core` peer `^1.2.1`, `workspace:` 없음
-- [ ] 6. darwin 기준 이미지 갱신 — 사이드바가 있는 화면. macOS 에서 `bun run test:e2e:update`
+- [x] 6. darwin 기준 이미지 갱신 — 사이드바가 있는 화면. `1.3.0` 작업에서 함께 갱신
 
 ## 작업: 안쪽 스크롤을 `VirtualScroll`로, `1.2.0` 게시 (완료)
 

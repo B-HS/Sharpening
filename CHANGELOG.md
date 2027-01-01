@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2027-01-02
+
 ### 추가
 
 - `@sharpening/core` 컴포넌트 `time-series-chart`, `sparkline`, `heatmap`, `flame-graph`, `trace-waterfall`: 관측 화면에 쓰는 시계열 차트, 작은 추이, 열지도, 불꽃 그래프, 접고 펴는 추적 표입니다. 새 npm 의존성은 없습니다. 컴포넌트는 81종에서 86종이 되었습니다(`docs/acknowledge/2027-01-02-observability-components.md`)
