@@ -5,6 +5,7 @@ import { DEPLOYMENT_RECORDS, RESOURCE_QUOTAS, THROUGHPUT_SERIES } from '@entitie
 import { ConsoleHeaderActions } from '@features/paas-console/console-header-actions.client'
 import { ConsoleShell } from '@features/paas-console/console-shell.client'
 import { DeploymentExplorer } from '@features/paas-console/deployment-explorer.client'
+import { ObservabilityPanel } from '@features/paas-console/observability-panel.client'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@shared/ui/breadcrumb'
 import { Button } from '@shared/ui/button'
 import { Chart } from '@shared/ui/chart'
@@ -64,6 +65,7 @@ export const PaasConsole: FC = () => (
         <Tabs defaultValue='deployments' className='flex min-h-0 flex-1 flex-col'>
             <TabsList>
                 <TabsTrigger value='deployments'>배포 현황 ({DEPLOYMENT_RECORDS.length})</TabsTrigger>
+                <TabsTrigger value='observability'>관측</TabsTrigger>
                 <TabsTrigger value='quota'>리소스 할당</TabsTrigger>
                 <TabsTrigger value='archived'>보관 정책</TabsTrigger>
             </TabsList>
@@ -112,6 +114,10 @@ export const PaasConsole: FC = () => (
                         </div>
                     </aside>
                 </div>
+            </TabsContent>
+
+            <TabsContent value='observability' className='flex-1 bg-card p-0'>
+                <ObservabilityPanel />
             </TabsContent>
 
             <TabsContent value='quota' id='quota' className='flex-1 bg-card p-0'>
