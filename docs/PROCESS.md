@@ -9,8 +9,19 @@
 - [x] 3. Swift 패키지 — `ios`(뼈대 3종, 컨트롤 9종), 시험 8건, 소스 검사 `scripts/ios-source.test.ts`
 - [x] 4. 견본 앱과 사진 — `fixtures/consumer-ios`, `bun run ios:gallery`, `docs/ios/images`
 - [x] 5. 진입 문서, 어댑터, skills, CI 의 `ios` 잡
-- [ ] 6. 검증 게이트와 CI 통과
+- [x] 6. 검증 게이트와 CI 통과, `main` 병합(사용자 지시 2027-01-01). npm 패키지 네 개는 바뀐 것이 없어 게시하지 않음
 - [ ] 7. iOS 18 · 26 과 실제 기기에서 확인 — `docs/quality-assurance/2027-01-01-ios-test-debt.md`
+
+## 작업: `Sidebar`를 접을 때 아이콘을 제자리에, `1.2.1` 게시 (진행 중)
+
+사용자 지시(2026-12-31): 접을 때 아이콘은 그 자리에 있고 글자만 가려져야 한다. 공통 컴포넌트면 고쳐서 태그로 게시한다. 기록: `docs/bug/2026-12-31-sidebar-icons-jump-on-collapse.md`.
+
+- [x] 1. 구현과 시험 — `sidebar.tsx`, 단위 시험 2건, `sidebar-collapsed` E2E에 전환 중 좌표 확인
+- [x] 2. 문서 — 내용 문서, `docs/components/layout-and-navigation.md`, `CHANGELOG.md`
+- [x] 3. 버전 올림 — `bun run release patch --apply`, `bun.lock`, 어댑터 문서의 tarball 이름, 생성물
+- [x] 4. CI 통과와 `main` 병합 — `60ee45e`, `bee49a9`. 시험 파일의 순서에 따라 실패하던 문구 시험을 함께 고쳤다(`docs/bug/2026-12-31-label-tests-depend-on-file-order.md`)
+- [x] 5. 태그 `v1.2.1` 푸시와 `Release` 확인 — `main` CI `52882033663` 통과, `Release` `52884622377` 통과(전체 E2E 포함). 네 패키지 `latest` `1.2.1`, `@sharpening/core` peer `^1.2.1`, `workspace:` 없음
+- [ ] 6. darwin 기준 이미지 갱신 — 사이드바가 있는 화면. macOS 에서 `bun run test:e2e:update`
 
 ## 작업: 안쪽 스크롤을 `VirtualScroll`로, `1.2.0` 게시 (완료)
 

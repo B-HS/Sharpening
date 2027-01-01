@@ -140,6 +140,7 @@
 - `docs/bug/2026-12-05-components-overview-cards-stretch-on-uhd.md`: `/components` 개요의 카드 격자가 `3840x2160`에서 남는 화면 높이를 받아 카드 행이 내용보다 늘어나던 문제 기록
 - `docs/bug/2026-12-13-scrollbar-toc-markers-off-window-scrollbar-thumb.md`: `ScrollbarToc` 막대의 세로 위치가 전역 스크롤바 썸과 맞지 않던 문제 기록(트랙 불일치, 고정 크롬 하한, 펼친 라벨 자리에 그린 막대)
 - `docs/bug/2026-12-19-modal-layout-stability-overlay-scrollbar.md`: E2E `modal-layout-stability` 스펙이 macOS 의 덮어쓰기 스크롤 막대에서 전제 단언으로 전부 실패하던 문제 기록(Chromium 인자로 OS 설정과 분리)
+- `docs/bug/2026-12-31-sidebar-icons-jump-on-collapse.md`: `Sidebar`를 접는 첫 프레임에 아이콘이 오른쪽으로 튀던 문제 기록(두 상태의 여백을 같게, 라벨은 잘리게)
 - `docs/feedback/2026-12-03-resizer-hairline-width.md`: 리사이저 및 모든 구분선 `1px` 단일 두께 일원화 피드백
 - `docs/feedback/2026-12-03-same-row-control-height-parity.md`: 동일 행 이종 컨트롤 높이 일치 교정 피드백
 - `docs/feedback/2026-12-03-icon-text-center-and-toast-row.md`: 텍스트+SVG 중앙 정렬 및 토스트 수평 배치 교정 피드백
