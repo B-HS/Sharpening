@@ -12,3 +12,5 @@ blob-report
 next-env.d.ts
 *.log
 *.tgz
+.build
+.swiftpm

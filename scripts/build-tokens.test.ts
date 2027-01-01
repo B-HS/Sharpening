@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
-import { renderAllTokens, resolvePaletteRef } from './build-tokens'
+import { renderAllTokens, resolvePaletteRef, toSwiftPaint } from './build-tokens'
 
 describe('토큰 빌드 파이프라인', () => {
-    test('메모리 상에서 4종 타깃 산출물을 부수효과 없이 생성한다', async () => {
+    test('메모리 상에서 5종 타깃 산출물을 부수효과 없이 생성한다', async () => {
         const result = await renderAllTokens()
 
         expect(result.cssTokens).toContain('--sp-background:')
@@ -15,6 +15,7 @@ describe('토큰 빌드 파이프라인', () => {
         expect(result.shadcnTheme).toContain('--color-signal: var(--sp-signal);')
         expect(result.nativeTokens).toContain('SHARPENING_NATIVE_TOKENS')
         expect(result.docsCatalog).toContain('"system": "sharpening"')
+        expect(result.swiftTokens).toContain('public enum SpColorToken')
     })
 
     test('굵기 상한 600 이하와 표면 무그림자 불변식을 지킨다', async () => {
@@ -56,5 +57,24 @@ describe('토큰 빌드 파이프라인', () => {
         expect(shadcnTheme).not.toContain('undefined')
 
         expect(() => resolvePaletteRef({}, 'missing.token')).toThrow()
+    })
+
+    test('Swift 산출물은 네 테마의 색과 iOS 치수를 담고 읽지 못하는 색이면 예외를 던진다', async () => {
+        const { swiftTokens } = await renderAllTokens()
+
+        expect(swiftTokens).toContain('static let warmLight: [SpColorToken: SpPaint]')
+        expect(swiftTokens).toContain('public static let floatingMain: CGFloat = 58')
+        expect(swiftTokens).toContain('case mutedForeground = "muted-foreground"')
+        expect(swiftTokens).not.toContain('undefined')
+        expect(toSwiftPaint('#0e0e0e')).toBe('SpPaint(0x0E0E0E)')
+        expect(toSwiftPaint('rgba(255, 255, 255, 0.15)')).toBe('SpPaint(0xFFFFFF, 0.15)')
+        expect(() => toSwiftPaint('red')).toThrow()
+    })
+
+    test('커밋된 Swift 토큰이 원본과 같다', async () => {
+        const { swiftTokens } = await renderAllTokens()
+        const committed = await Bun.file(`${import.meta.dir}/../ios/Sources/SharpeningUI/Tokens/SpTokens.generated.swift`).text()
+
+        expect(committed).toBe(swiftTokens)
     })
 })

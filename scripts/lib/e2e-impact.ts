@@ -26,6 +26,8 @@ const NO_IMPACT_PATTERNS = [
     /^\.agents\//,
     /^fixtures\//,
     /^packages\/native\//,
+    /^ios\//,
+    /^scripts\/ios-gallery\.ts$/,
     /^distribution\/(?!skills\/skills\.json$)/,
     /\.test\.tsx?$/,
     /^packages\/[^/]+\/tests\//,

@@ -115,7 +115,7 @@ jobs:
             - name: Rebuild tokens and ensure generated files are committed
               run: |
                   bun run tokens:build
-                  changed="$(git status --porcelain -- packages/css/tokens.css packages/shadcn/theme.css packages/native/tokens.ts docs/tokens.json)"
+                  changed="$(git status --porcelain -- packages/css/tokens.css packages/shadcn/theme.css packages/native/tokens.ts ios/Sources/SharpeningUI/Tokens/SpTokens.generated.swift docs/tokens.json)"
                   if [ -n "$changed" ]; then
                       echo "tokens:build 산출물이 커밋과 다릅니다. bun run tokens:build 후 커밋하세요."
                       echo "$changed"
@@ -165,6 +165,21 @@ jobs:
 
             - name: Build showcase
               run: bun run build
+
+    # Swift 패키지. 토큰과 컨트롤은 macOS 에서 시험하고, iOS 전용인 뼈대는 시뮬레이터용 빌드로 확인한다
+    ios:
+        name: ios
+        runs-on: macos-26
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Test on macOS
+              run: swift test --package-path ios
+
+            - name: Build for the iOS simulator
+              working-directory: ios
+              run: xcodebuild build -scheme SharpeningUI -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/xcode CODE_SIGNING_ALLOWED=NO -quiet
 
     # 고른 테스트를 300건마다 러너 하나로 나눠(최대 8개) 나란히 실행한다. 고른 테스트가 없으면 건너뛴다
     e2e:

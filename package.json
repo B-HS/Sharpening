@@ -25,6 +25,8 @@
         "test:consumer": "bun run scripts/consumer-smoke.ts",
         "release": "bun run scripts/release.ts",
         "publish:packages": "bun run scripts/publish-packages.ts",
+        "ios:test": "swift test --package-path ios",
+        "ios:gallery": "bun run scripts/ios-gallery.ts",
         "skills:bundle": "bun run scripts/build-skills-bundle.ts",
         "pages:build": "bun run scripts/build-pages-site.ts",
         "format": "prettier --write .",
