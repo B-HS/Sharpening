@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+### 추가
+
+- iOS 디자인 시스템: iPhone 화면의 규칙(`docs/ios/RULES.md`), 화면 종류(`docs/ios/SCREENS.md`), iOS 치수 토큰(`tokens/ios.json`), SwiftUI 패키지 `SharpeningUI`(`ios`). 뼈대(내비게이션 바, 떠 있는 단추, 시트)는 iOS 의 모양을, 내용(목록, 입력칸, 단추)은 Sharpening 의 모양을 씁니다. 로컬 Swift 패키지로 쓰고 npm 패키지 네 개는 바뀌지 않았습니다(`docs/adapters/ios-swiftui.md`, `docs/acknowledge/2027-01-01-ios-design-system.md`)
+
 ## [1.2.0] - 2026-12-30
 
 ### 추가

@@ -1,5 +1,17 @@
 # PROCESS
 
+## 작업: iOS 디자인 시스템 (진행 중)
+
+사용자 지시(2027-01-01): 메모 앱의 iPhone 화면에서 정한 규칙을 Sharpening 의 iOS 디자인 시스템으로 만든다. 컴포넌트보다 규칙이 중심이다. 결정 기록: `docs/acknowledge/2027-01-01-ios-design-system.md`.
+
+- [x] 1. 토큰 — `tokens/ios.json`, `build-tokens.ts`의 Swift 출력, `docs/tokens.json`의 `ios`
+- [x] 2. 규칙과 화면 종류 — `docs/ios/RULES.md`, `docs/ios/SCREENS.md`
+- [x] 3. Swift 패키지 — `ios`(뼈대 3종, 컨트롤 9종), 시험 8건, 소스 검사 `scripts/ios-source.test.ts`
+- [x] 4. 견본 앱과 사진 — `fixtures/consumer-ios`, `bun run ios:gallery`, `docs/ios/images`
+- [x] 5. 진입 문서, 어댑터, skills, CI 의 `ios` 잡
+- [ ] 6. 검증 게이트와 CI 통과
+- [ ] 7. iOS 18 · 26 과 실제 기기에서 확인 — `docs/quality-assurance/2027-01-01-ios-test-debt.md`
+
 ## 작업: 안쪽 스크롤을 `VirtualScroll`로, `1.2.0` 게시 (완료)
 
 사용자 지시(2026-12-30): 이 디자인 시스템을 쓰는 곳은 모두 `VirtualScroll`의 막대를 쓴다. 스크롤이 컴포넌트 안에 있는 `Textarea` · `Command` · `Combobox` · `DatePicker`를 바꾼다. 결정 기록: `docs/acknowledge/2026-12-30-inner-virtual-scroll.md`.

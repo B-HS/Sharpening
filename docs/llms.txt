@@ -18,6 +18,7 @@
 - 에디토리얼·마크다운·2D 물리 스크롤·TOC 컴포넌트: `docs/components/editorial-and-scroll.md`
 - Non-shadcn 웹(HTML/Nuxt/Svelte): `docs/adapters/nuxt.md` 또는 `docs/adapters/svelte.md` -> `packages/css/sharpening.css`
 - React Native / Expo 프로젝트: `docs/adapters/react-native-expo.md` -> `packages/native/tokens.ts`(소비는 `@sharpening/native/tokens`, 빌드 산출물 `dist/tokens.js`)
+- iPhone 앱(SwiftUI): `docs/ios/RULES.md`(iPhone 규칙의 정본) -> `docs/ios/SCREENS.md`(화면 종류) -> `docs/adapters/ios-swiftui.md`(패키지 `ios`) -> `tokens/ios.json`. 결정은 `docs/acknowledge/2027-01-01-ios-design-system.md`
 - 패키지 빌드 · 설치 · 릴리스 · npm 게시: `docs/adapters/nextjs-shadcn.md`(shadcn 레지스트리 · 패키지 설치, npm 설치와 저장소 소스를 쓰는 tarball 설치), `docs/adapters/react-native-expo.md` 1-1절(`@sharpening/native` 패키징) -> `bun run build:packages` -> `scripts/release.ts`(`bun run release`, 버전 올림) -> `CHANGELOG.md` -> 태그 기반 게시(`v<버전>` 태그 푸시 -> `.github/workflows/release.yml` -> `scripts/publish-packages.ts`) `docs/memory/npm-publishing.md`(첫 게시 뒤 trusted publishing 전환은 12절) -> `docs/acknowledge/2026-12-06-sharpening-rename-and-npm-publish.md` -> `docs/acknowledge/2026-12-04-phase-6-8-9-packaging-e2e-native.md` 2~3절
 - 패키지 묶음(`.tgz`) · 외부 소비자 설치 검증: `bun run pack:packages`(`scripts/pack-packages.ts`, 산출물 `dist/packages/*.tgz`) -> `bun run test:consumer`(`scripts/consumer-smoke.ts`, 템플릿 `fixtures/consumer-next`) -> `docs/adapters/nextjs-shadcn.md` 패키지 방식 검증 절 -> 실패 원인은 `docs/bug/2026-12-04-consumer-fixture-masks-missing-peers.md`, 남은 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md` 6-1절
 - E2E(Playwright 스냅샷·기하·인터랙션) 검증 · 실패 분석: `docs/quality-assurance/phase-8-playwright-visual-geometry.md` -> `bun run test:e2e:ci` / `bun run test:e2e` -> 관련 `docs/bug/*.md` -> 테스트 부채는 `docs/quality-assurance/2026-12-04-phase-6-8-9-test-debt.md`, `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`, `docs/quality-assurance/2026-12-05-rtl-logical-direction-test-debt.md`
@@ -54,6 +55,9 @@
 - `docs/adapters/nuxt.md`: Nuxt + shadcn-vue / 순수 CSS 어댑터 가이드
 - `docs/adapters/svelte.md`: SvelteKit + shadcn-svelte / 순수 CSS 어댑터 가이드
 - `docs/adapters/react-native-expo.md`: React Native + Expo 네이티브 토큰·스타일 변환 가이드
+- `docs/adapters/ios-swiftui.md`: SwiftUI 패키지 `SharpeningUI`의 설치, API, 검증 가이드
+- `docs/ios/RULES.md`: iPhone 화면의 규칙. 뼈대와 내용의 두 층, 내비게이션, 떠 있는 단추, 시트, 치수, 글자, 접근성, 점검표
+- `docs/ios/SCREENS.md`: iPhone 화면 종류마다 바와 떠 있는 단추에 두는 것
 - `docs/foundations/PROVENANCE.md`: `R-BMS` · `image-crop-scanner` · `bblog` · `scrollbar-toc` · `llm-rules` 원본 근거 대장
 - `docs/foundations/design-tokens.md`: 컬러·깊이·타이포·치수·반경·그림자·마이크로 모션 파운데이션 명세
 - `docs/patterns/layouts-and-states.md`: 8종 레이아웃, 2D 물리 스크롤, Sticky/2단 헤더, State Triad 패턴, 목록 행 높이와 상세 화면 계약
@@ -90,6 +94,7 @@
 - `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`: `packages/scrollbar-toc` 이전 · 고도화의 기준선과 검증하지 못한 항목의 재현 조건 · 생략 이유 · 남은 위험 · 필요 시점
 - `docs/quality-assurance/2026-12-05-rtl-logical-direction-test-debt.md`: RTL 논리 방향 변환의 검증 항목(LTR 계산값 불변, RTL 거울 배치 E2E)과 테스트 부채
 - `docs/quality-assurance/2026-12-25-date-input-and-media-states-test-debt.md`: `DatePicker` 직접 입력과 `ImageLightbox` 상태에서 확인하지 못한 항목(iPhone Safari 입력 확대와 키보드, Safari 조합 입력, Firefox, 화면 낭독기, 리눅스 글꼴의 오류 줄 수)의 재현 조건 · 생략 이유 · 남은 위험 · 필요 시점
+- `docs/quality-assurance/2027-01-01-ios-test-debt.md`: iOS 디자인 시스템에서 확인하지 못한 항목(iOS 18 · 26 의 모양, 실제 기기, 화면 낭독기, 시각 비교)의 재현 조건 · 생략 이유 · 남은 위험 · 필요 시점
 - `docs/quality-assurance/2026-12-05-pitfalls-code-gaps.md`: 함정 목록(`docs/ai/PITFALLS.md`)이 권하는 방식과 다른 현행 코드 4건(P-05 · F-08 · A-10 · M-02)의 위치 · 재현 조건 · 고치지 않은 이유 · 남은 위험 · 확인이 필요해지는 시점
 - `docs/bug/2026-12-04-ai-workbench-sub-bar-wraps-on-mobile.md`: `/examples/ai-workbench` 모바일 보조 헤더에서 제목이 두 줄로 접히고 명령 팔레트 버튼이 잘리는 문제 기록
 - `docs/bug/2026-12-04-article-filter-tag-combobox-missing-name.md`: `ArticleFilter` 태그 필터 콤보박스에 접근성 이름이 없는 문제와 `tagFilterLabel` 기록

@@ -30,3 +30,12 @@
 | Server Component 우선, 최소 리프 `*.client.tsx`, `children` 인터리빙, Radix 명시적 `FC` + `data-slot` 래핑                                          | `llm-rules/docs/claudecode/rules/frontend.md` §2, `R-BMS/web/src/shared/ui/*` | `packages/shadcn/`, `apps/showcase/`         |
 | Tailwind v4 `@source './components'` 자동 스캔 및 `@layer base / components` 계층 분리                                                              | Tailwind CSS v4 사양, `scripts/build-tokens.ts`                               | `packages/css/`, `packages/shadcn/theme.css` |
 | 코어 토큰 모듈의 전역 객체(`window`/`document`/`fs`) 무참조                                                                                         | `llm-rules/docs/claudecode/rules/common.md` §10                               | `packages/native/tokens.ts`, `tokens/*.json` |
+
+## 3. iOS 근거
+
+| 결정 항목                     | 채택 값                                                                       | 근거                                                                       |
+| ----------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 뼈대는 iOS, 내용은 Sharpening | 내비게이션 바 · 떠 있는 단추 · 시트만 둥글고 유리 재질, 내용은 반경 `0` · `2` | 사용자 결정 2027-01-01, `docs/acknowledge/2027-01-01-ios-design-system.md` |
+| 행동이 여럿이면 위로 펼침     | 지름 `58` · `50`, 간격 `14`, 뒤는 `55%` 검정                                  | 같은 기록. 시안 네 가지 가운데 사용자가 고른 것                            |
+| iPhone 치수                   | `tokens/ios.json`                                                             | 메모 앱의 iPhone 화면 69장을 시뮬레이터에서 찍어 정한 값                   |
+| 누르는 영역 `44`              | `size.touch`                                                                  | Apple Human Interface Guidelines, 웹의 `--sp-dim-touch-min`과 같음         |

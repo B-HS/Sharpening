@@ -36,6 +36,7 @@ description: 화면 · 컴포넌트 코드를 Sharpening 디자인 시스템 규
 | shadcn 컴포넌트(`packages/shadcn/components`, `packages/shadcn/internal`) | 그 컴포넌트가 속한 `docs/components/`의 카테고리 명세, `docs/ai/EXTENDING-SHADCN.md`의 10단계 절차 중 2 ~ 8단계, `docs/adapters/nextjs-shadcn.md` 3.5절                     |
 | 순수 CSS(`packages/css`)                                                  | `docs/adapters/nuxt.md` 또는 `docs/adapters/svelte.md`의 방식 A, `docs/ai/RULES.md` 4절(포커스 표시, CSS 계층)                                                              |
 | 네이티브(`packages/native`)                                               | `docs/adapters/react-native-expo.md` 2절 · 7절                                                                                                                              |
+| iPhone(`ios`, SwiftUI 앱)                                                 | `docs/ios/RULES.md` 전체, 14절의 점검표                                                                                                                                     |
 | 스크롤바 목차(`packages/scrollbar-toc`)                                   | `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`, `docs/components/editorial-and-scroll.md`, `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md` |
 | E2E 스펙(`apps/showcase/e2e`)                                             | `docs/quality-assurance/phase-8-playwright-visual-geometry.md` 1절의 스펙 작성 규칙, `docs/ai/RULES.md` 9절                                                                 |
 

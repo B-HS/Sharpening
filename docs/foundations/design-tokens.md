@@ -1,6 +1,6 @@
 # 파운데이션 — 디자인 토큰 명세 (Design Tokens)
 
-모든 토큰의 단일 진실 소스는 `tokens/*.json`이며 `scripts/build-tokens.ts`가 웹 CSS(`packages/css/tokens.css`), Tailwind v4 브리지(`packages/shadcn/theme.css`), React Native(`packages/native/tokens.ts`), AI 사전(`docs/tokens.json`)을 자동 생성합니다.
+모든 토큰의 단일 진실 소스는 `tokens/*.json`이며 `scripts/build-tokens.ts`가 웹 CSS(`packages/css/tokens.css`), Tailwind v4 브리지(`packages/shadcn/theme.css`), React Native(`packages/native/tokens.ts`), Swift(`ios/Sources/SharpeningUI/Tokens/SpTokens.generated.swift`), AI 사전(`docs/tokens.json`)을 자동 생성합니다.
 
 ## 1. 3단 깊이 계층 (Depth Hierarchy)
 

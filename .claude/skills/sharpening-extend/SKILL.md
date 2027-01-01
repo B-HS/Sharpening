@@ -88,6 +88,7 @@ description: Sharpening 디자인 시스템 자체를 바꾸는 절차를 안내
 
 - `packages/css`: `docs/ai/RULES.md` 4절의 포커스 표시 · CSS 계층 항목과 `docs/ai/PITFALLS.md` 2절 F-04 를 읽습니다. `.sp-*` 컨트롤의 포커스 표시는 E2E 가 덮지 않으므로 수정하면 직접 확인합니다.
 - `packages/native`: `docs/adapters/react-native-expo.md` 6절(스타일 빌더와 일관성 테스트) · 7절(웹과 다른 결정)과 `docs/ai/PITFALLS.md` 2절 R-06 을 읽습니다.
+- `ios`: `docs/ios/RULES.md`와 `docs/adapters/ios-swiftui.md` 5절(검증)을 읽습니다. 치수는 `tokens/ios.json`을 고치고 `bun run tokens:build`로 Swift 상수를 만듭니다.
 - `packages/scrollbar-toc`: `docs/acknowledge/2026-12-05-scrollbar-toc-workspace-package.md`, `docs/components/editorial-and-scroll.md`, `docs/quality-assurance/2026-12-05-scrollbar-toc-test-debt.md`를 읽습니다. 소스를 고친 뒤 쇼케이스가 새 동작을 쓰려면 `dist`를 다시 빌드해야 합니다(첫 문서의 '적용 시점' 절).
 
 ## 5. 토큰 값 추가 · 변경

@@ -13,8 +13,9 @@ A design system built from one set of design tokens: a `0px` structural radius w
 | [`@sharpening/css`](packages/css)                     | Plain CSS: tokens, reset, layout, and component classes (`.sp-*`)      |
 | [`@sharpening/scrollbar-toc`](packages/scrollbar-toc) | A table of contents indicator drawn as bars along the viewport edge    |
 | [`@sharpening/native`](packages/native)               | Tokens and 7 primitive components for React Native                     |
+| [`SharpeningUI`](ios)                                 | Swift package for iPhone apps in SwiftUI: tokens, shell, and controls  |
 
-The four packages are published to npm under the same version, and each package's README covers its usage. `@sharpening/core` was named `@sharpening/shadcn` in `0.2.0`.
+The four `@sharpening/*` packages are published to npm under the same version, and each package's README covers its usage. `@sharpening/core` was named `@sharpening/shadcn` in `0.2.0`.
 
 ## Install
 
@@ -69,6 +70,22 @@ export const DeployScreen = () => (
         <SpButton label='Deploy' variant='signal' />
     </SpThemeProvider>
 )
+```
+
+### iOS with SwiftUI
+
+`SharpeningUI` is a local Swift package and is not published to npm. Clone this repository and add `ios` to your Xcode project as a local package. The design rules for iPhone screens are in [`docs/ios/RULES.md`](docs/ios/RULES.md) (in Korean).
+
+```swift
+import SharpeningUI
+import SwiftUI
+
+struct NotesScreen: View {
+    var body: some View {
+        ScrollView { SpItemRow("Weekly meeting", note: "Next one on Thursday", value: "10:18") }
+            .spScreen("All notes", note: "1 note")
+    }
+}
 ```
 
 ### shadcn registry
@@ -130,6 +147,8 @@ The documents in `docs/` are written in Korean.
 | `docs/adapters/nextjs-shadcn.md`     | Next.js App Router and shadcn/ui setup, installation options           |
 | `docs/adapters/nuxt.md`, `svelte.md` | Plain CSS or the Tailwind CSS v4 theme with Nuxt and SvelteKit         |
 | `docs/adapters/react-native-expo.md` | React Native tokens and primitives, and how web rules map to them      |
+| `docs/adapters/ios-swiftui.md`       | The Swift package for iPhone apps                                      |
+| `docs/ios/RULES.md`                  | Design rules for iPhone screens                                        |
 | `docs/components/CATALOG.md`         | Index of the 81 components                                             |
 | `docs/foundations/design-tokens.md`  | Color, depth, typography, dimension, radius, shadow, and motion tokens |
 | `docs/ai/RULES.md`                   | Rules for radius, lines, shadows, color, motion, and scrolling         |
