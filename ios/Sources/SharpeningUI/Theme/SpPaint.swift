@@ -54,3 +54,14 @@ extension ShapeStyle where Self == SpColor {
 extension EnvironmentValues {
     @Entry public var spPalette = SpPalette.neutral
 }
+
+#if os(iOS)
+    extension SpPalette {
+        func platformColor(_ token: SpColorToken) -> UIColor {
+            UIColor { traits in
+                let paint = paint(token, in: traits.userInterfaceStyle == .light ? .light : .dark)
+                return UIColor(red: paint.red, green: paint.green, blue: paint.blue, alpha: paint.alpha)
+            }
+        }
+    }
+#endif

@@ -7,6 +7,8 @@ struct GalleryApp: App {
     private let palette = SpPalette(rawValue: UserDefaults.standard.string(forKey: "palette") ?? "") ?? .neutral
     private let isLight = UserDefaults.standard.string(forKey: "theme") == "light"
 
+    init() { SpAlerts.useTint(palette) }
+
     var body: some Scene {
         WindowGroup {
             GalleryRoot(screen: screen).environment(\.spPalette, palette).preferredColorScheme(isLight ? .light : .dark)
@@ -106,11 +108,11 @@ struct ListScreen: View {
             Button("취소") { isEditing = false }.buttonStyle(.sp(.outline))
             Button("저장") { isEditing = false }.buttonStyle(.sp())
         }
-        .spSheet("항목을 지울까요?", description: "휴지통에서 30일 동안 되돌릴 수 있습니다.", closeLabel: "닫기", isPresented: $isAsking) {
-            EmptyView()
-        } footer: {
-            Button("취소") { isAsking = false }.buttonStyle(.sp(.outline))
-            Button("지우기") { isAsking = false }.buttonStyle(.sp(.destructive))
+        .alert("항목 지우기", isPresented: $isAsking) {
+            Button("지우기", role: .destructive) {}
+            Button("취소", role: .cancel) {}
+        } message: {
+            Text("휴지통에서 30일 동안 되돌릴 수 있습니다.")
         }
         .task {
             if place == .form { isEditing = true }

@@ -42,17 +42,17 @@ struct NotesScreen: View {
                 SpAction("new", label: "새 메모", systemImage: "square.and.pencil") {},
             ])
         }
-        .spSheet("모두 지울까요?", description: "휴지통에서 30일 동안 되돌릴 수 있습니다.", closeLabel: "닫기", isPresented: $isAsking) {
-            EmptyView()
-        } footer: {
-            Button("취소") { isAsking = false }.buttonStyle(.sp(.outline))
-            Button("지우기") { isAsking = false }.buttonStyle(.sp(.destructive))
+        .alert("메모 모두 지우기", isPresented: $isAsking) {
+            Button("지우기", role: .destructive) {}
+            Button("취소", role: .cancel) {}
+        } message: {
+            Text("휴지통에서 30일 동안 되돌릴 수 있습니다.")
         }
     }
 }
 ```
 
-팔레트와 글꼴은 앱의 맨 위에서 한 번 정합니다. 밝기는 시스템을 따릅니다.
+팔레트와 글꼴은 앱의 맨 위에서 한 번 정합니다. 밝기는 시스템을 따릅니다. 알림창은 환경값을 받지 않으므로 앱이 시작할 때 `SpAlerts.useTint(.warm)`처럼 따로 정합니다.
 
 ```swift
 ContentView()
@@ -79,6 +79,7 @@ ContentView()
 | `SpFloatingMenu(_:closeLabel:systemImage:actions:)`              | 행동이 하나면 바로 실행, 여럿이면 위로 펼침. `actions`는 위에서 아래 순서라 가장 자주 쓰는 것이 마지막                 |
 | `SpFloatingButton(_:systemImage:action:)`                        | 글이 있는 캡슐 단추                                                                                                    |
 | `.spSheet(_:description:closeLabel:isPresented:content:footer:)` | 내용만큼 높은 시스템 시트. `footer`의 단추는 `.sp(...)` 스타일이면 저절로 넓은 캡슐이 됨                               |
+| `SpAlerts.useTint(_:)`                                           | 시스템 알림창의 진행 단추를 `primary`로. 결정을 묻는 창은 시스템의 `.alert`를 그대로 씀                                |
 | `.spFloatingFace(_:isStrong:)`                                   | 떠 있는 것의 재질. iOS 26 은 유리, 그 전은 면과 선과 그림자                                                            |
 
 ### 3.3 내용
