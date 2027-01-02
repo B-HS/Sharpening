@@ -1,6 +1,6 @@
 # PROCESS
 
-## 작업: 관측 화면의 컴포넌트 다섯, `1.3.0` 게시 (진행 중)
+## 작업: 관측 화면의 컴포넌트 다섯, `1.3.0` 게시 (완료)
 
 사용자 지시(2027-01-02): 관측 서버의 화면을 Sharpening 으로 만들면서 모자란 컴포넌트를 더하고 태그로 게시한다. 결정 기록: `docs/acknowledge/2027-01-02-observability-components.md`.
 
@@ -8,8 +8,8 @@
 - [x] 2. 문서와 쇼케이스 — 내용 문서 5개, `CATALOG.md`, `ai-and-observability.md`, `CHANGELOG.md`, PaaS 콘솔의 관측 탭
 - [x] 3. 실제 화면에서 확인 — 관측 서버의 화면 26개를 `1440`과 `390`에서 열어 보고, 시간 축의 마지막 글자가 잘리던 것을 고쳤다
 - [x] 4. 버전 올림과 darwin 기준 이미지 갱신 — `bun run release minor --apply`, 어댑터 문서의 tarball 이름, 생성물. `test:e2e:update` 4201건 통과, 1건은 부하 중 창이 열리는 도중에 잰 높이(`55.16px`)라 실패했고 그 파일만 다시 돌려 11건 통과. 사이드바가 있는 화면의 `1.2.1` 변경도 이때 함께 갱신
-- [ ] 5. CI 통과와 `main` 병합
-- [ ] 6. 태그 `v1.3.0` 푸시와 `Release` 확인
+- [x] 5. CI 통과와 `main` 병합 — `1c7bcf8`, `main` CI `53219656602` 통과
+- [x] 6. 태그 `v1.3.0` 푸시와 `Release` 확인 — `Release` `53220842066` 통과(전체 E2E 포함). 네 패키지 `latest` `1.3.0`, `@sharpening/core` peer `^1.3.0`, Pages `manifest.txt` `version=1.3.0`. `core`는 게시하고 약 4분 뒤부터 조회됐다. 관측 서버에서 npm 으로 받아 타입체크와 빌드 통과
 
 ## 작업: iOS 디자인 시스템 (진행 중)
 
