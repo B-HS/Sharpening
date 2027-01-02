@@ -317,3 +317,20 @@ export const toTestListLines = (tests: readonly ListedTest[], selected: readonly
  */
 export const planShards = (testCount: number) =>
     Array.from({ length: Math.min(MAX_SHARDS, Math.ceil(testCount / TESTS_PER_SHARD)) }, (_, index) => index + 1)
+
+/**
+ * Deals tests out to shards one by one, spec after spec. Every shard gets an equal part of each spec, so that a slow spec does not
+ * fill one shard. Within a spec the order comes from the test key, because neighbors often share what makes them slow.
+ * @param tests - tests to run
+ */
+export const dealTestsToShards = (tests: readonly ListedTest[]) => {
+    const shards = planShards(tests.length)
+    const dealt = tests
+        .map((test) => ({ test, key: toTestKey(test) }))
+        .sort((first, second) => first.test.file.localeCompare(second.test.file) || first.key.localeCompare(second.key))
+
+    return shards.map((shard) => ({
+        shard,
+        tests: dealt.filter((_, index) => index % shards.length === shard - 1).map(({ test }) => test),
+    }))
+}

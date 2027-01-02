@@ -1,0 +1,56 @@
+name: Set up the browser
+description: Playwright 의 Chromium 과 한글 대체 글꼴을 설치한다. 받은 파일은 캐시해 우분투 저장소가 느린 날에도 다시 받지 않는다
+
+runs:
+    using: composite
+    steps:
+        # 글꼴 꾸러미는 러너 이미지에 이미 깔린 것에 맞춰 골라지므로 이미지가 바뀌면 다시 받는다
+        - name: Name the cache
+          id: name
+          shell: bash
+          working-directory: apps/showcase
+          run: echo "key=browser-$ImageOS-$ImageVersion-$(bunx playwright --version | tr -cd '0-9.')" >> "$GITHUB_OUTPUT"
+
+        - name: Restore Chromium and fonts
+          id: cache
+          uses: actions/cache@v6
+          with:
+              path: |
+                  ~/.cache/ms-playwright
+                  ~/.cache/apt-archives
+              key: ${{ steps.name.outputs.key }}
+
+        - name: Download Chromium and fonts
+          if: steps.cache.outputs.cache-hit != 'true'
+          shell: bash
+          working-directory: apps/showcase
+          run: |
+              archives="$HOME/.cache/apt-archives"
+              mkdir -p "$archives/partial"
+              printf 'Dir::Cache::archives "%s";\nAPT::Keep-Downloaded-Packages "true";\n' "$archives" | sudo tee /etc/apt/apt.conf.d/99keep-archives > /dev/null
+              bunx playwright install --with-deps chromium
+              sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+              sudo rm -r "$archives/partial"
+              sudo rm -f "$archives/lock"
+              sudo chown -R "$USER" "$archives"
+
+        - name: Install the cached fonts
+          if: steps.cache.outputs.cache-hit == 'true'
+          shell: bash
+          run: sudo dpkg -i "$HOME"/.cache/apt-archives/*.deb
+
+        # 기하 단언은 한국어 글꼴 폭을 전제한다. WenQuanYi 가 남아 있으면 한글 대체 글꼴이 바뀌지 않으므로 지운다
+        - name: Use the Korean fallback font
+          shell: bash
+          run: |
+              sudo apt-get remove -y fonts-wqy-zenhei
+              fc-cache -f
+              korean_font="$(fc-match -f '%{family}' 'sans-serif:lang=ko')"
+              echo "한글 대체 글꼴: $korean_font"
+              case "$korean_font" in
+                  *"Noto Sans CJK KR"*) ;;
+                  *)
+                      echo "한글 대체 글꼴이 Noto Sans CJK KR 이 아닙니다."
+                      exit 1
+                      ;;
+              esac

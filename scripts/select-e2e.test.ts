@@ -7,6 +7,7 @@ import {
     CHANGED_FILE_IMPACT,
     classifyChangedFile,
     collectE2eImpact,
+    dealTestsToShards,
     matchesRouteScope,
     planShards,
     ROUTE_SCOPE_KIND,
@@ -237,12 +238,30 @@ describe('테스트 목록과 샤드', () => {
         expect(planShards(2163)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
         expect(planShards(100_000)).toHaveLength(8)
     })
+
+    test('스펙마다 모든 샤드에 고르게 나누고 빠지거나 겹치는 테스트가 없다', () => {
+        const tests = [
+            { file: 'geometry/slow.e2e.ts', count: 257 },
+            { file: 'geometry/quick.e2e.ts', count: 1900 },
+            { file: 'interaction/few.e2e.ts', count: 3 },
+        ].flatMap(({ file, count }) => Array.from({ length: count }, (_, index) => ({ file, titlePath: ['묶음', `${index}번째`] })))
+        const shards = dealTestsToShards(tests)
+        const slowCounts = shards.map((shard) => shard.tests.filter(({ file }) => file === 'geometry/slow.e2e.ts').length)
+        const dealt = shards.flatMap((shard) => shard.tests.map(toTestKey))
+
+        expect(shards.map(({ shard }) => shard)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
+        expect(Math.max(...slowCounts) - Math.min(...slowCounts)).toBeLessThanOrEqual(1)
+        expect(dealt).toHaveLength(tests.length)
+        expect(new Set(dealt)).toEqual(new Set(tests.map(toTestKey)))
+        expect(dealTestsToShards([...tests].reverse())).toEqual(shards)
+        expect(dealTestsToShards([])).toEqual([])
+    })
 })
 
 describe('선별 스크립트 인자와 요약', () => {
     test('--all 과 --base 가운데 하나만 받는다', () => {
-        expect(parseSelectArgs(['--all'])).toEqual({ isAll: true, base: undefined, testListPath: undefined })
-        expect(parseSelectArgs(['--base=abc', '--test-list=list.txt'])).toEqual({ isAll: false, base: 'abc', testListPath: 'list.txt' })
+        expect(parseSelectArgs(['--all'])).toEqual({ isAll: true, base: undefined, testListDir: undefined })
+        expect(parseSelectArgs(['--base=abc', '--test-list-dir=lists'])).toEqual({ isAll: false, base: 'abc', testListDir: 'lists' })
         expect(() => parseSelectArgs([])).toThrow()
         expect(() => parseSelectArgs(['--all', '--base=abc'])).toThrow()
         expect(() => parseSelectArgs(['--all', '--unknown'])).toThrow()

@@ -1,8 +1,9 @@
-import { appendFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { appendFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import {
     collectE2eImpact,
+    dealTestsToShards,
     planShards,
     SELECTION_MODE,
     SELECTION_REASON,
@@ -23,7 +24,7 @@ const SHOWCASE_DIR = path.join(ROOT_DIR, 'apps/showcase')
 const ROUTE_MAP_FILE = 'apps/showcase/e2e/route-map.json'
 const FLAG_ALL = '--all'
 const BASE_FLAG_PREFIX = '--base='
-const TEST_LIST_FLAG_PREFIX = '--test-list='
+const TEST_LIST_DIR_FLAG_PREFIX = '--test-list-dir='
 const HEAD_REF = 'HEAD'
 const VISUAL_TAG = '@visual'
 const JSON_OUTPUT_ENV = 'PLAYWRIGHT_JSON_OUTPUT_FILE'
@@ -51,11 +52,11 @@ const REASON_LABELS = {
 } as const
 
 const USAGE = [
-    '사용법: bun run scripts/select-e2e.ts (--all | --base=<커밋>) [--test-list=<파일>]',
+    '사용법: bun run scripts/select-e2e.ts (--all | --base=<커밋>) [--test-list-dir=<폴더>]',
     '  --base=<커밋> 은 그 커밋과 HEAD 의 차이로 영향 받는 E2E 테스트를 고른다. 차이를 읽지 못하면 전체를 고른다.',
     '  --all 은 차이를 보지 않고 전체를 고른다.',
-    '  --test-list=<파일> 을 주면 일부만 고른 경우 Playwright --test-list 형식의 목록을 그 파일에 쓴다.',
-    '  결과(mode, test_count, shards, shard_total)는 GITHUB_OUTPUT 이 있으면 그 파일에도 쓴다.',
+    '  --test-list-dir=<폴더> 를 주면 샤드마다 Playwright --test-list 형식의 목록을 <폴더>/<샤드>.txt 에 쓴다.',
+    '  결과(mode, test_count, shards)는 GITHUB_OUTPUT 이 있으면 그 파일에도 쓴다.',
 ].join('\n')
 
 export type SelectOptions = ReturnType<typeof parseSelectArgs>
@@ -68,10 +69,10 @@ const toCode = (text: string) => [CODE_MARK, text, CODE_MARK].join('')
  */
 export const parseSelectArgs = (argv: readonly string[]) => {
     const base = argv.find((argument) => argument.startsWith(BASE_FLAG_PREFIX))?.slice(BASE_FLAG_PREFIX.length)
-    const testListPath = argv.find((argument) => argument.startsWith(TEST_LIST_FLAG_PREFIX))?.slice(TEST_LIST_FLAG_PREFIX.length)
+    const testListDir = argv.find((argument) => argument.startsWith(TEST_LIST_DIR_FLAG_PREFIX))?.slice(TEST_LIST_DIR_FLAG_PREFIX.length)
     const isAll = argv.includes(FLAG_ALL)
     const unknown = argv.filter(
-        (argument) => argument !== FLAG_ALL && !argument.startsWith(BASE_FLAG_PREFIX) && !argument.startsWith(TEST_LIST_FLAG_PREFIX),
+        (argument) => argument !== FLAG_ALL && !argument.startsWith(BASE_FLAG_PREFIX) && !argument.startsWith(TEST_LIST_DIR_FLAG_PREFIX),
     )
 
     if (unknown.length > 0) {
@@ -81,7 +82,7 @@ export const parseSelectArgs = (argv: readonly string[]) => {
         throw new Error(`--all 과 --base=<커밋> 중 하나만 지정합니다.\n${USAGE}`)
     }
 
-    return { isAll, base, testListPath }
+    return { isAll, base, testListDir }
 }
 
 const runCommand = async (command: readonly string[], cwd: string, env?: Record<string, string>) => {
@@ -206,7 +207,7 @@ export const runSelect = async (argv: readonly string[]) => {
     const selection = impact
         ? selectE2eTests({ impact, tests, routeMap: await readRouteMap(ROOT_DIR), specHashes: graph.specHashes, knownRoutes: graph.knownRoutes })
         : { mode: SELECTION_MODE.ALL, selected: tests.map((test) => ({ test, reason: SELECTION_REASON.GLOBAL })) }
-    const shards = planShards(selection.selected.length)
+    const shards = dealTestsToShards(selection.selected.map(({ test }) => test))
     const summary = formatSelectionSummary({
         selection,
         impact,
@@ -217,19 +218,18 @@ export const runSelect = async (argv: readonly string[]) => {
     const outputPath = process.env[OUTPUT_ENV]
     const stepSummaryPath = process.env[STEP_SUMMARY_ENV]
 
-    if (options.testListPath && selection.mode === SELECTION_MODE.SUBSET) {
-        const lines = toTestListLines(
-            tests,
-            selection.selected.map(({ test }) => test),
+    if (options.testListDir) {
+        const folder = options.testListDir
+        await mkdir(folder, { recursive: true })
+        await Promise.all(
+            shards.map((entry) => writeFile(path.join(folder, `${entry.shard}.txt`), `${toTestListLines(tests, entry.tests).join('\n')}\n`, 'utf8')),
         )
-        await writeFile(options.testListPath, `${lines.join('\n')}\n`, 'utf8')
     }
     if (outputPath) {
         const outputs = [
             `mode=${selection.mode}`,
             `test_count=${selection.selected.length}`,
-            `shards=${JSON.stringify(shards)}`,
-            `shard_total=${shards.length}`,
+            `shards=${JSON.stringify(shards.map(({ shard }) => shard))}`,
         ]
         await appendFile(outputPath, `${outputs.join('\n')}\n`, 'utf8')
     }

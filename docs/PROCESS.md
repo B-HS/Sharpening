@@ -1,5 +1,13 @@
 # PROCESS
 
+## 작업: CI 의 E2E 를 고르게 나누고 설치 파일을 캐시 (진행 중)
+
+사용자 지시(2027-01-02): 15분 걸리는 E2E 조각을 고르게 나누고 캐시를 적용한다. 결정 기록: `docs/acknowledge/2026-12-19-ci-e2e-selection-and-sharding.md`의 후속 결정.
+
+- [x] 1. 스펙마다 모든 샤드에 나누기 — `dealTestsToShards`, `--test-list-dir`, 시험 1건. 여덟 목록의 합이 전체 3414건과 같음
+- [x] 2. Chromium 과 글꼴 캐시 — `.github/actions/setup-browser`
+- [ ] 3. CI 에서 확인 — 캐시를 만드는 첫 실행과 쓰는 다음 실행
+
 ## 작업: 관측 화면의 컴포넌트 다섯, `1.3.0` 게시 (완료)
 
 사용자 지시(2027-01-02): 관측 서버의 화면을 Sharpening 으로 만들면서 모자란 컴포넌트를 더하고 태그로 게시한다. 결정 기록: `docs/acknowledge/2027-01-02-observability-components.md`.
