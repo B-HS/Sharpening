@@ -734,7 +734,7 @@ docker exec sharpening-linux bash -lc 'export PATH=/root/.bun/bin:$PATH; cd /wor
     - `page.goto`를 직접 부르는 스펙은 그 전에 `observeRoutes(page)`를 부릅니다(`scripts/select-e2e.test.ts`가 검사합니다).
 - 테스트 선택(`selectE2eTests`): 전체 실행 사유가 하나라도 있으면 전부, 영향이 없으면 0건입니다. 그 밖에는 (1) 바뀐 E2E 모듈을 import 하는 스펙의 테스트 전부, (2) 해시가 다른 스펙의 테스트 전부, (3) 지도에 없는 테스트, (4) 영향 받는 경로를 방문한 테스트를 고릅니다. 고른 목록은 Playwright `--test-list` 파일로 넘깁니다.
 - 분할(`planShards`, `dealTestsToShards`): 고른 테스트 300건마다 샤드 1개, 최대 8개입니다. 스펙마다 테스트를 모든 샤드에 하나씩 돌아가며 나누고, 샤드의 목록(`<샤드>.txt`)을 Playwright `--test-list`로 넘깁니다. 샤드마다 러너 1대가 쇼케이스를 빌드해 워커 2개로 실행합니다. 0건이면 `e2e` 잡을 건너뜁니다.
-- 브라우저와 글꼴(`.github/actions/setup-browser`): Chromium 과 글꼴 꾸러미를 러너 이미지와 Playwright 의 버전으로 캐시합니다.
+- 브라우저와 글꼴(`.github/actions/setup-browser`): Chromium 과 글꼴 꾸러미를 우분투의 판과 Playwright 의 버전으로 캐시합니다.
 - 명령: `bun run test:e2e:select --base=<커밋>`은 그 커밋과 `HEAD`의 차이로 고른 결과와 사유를 출력합니다(`--all`은 전체, `--test-list-dir=<폴더>`는 샤드마다 목록 파일도 씀). `bun run test:e2e:routes`는 마지막 실행 결과로 지도를 다시 만들고, 시각 스냅샷을 뺀 지금의 테스트가 모두 그 결과에 통과로 들어 있지 않으면 멈춥니다(`--run`을 붙이면 먼저 실행).
 - 스펙이나 `e2e/support` 모듈을 바꿨을 때: darwin 에서 `bun run test:e2e`가 통과한 뒤 `bun run test:e2e:routes`를 실행해 지도를 함께 커밋합니다.
 - 전제와 한계
